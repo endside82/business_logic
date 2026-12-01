@@ -302,7 +302,6 @@
         "H-655",
         "H-673",
         "H-675",
-        "H-676",
         "H-578",
         "H-579",
         "H-662",
@@ -681,27 +680,6 @@
         {
           "label": "소스 대조 보고",
           "href": "WAITING_CLEANUP_2026-11-28/verify/README.md"
-        }
-      ]
-    },
-    {
-      "id": "H-676",
-      "title": "UI/UX 명세의 화면 글을 앱이 쓰는 말로 맞추기",
-      "description": "2026-11-28 앱 글을 말 사전 2번 섹션대로 맞췄다(이벤트→모임 445곳, 데이팅→데이트, 미수금→미납금, 클럽 안의 회원→멤버 따위, 탭·메뉴 이름은 둠). `docs/ui-ux/screens/` 의 화면 글은 그 화면의 정한 글 여덟만 고쳤고 나머지는 옛 말이다. 앱 `CLAUDE.md` 가 명세의 글을 그대로 옮기라고 하므로, 명세를 고치기 전에는 새 화면이 옛 말을 다시 가져올 수 있다. 명세의 「이벤트」 에는 도메인 이름(서버 `event`)과 메뉴 이름이 섞여 있어 화면에 보이는 글만 바꾼다. 앱 말 가드의 기준선이 일부러 둔 이름의 목록이다.",
-      "condition": "2026-11-28 앱·안내 글·공개 서버를 말 사전 2번 섹션대로 바꿨고 명세는 옛 말이다. 다음 명세 손질 때 한 번에(문서만)",
-      "scope": "now",
-      "kind": "정비",
-      "section": "7. 정비(제품 동작 아님)",
-      "stage": null,
-      "resources": [
-        "development"
-      ],
-      "source": "NEXT_WORK.md#7-정비제품-동작-아님",
-      "evidence": "2026-11-28 앱 말 맞추기, [말 사전](COPY_WORDING_2026-11-06/WORDS.md) 2번 섹션",
-      "evidenceLinks": [
-        {
-          "label": "말 사전",
-          "href": "COPY_WORDING_2026-11-06/WORDS.md"
         }
       ]
     },
@@ -1906,11 +1884,11 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "c3ce3a610"
+      "commit": "358ae635b"
     },
     {
       "name": "관리자 API",
-      "commit": "c3ce3a610"
+      "commit": "358ae635b"
     },
     {
       "name": "앱",
@@ -1918,14 +1896,14 @@
     },
     {
       "name": "관리자 웹",
-      "commit": "bf9c131"
+      "commit": "87486c9"
     },
     {
       "name": "실시간",
       "commit": "231ecae"
     }
   ],
-  "sourceDigest": "e5dccf231f6ca6ede0c272ccf26cf07bfdf5b92f4a5a4ecdb8c71236846aca84",
+  "sourceDigest": "f42cf8eb275dc686ff2dbf6f6ee273fcd30ad845e2db0aa7055b138cd16fca44",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "현재 작업 정본의 추적 항목과 배포 기록을 구분합니다. 공개·관리자 API·관리자 웹·MCP 서버는 11월 26일 정기 배포 prd-20261126a의 반영 기록이고, 허용 AI 클라이언트 목록은 같은 날 밤 개인정보 검토가 끝날 때까지 다시 비운 기록이고, 소개 웹 분석은 11월 22일의 반영 기록입니다. 그 뒤 소스 변경과 남은 실제 이용 확인은 작업별 조건을 따릅니다. 같은 날 감시 스택에 발송 실패 복구 메일 중지를 반영했습니다. 서버가 먼저 나갔으므로 다음은 앱 새 판입니다.",
@@ -1939,14 +1917,14 @@
       "관리자: 11월 22일 로컬 실제 서버 6개 여정과 모의 응답 2개 UI 흐름의 네이티브 브라우저 확인 기록이 있습니다. 그 결과를 운영 배포나 모든 관리자 기능의 통과로 확대하지 않습니다."
     ],
     "checks": "2026-11-26 작업 정본 동기화입니다. 정기 서버 배포 prd-20261126a의 운영 반영(배포 전 읽기 점검의 판단 항목 0, 운영 DB 대본 끝 대조 통과, 서버 안 확인 두 번, MCP 바깥 확인 27개·공개 API 확인 18개)과 같은 날 밤 허용 AI 클라이언트 목록 비우기(서버 안 확인, MCP 바깥 확인 15개·거절 확인 4개·공개 API 확인 18개, 경보 11개 정상)를 기록했습니다. Android 앱 새 판·관리자 화면·AI 클라이언트 로그인 여정·기기 확인은 기존 실행 근거의 범위를 유지합니다. 2026-11-28 정할 것 정리의 소스 반영은 서버 단위층 22,486건, 실 DB 묶음 관문 491 클래스(실패 일곱 수리 뒤 해당 클래스 통과), 앱 15,595건·도구 시험 662건, 관리자 웹 대본 379건으로 확인했고 운영에는 아직 없습니다.",
-    "inventory": "현재 정본의 추적 항목 69개입니다. 조건부·제품 후보·외부 확인을 포함하므로 미완료 개발 수나 완료율이 아닙니다.",
+    "inventory": "현재 정본의 추적 항목 68개입니다. 조건부·제품 후보·외부 확인을 포함하므로 미완료 개발 수나 완료율이 아닙니다.",
     "categoryCounts": {
       "2": 0,
       "3": 2,
       "4": 0,
       "5": 0,
       "6": 2,
-      "7": 6,
+      "7": 5,
       "8": 6,
       "9": 15,
       "10": 38
@@ -2025,16 +2003,16 @@
     "decisions": "후보 고정·운영 서버 확정 뒤 복구 규약·기기 연결의 사용자 보류와 작업별 착수 조건을 유지합니다. 내부 테스트·임시 결제·소스 대조를 정식 공개로 확대하지 않습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-02T02:46:07+09:00",
+    "updatedAt": "2026-12-02T04:42:23+09:00",
     "sourceBranch": "local docs worktree reference",
     "sourceBaseCommit": "abe635d7889e42d3d0a3da4d55a3d025ffe2ef74",
-    "sourceCommit": "3b017b5af5fe5741cf07bda2ddf55a1431d961bd",
+    "sourceCommit": "dd7598b193842b143542b35175f8a432796baffd",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "403fcbcf1b1e1f20e701469babd237e6770a7be9c7022e0645f5954b82eaee63",
-    "worklistSha256": "b7fa151bf841db6108a89f4e0b567a93983ddf4b21ab5ee345d2d54e14414238",
+    "sourceSha256": "b7aca7a1d1b1b790706953f6a404108e7368ebd6925954e303108640ed95482f",
+    "worklistSha256": "4a211c5b5dc8fe73d4560fbad209e0475c759d0b88c97f2c65f06510595761f4",
     "evidenceSha256": {
-      "docs/plan/NEXT_WORK.md": "403fcbcf1b1e1f20e701469babd237e6770a7be9c7022e0645f5954b82eaee63",
-      "docs/plan/WORKLIST.md": "b7fa151bf841db6108a89f4e0b567a93983ddf4b21ab5ee345d2d54e14414238",
+      "docs/plan/NEXT_WORK.md": "b7aca7a1d1b1b790706953f6a404108e7368ebd6925954e303108640ed95482f",
+      "docs/plan/WORKLIST.md": "4a211c5b5dc8fe73d4560fbad209e0475c759d0b88c97f2c65f06510595761f4",
       "docs/release-gate/evidence/API-RELEASE-20261126a.json": "5ca0a96ee0fcae9cb94b0bb4a425664a009d7d8ad1a4e12b4f171f131ce87032",
       "docs/release-gate/evidence/MCP-RELEASE-20261115m.json": "14b8676f51b639e4669c74bfffc5195952ed7aa30058e7dea3acc9f69a8aff00",
       "docs/release-gate/evidence/GA4-CONNECTION-20261122.json": "111659d4cdfe4eabf48a403251fdf4928f0553c003975b6a533e59c02572186f",
