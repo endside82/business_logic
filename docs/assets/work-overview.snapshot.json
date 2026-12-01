@@ -1906,11 +1906,11 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "849cee48a"
+      "commit": "c3ce3a610"
     },
     {
       "name": "관리자 API",
-      "commit": "849cee48a"
+      "commit": "c3ce3a610"
     },
     {
       "name": "앱",
@@ -1925,7 +1925,7 @@
       "commit": "231ecae"
     }
   ],
-  "sourceDigest": "9abe3cfb5930bddfd8cf9926a232a8f75488f1afa7a7131180ab355d78d05026",
+  "sourceDigest": "e5dccf231f6ca6ede0c272ccf26cf07bfdf5b92f4a5a4ecdb8c71236846aca84",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "현재 작업 정본의 추적 항목과 배포 기록을 구분합니다. 공개·관리자 API·관리자 웹·MCP 서버는 11월 26일 정기 배포 prd-20261126a의 반영 기록이고, 허용 AI 클라이언트 목록은 같은 날 밤 개인정보 검토가 끝날 때까지 다시 비운 기록이고, 소개 웹 분석은 11월 22일의 반영 기록입니다. 그 뒤 소스 변경과 남은 실제 이용 확인은 작업별 조건을 따릅니다. 같은 날 감시 스택에 발송 실패 복구 메일 중지를 반영했습니다. 서버가 먼저 나갔으므로 다음은 앱 새 판입니다.",
@@ -2025,16 +2025,16 @@
     "decisions": "후보 고정·운영 서버 확정 뒤 복구 규약·기기 연결의 사용자 보류와 작업별 착수 조건을 유지합니다. 내부 테스트·임시 결제·소스 대조를 정식 공개로 확대하지 않습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-02T02:30:01+09:00",
+    "updatedAt": "2026-12-02T02:46:07+09:00",
     "sourceBranch": "local docs worktree reference",
     "sourceBaseCommit": "abe635d7889e42d3d0a3da4d55a3d025ffe2ef74",
-    "sourceCommit": "01235ab2a9fc6ef2ba5659e44b71ce9e3c5260b1",
+    "sourceCommit": "3b017b5af5fe5741cf07bda2ddf55a1431d961bd",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "a390f028a27614a19bdba98581f7b9c22e9bd2d3b624560b690267275a6f2ae8",
-    "worklistSha256": "0c1481dfabb9bf9e2d5472a7094ffd950cab0a5c745abbb6281485e43bf7f85a",
+    "sourceSha256": "403fcbcf1b1e1f20e701469babd237e6770a7be9c7022e0645f5954b82eaee63",
+    "worklistSha256": "b7fa151bf841db6108a89f4e0b567a93983ddf4b21ab5ee345d2d54e14414238",
     "evidenceSha256": {
-      "docs/plan/NEXT_WORK.md": "a390f028a27614a19bdba98581f7b9c22e9bd2d3b624560b690267275a6f2ae8",
-      "docs/plan/WORKLIST.md": "0c1481dfabb9bf9e2d5472a7094ffd950cab0a5c745abbb6281485e43bf7f85a",
+      "docs/plan/NEXT_WORK.md": "403fcbcf1b1e1f20e701469babd237e6770a7be9c7022e0645f5954b82eaee63",
+      "docs/plan/WORKLIST.md": "b7fa151bf841db6108a89f4e0b567a93983ddf4b21ab5ee345d2d54e14414238",
       "docs/release-gate/evidence/API-RELEASE-20261126a.json": "5ca0a96ee0fcae9cb94b0bb4a425664a009d7d8ad1a4e12b4f171f131ce87032",
       "docs/release-gate/evidence/MCP-RELEASE-20261115m.json": "14b8676f51b639e4669c74bfffc5195952ed7aa30058e7dea3acc9f69a8aff00",
       "docs/release-gate/evidence/GA4-CONNECTION-20261122.json": "111659d4cdfe4eabf48a403251fdf4928f0553c003975b6a533e59c02572186f",
