@@ -1884,11 +1884,11 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "5fa801495"
+      "commit": "a65ddfd13"
     },
     {
       "name": "관리자 API",
-      "commit": "41cf8d9e1"
+      "commit": "a65ddfd13"
     },
     {
       "name": "앱",
@@ -1896,14 +1896,14 @@
     },
     {
       "name": "관리자 웹",
-      "commit": "bd95ffd53"
+      "commit": "5e9aac08f"
     },
     {
       "name": "실시간",
       "commit": "231ecae"
     }
   ],
-  "sourceDigest": "278a81a0b28d9c98a64dc1ceefffb61bc438e110da0df481653e82441d6fc160",
+  "sourceDigest": "95fa12da8330d3cb452d1660e65b376c54632cd48550ac2c8fe354f7d2bc0e5a",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "현재 작업 정본의 추적 항목과 배포 기록을 구분합니다. 공개·관리자 API·관리자 웹·MCP 서버는 11월 26일 정기 배포 prd-20261126a의 반영 기록이고, 허용 AI 클라이언트 목록은 같은 날 밤 개인정보 검토가 끝날 때까지 다시 비운 기록이고, 소개 웹 분석은 11월 22일의 반영 기록입니다. 그 뒤 소스 변경과 남은 실제 이용 확인은 작업별 조건을 따릅니다. 같은 날 감시 스택에 발송 실패 복구 메일 중지를 반영했습니다. 서버가 먼저 나갔으므로 다음은 앱 새 판입니다.",
@@ -2003,16 +2003,16 @@
     "decisions": "후보 고정·운영 서버 확정 뒤 복구 규약·기기 연결의 사용자 보류와 작업별 착수 조건을 유지합니다. 내부 테스트·임시 결제·소스 대조를 정식 공개로 확대하지 않습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-03T09:26:14+09:00",
+    "updatedAt": "2026-12-03T14:24:23+09:00",
     "sourceBranch": "local docs worktree reference",
     "sourceBaseCommit": "abe635d7889e42d3d0a3da4d55a3d025ffe2ef74",
-    "sourceCommit": "955f4adba2485639c697a0b081641e00eab95193",
+    "sourceCommit": "ac2d2332b3335b5ed94f07adc81a42cccb1ad949",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "3dadf20470092a88fba7f1829407a3c2669e37db2aa88a200cd104e75d3720b5",
-    "worklistSha256": "a014799645fb97ebedb310cad017a7cb2f8e060c069ab6b9eaed444d717c58a4",
+    "sourceSha256": "e4c61e2aa6524c01b420a132397319deaf9a1d221a47c6b7dfc2065ec86c1346",
+    "worklistSha256": "1ae0bcd1df002422e33b156b4d417fcf30e798261940f5a0a631efea1fc54868",
     "evidenceSha256": {
-      "docs/plan/NEXT_WORK.md": "3dadf20470092a88fba7f1829407a3c2669e37db2aa88a200cd104e75d3720b5",
-      "docs/plan/WORKLIST.md": "a014799645fb97ebedb310cad017a7cb2f8e060c069ab6b9eaed444d717c58a4",
+      "docs/plan/NEXT_WORK.md": "e4c61e2aa6524c01b420a132397319deaf9a1d221a47c6b7dfc2065ec86c1346",
+      "docs/plan/WORKLIST.md": "1ae0bcd1df002422e33b156b4d417fcf30e798261940f5a0a631efea1fc54868",
       "docs/release-gate/evidence/API-RELEASE-20261126a.json": "5ca0a96ee0fcae9cb94b0bb4a425664a009d7d8ad1a4e12b4f171f131ce87032",
       "docs/release-gate/evidence/MCP-RELEASE-20261115m.json": "14b8676f51b639e4669c74bfffc5195952ed7aa30058e7dea3acc9f69a8aff00",
       "docs/release-gate/evidence/GA4-CONNECTION-20261122.json": "111659d4cdfe4eabf48a403251fdf4928f0553c003975b6a533e59c02572186f",
