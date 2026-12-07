@@ -2037,10 +2037,10 @@
     "decisions": "후보 고정·운영 서버 확정 뒤 복구 규약·기기 연결의 사용자 보류와 작업별 착수 조건을 유지합니다. 내부 테스트·임시 결제·소스 대조를 정식 공개로 확대하지 않습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-08T02:38:52+09:00",
+    "updatedAt": "2026-12-08T04:43:46+09:00",
     "sourceBranch": "local docs worktree reference",
     "sourceBaseCommit": "abe635d7889e42d3d0a3da4d55a3d025ffe2ef74",
-    "sourceCommit": "7f2cb7fd1cbca47095055bb49950de6b074340ed",
+    "sourceCommit": "cbce787af6f07a4afe3614b39ecc5947389b46fc",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "0f94773c998afad187d7e269cd3d9d58e46b1f660b0efa3a985c9f9cbfd614ad",
     "worklistSha256": "6efef0dc86fd70168867c5f8dc7b79869e42a168bec3c9f1ba4f499d508b86ae",
