@@ -1950,7 +1950,7 @@
     },
     {
       "name": "앱",
-      "commit": "3f7e3dab2"
+      "commit": "7e550cd7c"
     },
     {
       "name": "관리자 웹",
@@ -1961,7 +1961,7 @@
       "commit": "fa3712a"
     }
   ],
-  "sourceDigest": "a36bd45a541f773eadbae337e936ad4f1cfdf3ecf98b0ebaf2e29401926f4dfe",
+  "sourceDigest": "aff278655508d91e62dc945dde1eb7f02c7c403c14d13a3911a6c36b03c5bad5",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "12월 12일 밤에 공개·관리자 API와 관리자 웹을 배포하고 Android 1.0.2 (18)을 Play 내부 테스트에 올렸습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 정식 공개는 두 플랫폼 모두 남았습니다.",
@@ -2068,19 +2068,19 @@
     "decisions": "대기자도 차단 관계를 제외한 대기 명단을 봅니다. 모임 대화는 참석 확정자와 관리 권한이 있거나 처리할 결제·환불이 남은 회원에게 열립니다."
   },
   "publication": {
-    "updatedAt": "2026-12-13T02:24:17+09:00",
+    "updatedAt": "2026-12-13T04:19:30+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "f8600074ccecba20d6c9425f32b9b1ecf55ab290",
+    "sourceCommit": "92828b190dae00618a4c3b0fe2e83e7fd6b5dd31",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "2dcb811c30f4620c97d736076a92e1d267c91441ae8d844278e4edaa8633b4b9",
-    "worklistSha256": "18a907ed6caa798c846a6aaa76b6a954777ac7848dc54c086474232a2972a44f",
+    "worklistSha256": "6b7b300894f7206e881920a58f771763be9793278f8a7c09bd759df5f442fca0",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "18a907ed6caa798c846a6aaa76b6a954777ac7848dc54c086474232a2972a44f",
+      "docs/plan/WORKLIST.md": "6b7b300894f7206e881920a58f771763be9793278f8a7c09bd759df5f442fca0",
       "docs/plan/NEXT_WORK.md": "2dcb811c30f4620c97d736076a92e1d267c91441ae8d844278e4edaa8633b4b9",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/API-RELEASE-20261212b.json": "c4aff42f4a4522b2ba102e161b1a1c72703a3a09222ea3cb35dbebda8ad4d7fb",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-ADMIN-20261110.json": "a86947dba9500e8f9d74f39329a15215b43b3d00f568c8ff17fefb87ed5337d7",
-      "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "331bf6e70e464b2df7b6b6eef0040580a1525234f12301db4a80e63ddb546db6",
+      "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "93b75286f652b15a8ee21aaa199a54818c961f4d6f5586f78e9eec3ac25d3db3",
       "docs/plan/RELEASE_2026-12/PLAN.md": "b7750cb0e48f22ec1becab3efb7ace789f74edd2acf053354ade2f652183d70a",
       "docs/plan/PHOTO_COPY_ERASURE_2026-12-12/REPLACEMENT.md": "14c79ce6332e9117781677577a3d47ff08c2ccfdee169b7c34af2d94d76825ec",
       "docs/ui-ux/04-shared-flows.md": "6359a72ba4c08164645601667e68647a24196a2995384123cb3916faa1050a71",
@@ -2164,8 +2164,8 @@
     },
     {
       "name": "레이아웃과 공통 부품 맞추기",
-      "state": "묶음 1~8·9a, 공통 부품 1~3차, 기준 맞추기 A·B 완료",
-      "remaining": "가지 셋 마무리, 남긴 자리, 캔버스·맥 기준 그림, 사후 확인, 마지막 문서 정리 — 인수인계서 2·4번 섹션."
+      "state": "레이아웃 보완 다섯 묶음을 앱 main에 반영했습니다. Windows에서 774건이 통과했고 플랜 상세 기준 그림 3장이 달랐습니다.",
+      "remaining": "맥 기준 그림 확인, 캔버스 보완, 동작·문구 사후 확인"
     },
     {
       "name": "클럽 공개 사진과 미리 보기",

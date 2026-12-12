@@ -99,6 +99,9 @@ test('published links stay inside the website and workspace sources are plain te
   for (const task of data.tasks) {
     assert.match(task.source, /^index.html#task-/);
     assert.ok(task.sourceNotes.length);
+    // Windows에서도 문서 경로를 URL과 대조할 때는 슬래시를 쓴다.
+    for (const note of task.sourceNotes) assert.ok(!note.includes('\\'), note);
+    for (const link of task.evidenceLinks) assert.ok(!link.href.includes('\\'), link.href);
     for (const link of task.evidenceLinks) assert.doesNotMatch(link.href, /\.md(?:#|$)|\.\.\//);
   }
   assert.doesNotMatch(html + script, /href="(?:[^"$]*\.md(?:#|"|\?)|\.\.\/\.\.\/|file:)/);
