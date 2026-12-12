@@ -293,7 +293,7 @@
       "state": "변경 범위별로 확인",
       "tone": "ready",
       "owner": "개발",
-      "current": "추천 상세 복귀를 고치고 문의와 댓글을 나눠 읽는 주소를 확인했습니다. 두 서버 시험의 불안정한 조건도 고쳤습니다.",
+      "current": "추천 상세에서 앞 화면으로 돌아가는 동작과 모임·클럽·지갑 등의 화면 배치를 맥에서 확인했습니다. 문의와 댓글은 격리한 서버에서 새 목록으로 읽었습니다.",
       "need": "새 변경은 관련 화면과 서버 시험으로 확인하고, 공개할 판을 정한 뒤 전체 출시 여정을 실행합니다.",
       "unlock": "어디까지 검증했고 어떤 변경이 아직 배포 전인지 구분합니다.",
       "stages": [],
@@ -1942,15 +1942,15 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "7b9fd489d"
+      "commit": "e39abc187"
     },
     {
       "name": "관리자 API",
-      "commit": "7b9fd489d"
+      "commit": "e39abc187"
     },
     {
       "name": "앱",
-      "commit": "694b5c8a8"
+      "commit": "c7a95556f"
     },
     {
       "name": "관리자 웹",
@@ -1961,16 +1961,17 @@
       "commit": "fa3712a"
     }
   ],
-  "sourceDigest": "6c2980c096169512401b19185c18f48df0caf288f786fedd7f4d46bd7bc6aae6",
+  "sourceDigest": "e015b6abde32e74f43c4470a22401d6f9f717f14329f8de442e47e382ac45af4",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "12월 12일 밤에 공개·관리자 API와 관리자 웹을 배포하고 Android 1.0.2 (18)을 Play 내부 테스트에 올렸습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 정식 공개는 두 플랫폼 모두 남았습니다.",
     "updates": [
       "클럽 모임 주최자 넘기기와 대기 명단 변경은 서버와 Android 내부 테스트 판에 반영했습니다.",
-      "추천 상세에서 뒤로 가는 동작과 줄 안 사람 이름 배치는 다음 앱 판에 반영합니다.",
+      "추천 상세에서 뒤로 가는 동작과 모임·클럽·지갑 등의 화면 배치는 다음 앱 판에 반영합니다.",
+      "배정 금액을 받을 사람을 판정하는 방식과 사진 형식 처리는 서버와 앱 양쪽에서 고쳤습니다. 두 변경 모두 배포 전입니다.",
       "옛 문의·댓글 목록 주소 제거와 위임 문의의 작성자 번호 가림은 다음 공개 API 배포를 기다립니다."
     ],
-    "checks": "맥에서 게시글 화면과 추천 상세 복귀를 확인했습니다. 격리한 서버와 Android 에뮬레이터에서 댓글을 작성하고 삭제한 뒤 새 목록을 읽었습니다. 운영 계정으로 실기기에서 쓰는 과정과 11월 9일 충전 대사 재확인은 운영자에게 남았습니다.",
+    "checks": "맥에서 게시글 목록과 추천 상세 복귀를 확인하고, 정산·지갑·모임·클럽 등에서 달라진 화면을 대조했습니다. 격리 서버와 Android 에뮬레이터에서는 댓글을 작성하고 삭제한 뒤 새 목록을 읽었습니다. 앞서 나눠 실행해 통과한 181개 사례는 같은 출시 후보에서 다시 확인해야 합니다.",
     "inventory": "추적 항목 66개와 운영자가 결정할 질문 13개를 따로 셉니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.",
     "categoryCounts": {
       "2": 0,
@@ -2044,6 +2045,16 @@
         "community_app/test/audit/entry_paths_event_test.dart"
       ],
       [
+        "화면 배치",
+        "맥에서 기준 그림 121장을 대조했습니다. 모임 화면 두 곳은 일부 작업이 남았으며 사용자 사후 확인은 별도로 진행합니다.",
+        "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md"
+      ],
+      [
+        "공동 배포 전후의 검증",
+        "12월 9일 시험 기록을 대조했습니다. 여러 차례에 걸쳐 앱 사용 사례 181개를 모두 확인했습니다. 운영 계정과 실기기에서의 확인은 남아 있습니다.",
+        "docs/plan/RELEASE_2026-12/PLAN.md"
+      ],
+      [
         "운영 메모리",
         "12월 12일 23시 59분에 공개·관리자 API와 실시간 서버의 메모리 사용량과 자바 판을 읽었습니다.",
         "docs/plan/NEXT_WORK.md · H-557"
@@ -2057,18 +2068,23 @@
     "decisions": "대기자도 차단 관계를 제외한 대기 명단을 봅니다. 모임 대화는 참석 확정자와 관리 권한이 있거나 처리할 결제·환불이 남은 회원에게 열립니다."
   },
   "publication": {
-    "updatedAt": "2026-12-13T00:30:27+09:00",
+    "updatedAt": "2026-12-13T01:18:58+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "96c9cb55ec7952dbaf462310e6b39c090d748e83",
+    "sourceCommit": "0781e3278a116c878ef1747510b7ac88cd2db6c5",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "007d53218560806068728ebca5959d0060eb822e915894dae52db7b9e47ec6f2",
-    "worklistSha256": "1bb34701d76a1d1c6b67cc45099a7cfe2821f142a96f40b7b8ef4fcd81ff232f",
+    "worklistSha256": "fee61e0c48e7e1105976004be6e601452603b2ce1b211b21494693a8a7801185",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "1bb34701d76a1d1c6b67cc45099a7cfe2821f142a96f40b7b8ef4fcd81ff232f",
+      "docs/plan/WORKLIST.md": "fee61e0c48e7e1105976004be6e601452603b2ce1b211b21494693a8a7801185",
       "docs/plan/NEXT_WORK.md": "007d53218560806068728ebca5959d0060eb822e915894dae52db7b9e47ec6f2",
-      "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "5a3e2147d5961f0b72ae9f7c8669f17d16b6d11b650665dacc2f9e176cbfeb2c",
+      "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/API-RELEASE-20261212b.json": "c4aff42f4a4522b2ba102e161b1a1c72703a3a09222ea3cb35dbebda8ad4d7fb",
-      "docs/release-gate/evidence/TEMPORARY-PAYMENT-ADMIN-20261110.json": "a86947dba9500e8f9d74f39329a15215b43b3d00f568c8ff17fefb87ed5337d7"
+      "docs/release-gate/evidence/TEMPORARY-PAYMENT-ADMIN-20261110.json": "a86947dba9500e8f9d74f39329a15215b43b3d00f568c8ff17fefb87ed5337d7",
+      "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "fb374344130a48d1cd78f39a028ef225859f041771329195e6d1b18d2c7415b6",
+      "docs/plan/RELEASE_2026-12/PLAN.md": "b7750cb0e48f22ec1becab3efb7ace789f74edd2acf053354ade2f652183d70a",
+      "docs/plan/PHOTO_COPY_ERASURE_2026-12-12/REPLACEMENT.md": "14c79ce6332e9117781677577a3d47ff08c2ccfdee169b7c34af2d94d76825ec",
+      "docs/ui-ux/04-shared-flows.md": "2001d757be1e3b5898dab77db14fd77cda9b27877ac04646ded3bdfeaecb700d",
+      "docs/plan/ASSIGNMENT_COVERAGE_ACTIONS_2026-12-12/PLAN.md": "0da00b1aeff52aaca0349a93210054a6c4079ed18e665054911653ea40a59a33"
     },
     "method": "작업 목록에 기록한 로컬 변경과 실제 배포 근거를 대조했습니다. 실기기로 확인할 항목은 별도로 표시했습니다.",
     "regenerate": "python3 verification/refresh_work_overview.py",
@@ -2133,7 +2149,7 @@
     },
     {
       "name": "배정 돈 버튼의 표지와 명령 판정 맞추기 (버그 칸반 #67)",
-      "state": "구현 중, 다른 세션으로 인계(2026-12-13).",
+      "state": "코드 반영 완료, 운영 반영 대기(2026-12-13).",
       "remaining": ""
     },
     {
@@ -2148,13 +2164,13 @@
     },
     {
       "name": "레이아웃과 공통 부품 맞추기",
-      "state": "진행 중(2026-12-12).",
-      "remaining": ""
+      "state": "묶음 1~8·9a와 공통 부품 1·2차의 맥 기준 그림을 확인했습니다.",
+      "remaining": "공통 부품을 보완하고 기존 화면부터 결정한 기준에 맞춥니다. 모임 화면 두 곳의 남은 부분과 후기·경고 등 나머지 화면, 사용자 사후 확인이 남았습니다."
     },
     {
-      "name": "작업 현황 화면과 공개 문서",
-      "state": "공개 문서도 새 화면으로 옮기고 준비 항목과 후속 기능 설명을 갱신했습니다.",
-      "remaining": "공개 사이트에 올릴 시점은 운영자가 정합니다"
+      "name": "대표 사진을 교체할 때 다른 곳에서 쓰는 사진 보존",
+      "state": "설계와 검증 계획을 작성했습니다.",
+      "remaining": "보존 기준을 확정하고 착수 여부를 정할 때까지 구현과 운영 변경을 보류합니다."
     }
   ],
   "decisions": [
