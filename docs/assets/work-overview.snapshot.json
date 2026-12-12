@@ -629,9 +629,9 @@
     {
       "id": "H-209",
       "title": "바뀐 카풀·버스 기능 전체를 최종 판으로 확인",
-      "summary": "카풀·버스 이동 기능이 바뀌었으니, 전체 시나리오를 출시할 최종 소스로 한 번 확인합니다. 차량 좌석 배치도 후보 넷(K5, 카니발 7·9인승, 유니버스)은 운영자가 실제 차량과 맞춰 본 뒤 켜고, 그 전에는 차량별로 배정해 운영합니다.",
+      "summary": "카풀·버스 이동 기능이 바뀌었으니, 전체 시나리오를 출시할 최종 소스로 한 번 확인합니다. [차량 좌석 배치도 후보 16종](transport/MANUFACTURER_LAYOUTS.md#준비한-도면)은 운영자가 실제 차량과 맞춰 본 뒤 켜고, 그 전에는 차량별로 배정해 운영합니다.",
       "owner": "개발",
-      "description": "변경된 교통편의 전체 시나리오를 같은 최종 소스로 한 번 확인한다. 관리자 여정 서버(`TransportAdminJourneyServer`)의 바깥 여정은 2026-10-25 차수 3 의 관리자 세션 쿠키 뒤로 `ADMIN_API_ORIGIN`·`ADMIN_SESSION_COOKIE_SECURE=false` 를 줘야 돈다. 제조사 후보 도면 넷(K5 5인승, 카니발 7·9인승, 유니버스 29인승)은 시드에 사용 안 함·미확인으로 들어 있다. 운영자가 실제 차량과 대조해 켠다. 대조 전에는 차량별 배정으로 운영한다([차량 좌석 계획](transport/VEHICLE_SEAT_LAYOUT_PLAN.md)).",
+      "description": "변경된 교통편의 전체 시나리오를 같은 최종 소스로 한 번 확인한다. 관리자 여정 서버(`TransportAdminJourneyServer`)의 바깥 여정은 2026-10-25 차수 3 의 관리자 세션 쿠키 뒤로 `ADMIN_API_ORIGIN`·`ADMIN_SESSION_COOKIE_SECURE=false` 를 줘야 돈다. 제조사 후보 도면 16종(K5 5인승, 카니발 하이리무진 4인승, 카니발 7·9인승, EV9 6·7인승, 스타리아 투어러 9·11인승, 쏠라티 15·16인승, 카운티 25·29인승, 유니버스 FCEV 29·41·42·45인승)은 시드에 사용 안 함·미확인으로 들어 있다. 운영자가 실제 차량과 대조해 켠다. 대조 전에는 차량별 배정으로 운영한다([차량 좌석 계획](transport/VEHICLE_SEAT_LAYOUT_PLAN.md)).",
       "condition": "검사 환경과 출시 후보가 준비된 뒤",
       "scope": "launch",
       "kind": "정비",
@@ -1976,7 +1976,7 @@
       "commit": "fa3712a"
     }
   ],
-  "sourceDigest": "b0b9b8def8abf83a73b73944d59f9a069c26dd1c5d502c31fc776310e4e044f7",
+  "sourceDigest": "760da75a55097969c729245946ee4823be32906ca4e6f5b7929f991b5233d431",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "12월 12일 밤에 공개·관리자 API와 관리자 웹을 배포하고 Android 1.0.2 (18)을 Play 내부 테스트에 올렸습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 정식 공개는 두 플랫폼 모두 남았습니다.",
@@ -1987,7 +1987,7 @@
       "옛 문의·댓글 목록 주소 제거와 위임 문의의 작성자 번호 가림은 다음 공개 API 배포를 기다립니다."
     ],
     "checks": "맥에서 게시글 목록과 추천 상세 복귀를 확인하고, 정산·지갑·모임·클럽 등에서 달라진 화면을 대조했습니다. 격리 서버와 Android 에뮬레이터에서는 댓글을 작성하고 삭제한 뒤 새 목록을 읽었습니다. 앞서 나눠 실행해 통과한 181개 사례는 같은 출시 후보에서 다시 확인해야 합니다.",
-    "inventory": "추적 항목 66개와 운영자가 결정할 질문 13개를 따로 셉니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.",
+    "inventory": "추적 항목 66개와 운영자가 결정할 질문 12개를 따로 셉니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.",
     "categoryCounts": {
       "2": 0,
       "3": 2,
@@ -2085,13 +2085,13 @@
   "publication": {
     "updatedAt": "2026-12-13T04:22:18+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "52500a1d6fe631894d068d5355cbf717d91f7613",
+    "sourceCommit": "04e196f41f0da2cf73346d988b0e212d01f0be81",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "6ab07d9c4b24ea1e410a42244acf2800b7c722d6445067e533d36e2507e5b0c0",
-    "worklistSha256": "3314da783cac9b0c0842ee11d691a25bedaec342237528eff207a837b2dba11b",
+    "sourceSha256": "c966691ebf02867e26d1636784cd9a0f22173fc6fd44b4e39af28a7173500fba",
+    "worklistSha256": "c27bf4d5a6eae094d51cb0c10889aaaecc215d6bc5803eb3a423d2888dd126ba",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "3314da783cac9b0c0842ee11d691a25bedaec342237528eff207a837b2dba11b",
-      "docs/plan/NEXT_WORK.md": "6ab07d9c4b24ea1e410a42244acf2800b7c722d6445067e533d36e2507e5b0c0",
+      "docs/plan/WORKLIST.md": "c27bf4d5a6eae094d51cb0c10889aaaecc215d6bc5803eb3a423d2888dd126ba",
+      "docs/plan/NEXT_WORK.md": "c966691ebf02867e26d1636784cd9a0f22173fc6fd44b4e39af28a7173500fba",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/API-RELEASE-20261212b.json": "c4aff42f4a4522b2ba102e161b1a1c72703a3a09222ea3cb35dbebda8ad4d7fb",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-ADMIN-20261110.json": "a86947dba9500e8f9d74f39329a15215b43b3d00f568c8ff17fefb87ed5337d7",
@@ -2133,9 +2133,9 @@
       "remaining": ""
     },
     {
-      "name": "출시 전 네 가지 수리",
-      "state": "로그인 유지 값 변경은 보류하고 현금 정기모임, 관리자 송금, 중복 요청 방지, 푸시 정리와 발송을 로컬 `main`에 반영했습니다.",
-      "remaining": "허용된 브라우저와 출시 후보 확인, 원격 반영, 운영 DB 색인 추가와 배포"
+      "name": "출시 전 다섯 가지 수리",
+      "state": "로그인 유지 값 보호와 만료 정리, 현금 정기모임, 관리자 송금, 중복 요청 방지, 푸시 정리와 발송을 로컬 `main`에 반영했습니다.",
+      "remaining": "허용된 브라우저와 출시 후보 확인, 원격 반영, 기존 세션 전환과 푸시 색인 추가, 배포"
     },
     {
       "name": "운영 예시 모임 갱신",
@@ -2266,11 +2266,6 @@
           "number": "121",
           "title": "클럽 기금과 지갑 환불의 잠금 순서 검사 강화",
           "summary": "돈 기록을 먼저 잠그고 정해진 순서로 다루는지 확인하는 장치가 마켓 환불, 창작자 지급, 충전 등에서는 어기면 처리를 되돌리고, 클럽 기금과 지갑 환불에서는 알리기만 합니다. 첫 출시에 열린 이 두 돈 길도 어기면 되돌리게 넓힐지 정하며, 권고는 지금까지 알림으로 남은 위반이 0 건인지 본 뒤 넓히고, 닫혀 있는 강사·업체 배정 기록의 뜻 세 가지는 그 기능을 켤 때 정하는 것입니다."
-        },
-        {
-          "number": "132",
-          "title": "로그인 유지 값을 DB 에 그대로 두는 것",
-          "summary": "2026-12-13 사용자 요청으로 보류했습니다. 로그인 유지 값의 저장 방식을 바꾸기 전에 응답을 잃은 앱이 같은 새 값을 다시 받는 동작을 보존해야 합니다."
         },
         {
           "number": "133",
