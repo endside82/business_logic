@@ -631,7 +631,7 @@
       "title": "바뀐 카풀·버스 기능 전체를 최종 판으로 확인",
       "summary": "카풀·버스 이동 기능이 바뀌었으니, 전체 시나리오를 출시할 최종 소스로 한 번 확인합니다. [차량 좌석 배치도 후보 16종](transport/MANUFACTURER_LAYOUTS.md#준비한-도면)은 운영자가 실제 차량과 맞춰 본 뒤 켜고, 그 전에는 차량별로 배정해 운영합니다.",
       "owner": "개발",
-      "description": "[모임 차량 배정의 취소·복구와 동시 편집 개선 계획](transport/TRANSPORT_EDIT_SAFETY_PLAN.md)에서 앱의 재전송과 지정석 보존, 복수 배정 순서 복원은 위젯과 초안에서 확인했다. 전용 MySQL에서 충돌 후 변경분 저장, 중복 요청과 관리자 좌석표의 동시 편집을 확인했다. 관리자 웹에서 저장 중 닫기·충돌 비교를 확인하고, 실제 기기에서 취소·저장 후 참가자 화면과 관리자 기록을 대조한다. 앱을 종료한 뒤 초안 복구와 처리 결과 전용 조회는 후속 제안이다. 변경된 교통편의 전체 시나리오를 같은 최종 소스로 한 번 확인한다. 관리자 여정 서버(`TransportAdminJourneyServer`)의 바깥 여정은 2026-10-25 차수 3 의 관리자 세션 쿠키 뒤로 `ADMIN_API_ORIGIN`·`ADMIN_SESSION_COOKIE_SECURE=false` 를 줘야 돈다. 제조사 후보 도면 16종(K5 5인승, 카니발 하이리무진 4인승, 카니발 7·9인승, EV9 6·7인승, 스타리아 투어러 9·11인승, 쏠라티 15·16인승, 카운티 25·29인승, 유니버스 FCEV 29·41·42·45인승)은 시드에 사용 안 함·미확인으로 들어 있다. 운영자가 실제 차량과 대조해 켠다. 대조 전에는 차량별 배정으로 운영한다([차량 좌석 계획](transport/VEHICLE_SEAT_LAYOUT_PLAN.md)). 2026-12-13 [관리자와 앱에서 같은 도면 확인하기](transport/MANUFACTURER_LAYOUTS.md#관리자와-앱에서-같은-도면-확인하기)에 따라 개발 DB의 후보 16종과 관리자 인승별 조회·편집, 모임 배정 기록 조회를 연결했다. 공개 조건과 좌표는 전용 시험 DB에서 확인했다. 실차 대조와 운영 배포, 실제 기기의 최종 여정은 남아 있다.",
+      "description": "[모임 차량 배정의 취소·복구와 동시 편집 개선 계획](transport/TRANSPORT_EDIT_SAFETY_PLAN.md)에서 앱의 재전송과 지정석 보존, 복수 배정 순서 복원은 위젯과 초안에서 확인했다. 전용 MySQL에서 충돌 후 변경분 저장, 중복 요청과 관리자 좌석표의 동시 편집을 확인했다. 관리자 웹에서 저장 중 닫기·충돌 비교를 확인하고, 실제 기기에서 취소·저장 후 참가자 화면과 관리자 기록을 대조한다. 앱의 임시 저장·초안 복원, 변경 필터·연결 취소와 결과만 조회하는 경로는 위젯과 전용 DB에서 확인했다. 실제 기기에서는 앱을 강제로 종료한 뒤 같은 계정의 작업만 복원되고 재전송이 자동으로 일어나지 않는지도 확인한다. 변경된 교통편의 전체 시나리오를 같은 최종 소스로 한 번 확인한다. 관리자 여정 서버(`TransportAdminJourneyServer`)의 바깥 여정은 2026-10-25 차수 3 의 관리자 세션 쿠키 뒤로 `ADMIN_API_ORIGIN`·`ADMIN_SESSION_COOKIE_SECURE=false` 를 줘야 돈다. 제조사 후보 도면 16종(K5 5인승, 카니발 하이리무진 4인승, 카니발 7·9인승, EV9 6·7인승, 스타리아 투어러 9·11인승, 쏠라티 15·16인승, 카운티 25·29인승, 유니버스 FCEV 29·41·42·45인승)은 시드에 사용 안 함·미확인으로 들어 있다. 운영자가 실제 차량과 대조해 켠다. 대조 전에는 차량별 배정으로 운영한다([차량 좌석 계획](transport/VEHICLE_SEAT_LAYOUT_PLAN.md)). 2026-12-13 [관리자와 앱에서 같은 도면 확인하기](transport/MANUFACTURER_LAYOUTS.md#관리자와-앱에서-같은-도면-확인하기)에 따라 개발 DB의 후보 16종과 관리자 인승별 조회·편집, 모임 배정 기록 조회를 연결했다. 공개 조건과 좌표는 전용 시험 DB에서 확인했다. 실차 대조와 운영 배포, 실제 기기의 최종 여정은 남아 있다.",
       "condition": "검사 환경과 출시 후보가 준비된 뒤",
       "scope": "launch",
       "kind": "정비",
@@ -1976,7 +1976,7 @@
       "commit": "fa3712a"
     }
   ],
-  "sourceDigest": "8743ec11a4a1fb4f255a4487aa0ed750bce1e163325c3931e92e66cfa796cff5",
+  "sourceDigest": "b957012fe45d739301b97443696437266dab6aa1a58f7aa5e3556fb07eb3610a",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "12월 12일 밤에 공개·관리자 API와 관리자 웹을 배포하고 Android 1.0.2 (18)을 Play 내부 테스트에 올렸습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 정식 공개는 두 플랫폼 모두 남았습니다.",
@@ -2083,15 +2083,15 @@
     "decisions": "대기자도 차단 관계를 제외한 대기 명단을 봅니다. 모임 대화는 참석 확정자와 관리 권한이 있거나 처리할 결제·환불이 남은 회원에게 열립니다."
   },
   "publication": {
-    "updatedAt": "2026-12-13T05:50:27+09:00",
-    "sourceBranch": "w/transport-safe-1213",
-    "sourceCommit": "9d6a0384022fc1b40fb732f58e91e39b99631262",
+    "updatedAt": "2026-12-13T06:38:38+09:00",
+    "sourceBranch": "w/transport-resume-1213",
+    "sourceCommit": "927e0d42881d64f9746d3151d0af691d675b7be3",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "b2bec8c764243cdae9a8f95abb89d955cc5d32bd6cd7db4248a695828ada2869",
-    "worklistSha256": "f35b766f7c903d42889e2a86ea551dfaeba6557dabb4dca9099bb8898ce15da4",
+    "sourceSha256": "7f8437aef41fac9ff51b02d23328d87c52fd7c51a797187cb43377268a005402",
+    "worklistSha256": "f6ab9bac4ff9edaaf3b2b82f9071d739b4d72fcd427108c5502750c76114cb8d",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "f35b766f7c903d42889e2a86ea551dfaeba6557dabb4dca9099bb8898ce15da4",
-      "docs/plan/NEXT_WORK.md": "b2bec8c764243cdae9a8f95abb89d955cc5d32bd6cd7db4248a695828ada2869",
+      "docs/plan/WORKLIST.md": "f6ab9bac4ff9edaaf3b2b82f9071d739b4d72fcd427108c5502750c76114cb8d",
+      "docs/plan/NEXT_WORK.md": "7f8437aef41fac9ff51b02d23328d87c52fd7c51a797187cb43377268a005402",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/API-RELEASE-20261212b.json": "c4aff42f4a4522b2ba102e161b1a1c72703a3a09222ea3cb35dbebda8ad4d7fb",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-ADMIN-20261110.json": "a86947dba9500e8f9d74f39329a15215b43b3d00f568c8ff17fefb87ed5337d7",
@@ -2129,8 +2129,8 @@
   "units": [
     {
       "name": "모임 차량 여러 명 배정",
-      "state": "앱에서 선택·취소·충돌 후 변경분 저장을, 전용 DB에서 중복 요청과 좌석표 충돌 차단을 확인했다.",
-      "remaining": "관리자 웹의 닫기·충돌 비교와 출시 후보 기기 확인, 운영 반영"
+      "state": "앱에서 복수 배정·연결 취소·초안 복구·충돌 후 변경분 저장을, 전용 DB에서 본인 요청 결과 조회와 좌석표 충돌 차단을 확인했다.",
+      "remaining": "관리자 웹의 닫기·충돌 비교, 출시 후보 기기의 강제 종료·복구, 실차 대조와 운영 반영"
     },
     {
       "name": "돈 처리와 마일리지 안정성",
