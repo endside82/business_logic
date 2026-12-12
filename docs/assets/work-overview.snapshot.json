@@ -565,7 +565,7 @@
     {
       "id": "H-568",
       "title": "현금 정기모임 출시 과정 한 번 돌려 보기",
-      "summary": "전용 Android 시험기에서 현금 정기모임 등록, 계좌 안내, 입금 신고, 호스트 확인, 회원 등록 완료와 다음 일정까지 통과했습니다. [현금 정기모임 시험 이슈](https://github.com/endside82/saisoop_docs/issues/74)에 남겼습니다. 원격 반영과 출시 후보의 격리 서버·브라우저 확인은 남아 있습니다.",
+      "summary": "전용 Android 시험기에서 현금 정기모임 등록, 계좌 안내, 입금 신고, 호스트 확인, 회원 등록 완료와 다음 일정까지 통과했습니다. [현금 정기모임 시험 이슈](https://github.com/endside82/saisoop_docs/issues/74)에 남겼습니다. 원격 반영과 격리 서버의 `money` 모드 기동을 확인했습니다. [현금 정기모임의 입금 확인](PRELAUNCH_MEASURE_2026-12-13/PLAN.md#현금-정기모임의-입금-확인)에 결과를 적었습니다. 개인 Chrome에서의 웹 확인이 남았습니다.",
       "owner": "개발",
       "description": "첫 출시 현금 정기모임(현금 코스·인증 계좌·계좌이체 접수) 출시 여정을 한 번 실제로 돌린다. 서버 여정 자리(공개 API 저장소의 `CashRegularMeetingJourneyServer`, `scripts/run-cash-rm-journey-server.sh`)와 앱 장면(`integration_test/cash_regular_meeting_journey_test.dart` 1~8단계와 선택 5b, 실행 대본 `scripts/e2e/run_cash_regular_meeting_journey.sh`, 앱 시나리오 색인의 「현금 정기모임」 줄)은 2026-11-08 에 만들었다. 2026-12-13 시험 자료의 은행 코드와 한글 표시 이름을 나누고 역할마다 로그인 저장 공간을 분리했다. 돌리는 법: 공개 API 저장소에서 `CASH_RM_JOURNEY_FIXTURE=/절대/새.json bash scripts/run-cash-rm-journey-server.sh` 로 띄워 `CASH_RM_JOURNEY_READY` 를 기다린 뒤, 앱 저장소에서 `bash scripts/e2e/run_cash_regular_meeting_journey.sh /절대/새.json --android`. 서버는 API 38882, Android 전용 시험기는 Saisoop_Plan_Read_API_36(emulator-5582), 앱 웹 3264, 새 DB `community_cash_rm_journey_<14자리>_test` 다. 장면은 고정형 「전체 과정 참여」 다. 회비 계좌이체 신고·확인은 고정형만 받는다. 변동형 유료 일정의 계좌이체(모임 선입금 길)는 이 여정에 없다. 여정 서버는 받을 계좌 인증을 강제하고 돌며 운영 기본값은 강제하지 않는다(결정 67-2, [현재 적용하는 결정](#현재-적용하는-결정)). 장면이 처음 단계 표와 다른 곳 둘: 고정물 코스의 노쇼 정책이 없음이라 등록 화면에 노쇼 정책 확인 칸이 없고(앱은 한도 넘으면 몰수하는 정책일 때만 보인다), 결제 수단 이름은 「계좌 이체」(띄어 씀)다. 입금 확인 기한을 신고 뒤 5일로 보는 단언은 서버 계산식과 맞다(신고 때 기한 = 지금 + `event-bank-confirm.stale-days`, 기본 5, 공개 API `RegularMeetingPaymentEntryService`, 2026-11-15 대조). 출시 여정 묶음 실행기(P75)에는 이 여정을 넣지 않았다. 같은 출시 후보 검수 때 격리 시험 서버 `money` 모드 기동과 브라우저 여정(P71·P72·현금·투표, P75 묶음) 실행 기록도 남긴다.",
       "condition": "출시 후보를 점검할 때 작업을 조율하는 세션이 돌립니다. 시험 서버의 돈 시험과 브라우저 흐름 기록도 그때 남깁니다",
@@ -631,7 +631,7 @@
       "title": "바뀐 카풀·버스 기능 전체를 최종 판으로 확인",
       "summary": "카풀·버스 이동 기능이 바뀌었으니, 전체 시나리오를 출시할 최종 소스로 한 번 확인합니다. [차량 좌석 배치도 후보 16종](transport/MANUFACTURER_LAYOUTS.md#준비한-도면)은 운영자가 실제 차량과 맞춰 본 뒤 켜고, 그 전에는 차량별로 배정해 운영합니다.",
       "owner": "개발",
-      "description": "[앱을 강제 종료한 뒤 같은 편집을 다시 열기](transport/TRANSPORT_EDIT_SAFETY_PLAN.md#앱을-강제-종료한-뒤-같은-편집을-다시-열기)에서 iOS 시뮬레이터의 프로세스를 두 번 종료했다. 배정·조정 이유 복원과 응답 유실 뒤 재전송 없이 결과만 확인하는 동작을 검증했다. 전용 MySQL에서 충돌 후 변경분 저장, 본인 요청만 조회하기와 관리자 좌석표의 동시 편집을 확인했다. 관리자 편집창의 저장 중 닫기 차단·최신본 비교는 메모리 DOM에서 확인했다. Chrome에서 같은 동작을 확인하고, 실제 출시 후보 기기에서 계정별 복원·취소·저장 후 참가자 화면과 관리자 기록을 대조한다. 변경된 교통편의 전체 시나리오를 같은 최종 소스로 한 번 확인한다. 관리자 여정 서버(`TransportAdminJourneyServer`)의 바깥 여정은 2026-10-25 차수 3 의 관리자 세션 쿠키 뒤로 `ADMIN_API_ORIGIN`·`ADMIN_SESSION_COOKIE_SECURE=false` 를 줘야 돈다. 제조사 후보 도면 16종(K5 5인승, 카니발 하이리무진 4인승, 카니발 7·9인승, EV9 6·7인승, 스타리아 투어러 9·11인승, 쏠라티 15·16인승, 카운티 25·29인승, 유니버스 FCEV 29·41·42·45인승)은 시드에 사용 안 함·미확인으로 들어 있다. 운영자가 실제 차량과 대조해 켠다. 대조 전에는 차량별 배정으로 운영한다([차량 좌석 계획](transport/VEHICLE_SEAT_LAYOUT_PLAN.md)). 2026-12-13 [관리자와 앱에서 같은 도면 확인하기](transport/MANUFACTURER_LAYOUTS.md#관리자와-앱에서-같은-도면-확인하기)에 따라 개발 DB의 후보 16종과 관리자 인승별 조회·편집, 모임 배정 기록 조회를 연결했다. 공개 조건과 좌표는 전용 시험 DB에서 확인했다. 실차 대조와 운영 배포, 실제 기기의 최종 여정은 남아 있다.",
+      "description": "[앱을 강제 종료한 뒤 같은 편집을 다시 열기](transport/TRANSPORT_EDIT_SAFETY_PLAN.md#앱을-강제-종료한-뒤-같은-편집을-다시-열기)에서 iOS 시뮬레이터의 프로세스를 두 번 종료했다. 배정·조정 이유 복원과 응답 유실 뒤 재전송 없이 결과만 확인하는 동작을 검증했다. 전용 MySQL에서 충돌 후 변경분 저장, 본인 요청만 조회하기와 관리자 좌석표의 동시 편집을 확인했다. Chrome에서 [관리자 좌석표의 연속 편집과 충돌 복구](transport/TRANSPORT_EDIT_SAFETY_PLAN.md#관리자-좌석표의-연속-편집과-충돌-복구)를 로컬 시험 API로 확인했다. 실제 출시 후보 기기에서 계정별 복원·취소·저장 후 참가자 화면과 관리자 기록을 대조한다. 변경된 교통편의 전체 시나리오를 같은 최종 소스로 한 번 확인한다. 관리자 여정 서버(`TransportAdminJourneyServer`)의 바깥 여정은 2026-10-25 차수 3 의 관리자 세션 쿠키 뒤로 `ADMIN_API_ORIGIN`·`ADMIN_SESSION_COOKIE_SECURE=false` 를 줘야 돈다. 제조사 후보 도면 16종(K5 5인승, 카니발 하이리무진 4인승, 카니발 7·9인승, EV9 6·7인승, 스타리아 투어러 9·11인승, 쏠라티 15·16인승, 카운티 25·29인승, 유니버스 FCEV 29·41·42·45인승)은 시드에 사용 안 함·미확인으로 들어 있다. 운영자가 실제 차량과 대조해 켠다. 대조 전에는 차량별 배정으로 운영한다([차량 좌석 계획](transport/VEHICLE_SEAT_LAYOUT_PLAN.md)). 2026-12-13 [관리자와 앱에서 같은 도면 확인하기](transport/MANUFACTURER_LAYOUTS.md#관리자와-앱에서-같은-도면-확인하기)에 따라 개발 DB의 후보 16종과 관리자 인승별 조회·편집, 모임 배정 기록 조회를 연결했다. 공개 조건과 좌표는 전용 시험 DB에서 확인했다. 실차 대조와 운영 배포, 실제 기기의 최종 여정은 남아 있다.",
       "condition": "검사 환경과 출시 후보가 준비된 뒤",
       "scope": "launch",
       "kind": "정비",
@@ -693,7 +693,7 @@
     {
       "id": "H-673",
       "title": "디자인 정리와 돈 정책에서 나온 다듬기 후보",
-      "summary": "앱 부품 통일과 비공개 모임 취소 입구 정리 등이 남아 있습니다. 관리자 송금은 증빙 번호 입력을 멈추면 새로 확인하고 번호가 바뀌거나 시간이 지나면 처리를 막도록 로컬에서 고쳤습니다. [관리자 송금 증빙 이슈](https://github.com/endside82/saisoop_docs/issues/75)에 검증 결과를 적었습니다.",
+      "summary": "앱 부품 통일과 비공개 모임 취소 입구 정리 등이 남아 있습니다. 관리자 송금은 증빙 번호 입력을 멈추면 새로 확인하고 번호가 바뀌거나 시간이 지나면 처리를 막도록 고쳐 원격 main에 반영했습니다. 관리자 화면과 API를 연결한 확인이 남았습니다. [관리자 송금 증빙 이슈](https://github.com/endside82/saisoop_docs/issues/75)에 검증 결과를 적었습니다.",
       "owner": "개발",
       "description": "남은 도구 작업은 앱 화면 기록 폴더의 나머지 파일(`menu_entries.json` 등)을 다시 생성하는 일이다. 앱 부품: 고르기 창 둘의 사람 줄을 공통 부품으로, 상품 상세·제작자 프로필의 모래시계 카드가 불러오기와 빈 자리를 같이 그리는 것, 자동 충전 화면의 결제 수단 없음 빈 자리의 단추 글, 지갑의 손수 짠 입구 카드 셋(내 정산·출금 내역·멤버십)을 공통 카드 면으로(누름 기록 `untracked-tap` 기준선 3). 출금 자료 정리, 기동 검사, 앱 토스트·대화상자 공통 시험 도우미와 결제·카드 환불 알림 틀 사용 여부 확인은 마쳤습니다. [관리자 점검과 출금 시험의 후속 확인](PRELAUNCH_MEASURE_2026-12-13/PLAN.md#관리자-점검과-출금-시험의-후속-확인)에 적었습니다. 그 밖의 작은 것은 디자인 체계 이어 하기 6번 섹션에 있다. 지갑 단위를 넓히는 일은 정할 것 128, 낱말 단위 줄바꿈을 넓히는 일은 129 다. 2026-11-28 정할 것 정리에서 나온 것: 비공개 모임 상세에 같은 취소 명령의 입구가 둘이다(「이벤트 관리」 의 줄과 비공개 모임 구획의 단추, 이름이 「모임 취소」 로 같아져 드러남). 관리자 송금 증빙은 [구현한 내용과 확인 결과](PRELAUNCH_MEASURE_2026-12-13/PLAN.md#구현한-내용과-확인-결과)에서 추적합니다. 모임 개설 비용 거래 밖의 운영자 장부 글 「역분개」 일곱 곳.",
       "condition": "그 화면이나 도구를 고칠 때 함께. 앱 전체로 넓히는 것은 사용자에게 물은 뒤",
@@ -1976,7 +1976,7 @@
       "commit": "e4476d7"
     }
   ],
-  "sourceDigest": "772473c973f6280d008362883c78881cf5ffc6d59be7c1f8d761c857c50a6b20",
+  "sourceDigest": "1a88e2793c59e9f8da723ece9778f0544a240b64060ac050fb2f814f898bedc9",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "12월 12일 밤에 공개·관리자 API와 관리자 웹을 배포하고 Android 1.0.2 (18)을 Play 내부 테스트에 올렸습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 정식 공개는 두 플랫폼 모두 남았습니다.",
@@ -2083,21 +2083,21 @@
     "decisions": "대기자도 차단 관계를 제외한 대기 명단을 봅니다. 모임 대화는 참석 확정자와 관리 권한이 있거나 처리할 결제·환불이 남은 회원에게 열립니다."
   },
   "publication": {
-    "updatedAt": "2026-12-13T06:55:40+09:00",
-    "sourceBranch": "w/transport-check-1213",
-    "sourceCommit": "43ab8f27abb224d0eba3c37e28dc7ecd7fe6896f",
+    "updatedAt": "2026-12-13T07:15:51+09:00",
+    "sourceBranch": "codex/transport-chrome-1213",
+    "sourceCommit": "217743ef293e26001e288309b63c5da9dbeed92d",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "e410b2292cbff9ab41e5a3b44dffc7102172a54278cd805d5197098c8fdf91d5",
-    "worklistSha256": "0749f6e1aa0bef52433f4d0302a5d8dbfa275d736e4a17bffecaa64d7b45f00c",
+    "sourceSha256": "98c062bf9c9141bf271fd26eb0191822884ed4088fd6f410ad3a279b5454b1c7",
+    "worklistSha256": "cc33807596001e5227832337eae1b734461f510c7dd0bf4e996444baa86af837",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "0749f6e1aa0bef52433f4d0302a5d8dbfa275d736e4a17bffecaa64d7b45f00c",
-      "docs/plan/NEXT_WORK.md": "e410b2292cbff9ab41e5a3b44dffc7102172a54278cd805d5197098c8fdf91d5",
+      "docs/plan/WORKLIST.md": "cc33807596001e5227832337eae1b734461f510c7dd0bf4e996444baa86af837",
+      "docs/plan/NEXT_WORK.md": "98c062bf9c9141bf271fd26eb0191822884ed4088fd6f410ad3a279b5454b1c7",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/API-RELEASE-20261212b.json": "c4aff42f4a4522b2ba102e161b1a1c72703a3a09222ea3cb35dbebda8ad4d7fb",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-ADMIN-20261110.json": "a86947dba9500e8f9d74f39329a15215b43b3d00f568c8ff17fefb87ed5337d7",
       "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "141134d65b25150d31270659fffa45016e2512501a6600af588de8b1de0d278c",
       "docs/plan/RELEASE_2026-12/PLAN.md": "b7750cb0e48f22ec1becab3efb7ace789f74edd2acf053354ade2f652183d70a",
-      "docs/plan/PHOTO_COPY_ERASURE_2026-12-12/REPLACEMENT.md": "14c79ce6332e9117781677577a3d47ff08c2ccfdee169b7c34af2d94d76825ec",
+      "docs/plan/PHOTO_COPY_ERASURE_2026-12-12/REPLACEMENT.md": "839e6fc0e2d9eb68de8b3868c028c461764af213a3dbfdb83b58c94d590180f7",
       "docs/ui-ux/04-shared-flows.md": "6359a72ba4c08164645601667e68647a24196a2995384123cb3916faa1050a71",
       "docs/plan/ASSIGNMENT_COVERAGE_ACTIONS_2026-12-12/PLAN.md": "5911995ba16e56d4ea8236e995dd9efb557e236f29ae7a9a1dc442aa80f914e5"
     },
@@ -2129,8 +2129,8 @@
   "units": [
     {
       "name": "모임 차량 여러 명 배정",
-      "state": "서버와 관리자 웹을 교체하고 차량 배치 자료 12개와 좌석 284개를 추가했습니다. 앱에서는 복수 배정·연결 취소·초안 복구·충돌 후 변경분 저장을, 전용 DB에서는 본인 요청 결과 조회와 좌석표 충돌 차단을 확인했습니다. iOS 시뮬레이터의 강제 종료·복구와 관리자 편집창의 저장 중 닫기 차단·충돌 비교도 확인했습니다.",
-      "remaining": "Chrome 실화면, 출시 후보 실기기와 실차 대조, 새 결과 조회 기능의 서버 반영과 앱 배포"
+      "state": "서버와 관리자 웹을 교체하고 차량 배치 자료 12개와 좌석 284개를 추가했습니다. 앱에서는 복수 배정·연결 취소·초안 복구·충돌 후 변경분 저장을, 전용 DB에서는 본인 요청 결과 조회와 좌석표 충돌 차단을 확인했습니다. iOS 시뮬레이터에서 강제 종료 후 복구를 확인했습니다. 관리자 좌석표의 줄과 칸을 1부터 표시하고 Chrome에서 연속 편집 취소와 저장 중 닫기 차단, 충돌 비교와 복구를 확인했습니다.",
+      "remaining": "출시 후보 실기기와 실차 대조, 새 결과 조회 기능과 관리자 화면 수정의 운영 반영, 앱 배포"
     },
     {
       "name": "돈 처리와 마일리지 안정성",
@@ -2209,8 +2209,8 @@
     },
     {
       "name": "대표 사진을 교체할 때 다른 곳에서 쓰는 사진 보존",
-      "state": "설계와 검증 계획을 작성했습니다.",
-      "remaining": "보존 기준을 확정하고 착수 여부를 정할 때까지 구현과 운영 변경을 보류합니다."
+      "state": "서버가 사진의 사용처를 기록합니다. 공유 사진은 보존하고 마지막 교체 때만 정리하도록 격리 DB에서 확인했습니다.",
+      "remaining": "운영 자료 대조와 교체분 자동 정리 활성화 판단"
     }
   ],
   "decisions": [
