@@ -2083,9 +2083,9 @@
     "decisions": "대기자도 차단 관계를 제외한 대기 명단을 봅니다. 모임 대화는 참석 확정자와 관리 권한이 있거나 처리할 결제·환불이 남은 회원에게 열립니다."
   },
   "publication": {
-    "updatedAt": "2026-12-13T04:39:14+09:00",
-    "sourceBranch": "w/round1-stability",
-    "sourceCommit": "07fa45e2799ac838efabec017123f45e280de61c",
+    "updatedAt": "2026-12-13T04:55:34+09:00",
+    "sourceBranch": "docs/layout-published-goldens-1213",
+    "sourceCommit": "20b998f57c7fb805e0068a2ab3b32873f026b0d7",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "edceaad51b4c12959a3059cb561065a84c9ac771354b45ca4c8786e52cb1f7f6",
     "worklistSha256": "b333fc98164ba4aa0c80ed1b227ad596f81731e4fbae856b0fe120c5f5488bde",
@@ -2095,7 +2095,7 @@
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/API-RELEASE-20261212b.json": "c4aff42f4a4522b2ba102e161b1a1c72703a3a09222ea3cb35dbebda8ad4d7fb",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-ADMIN-20261110.json": "a86947dba9500e8f9d74f39329a15215b43b3d00f568c8ff17fefb87ed5337d7",
-      "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "93b75286f652b15a8ee21aaa199a54818c961f4d6f5586f78e9eec3ac25d3db3",
+      "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "c78c02b9888bc31953e2f1fb8c29872bfa4feecc7bea0256064daa2be5ec0f43",
       "docs/plan/RELEASE_2026-12/PLAN.md": "b7750cb0e48f22ec1becab3efb7ace789f74edd2acf053354ade2f652183d70a",
       "docs/plan/PHOTO_COPY_ERASURE_2026-12-12/REPLACEMENT.md": "14c79ce6332e9117781677577a3d47ff08c2ccfdee169b7c34af2d94d76825ec",
       "docs/ui-ux/04-shared-flows.md": "6359a72ba4c08164645601667e68647a24196a2995384123cb3916faa1050a71",
