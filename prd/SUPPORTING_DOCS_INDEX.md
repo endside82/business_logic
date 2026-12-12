@@ -45,7 +45,7 @@
 | [05_planning_artifacts/current_source_update_2026-07-29.md](05_planning_artifacts/current_source_update_2026-07-29.md) | 과거 소스 실측 노트 (2026-07-29 기준) | 당시 50개 기능의 소스·UI 대조 기록. 현행 여부는 새 대조 기록을 확인 |
 | [05_planning_artifacts/current_source_update_2026-07-08.md](05_planning_artifacts/current_source_update_2026-07-08.md) | 과거 소스 계약 노트 (2026-07-08 기준) | 2026-06-24 이후 구현된 게스트 동반 예매·궁합/핏·플랜 에디터·위치/길찾기·커뮤니티 메시지 변경을 기존 175개 기능 체계에 흡수한 기준 |
 | [../../docs/plan/regular-meeting/README.md](../../docs/plan/regular-meeting/README.md) | 정기모임 구현 계획 (16분할) | GLOSSARY · 16개 분할본(요구/결제·환불/노쇼/예외/Flutter/Phase 등) + NEXT_SESSION을 담은 2026-05-28 설계 배경. 현재 계약은 F17 PRD와 실제 API/App 소스가 우선한다. |
-| [../../community_api/docs/plan/regular-meeting/IMPLEMENTATION_REPORT_2026_05_28.md](../../community_api/docs/plan/regular-meeting/IMPLEMENTATION_REPORT_2026_05_28.md) | 정기모임 구현 리포트 | Pre-1 → Phase 1~7 구현 당시의 스냅샷. 현재 endpoint·상태·Flutter 도달성 판단에는 실제 소스를 우선한다. |
+| `community_api/docs/plan/regular-meeting/IMPLEMENTATION_REPORT_2026_05_28.md`(공개 API 저장소에 올리지 않은 맥 작업 폴더의 파일) | 정기모임 구현 리포트 | Pre-1 → Phase 1~7 구현 당시의 스냅샷. 현재 endpoint·상태·Flutter 도달성 판단에는 실제 소스를 우선한다. |
 
 > `docs/plan/event-extensions/{PLAN,ENUM_RESERVATIONS,E2E_SCENARIOS}.md` 3개는
 > 2026-06-05 정리에서 폐기되어 목록과 링크에서 제외했다. 현재 이벤트 확장 계약은
