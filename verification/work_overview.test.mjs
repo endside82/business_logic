@@ -7,72 +7,92 @@ const html = fs.readFileSync(new URL('../docs/index.html', import.meta.url), 'ut
 const script = fs.readFileSync(new URL('../docs/assets/work-overview.js', import.meta.url), 'utf8');
 const data = JSON.parse(html.match(/<script type="application\/json" id="work-data">([\s\S]*?)<\/script>/)[1]);
 
-// Test the published artifact without depending on the parent workspace or a browser.
+// Run the published script against the task markup, including folded groups.
 function open(hash = '') {
-  const elements = new Map(), clicks = new Map(), windowEvents = new Map();
-  let document;
-  function element(id) {
-    if (elements.has(id)) return elements.get(id);
-    const node = { id, attrs: {}, dataset: {}, listeners: new Map(), _html: '', open: false, value: '',
-      get innerHTML() { return this._html; },
-      set innerHTML(markup) { this._html = markup; for (const m of markup.matchAll(/id="([^"]+)"/g)) element(m[1]); },
-      setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k] ?? null; },
-      hasAttribute(k) { return k in this.attrs; }, addEventListener(k, fn) { this.listeners.set(k, fn); },
-      insertAdjacentHTML(_where, markup) { this.innerHTML += markup; },
-      focus() { document.activeElement = this; }, closest() { return this; },
-      showModal() { this.open = true; }, close() { this.open = false; },
+  const events = {}, location = { hash };
+  const input = { value: '', addEventListener: (name, fn) => { events[name] = fn; } };
+  const elements = { search: input, 'search-count': {} };
+  const items = [], groups = [];
+  let scrolled;
+  for (const match of html.matchAll(/<details class="group" data-box>|<article [^>]*data-search="([^"]*)"[^>]*>|<section class="section" id="([^"]+)">/g)) {
+    const [, search, section] = match;
+    if (search === undefined && !section) {
+      const group = { tagName: 'DETAILS', items: [], querySelectorAll: () => group.items };
+      groups.push(group);
+      continue;
+    }
+    const id = section || match[0].match(/ id="([^"]+)"/)?.[1];
+    const group = section ? undefined : groups.at(-1);
+    if (section) groups.push({ tagName: 'SECTION', items: [], querySelectorAll() { return this.items; } });
+    const raw = {};
+    const node = {
+      id, dataset: { search }, raw, group,
+      closest: () => group?.tagName === 'DETAILS' ? group : null,
+      querySelector: () => id?.startsWith('task-') ? raw : null,
+      scrollIntoView: () => { scrolled = id; },
     };
-    elements.set(id, node); return node;
+    if (id) elements[id] = node;
+    if (!section) {
+      items.push(node);
+      group.items.push(node);
+    }
   }
-  for (const m of html.matchAll(/id="([^"]+)"/g)) element(m[1]);
-  const tabs = ['overview', 'resources', 'work'].map(name => element('tab-' + name));
-  tabs.forEach(tab => { tab.attrs.role = 'tab'; });
-  const panels = ['overview', 'resources', 'work'].map(name => element('view-' + name));
-  element('work-data').textContent = JSON.stringify(data);
-  document = { activeElement: tabs[0], getElementById: id => elements.get(id) ?? null,
-    addEventListener: (name, fn) => clicks.set(name, fn),
-    querySelectorAll: query => query === '[role="tab"]' ? tabs : panels,
-    querySelector: () => element('tablist'),
+  const document = {
+    getElementById: id => elements[id],
+    querySelectorAll: selector => selector === '[data-search]' ? items : selector === '.subhead' ? [] : groups,
   };
-  const window = { location: { hash }, addEventListener: (name, fn) => windowEvents.set(name, fn), print() {} };
-  vm.runInNewContext(script, { document, window, Map, Set, JSON, String, decodeURIComponent });
-  return { element, route(value) { window.location.hash = value; windowEvents.get('hashchange')(); },
-    click(dataset) { const target = element('test-action'); target.dataset = dataset; clicks.get('click')({ target }); },
-    ids() { return [...element('work-list').innerHTML.matchAll(/class="work-row" data-task="([^"]+)"/g)].map(m => m[1]); },
+  const window = { addEventListener: (name, fn) => { events[name] = fn; } };
+  vm.runInNewContext(script, { document, location, window });
+  return {
+    elements, target: () => scrolled,
+    route(next) { location.hash = next; events.hashchange(); },
+    search(value) { input.value = value; events.input(); },
   };
 }
 
-test('the site can open shared task and view URLs directly', () => {
+test('shared links show the task details, open folded groups and clear stale search results', () => {
   const page = open('#task-H-248');
-  assert.equal(page.element('task-dialog').open, true);
-  assert.match(page.element('dialog-content').innerHTML, /이동.*책임|개인정보/);
-  assert.match(page.element('dialog-content').innerHTML, /index.html#task-H-248/);
+  assert.equal(page.target(), 'task-H-248');
+  assert.ok(page.elements['task-H-248'].raw.open);
+  assert.ok(html.includes('href="index.html#task-H-248"'));
+  page.search('H-568');
+  const calendar = page.elements['task-H-427'];
+  assert.equal(calendar.hidden, true);
+  page.route('#task-H-427');
+  assert.equal(calendar.hidden, false);
+  assert.ok(calendar.group.open && calendar.raw.open);
+  assert.equal(page.elements.search.value, '');
   page.route('#view-resources');
-  assert.equal(page.element('task-dialog').open, false);
-  assert.equal(page.element('view-resources').hidden, false);
-  page.route('#view-work');
-  assert.equal(page.ids().length, data.tasks.length);
+  assert.equal(page.target(), 'view-resources');
+  page.search('캘린더');
+  assert.equal(calendar.hidden, false);
+  assert.equal(page.elements['task-H-248'].hidden, true);
 });
 
-test('scopes, dependency paths and resources work in the published script', () => {
-  const page = open();
-  page.click({ scope: 'conditional' });
-  assert.deepEqual(page.ids(), ['H-578']);
-  assert.ok(!data.tasks.some(task => ['H-511', 'H-528'].includes(task.id)), '정본에서 빠진 옛 조건부 작업을 되살리지 않음');
-  assert.ok(!page.ids().includes('H-248'));
-  page.click({ scope: 'now' });
-  assert.ok(page.ids().includes('H-568'));
-  assert.ok(!data.tasks.some(task => task.id === 'H-542'), '완료한 구조 재정비를 남은 작업으로 되돌리지 않음');
-  assert.ok(!data.tasks.some(task => task.id === 'H-505'), '완료된 푸시 갱신 작업을 다음 개발로 되돌리지 않음');
-  assert.ok(!page.ids().includes('H-578'));
-  page.click({ scope: 'launch' });
-  assert.ok(page.ids().includes('H-531'));
-  assert.ok(!data.tasks.some(task => ['H-497', 'H-525', 'H-526', 'H-527'].includes(task.id)));
-  page.click({ dependency: data.dependencies.find(d => d.title.includes('Calendar')).id });
-  assert.deepEqual(page.ids(), ['H-427']);
-  page.click({ resource: 'sharing' });
-  assert.equal(page.element('plan-work').hidden, false);
-  assert.match(page.element('plan-work').innerHTML, /qa\/sharing-plan.html/);
+test('published sections, resource cards and dependencies link to the current inventory', () => {
+  const ids = [...html.matchAll(/<article class="item" id="task-([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(ids.sort(), data.tasks.map(t => t.id).sort());
+  const inScope = scope => data.tasks.filter(t => t.scope === scope).map(t => t.id);
+  assert.deepEqual(inScope('conditional'), ['H-578']);
+  assert.ok(inScope('now').includes('H-568'));
+  assert.ok(inScope('launch').includes('H-531'));
+  for (const id of [511, 528, 542, 505, 497, 525, 526, 527, 579, 676, 679, 680]) {
+    assert.ok(!ids.includes('H-' + id), '완료한 항목을 되살리지 않음 H-' + id);
+  }
+  const linked = new Set(data.dependencies.flatMap(d => d.ids));
+  for (const id of inScope('feature')) assert.ok(linked.has(id), '후속 기능 연결 ' + id);
+  const decisions = data.resources.find(card => card.id === 'decision');
+  for (const id of inScope('candidate')) assert.ok(decisions.ids.includes(id), '채택 전 제안 ' + id);
+  const calendar = data.dependencies.find(d => d.title.includes('Calendar'));
+  assert.deepEqual(calendar.ids, ['H-427']);
+  const flow = html.split('<h4>' + calendar.title + '</h4>')[1].split('</article>')[0];
+  assert.ok(flow.includes('href="#task-H-427"'));
+  assert.equal(data.resources.length, 13);
+  for (const card of data.resources) {
+    const part = html.split('id="resource-' + card.id + '"')[1].split('</article>')[0];
+    assert.ok(part.includes('href="' + card.href + '"'), card.name);
+  }
+  assert.ok(html.includes('href="qa/sharing-plan.html"'));
 });
 
 test('published links stay inside the website and workspace sources are plain text', () => {
