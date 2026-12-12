@@ -69,6 +69,8 @@ MARKET_ITEM·MARKET_BUNDLE·PLAN_DIRECT 구매를 다룬다. 구매 ID를 상품
 
 구매자 분쟁은 SELLER의 REJECTED에 한한다. 기본 기한은 거절 결정+7일이며 별도 redisputeDeadlineAt이 있으면 그 기한을 쓴다. 같은 신청의 최종 거절 유지 UPHELD 또는 판정 되돌림 DECISION_REVERSED가 있으면 새 분쟁을 막고, OPEN 중복도 거절한다. 앱은 서버 canDispute와 disputeDeadlineAt을 사용한다.
 
+판매자 결정 건(SELLER)을 운영팀이 처음 거절해도 분쟁 조건은 위와 같다(7일, 같은 건에 한 번, 분쟁에서 확정된 건은 다시 못 엶, PLATFORM_QUEUE 제외). 바뀐 것은 거절한 쪽을 가리키는 글이다. 서버가 판정 함수 하나로 거절한 쪽을 정해 응답 칸 rejectedBy(SELLER·OPERATOR·없음)에 싣는다. 신청에 분쟁 이력이 없으면 decisionSource가 처음 거절한 쪽이고, 그 밖은 없음이다. 판매자 알림의 틀 고르기도 같은 함수를 쓰고, 앱은 이 칸만 본다. 구매자 환불 상세의 설명은 OPERATOR면 「운영팀이 환불을 거절했습니다.」, SELLER면 「판매자가 환불을 거절했습니다.」 이고, 값이 없거나 모르는 값이거나 분쟁을 거쳐 거절로 돌아온 건이면 「환불이 거절되었습니다.」 다. 분쟁이 접수되면 판매자에게 가는 알림(REFUND_DISPUTE_CREATED 종류)은 분쟁 이력이 없는 운영팀 거절 건이면 새 틀 REFUND_DISPUTE_CREATED_ON_OPERATOR_REJECTION(「운영팀이 거절한 환불에 분쟁이 제기되었습니다」, 「구매자가 운영팀의 거절을 다시 검토해 달라고 요청했습니다. 운영팀 결정을 기다립니다.」)을, 그 밖에는 기존 틀을 쓴다. 자료 요청 뒤 다시 낸 분쟁은 처음 거절한 쪽이 저장되어 있지 않아 주체를 적지 않는다. 구매자에게 가는 사유 없는 거절 유지 알림(REFUND_DISPUTE_UPHELD)의 본문은 「운영팀이 기존 환불 거절을 유지했습니다.」 이고, 분쟁 안내 카드와 분쟁 제기 화면의 글도 판매자를 단정하지 않는다. 운영 DB에는 새 틀을 넣고 옛 기본 본문 그대로인 거절 유지 틀만 고치는 운영 SQL을 쓴다(2026-12-12, 알림 착지 남은 단위).
+
 분쟁 입력은 reasonCategory·선택 reasonMemo·선택 evidenceFileIds다. 서버가 증빙 파일을 검증하고 참조를 연결한 뒤 환불 대상을 다시 잠근다. 이미 환불 종결된 대상이나 탈퇴 판매자의 지급 완료 대상은 분쟁 진입에서도 재검사한다. 상세의 통합 분쟁 이동은 REFUND_DISPUTE:{id}를 사용한다. 운영 판정·판정 되돌림의 전체 수명주기는 분쟁 도메인과 함께 관리한다.
 
 관리자 서버는 현재 `community_api/admin-app` 모듈이다. `/admin/v1/manage/market-refund-escalations`에서 목록·상세·승인·거절을 제공한다. 조회는 MANAGE_DISPUTE 읽기, 승인은 MANAGE_DISPUTE와 MANAGE_PAYMENT, 거절은 MANAGE_DISPUTE 권한을 확인한다. 쓰기는 필수 멱등 키를 래퍼에서 검사한다. 운영자 대기열과 구매자가 제기한 분쟁을 같은 목록·상태 모델로 합치지 않는다.

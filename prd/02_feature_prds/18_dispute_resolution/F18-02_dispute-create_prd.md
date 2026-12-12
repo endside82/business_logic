@@ -41,9 +41,11 @@ sourceType을 보내지 않으면 sourceId도 없어야 한다. 참조 출처로
 
 활성 상태는 OPEN·IN_REVIEW·ESCALATED다. 일반 사건은 같은 접수자와 상대의 활성 사건을 막고, 이 중복 기준은 eventId별로 분리되지 않는다. SERVICE_ASSIGNMENT는 동일 배정의 활성 사건, EVENT_PAYMENT는 동일 결제의 활성 사건을 별도로 막는다. DB의 생성 열과 UNIQUE 제약도 같은 배정·결제의 중복을 방어하며 저장 충돌을 도메인 오류로 변환한다. 기존 사건이 없는 무상대 접수를 요청키 재생처럼 처리하지 않는다.
 
+SERVICE_ASSIGNMENT 접수는 배정 행을 첫 접근으로 잠그고 당사자를 확인한 뒤(아니면 FORBIDDEN), 제공자가 그 배정을 수락한 적이 있는지와 열린 사건이 있는지를 본다. 수락한 적이 없으면(수락 전의 요청 대기·거절·취소) ASSIGNMENT_INVALID_STATE, 열린 사건이 있으면 ASSIGNMENT_DISPUTE_ALREADY_OPEN이다. 수락한 뒤 취소·확정·정산된 배정은 열 수 있다. 배정 응답의 분쟁 제기 표지(OPEN_DISPUTE)가 같은 판정을 쓰며, 수락 이력의 근거는 [제공자 배정](../21_curated/F21-01_provider-assignment_prd.md)을 따른다(2026-12-12, 알림 착지 남은 단위).
+
 ## 저장 결과와 배정 사건
 
-일반 사건은 OPEN으로 저장하고 USER_DISPUTE:{userDisputeCaseId} 등록부에 접수자와 상대를 연결한다. 배정 사건은 서비스 배정을 분쟁 상태로 바꾸고 관련 당사자를 잠근 뒤 저장한다. 등록부에는 HOST·PROVIDER·REPORTER 역할을 연결하고 응답 caseId는 SERVICE_ASSIGNMENT:{assignmentId}다. 따라서 모든 생성 결과가 USER_DISPUTE prefix라는 기존 설명은 틀리다.
+일반 사건은 OPEN으로 저장하고 USER_DISPUTE:{userDisputeCaseId} 등록부에 접수자와 상대를 연결한다. 배정 사건은 관련 당사자를 잠근 뒤 저장하고, 진행 중인 배정만 이행 상태를 분쟁으로 바꾼다. 정산이 잠겼거나 취소·거절된 배정은 사건만 남기고 배정 상태는 그대로 둔다(2026-12-12, 알림 착지 남은 단위). 등록부에는 HOST·PROVIDER·REPORTER 역할을 연결하고 응답 caseId는 SERVICE_ASSIGNMENT:{assignmentId}다. 따라서 모든 생성 결과가 USER_DISPUTE prefix라는 기존 설명은 틀리다.
 
 증빙 파일 참조를 저장하고 actor visibility 필터를 적용한 상세 응답을 반환한다. 접수 성공은 운영자의 결정·보상·처분 변경까지 끝났다는 뜻이 아니다. 앱은 서버가 반환한 created.caseId로 내 분쟁 상세를 열며 로컬에서 접수 ID를 조립하지 않는다.
 
