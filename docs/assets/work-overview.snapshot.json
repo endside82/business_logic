@@ -2083,9 +2083,9 @@
     "decisions": "대기자도 차단 관계를 제외한 대기 명단을 봅니다. 모임 대화는 참석 확정자와 관리 권한이 있거나 처리할 결제·환불이 남은 회원에게 열립니다."
   },
   "publication": {
-    "updatedAt": "2026-12-13T06:38:38+09:00",
+    "updatedAt": "2026-12-13T06:42:27+09:00",
     "sourceBranch": "w/transport-resume-1213",
-    "sourceCommit": "927e0d42881d64f9746d3151d0af691d675b7be3",
+    "sourceCommit": "15de9b489fdc2fe84bbd354df6233df342da337b",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "7f8437aef41fac9ff51b02d23328d87c52fd7c51a797187cb43377268a005402",
     "worklistSha256": "f6ab9bac4ff9edaaf3b2b82f9071d739b4d72fcd427108c5502750c76114cb8d",
@@ -2099,7 +2099,7 @@
       "docs/plan/RELEASE_2026-12/PLAN.md": "b7750cb0e48f22ec1becab3efb7ace789f74edd2acf053354ade2f652183d70a",
       "docs/plan/PHOTO_COPY_ERASURE_2026-12-12/REPLACEMENT.md": "14c79ce6332e9117781677577a3d47ff08c2ccfdee169b7c34af2d94d76825ec",
       "docs/ui-ux/04-shared-flows.md": "6359a72ba4c08164645601667e68647a24196a2995384123cb3916faa1050a71",
-      "docs/plan/ASSIGNMENT_COVERAGE_ACTIONS_2026-12-12/PLAN.md": "0da00b1aeff52aaca0349a93210054a6c4079ed18e665054911653ea40a59a33"
+      "docs/plan/ASSIGNMENT_COVERAGE_ACTIONS_2026-12-12/PLAN.md": "5911995ba16e56d4ea8236e995dd9efb557e236f29ae7a9a1dc442aa80f914e5"
     },
     "method": "작업 목록에 기록한 로컬 변경과 실제 배포 근거를 대조했습니다. 실기기로 확인할 항목은 별도로 표시했습니다.",
     "regenerate": "python3 verification/refresh_work_overview.py",
