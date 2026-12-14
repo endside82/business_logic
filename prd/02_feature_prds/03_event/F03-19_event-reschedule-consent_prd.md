@@ -96,7 +96,7 @@ AUTO는 제안 행 없이 즉시 적용하고 applied=true·batchId=null·propos
 
 생성 POST는 HTTP 201의 RescheduleProposalResultVo, 묶음 GET·확정 POST는 RescheduleProposalBatchVo, 철회 DELETE는 HTTP 204·본문 없음이다. 본인 단건은 RescheduleProposalViewVo, 본인 목록은 서버 Page<RescheduleProposalViewVo>이며 앱은 PageResponse로 받는다. 목록은 선택 status·page·size를 쓰며 생성 시각 내림차순에 id를 보조 정렬로 둔다. 응답 POST는 proposal·autoCancelTriggered·cancelStatus·autoCancelFailed다.
 
-서버 가격 적용은 모임 가격과 선결제 금액을 맞춘다. 0 이하로 적용하면 선결제 설정을 제거한다. 무료에서 유료 전환에는 활성 결제·대기 행 제한과 현재 허용된 결제 수단 선택을 다시 검사한다. 기존 환불 고정 수수료의 가격 범위도 검사·조정한다. 가격 변경 자체를 이미 낸 참가자의 추가 징수나 자동 차액 환불 완료로 확대하지 않는다.
+서버 가격 적용은 모임 가격과 선결제 금액을 맞춘다. 0 이하로 적용하면 선결제 설정을 제거한다. 참가비를 0원으로 내려도 이미 낸 돈은 환불액을 뺀 뒤 호스트 정산에 포함한다. 예를 들어 10,000원을 낸 뒤 참가비가 0원이 되고 환불이 없으면 10,000원이 정산 대상 매출이다. 무료에서 유료 전환에는 활성 결제·대기 행 제한과 현재 허용된 결제 수단 선택을 다시 검사한다. 기존 환불 고정 수수료의 가격 범위도 검사·조정한다. 가격 변경 자체를 이미 낸 참가자의 추가 징수나 자동 차액 환불 완료로 확대하지 않는다.
 
 옛 PATCH /reschedule 공존 설명은 현재 공개 API 매핑 근거가 없어 제거했다. 현재 연결은 위 7개 창구를 기준으로 한다. 분쟁 소명은 [일정 변경 등의 분쟁 소명 문서](../18_dispute_resolution/F18-03_dispute-appeal_prd.md)를 함께 참고한다.
 
