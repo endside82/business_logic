@@ -73,10 +73,10 @@ test('published sections, resource cards and dependencies link to the current in
   const ids = [...html.matchAll(/<article class="item" id="task-([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids.sort(), data.tasks.map(t => t.id).sort());
   const inScope = scope => data.tasks.filter(t => t.scope === scope).map(t => t.id);
-  assert.deepEqual(inScope('conditional'), ['H-578']);
+  assert.deepEqual(inScope('conditional'), []);
   assert.ok(inScope('now').includes('H-568'));
   assert.ok(inScope('launch').includes('H-531'));
-  for (const id of [511, 528, 542, 505, 497, 525, 526, 527, 579, 676, 679, 680]) {
+  for (const id of [511, 528, 542, 505, 497, 525, 526, 527, 578, 579, 676, 679, 680]) {
     assert.ok(!ids.includes('H-' + id), '완료한 항목을 되살리지 않음 H-' + id);
   }
   const linked = new Set(data.dependencies.flatMap(d => d.ids));
