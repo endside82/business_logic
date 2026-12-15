@@ -313,7 +313,6 @@
         "H-599",
         "H-683",
         "H-687",
-        "H-690",
         "H-691",
         "H-590",
         "H-555",
@@ -817,29 +816,6 @@
       "source": "NEXT_WORK.md#8-확인할-것",
       "evidence": "앱 `lib/core/telemetry/app_telemetry.dart` 의 원격 큐와 보내기",
       "evidenceLinks": []
-    },
-    {
-      "id": "H-690",
-      "title": "배정 돈 버튼에 남은 세 가지(부분 환불 대상 납부, 대신 내기 요청 키, 목록 두 번 읽기)",
-      "summary": "모임 배정 화면의 돈 버튼(부분 환불·대신 내기)에 세 가지가 남아 있습니다. 모두 2026-12-15 앱 테스트 실패 125건을 고치기 전부터 원격 main에 있었습니다.",
-      "owner": "개발",
-      "description": "① 부분 환불 요청에는 참가자 번호와 금액만 들어가고 어느 납부인지가 없다. 금액 창을 연 사이 다른 운영자가 그 납부를 전액 환불하고 같은 참가자가 다시 내면, 서버(`ServiceAssignmentChargeService.partialRefundHostAbsorbed`)는 지금 살아 있는 새 납부에 환불을 적용해 호스트 지갑에서 뺀다. 고치는 길은 고른 납부의 식별자(또는 환불 범위)를 금액 창과 요청에 싣고, 서버가 잠금 안에서 대조해 다르면 다시 고르게 하는 것이다. 전액 환불 뒤 다시 낸 경우의 회귀 시험을 함께 둔다. ② 대신 내기의 결과를 모르는 채(응답 시간 초과) 금액 창을 닫으면 앱이 요청 키를 남긴다. 그 뒤 전액 환불하고 같은 참가자에게 같은 금액을 다시 대신 내면, 남은 키로 예전 성공 응답이 되풀이되어 실제 대납 없이 성공으로 보일 수 있다. 결과를 모르는 요청의 확인(같은 키)과 새 대납(새 키)을 가르는 것이 고치는 길이다. ③ 화면을 닫았다 다시 열고 같은 대신 내기 결과를 기다리는 동안 배정 목록을 두 번 읽는다. 두 읽기를 서버가 시작 순서와 반대로 처리하면 나중의 접근 거절이 버려져, 권한을 잃은 목록과 금액 창이 남을 수 있다. 서버가 명령마다 다시 판정하므로 돈이 잘못 움직이지는 않는다. 같은 돈 명령 뒤의 다시 읽기를 하나로 나눠 쓰는 것이 고치는 길이다. 2026-12-15 앱 테스트 실패 125건 고침의 Codex 검수 3~5차에서 나왔다. 코드 읽기로 나온 것이라 재현해 확인한다.",
-      "condition": "바로. ①은 공개 API와 앱의 요청 형식을 함께 바꿉니다",
-      "scope": "now",
-      "kind": "조사·확인",
-      "section": "8. 확인할 것",
-      "stage": null,
-      "resources": [
-        "development"
-      ],
-      "source": "NEXT_WORK.md#8-확인할-것",
-      "evidence": "[배정 버튼 수리 결과와 남은 한계](ASSIGNMENT_COVERAGE_ACTIONS_2026-12-12/PLAN.md#배정-버튼-수리-결과와-남은-한계)",
-      "evidenceLinks": [
-        {
-          "label": "배정 버튼 수리 결과와 남은 한계",
-          "href": "ASSIGNMENT_COVERAGE_ACTIONS_2026-12-12/PLAN.md#배정-버튼-수리-결과와-남은-한계"
-        }
-      ]
     },
     {
       "id": "H-691",
@@ -1935,15 +1911,15 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "3c1b5a9d1"
+      "commit": "db29c5e11"
     },
     {
       "name": "관리자 API",
-      "commit": "3c1b5a9d1"
+      "commit": "db29c5e11"
     },
     {
       "name": "앱",
-      "commit": "d6cb277d9"
+      "commit": "cf79590db"
     },
     {
       "name": "관리자 웹",
@@ -1954,11 +1930,12 @@
       "commit": "e4476d7"
     }
   ],
-  "sourceDigest": "33567c76ed638cd91ece65561cce22273a4af68d2a02420ad767f79a646c8c59",
+  "sourceDigest": "0fe146238c2f2e7b8da0e17b770d62c6277dcb86cf582adb1b0eb668e8b795a1",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
-    "lead": "12월 16일 기준 남은 64개 가운데 첫 출시 필수는 17개, 출시 전 개선은 11개입니다. 조건이 생기거나 출시 뒤에 검토할 일이 36개입니다. 운영 서버와 Android 내부 테스트 27번에는 정산 수리를 반영했습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 두 플랫폼 모두 정식 공개 전입니다.",
+    "lead": "12월 16일 기준 남은 63개 가운데 첫 출시 필수는 17개, 출시 전 개선은 10개입니다. 조건이 생기거나 출시 뒤에 검토할 일이 36개입니다. 운영 서버와 Android 내부 테스트 27번에는 정산 수리를 반영했습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 두 플랫폼 모두 정식 공개 전입니다.",
     "updates": [
+      "배정 부분 환불은 금액을 입력하는 사이 같은 사람이 다시 낸 돈에 적용되지 않도록 고쳤습니다. 대신 내기 응답이 끊기면 이전 요청의 처리 결과부터 확인합니다. 화면을 다시 열어도 같은 요청 뒤에는 목록을 한 번만 읽습니다. 서버와 앱에 반영했고 공개 API를 먼저 배포한 뒤 앱을 배포할 예정입니다.",
       "12월 15일 배포로 정산 예외 검토에서 찾은 확정·조건부 결함 각 14건의 수리와, 옛 앱이 같은 초안을 두 번 저장하던 길을 걷은 변경이 운영에 들어갔습니다. 운영 DB에 정산 전환 SQL을 한 번 적용했고, 정산 관련 표가 비어 있어 바꿀 과거 자료는 없었습니다. 실제 결제를 열기 전에 설치한 앱으로 이중 납부 차단과 닫힌 지갑, 재전송을 확인합니다.",
       "Android 내부 테스트 27번은 26번의 화면에 정산 변경을 더한 판입니다. 두 버전의 판 이름이 같아 최소 판 정책만으로는 27번으로 갱신되지 않습니다. 홈의 참가비 결제·일정 변경 안내, 주최자 영역, 곧 열리는 이벤트 3건과 사람 추천 전체 보기, 변동형 정기모임의 빈 결제 구역을 감춘 변경은 다음 판에 실립니다.",
       "12월 15일 관리자 API로 11월 9일 임시 결제 대사를 다시 만들었습니다. 남아 있던 두 건은 승인되지 않은 주문이고 결제 회사에도 거래가 없어 대사에서 빠졌습니다(미해결 0건). 호스트 신청 6번을 승인하고 1월 31일까지 날마다 열리는 무료 공개 예시 모임 46개를 만들었습니다.",
@@ -1971,7 +1948,7 @@
       "플랜 마켓에 유료 플랜 12개(겨울 눈꽃 산행·국내 1박 2일·일본 겨울 여행·정기모임 운영 키트 각 3개)와 꾸러미 4개를 운영 마켓에 올려 판매를 시작했습니다(12월 14일). 표지를 바꿀 실사 풍경·인물 사진 40장도 반영했습니다."
     ],
     "checks": "12월 16일 로컬에서 회차 댓글을 포함한 서버 기동과 관리자 웹의 앨범별 조회를 확인했습니다. 12월 15일 운영 서버의 배포 묶음과 컨테이너를 읽기 전용으로 다시 확인했습니다. 12월 15일 배포와 충전 대사, 예시 모임, 플랜 블록·파일 처리의 근거 파일은 문서 저장소에 올렸습니다. 운영 계정으로 정산·차량 배정이나 실제 송금은 하지 않았습니다. 최신 내부 테스트판을 기존 앱 위에 갱신하는 실기기 확인은 아직 하지 않았습니다. 여러 판에서 확인한 앱 사용 사례는 186개입니다. 플랜 상세와 정기모임 회차 댓글 두 경로를 시험에 연결한 뒤 같은 출시 후보에서 전체를 다시 확인합니다.",
-    "inventory": "추적 항목 64개와 운영자가 결정할 질문 4개를 따로 셉니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.",
+    "inventory": "추적 항목 63개와 운영자가 결정할 질문 4개를 따로 셉니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.",
     "categoryCounts": {
       "2": 0,
       "3": 3,
@@ -1979,7 +1956,7 @@
       "5": 0,
       "6": 3,
       "7": 4,
-      "8": 5,
+      "8": 4,
       "9": 15,
       "10": 34
     },
@@ -2117,22 +2094,22 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-16T01:33:01+09:00",
-    "sourceBranch": "w/docs-open-1216",
-    "sourceCommit": "2f66cdca56285827d44b383bc6c58ec36923103b",
+    "updatedAt": "2026-12-16T02:21:33+09:00",
+    "sourceBranch": "w/h690",
+    "sourceCommit": "8650e335d794f662baffc3a8884cfba1bb8f2af9",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "a28d98b974c76a23861ce2aa2e5827207bb3089327ff2889f68677d63f2e49d5",
-    "worklistSha256": "3fe94ec87947c3539ad686af21efbcc42b7b46a6d1f48218edd034b0058e5b7f",
+    "sourceSha256": "ec4b62b6b2a0c0bdfe9db71e88f8ef6ec69fda214b5e4e6eab9c13032ab4f47d",
+    "worklistSha256": "6468f267bbb9f1f2b705cef36f36d5a9a1f4028f0cfb9f59286259ac228eafd8",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "3fe94ec87947c3539ad686af21efbcc42b7b46a6d1f48218edd034b0058e5b7f",
-      "docs/plan/NEXT_WORK.md": "a28d98b974c76a23861ce2aa2e5827207bb3089327ff2889f68677d63f2e49d5",
+      "docs/plan/WORKLIST.md": "6468f267bbb9f1f2b705cef36f36d5a9a1f4028f0cfb9f59286259ac228eafd8",
+      "docs/plan/NEXT_WORK.md": "ec4b62b6b2a0c0bdfe9db71e88f8ef6ec69fda214b5e4e6eab9c13032ab4f47d",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
       "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "141134d65b25150d31270659fffa45016e2512501a6600af588de8b1de0d278c",
       "docs/plan/RELEASE_2026-12/PLAN.md": "b7750cb0e48f22ec1becab3efb7ace789f74edd2acf053354ade2f652183d70a",
       "docs/plan/PHOTO_COPY_ERASURE_2026-12-12/REPLACEMENT.md": "f982f94fe6bced32a1f3baa8bfc8692e42c6d574c1b0a333c7109f635cc99f48",
       "docs/ui-ux/04-shared-flows.md": "6359a72ba4c08164645601667e68647a24196a2995384123cb3916faa1050a71",
-      "docs/plan/ASSIGNMENT_COVERAGE_ACTIONS_2026-12-12/PLAN.md": "5911995ba16e56d4ea8236e995dd9efb557e236f29ae7a9a1dc442aa80f914e5",
+      "docs/plan/ASSIGNMENT_COVERAGE_ACTIONS_2026-12-12/PLAN.md": "32c85e4b0abb1f3f33eb56042f88d8d3ae2deb452f18a99972df5e1a4cb4b429",
       "docs/release-gate/evidence/API-RELEASE-20261215a.json": "d92a14eeb6b420b3d6595e7b051d894f35780bef9d7fcd7e8f7a75cb5bb3bd50",
       "docs/release-gate/evidence/ANDROID-RELEASE-20261214-26.json": "6112b7e8819e901550e3caeb046289dfdaa341b70c43728cf29afda7a2614b54",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/README.md": "76094aa71e5f02b454f91a5bb3b671fec7a1c93a7fef952fb321c14ae9f86b7d",
@@ -2173,6 +2150,11 @@
     ]
   },
   "units": [
+    {
+      "name": "배정 부분 환불과 대신 내기",
+      "state": "서버·앱 main 반영, 배포 대기.",
+      "remaining": ""
+    },
     {
       "name": "클럽 댓글 공통화",
       "state": "53개 중 44개를 확인했습니다.",
