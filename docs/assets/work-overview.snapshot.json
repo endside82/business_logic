@@ -304,7 +304,6 @@
       "stages": [],
       "ids": [
         "H-568",
-        "H-693",
         "H-563",
         "H-576",
         "H-684",
@@ -312,8 +311,6 @@
         "H-673",
         "H-599",
         "H-683",
-        "H-687",
-        "H-691",
         "H-590",
         "H-555",
         "H-574",
@@ -585,29 +582,6 @@
       "evidenceLinks": []
     },
     {
-      "id": "H-693",
-      "title": "호스트 인박스가 분쟁을 100건까지만 모으는 것",
-      "summary": "호스트 통합 인박스는 호스트 분쟁 목록의 첫 쪽 100건만 가져와 상태로 거르고 다른 카드와 합칩니다. 최근 100건이 모두 끝난 분쟁이면 그 뒤의 처리 대기 분쟁이 인박스와 통계에서 빠집니다. 2026-12-15 모임·클럽 안 분쟁을 지금의 운영진 모두에게 보이게 바꾸면서 한 사람이 보는 분쟁이 늘어 영향이 커졌습니다.",
-      "owner": "개발",
-      "description": "공개 API `HostInboxService` 가 `DisputeCaseQueryRepository` 의 호스트 목록을 한 쪽(100건)만 부른다. 인박스용으로는 분쟁 전체를 모은 뒤 상태 거르기와 쪽 나누기를 한 번만 하고, 통계도 같은 기준을 쓴다. 분쟁 사건의 회차·시각·모임 이름·조치자 역할 수리(H-689, 2026-12-15)의 마지막 Codex 검수에서 나왔고, 그 전부터 원격 main에 있었다.",
-      "condition": "바로. 공개 API 호스트 인박스 한 곳이라 어느 세션이든 맡을 수 있습니다",
-      "scope": "now",
-      "kind": "기능 보완",
-      "section": "3. 고칠 결함",
-      "stage": null,
-      "resources": [
-        "development"
-      ],
-      "source": "NEXT_WORK.md#3-고칠-결함",
-      "evidence": "[현재 적용하는 결정](#현재-적용하는-결정)의 2026-12-15 「모임·클럽 안 분쟁은 지금의 모임장·운영진이 전권이다」",
-      "evidenceLinks": [
-        {
-          "label": "현재 적용하는 결정",
-          "href": "#현재-적용하는-결정"
-        }
-      ]
-    },
-    {
       "id": "H-563",
       "title": "서버가 글자로 주고받는 값을 정해진 목록으로 바꿀지",
       "summary": "서버가 정해진 값 목록 없이 글자 그대로 주고받는 칸이 41개 있고, 그동안 앱은 이 값들을 따로 허용 목록에 두고 받습니다. 칸마다 정해진 목록으로 바꿀지 정하고, 바꾸면 앱 쪽 목록도 같은 때 고칩니다.",
@@ -789,42 +763,6 @@
       "description": "서버 `73ad8c8db`에서 세 대상의 재요청, 취소, 재등록 거절과 수량을 확인했다. 실제 적용 여부는 다음 서버 배포 때 확인한다.",
       "condition": "다음 서버 배포 때 확인. 기존 반응은 취소할 때까지 집계. 2026-12-15 결정 및 로컬 검증 완료",
       "scope": "conditional",
-      "kind": "조사·확인",
-      "section": "8. 확인할 것",
-      "stage": null,
-      "resources": [
-        "development"
-      ],
-      "source": "NEXT_WORK.md#8-확인할-것",
-      "evidence": "",
-      "evidenceLinks": []
-    },
-    {
-      "id": "H-687",
-      "title": "계정을 바꾸기 전에 쌓인 원격 기록이 새 계정으로 저장되는지",
-      "summary": "앱은 원격 기록(화면 조회, 모임 상세 진입, 홈 입구 측정 등)을 큐에 모았다가 30초마다 또는 50건이 차면 보내고, 실패한 묶음은 남겨 다시 보냅니다. 큐에는 계정 구분이 없고 서버는 보낼 때의 인증 회원을 묶음 전체에 붙입니다(공개 API `ClientTelemetryController`). 그래서 A 회원이 남긴 기록이 보내지기 전에 B 회원으로 바꾸면 A 의 기록이 B 에게 붙을 수 있습니다.",
-      "owner": "개발",
-      "description": "2026-12-15 홈 입구 측정(현황판 6번) Codex 검수에서 나왔다. 코드 읽기로 나온 것이라 재현해 확인한다. 홈 입구 측정처럼 회원별 행동을 보내는 기록에도 그대로 걸려 Codex 재검수가 첫 출시 전에 끝낼 일로 두라고 했다. 고치는 길은 기록이 생긴 때의 계정으로 큐를 나누고, 계정이 바뀌면 앞 계정 묶음을 그 인증으로 보내거나 버리는 것이다. 실패한 묶음을 남긴 뒤 계정을 바꾸는 경우도 본다.",
-      "condition": "바로. 첫 출시 전에 끝냅니다. 앱 원격 기록 전송 한 곳이라 어느 세션이든 맡을 수 있습니다",
-      "scope": "now",
-      "kind": "조사·확인",
-      "section": "8. 확인할 것",
-      "stage": null,
-      "resources": [
-        "development"
-      ],
-      "source": "NEXT_WORK.md#8-확인할-것",
-      "evidence": "앱 `lib/core/telemetry/app_telemetry.dart` 의 원격 큐와 보내기",
-      "evidenceLinks": []
-    },
-    {
-      "id": "H-691",
-      "title": "탈퇴한 계정의 「다시 보지 않기」 안내 기록이 기기에 남는 것",
-      "summary": "데이트 대화 화면 위 이용 안내처럼 「다시 보지 않기」로 닫은 안내의 이름을 계정 번호를 붙여 기기에 저장한다(`dismissed_guides_v1_<계정 번호>`, 앱 `DismissedGuideStorage`). 탈퇴 때 기기에서 지우는 계정 몫에 이 기록이 없어 탈퇴한 계정의 기록이 남는다.",
-      "owner": "개발",
-      "description": "2026-12-15 앱 테스트 실패 125건 고침에서 이 저장소를 계정 범위 검사의 기기 몫으로 올리며 확인했다. 탈퇴 정리 시험(`withdraw_account_device_storage_test`)에 이 기록을 넣어 지워지는지 확인한다.",
-      "condition": "바로. 앱 탈퇴 정리 한 곳이라 어느 세션이든 맡을 수 있습니다",
-      "scope": "now",
       "kind": "조사·확인",
       "section": "8. 확인할 것",
       "stage": null,
@@ -1911,15 +1849,15 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "db29c5e11"
+      "commit": "002cb76ab"
     },
     {
       "name": "관리자 API",
-      "commit": "db29c5e11"
+      "commit": "002cb76ab"
     },
     {
       "name": "앱",
-      "commit": "cf79590db"
+      "commit": "e0b82b754"
     },
     {
       "name": "관리자 웹",
@@ -1930,11 +1868,12 @@
       "commit": "e4476d7"
     }
   ],
-  "sourceDigest": "0fe146238c2f2e7b8da0e17b770d62c6277dcb86cf582adb1b0eb668e8b795a1",
+  "sourceDigest": "00d3228d59af564b454b6e50709d1e1b90aaa118a15ad9c412455170d7baf9d7",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
-    "lead": "12월 16일 기준 남은 63개 가운데 첫 출시 필수는 17개, 출시 전 개선은 10개입니다. 조건이 생기거나 출시 뒤에 검토할 일이 36개입니다. 운영 서버와 Android 내부 테스트 27번에는 정산 수리를 반영했습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 두 플랫폼 모두 정식 공개 전입니다.",
+    "lead": "12월 16일 기준 남은 60개 가운데 첫 출시 필수는 17개, 출시 전 개선은 7개입니다. 조건이 생기거나 출시 뒤에 검토할 일이 36개입니다. 운영 서버와 Android 내부 테스트 27번에는 정산 수리를 반영했습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 두 플랫폼 모두 정식 공개 전입니다.",
     "updates": [
+      "호스트 인박스에서 최근 100건보다 오래된 대기 분쟁도 목록과 통계에 포함합니다. 앱은 계정을 바꾸면 이전 회원의 미전송 기록을 버리고, 탈퇴하면 그 회원이 닫은 안내 설정도 지웁니다. 세 가지 모두 검증을 마쳤고 다음 서버와 앱 배포에 포함할 예정입니다.",
       "배정 부분 환불은 금액을 입력하는 사이 같은 사람이 다시 낸 돈에 적용되지 않도록 고쳤습니다. 대신 내기 응답이 끊기면 이전 요청의 처리 결과부터 확인합니다. 화면을 다시 열어도 같은 요청 뒤에는 목록을 한 번만 읽습니다. 서버와 앱에 반영했고 공개 API를 먼저 배포한 뒤 앱을 배포할 예정입니다.",
       "12월 15일 배포로 정산 예외 검토에서 찾은 확정·조건부 결함 각 14건의 수리와, 옛 앱이 같은 초안을 두 번 저장하던 길을 걷은 변경이 운영에 들어갔습니다. 운영 DB에 정산 전환 SQL을 한 번 적용했고, 정산 관련 표가 비어 있어 바꿀 과거 자료는 없었습니다. 실제 결제를 열기 전에 설치한 앱으로 이중 납부 차단과 닫힌 지갑, 재전송을 확인합니다.",
       "Android 내부 테스트 27번은 26번의 화면에 정산 변경을 더한 판입니다. 두 버전의 판 이름이 같아 최소 판 정책만으로는 27번으로 갱신되지 않습니다. 홈의 참가비 결제·일정 변경 안내, 주최자 영역, 곧 열리는 이벤트 3건과 사람 추천 전체 보기, 변동형 정기모임의 빈 결제 구역을 감춘 변경은 다음 판에 실립니다.",
@@ -1948,15 +1887,15 @@
       "플랜 마켓에 유료 플랜 12개(겨울 눈꽃 산행·국내 1박 2일·일본 겨울 여행·정기모임 운영 키트 각 3개)와 꾸러미 4개를 운영 마켓에 올려 판매를 시작했습니다(12월 14일). 표지를 바꿀 실사 풍경·인물 사진 40장도 반영했습니다."
     ],
     "checks": "12월 16일 로컬에서 회차 댓글을 포함한 서버 기동과 관리자 웹의 앨범별 조회를 확인했습니다. 12월 15일 운영 서버의 배포 묶음과 컨테이너를 읽기 전용으로 다시 확인했습니다. 12월 15일 배포와 충전 대사, 예시 모임, 플랜 블록·파일 처리의 근거 파일은 문서 저장소에 올렸습니다. 운영 계정으로 정산·차량 배정이나 실제 송금은 하지 않았습니다. 최신 내부 테스트판을 기존 앱 위에 갱신하는 실기기 확인은 아직 하지 않았습니다. 여러 판에서 확인한 앱 사용 사례는 186개입니다. 플랜 상세와 정기모임 회차 댓글 두 경로를 시험에 연결한 뒤 같은 출시 후보에서 전체를 다시 확인합니다.",
-    "inventory": "추적 항목 63개와 운영자가 결정할 질문 4개를 따로 셉니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.",
+    "inventory": "추적 항목 60개와 운영자가 결정할 질문 4개를 따로 셉니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.",
     "categoryCounts": {
       "2": 0,
-      "3": 3,
+      "3": 2,
       "4": 0,
       "5": 0,
       "6": 3,
       "7": 4,
-      "8": 4,
+      "8": 2,
       "9": 15,
       "10": 34
     },
@@ -2094,15 +2033,15 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-16T02:21:33+09:00",
-    "sourceBranch": "w/h690",
-    "sourceCommit": "8650e335d794f662baffc3a8884cfba1bb8f2af9",
+    "updatedAt": "2026-12-16T03:03:53+09:00",
+    "sourceBranch": "w/ready693",
+    "sourceCommit": "969b00d3b123a3b07b2b0f760b340f8a2e2b57da",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "ec4b62b6b2a0c0bdfe9db71e88f8ef6ec69fda214b5e4e6eab9c13032ab4f47d",
-    "worklistSha256": "6468f267bbb9f1f2b705cef36f36d5a9a1f4028f0cfb9f59286259ac228eafd8",
+    "sourceSha256": "75a7c6f033487318f3a176a84c172cd708868c83aed19a3bce4979824d01431d",
+    "worklistSha256": "9c0150cc9ccbf71eb66429d08698d26f758e8545e724b6855e55d8d979855fcc",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "6468f267bbb9f1f2b705cef36f36d5a9a1f4028f0cfb9f59286259ac228eafd8",
-      "docs/plan/NEXT_WORK.md": "ec4b62b6b2a0c0bdfe9db71e88f8ef6ec69fda214b5e4e6eab9c13032ab4f47d",
+      "docs/plan/WORKLIST.md": "9c0150cc9ccbf71eb66429d08698d26f758e8545e724b6855e55d8d979855fcc",
+      "docs/plan/NEXT_WORK.md": "75a7c6f033487318f3a176a84c172cd708868c83aed19a3bce4979824d01431d",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
       "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "141134d65b25150d31270659fffa45016e2512501a6600af588de8b1de0d278c",
@@ -2115,11 +2054,11 @@
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/README.md": "76094aa71e5f02b454f91a5bb3b671fec7a1c93a7fef952fb321c14ae9f86b7d",
       "docs/plan/PLAN_MARKET_UNIFY_2026-12-14/PLAN.md": "13420a6a1b02600c677999d384f219785acafd818ec558db960fa4da16b9890f",
       "docs/plan/MARKET_PAID_CONTENT_2026-12-14/PLAN.md": "34641b232b0ae584e08cadc32a7b48f16ad42a05b009d82b6335434ee4994fd5",
-      "docs/plan/READY_WORK_2026-12-14/BOARD.md": "0566e1ce68f38642c64d668fbcd3cfd27c2af90ad4a728ed5ecaf6962e451a7b",
+      "docs/plan/READY_WORK_2026-12-14/BOARD.md": "d1e63c589c6cd4b76fd496b8d1da4e6fdfab5a8674ddde621df04b308a0775f6",
       "docs/release-gate/evidence/PUBLIC-EXAMPLES-20261215.json": "605f6b5351668a0dd20112cf494ac2bb5669e1346bb1839a7c26b8d2584bc310",
       "docs/release-gate/evidence/PLAN-BLOCK-AND-FILE-20261215.json": "babb954154b548788037ba6f88a99c18c07689bd2399debe00d1e14da4e34a79",
       "docs/release-gate/evidence/ADMIN-WEB-VIEW-20261215.json": "16aecf11df1a5d5a5d1ca2f0afd8768504fd29acfc1a05f1ec5219bb37b13f0c",
-      "docs/plan/CLUB_COMMENT_UNIFY_2026-12-15/PLAN.md": "42e4825300d438a97eb8f08f242c3e819de0482e2b81b67498211c635be1cb06",
+      "docs/plan/CLUB_COMMENT_UNIFY_2026-12-15/PLAN.md": "939a06f0d3cac6ef4decc1f2ffd89e7360c4f6dad7d8c3568011f3b063c49a5e",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/plan/NAVIGATION_E2E_2026-11-27/BOARD.md": "b9ec7cc069785aa16b6ca56cec2d8408b8871d3c49f33820081c718512148fd7",
       "docs/plan/READY_WORK_2026-12-14/PLAN.md": "3217ab7967cfa9ba7cf5b1ba512f11451775a7b28664368396928d56f6605a94"
@@ -2150,6 +2089,11 @@
     ]
   },
   "units": [
+    {
+      "name": "호스트 인박스와 계정별 기록",
+      "state": "2026-12-16 main 반영, 배포 전.",
+      "remaining": ""
+    },
     {
       "name": "배정 부분 환불과 대신 내기",
       "state": "서버·앱 main 반영, 배포 대기.",
