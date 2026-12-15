@@ -1,7 +1,7 @@
 # F04-09. 게시글 댓글·답글·멘션과 대상 댓글 찾기
 
 <!-- release-document: reference -->
-> **기능 참고 문서.** 2026-11-22 현재 서버와 앱 소스를 대조했다. 현재 작업 순서는 [앞으로 할 일](../../../../docs/plan/NEXT_WORK.md)을 따른다. 아래 수용 기준은 이번에 앱이나 서버를 실행해 통과한 결과가 아니다.
+> **기능 참고 문서.** 2026-12-15에 댓글 목록과 좋아요 요청을 서버·앱 소스와 대조했다. 현재 작업 순서는 [앞으로 할 일](../../../../docs/plan/NEXT_WORK.md)을 따른다. 아래 수용 기준은 이번에 앱이나 서버를 실행해 통과한 결과가 아니다.
 
 <!-- source-measured: 2026-11-22 -->
 
@@ -11,7 +11,7 @@
 
 본문 아래 답글은 처음 3개를 표시하고 나머지는 더보기로 펼친다. 답글의 답글 버튼도 최상위 부모 ID를 사용해 같은 깊이의 답글을 만든다. 작성자나 확정 멘션을 누르면 `PersonSheet`를 연다. 신고는 `COMMUNITY_COMMENT`, 댓글 ID, 게시글 ID와 클럽 ID를 신고 화면에 전달한다.
 
-댓글 없음과 목록 조회 오류를 구분하며 오류에는 다시 불러오기를 제공한다. 추가 페이지의 통신 오류에서는 기존 목록을 유지하고 아래쪽 재시도 버튼을 제공한다.
+좋아요를 누르면 먼저 화면에 반영하고, 처리에 실패하면 수와 선택을 되돌린다. 같은 댓글의 요청이 끝나기 전에는 다시 보내지 않는다. 댓글 없음과 목록 조회 오류를 구분하며 오류에는 다시 불러오기를 제공한다. 추가 페이지의 통신 오류에서는 기존 목록을 유지하고 아래쪽 재시도 버튼을 제공한다.
 
 ## 서버 요청과 응답
 
@@ -19,20 +19,21 @@
 
 | 동작 | 메서드와 하위 경로 | 요청 | 응답 |
 |---|---|---|---|
-| 기존 전체 목록 | `GET /posts/{postId}/comments` | 없음 | `List<ClubPostCommentVo>` |
-| 현재 앱의 페이지 조회 | `GET /posts/{postId}/comments/page` | `page`, `size`, `oldestFirst`, `afterCommentId` | `ClubPostCommentPageVo` |
+| 현재 앱의 페이지 조회 | `GET /posts/{postId}/comments/page` | `page`, `limit`, `oldestFirst`, `afterCommentId` | `ClubPostCommentPageVo` |
 | 댓글 작성 | `POST /posts/{postId}/comments` | `ClubCommentAddParam` | 201 댓글 VO |
 | 답글 작성 | `POST /posts/{postId}/comments/{commentId}/replies` | `ClubCommentAddParam` | 201 댓글 VO |
 | 수정 | `PUT /comments/{commentId}` | `ClubCommentModParam` | 200 댓글 VO |
 | 삭제 | `DELETE /comments/{commentId}` | 선택적 `EventMessageDeleteParam`; 타인 삭제는 필수 | 204 |
+| 좋아요 | `POST /comments/{commentId}/like` | 없음 | `ClubPostCommentLikeResultVo` |
+| 좋아요 취소 | `DELETE /comments/{commentId}/like` | 없음 | `ClubPostCommentLikeResultVo` |
 
-작성·수정 요청은 `content: String`, 선택적 `mentionedUserIds: List<Long>`이다. 본문은 공백만으로 작성할 수 없다. 댓글 VO는 `id`, nullable `parentCommentId`, `authorId`, `authorNickname`, `content`, `status`, 생성·수정 시각, `replies`, `mentions`, `actions.delete`를 제공한다. 멘션은 `userId`와 저장된 `nickname`이다. 앱은 nullable 본문·닉네임과 삭제 자리 표시의 `authorId=0`을 수용한다.
+작성·수정 요청은 `content: String`, 선택적 `mentionedUserIds: List<Long>`이다. 댓글과 답글은 공백만 있는 본문을 거절한다. 앱은 앞뒤 공백을 뺀 전송값을, 서버는 받은 본문을 UTF-16 단위로 세며 상한은 1,000자다. 기존 장문은 현재 저장된 길이까지 수정할 수 있다. 한도 100자 전부터 입력량과 상한을 보이고 초과 시 입력 내용은 남겨 두고 전송·수정을 막는다. 게시글·원댓글·답글은 작성자와 누르는 사람 중 어느 쪽이 차단했든 새 좋아요를 받지 않는다. 기존 반응은 취소할 때까지 집계하고, 같은 반응을 다시 보내도 수량은 늘지 않는다. 취소 후 차단 관계가 남아 있으면 다시 누를 수 없다. 댓글 VO는 `id`, nullable `parentCommentId`, `authorId`, `authorNickname`, `content`, `status`, 생성·수정 시각, `replies`, `mentions`, `actions.delete`를 제공한다. 활성 댓글과 답글에는 `likeCount`와 `likedByMe`가 있다. 삭제·차단으로 본문을 비운 부모에는 좋아요 단추를 표시하지 않는다. 멘션은 `userId`와 저장된 `nickname`이다. 앱은 nullable 본문·닉네임과 삭제 자리 표시의 `authorId=0`을 수용한다.
 
-페이지 응답은 `content`, `totalElements`, `totalPages`, `number`, `size`, `first`, `last`다. `content`는 부모 댓글과 그 아래 활성 답글의 트리다. 기존 전체 목록 API가 남아 있으나 현재 앱의 페이지 응답과 혼용하지 않는다.
+페이지 응답은 `content`, `totalElements`, `totalPages`, `number`, `size`, `first`, `last`다. `content`는 부모 댓글과 그 아래 활성 답글의 트리다. 첫 요청은 `page=1`이고 첫 응답의 `number`는 0이다. 한 번에 받을 원댓글 수는 `limit`으로 보낸다.
 
 ## 정렬·이어 읽기·차단 가림
 
-페이지 기본 크기와 앱 요청 크기는 50이다. 부모는 최신순이면 `createdAt DESC, id DESC`, 등록순이면 `createdAt ASC, id ASC`다. 자식 답글은 생성 시각·ID 오름차순이다. 앱은 첫 장을 `page=0`, 이후에는 마지막으로 받은 부모 ID를 `afterCommentId`로 보낸다. 서버는 같은 게시글의 최상위 댓글인지 확인하고 생성 시각·ID 뒤를 읽는다. 잘못된 커서의 `INVALID_INPUT` 응답을 받으면 앱은 첫 장부터 다시 읽는다. 정렬 전환도 첫 장부터 재조회한다.
+페이지 기본 크기와 앱 요청 크기는 50이다. 부모는 최신순이면 `createdAt DESC, id DESC`, 등록순이면 `createdAt ASC, id ASC`다. 자식 답글은 생성 시각·ID 오름차순이다. 앱은 첫 장을 `page=1`, 이후에는 마지막으로 받은 부모 ID를 `afterCommentId`로 보낸다. 서버는 같은 게시글의 최상위 댓글인지 확인하고 생성 시각·ID 뒤를 읽는다. 잘못된 커서의 `INVALID_INPUT` 응답을 받으면 앱은 첫 장부터 다시 읽는다. 정렬 전환도 첫 장부터 재조회한다.
 
 부모가 `ACTIVE`이거나, `DELETED`이면서 활성 답글이 남아 있으면 조회 대상이다. 삭제된 부모는 원문·멘션 대신 “삭제된 댓글입니다” 자리 표시와 남은 답글을 반환하며 앱도 답글을 유지한다. 마지막 활성 답글까지 삭제되면 삭제 부모는 목록에서 빠진다.
 
@@ -95,7 +96,7 @@
 ## 수용 기준과 검증 근거
 
 - **AC-01 실제 입구:** 게시글 상세에서 댓글을 읽고, 행 길게 누르기의 수정·삭제·신고가 대상과 권한에 맞게 분리되는지 확인한다.
-- **AC-02 페이지 계약:** 기존 List API와 현재 앱 Page API를 구분하고 기본 50개·응답 메타데이터·부모 트리 구조를 확인한다.
+- **AC-02 페이지 계약:** 첫 요청과 응답의 번호, 기본 50개와 상한 100개, 부모·답글 구조와 좋아요 필드를 확인한다.
 - **AC-03 실제 정렬:** 최신순·등록순이 서버 질의에 전달되고 다음 장에서도 유지되며 정렬 변경 시 첫 장부터 읽는지 확인한다.
 - **AC-04 이어 읽기 실패:** 마지막 부모 ID 커서로 이어 읽고 일반 실패는 기존 목록과 재시도를, 잘못된 커서는 첫 장 재조회를 제공하는지 확인한다.
 - **AC-05 회원과 소속:** 읽기·작성·수정·삭제의 현재 회원·활성 게시글·클럽 소속 검사를 우회하지 않는지 확인한다.
