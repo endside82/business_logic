@@ -310,8 +310,8 @@
         "H-655",
         "H-673",
         "H-599",
+        "H-683",
         "H-687",
-        "H-688",
         "H-689",
         "H-590",
         "H-555",
@@ -392,8 +392,7 @@
         "H-602",
         "H-603",
         "H-651",
-        "H-682",
-        "H-683"
+        "H-682"
       ],
       "href": "NEXT_WORK.md#채택-전",
       "link": "제품 결정 후보와 시점"
@@ -635,8 +634,8 @@
       "title": "플랜과 마켓 상품을 회원에게 하나로 보이게 하기(무료 바로 공개, 무료·유료 탭, 승인 즉시 판매, 받은 플랜 한 곳)",
       "summary": "플랜 하나가 서버에서 플랜(본문)과 마켓 상품(판매 조건)으로 나뉘어, 회원에게 가격·목록·상세·구매 길·보관 장소가 두 벌로 보입니다. 홈은 공개된 플랜을, 마켓은 판매 중인 상품을 읽어 운영에서는 홈에 무료 플랜만 보이고 마켓은 비어 있습니다. 「무료로 시작하기」는 기록을 남기지 않아 다시 찾을 곳도, 그 플랜으로 모임을 만들 길도 없습니다. 기록은 둘로 두고 회원에게는 상품 하나로 보이게 합니다.",
       "owner": "개발",
-      "description": "2026-12-14 사용자 결정: 무료 플랜은 심사 없이 바로 공개, 무료·유료는 한 영역에 탭으로, 유료는 운영자가 승인하면 바로 판매(작성자의 「판매 시작」 단계 없앰), 기록은 둘로 두되 가격·공개·판매 상태는 상품 한 곳에서. 화면 명세·심사 정책·근거 표는 2026-12-14 에 계획대로 고쳤다(Claude 검토자·Codex 와 두 번 교차 검토). 2026-12-15 이 PC 에서 공개 API·관리자 API, 관리자 웹, 앱 구현을 마치고 세 저장소 main 에 올리는 중이다. 구현하면서 정한 동작은 [계획 5.10](PLAN_MARKET_UNIFY_2026-12-14/PLAN.md#510-구현에서-정한-것)에 있고, 화면 명세·정책·공유 링크 계약·MCP 계획에 실제 이름(`priceType`, `GET /api/v1/market/items/by-plan/{planId}`, `PLAN_ALREADY_PURCHASED`, `PLAN_REFUND_PENDING`, `ReportType.PLAN` 등)을 적었다. 남은 것 1, 운영 반영: 서버·관리자 웹·앱을 올리고 운영 데이터를 새 구조로 다시 만든다(계획 1번 섹션 12, 사용자 승인 뒤). 마켓의 두 탭과 「받은 플랜」이 새 데이터로 보이는지 본다. 남은 것 2, 맥에서 할 일: 앱 기준 그림 다시 찍기(`plan_fixed_color_visual`, `plan_production_wrapper_theme`, `plan_publish_button_scope`, `q0_editor_golden`, `w15_plan1002_editor_light`, `plan-detail-bottom-actions-published-*`). 사용 설명서 그림 62·63·64·67 다시 찍기와 PDF 다시 만들기(`scripts/user_guides/render_manual.py`). 에뮬레이터 E2E 여정(`integration_test/plan_navigation_journey_test.dart`·`plan_read_server_journey_test.dart`·`emulator_screen_tour_test.dart`)과 `scripts/e2e/navigation_scenarios.json` 의 플랜 줄을 새 흐름으로 고쳐 돌린다. 화면 전이 E2E 사례·알림 도착 표의 플랜·마켓 사례도 이때 새 기준으로 다시 확인한다. 남은 것 3, MCP: 마켓이 닫히면 플랜 검색(`plans_search`)이 부르는 목록 창구가 410 `RELEASE_SCOPE_DISABLED` 를 낸다. 도구 설명·시험과 플랜 검색의 가격·분류는 [MCP 계획 17번 섹션](mcp/MCP_ADVANCEMENT_PLAN_2026-12-13.md#17-플랜과-마켓-상품을-합친-뒤-mcp에서-바꿀-것)대로 맞춘다. 남은 것 4, 공유 링크 사례 사본: 문서 저장소 사례 파일(`contracts/public-link-cases.v1.json`)의 `marketPlan` 앱 경로를 `/market/plans/8` 로 고쳤다. 공개 API 시험 자료(`domain/src/test/resources/contracts/public-link-cases.v1.json` 과 `.sha256`), 소개 웹 시험 자료(`tests/fixtures/public-link-cases.v1.json`), 앱의 해시 파일(`test/fixtures/public-link-cases.v1.json.sha256`)을 같게 맞춘다(`scripts/links/check_deployment.py` 가 대조한다). 남은 것 5, 근거 표: [돈 핵심 잠금 표](evidence/MONEY-CORE-TABLES-2026-09-25.md)와 [환불 경로 표](evidence/REFUND-PATH-B-S5-TABLES-2026-09-25.md)의 H-684 섹션이 적은 대로 새 코드에 대어 표를 다시 확인한다. 남은 결정은 없다. 계획 1번 섹션에 결정 열둘이 있다.",
-      "condition": "구현을 main 에 올렸다(이 PC, 2026-12-15: 공개 API `5ad829c9d`, 앱 `58c29ed40`, 관리자 웹 `5aad6f9`, 소개 웹 `989199e`). 남은 것: 운영 반영과 운영 데이터 다시 만들기(사용자 승인 뒤), 맥에서 할 그림·여정 확인, MCP 플랜 검색 도구의 분류 입력 걷기",
+      "description": "2026-12-14 사용자 결정: 무료 플랜은 심사 없이 바로 공개, 무료·유료는 한 영역에 탭으로, 유료는 운영자가 승인하면 바로 판매(작성자의 「판매 시작」 단계 없앰), 기록은 둘로 두되 가격·공개·판매 상태는 상품 한 곳에서. 화면 명세·심사 정책·근거 표는 2026-12-14 에 계획대로 고쳤다(Claude 검토자·Codex 와 두 번 교차 검토). 2026-12-15 이 PC 에서 공개 API·관리자 API(`5ad829c9d`), 관리자 웹(`5aad6f9`), 앱(`58c29ed40`), 소개 웹(`989199e`)을 main 에 올렸다. 구현하면서 정한 동작은 [계획 5.10](PLAN_MARKET_UNIFY_2026-12-14/PLAN.md#510-구현에서-정한-것)에 있고, 화면 명세·정책·공유 링크 계약·MCP 계획에 실제 이름(`priceType`, `GET /api/v1/market/items/by-plan/{planId}`, `PLAN_ALREADY_PURCHASED`, `PLAN_REFUND_PENDING`, `ReportType.PLAN` 등)을 적었다. 남은 것 1, 운영 반영: [계획 8.1](PLAN_MARKET_UNIFY_2026-12-14/PLAN.md#81-운영-반영-차례)의 차례대로 한다(사용자 승인 뒤, 배포는 맥). 서버보다 먼저 돌려야 하는 SQL 두 파일은 2026-12-15 저녁 운영 DB 에 돌렸다(새 칸 넷·외래 키 넷·승인 알림 틀 두 줄, 다시 돌리지 않는다). 공개·관리자 API, 관리자 웹, MCP, 새 앱을 함께 낸다. 배포 직후 관리자 계정으로 심사 대기 무료 플랜 상품 18개를 승인하고 예시 글(플랜 50)을 반려·숨긴 뒤, 마켓의 두 탭과 「받은 플랜」을 본다. 운영 데이터를 옮기는 대본은 만들지 않는다(계획 1번 섹션 12). 남은 것 2, 맥에서 할 일: 앱 기준 그림 다시 찍기(`plan_fixed_color_visual`, `plan_production_wrapper_theme`, `plan_publish_button_scope`, `q0_editor_golden`, `w15_plan1002_editor_light`, `plan-detail-bottom-actions-published-*`). 사용 설명서 그림 62·63·64·67 다시 찍기와 PDF 다시 만들기(`scripts/user_guides/render_manual.py`). 에뮬레이터 E2E 여정(`integration_test/plan_navigation_journey_test.dart`·`plan_read_server_journey_test.dart`·`emulator_screen_tour_test.dart`)과 `scripts/e2e/navigation_scenarios.json` 의 플랜 줄을 새 흐름으로 고쳐 돌린다. 화면 전이 E2E 사례·알림 도착 표의 플랜·마켓 사례도 이때 새 기준으로 다시 확인한다. MCP(2026-12-15, MCP 저장소 `cdf113c`): 플랜 검색(`plans_search`)은 분류 입력을 걷고 무료·유료(`priceType`) 입력과 판매 판 가격·상품 번호를 보인다. 마켓이 닫히면 찾을 수 없다고 도구 설명에 적었다. 플랜 편집 도구는 서버의 동작 표지(`actions.edit`)로 고칠 수 있는지 판정한다([MCP 계획 17번 섹션](mcp/MCP_ADVANCEMENT_PLAN_2026-12-13.md#17-플랜과-마켓-상품을-합친-뒤-mcp에서-바꿀-것)). 운영 MCP 는 다음 배포 때 바뀐다. 공유 링크 사례 사본: `marketPlan` 앱 경로를 `/market/plans/8` 로 고친 사례 파일이 문서 저장소, 공개 API 시험 자료와 `.sha256`, 소개 웹 시험 자료, 앱의 해시 파일에서 모두 같다(2026-12-15 원격 main 에서 해시 `5adfced0…` 로 대조). 남은 것 3, 시험: [돈 핵심 잠금 표](evidence/MONEY-CORE-TABLES-2026-09-25.md) 8번 섹션과 [환불 경로 표](evidence/REFUND-PATH-B-S5-TABLES-2026-09-25.md) 15번 섹션을 2026-12-15 main 코드에 대어 고쳤다. 코드는 기준대로이고(판매 시작과 모임 패키지 승인은 플랜 행을 공유로 잡는다), 다음 결과를 지키는 시험이 아직 없다: 승인과 운영자 비공개·꾸러미 구매의 겹침과 승인 경로의 잠금 장부 강제 모드(실 DB), 플랜 상품을 다른 요청 키로 두 번 사기(실 DB), 꾸러미로 받은 플랜의 단품 구매 거절(실 DB), 0원 받기의 거래·배분 행·분개 0건(실 DB)과 판매 건수 제외, 본문을 열거나 열지 않은 뒤 단순 변심 환불까지 이은 흐름, 꾸러미 둘 중 한쪽만 환불, 지난 구매 환불이 가격을 다시 계산하지 않음, 무료 구성품이 마지막 줄이거나 정가 합이 0인 꾸러미의 환불. 남은 결정은 없다. 계획 1번 섹션에 결정 열둘이 있다.",
+      "condition": "구현을 main 에 올렸다(이 PC, 2026-12-15: 공개 API `5ad829c9d`, 앱 `58c29ed40`, 관리자 웹 `5aad6f9`, 소개 웹 `989199e`). MCP 도구도 고쳤다(`cdf113c`). 남은 것: 운영 반영(계획 8.1 차례, 사용자 승인 뒤), 맥에서 할 그림·여정 확인, 빠진 시험",
       "scope": "now",
       "kind": "구조 개선",
       "section": "6. 구조 개선",
@@ -759,6 +758,24 @@
       ]
     },
     {
+      "id": "H-683",
+      "title": "차단 관계의 게시글·댓글·답글 새 좋아요 제한",
+      "summary": "2026-12-15 사용자가 글·댓글·답글의 작성자와 어느 방향이든 차단 관계이면 신규 좋아요를 막기로 정했다. 기존 반응은 취소할 수 있고 취소 전까지 집계한다.",
+      "owner": "개발",
+      "description": "서버 `73ad8c8db`에서 세 대상의 재요청, 취소, 재등록 거절과 수량을 확인했다. 실제 적용 여부는 다음 서버 배포 때 확인한다.",
+      "condition": "다음 서버 배포 때 확인. 기존 반응은 취소할 때까지 집계. 2026-12-15 결정 및 로컬 검증 완료",
+      "scope": "conditional",
+      "kind": "조사·확인",
+      "section": "8. 확인할 것",
+      "stage": null,
+      "resources": [
+        "development"
+      ],
+      "source": "NEXT_WORK.md#8-확인할-것",
+      "evidence": "",
+      "evidenceLinks": []
+    },
+    {
       "id": "H-687",
       "title": "계정을 바꾸기 전에 쌓인 원격 기록이 새 계정으로 저장되는지",
       "summary": "앱은 원격 기록(화면 조회, 모임 상세 진입, 홈 입구 측정 등)을 큐에 모았다가 30초마다 또는 50건이 차면 보내고, 실패한 묶음은 남겨 다시 보냅니다. 큐에는 계정 구분이 없고 서버는 보낼 때의 인증 회원을 묶음 전체에 붙입니다(공개 API `ClientTelemetryController`). 그래서 A 회원이 남긴 기록이 보내지기 전에 B 회원으로 바꾸면 A 의 기록이 B 에게 붙을 수 있습니다.",
@@ -777,38 +794,11 @@
       "evidenceLinks": []
     },
     {
-      "id": "H-688",
-      "title": "클럽 제재 대상자에게 운영진 신원과 신고 처리 메모가 새는 세 경로",
-      "summary": "클럽 운영진이 제재를 걸면, 제재를 받은 회원에게 그 운영진이 누구인지와 신고를 처리하며 적은 내부 메모가 보이는 길이 셋 남아 있습니다. 경고 정책 4.1은 처리한 운영진의 신원을 운영진끼리만 보게 합니다.",
-      "owner": "개발",
-      "description": "① 「내 제재」 화면이 신고 처리 메모를 제재 대상자에게 보인다(앱 `my_sanctions_screen.dart:128-131`, 공개 API `WarningQueryService` 회원 보기). ② 제재한 운영진이 분쟁 대화에 글을 쓰면 응답의 `authorUserId`에 그 운영진의 회원 번호가 실려 대상자에게 간다(`DisputeCaseMessageService`·`DisputeCaseMessageMapper`). ③ 신고로 내린 강제 탈퇴가 집행되면 따로 생기는 강퇴 사건(`CLUB_MEMBERSHIP_ACTION`)에 처리 메모와 운영진 회원 번호가 실린다(`WarningForcedRemoveExecutionService:202-208`, `ClubMemberExitCommandService`). 2026-12-15 분쟁 화면 수리(지금 할 수 있는 일 현황판 3번, 버그 칸반 84번) Codex 검수에서 나왔고, 셋 다 그 수리 전부터 원격 main에 있었다. 분쟁의 원 조치 줄은 그 수리에서 이미 막았다(제재를 건 운영진 본인에게만 신원, 신고 처리 메모는 싣지 않음). 같은 규칙을 세 경로에 맞춘다.",
-      "condition": "바로. 개인정보라 다음 단위로 먼저 맡는 것을 제안합니다. 공개 API와 앱을 함께 고칩니다",
-      "scope": "now",
-      "kind": "조사·확인",
-      "section": "8. 확인할 것",
-      "stage": null,
-      "resources": [
-        "development"
-      ],
-      "source": "NEXT_WORK.md#8-확인할-것",
-      "evidence": "[분쟁 화면 수리 계획](READY_WORK_2026-12-14/PLAN.md#3-로컬에만-있는-분쟁-화면-수리를-검증하고-올리기-버그-칸반-84번), [경고 정책](../club_activity/warnings/policy.md#41-정보별-공개) 4.1",
-      "evidenceLinks": [
-        {
-          "label": "분쟁 화면 수리 계획",
-          "href": "READY_WORK_2026-12-14/PLAN.md#3-로컬에만-있는-분쟁-화면-수리를-검증하고-올리기-버그-칸반-84번"
-        },
-        {
-          "label": "경고 정책",
-          "href": "../club_activity/warnings/policy.md#41-정보별-공개"
-        }
-      ]
-    },
-    {
       "id": "H-689",
-      "title": "분쟁 사건의 회차·시각·모임 이름이 어긋나는 다섯 가지",
-      "summary": "같은 사건 번호에 회차가 여럿 생기는 분쟁에서 지난 회차와 새 회차가 섞이거나, 조치 시각과 모임 이름이 실제와 다르게 보이는 곳이 다섯 남아 있습니다.",
+      "title": "분쟁 사건의 회차·시각·모임 이름·조치자 역할이 어긋나는 여섯 가지",
+      "summary": "같은 사건 번호에 회차가 여럿 생기는 분쟁에서 지난 회차와 새 회차가 섞이거나, 조치 시각과 모임 이름이 실제와 다르게 보이거나 조치자 역할이 빠진 곳이 여섯 남아 있습니다.",
       "owner": "개발",
-      "description": "① 강퇴·차단 사건(`CLUB_MEMBERSHIP_ACTION`) 요약의 조치 시각이 원 조치 시각이 아니라 이의를 처리한 시각(`updatedAt`)이다. ② 열린 사건에서 사진을 다시 숨기면 당사자 명단이 옛 회차의 것 그대로다. ③ 접근을 잃은 비공개 모임의 이름이 분쟁에 보인다. 다른 원천도 `findEventTitles`로 같은 이름을 싣는다. ④ 목록의 지난 회차 줄을 누르면 최신 회차의 상세가 열린다. ⑤ 지난 회차에 낸 이의가 새 회차에 붙는다. 2026-12-15 분쟁 화면 수리 Codex 검수에서 나왔고, 다섯 다 그 수리 전부터 원격 main에 있었다. 코드 읽기로 나온 것이라 재현해 확인한다.",
+      "description": "① 강퇴·차단 사건(`CLUB_MEMBERSHIP_ACTION`) 요약의 조치 시각이 원 조치 시각이 아니라 이의를 처리한 시각(`updatedAt`)이다. ② 열린 사건에서 사진을 다시 숨기면 당사자 명단이 옛 회차의 것 그대로다. ③ 접근을 잃은 비공개 모임의 이름이 분쟁에 보인다. 다른 원천도 `findEventTitles`로 같은 이름을 싣는다. ④ 목록의 지난 회차 줄을 누르면 최신 회차의 상세가 열린다. ⑤ 지난 회차에 낸 이의가 새 회차에 붙는다. ⑥ 클럽 제재 집행으로 생긴 강퇴 사건(사유 코드 `SANCTION_FORCED_REMOVE`)의 상세에 조치자 역할이 보이지 않는다. 조치자 줄이 사유 글이 있을 때만 생기고 대상 회원 응답에서 걸러지는 `CS_ONLY`라, 운영진 회원 번호를 가린 뒤 남겨야 할 역할(「클럽 운영진」)도 없다(`ClubMembershipActionDisputeDetailAssembler`). 새는 것이 아니라 빠진 표시다. ①~⑤는 2026-12-15 분쟁 화면 수리, ⑥은 같은 날 H-688(클럽 제재 대상자에게 운영진 신원과 신고 처리 메모 가리기, 공개 API `05d09f25e`) Codex 검수에서 나왔다. 모두 그 수리 전부터 원격 main에 있었다. 코드 읽기로 나온 것이라 재현해 확인한다.",
       "condition": "바로. 공개 API 분쟁 조회 한 곳이라 어느 세션이든 맡을 수 있습니다",
       "scope": "now",
       "kind": "조사·확인",
@@ -1416,11 +1406,11 @@
     },
     {
       "id": "H-581",
-      "title": "링크 미리보기와 앨범 댓글·전체 공개 켜기",
-      "summary": "코드는 있지만 2026-10-10 결정으로 첫 출시에는 닫아 두었습니다. 켤 때 링크 미리보기를 실제 사이트로 실제 기기에서 확인하고, 앨범의 관리자 화면과 카카오 공유 카드, 댓글 속 링크 미리보기를 둘지 함께 정합니다.",
+      "title": "앨범 댓글·전체 공개와 별도 링크 미리보기",
+      "summary": "2026-12-15 결정에 따라 회원 사진첩은 유지한다. 앨범 댓글과 전체 공개는 댓글별 신고, 관리자 숨김·삭제와 이력, 운영진이 지운 타인 댓글의 분쟁 복원 및 실기기 검증 후 연다.",
       "owner": "개발",
-      "description": "① 링크 미리보기(`LINK_PREVIEW`)를 출시 값으로 켠다. ② 앨범 댓글·전체 공개(`CLUB_ALBUM_SOCIAL`)를 출시 값으로 켠다. 코드는 있고 2026-10-10 사용자 결정으로 첫 출시에는 닫아 두었다. ③ 켤 때 링크 미리보기를 실사이트 표본으로 실기기에서 확인한다. ④ 앨범 댓글·전체 공개를 켤 때 함께 정한다: 관리자 API 의 앨범·앨범 댓글 운영 화면(지금 없고, 신고는 기존 신고 큐를 탄다), 앨범 카카오 공유 카드, 앨범 댓글의 링크 미리보기([앨범 댓글 계획](album-place-linkpreview/ALBUM_COMMENT_VISIBILITY_PLAN_2026-09-17.md) D-OPEN-2·D-OPEN-4, 8.6 섹션).",
-      "condition": "사용자가 켜기로 정할 때",
+      "description": "① 링크 미리보기(`LINK_PREVIEW`)를 출시 값으로 켠다. ② 앨범 댓글·전체 공개(`CLUB_ALBUM_SOCIAL`)를 출시 값으로 켠다. 코드는 있고 2026-10-10 사용자 결정으로 첫 출시에는 닫아 두었다. ③ 켤 때 링크 미리보기를 실사이트 표본으로 실기기에서 확인한다. ④ 앨범 카카오 공유 카드와 댓글의 링크 미리보기는 이 공개와 별도로 정한다. [댓글 공통화 계획](CLUB_COMMENT_UNIFY_2026-12-15/PLAN.md#완료-체크리스트)에 결과를 기록한다.",
+      "condition": "댓글별 신고·조치와 실기기 검증 후 공개. 공유 카드와 링크 미리보기는 별도 결정",
       "scope": "feature",
       "kind": "후속 기능",
       "section": "10. 첫 출시 뒤에 볼 것",
@@ -1892,34 +1882,16 @@
           "href": "../ui-ux/02-navigation.md"
         }
       ]
-    },
-    {
-      "id": "H-683",
-      "title": "차단한 사람의 게시글·댓글에 좋아요를 막을지 정하기",
-      "summary": "클럽 게시글 좋아요와 댓글·답글 좋아요는 차단 관계를 보지 않습니다. 화면에는 차단 상대의 글이 보이지 않고 그 댓글에는 단추가 없지만, 주소를 직접 부르면 좋아요가 들어갑니다. 막을지 정합니다.",
-      "owner": "개발",
-      "description": "게시글 좋아요(`ClubPostService`)와 댓글 좋아요(`ClubPostCommentService`)는 클럽 회원 여부와 글·댓글 상태만 본다. 댓글 좋아요는 게시글 좋아요와 같은 규칙으로 만들었다.",
-      "condition": "좋아요를 고칠 때. 막기로 하면 게시글과 댓글을 함께 바꿉니다",
-      "scope": "candidate",
-      "kind": "제품 결정",
-      "section": "10. 첫 출시 뒤에 볼 것",
-      "stage": null,
-      "resources": [
-        "decision"
-      ],
-      "source": "NEXT_WORK.md#10-첫-출시-뒤에-볼-것",
-      "evidence": "댓글·답글 좋아요(H-665)를 만들 때의 확인(2026-12-13)",
-      "evidenceLinks": []
     }
   ],
   "versions": [
     {
       "name": "공개 API",
-      "commit": "0a871722a"
+      "commit": "6f29ada34"
     },
     {
       "name": "관리자 API",
-      "commit": "0a871722a"
+      "commit": "6f29ada34"
     },
     {
       "name": "앱",
@@ -1934,7 +1906,7 @@
       "commit": "e4476d7"
     }
   ],
-  "sourceDigest": "e000693802987d175d3381b45c05ea890b09ff94b379038e140ae697951595f0",
+  "sourceDigest": "0d98f7d21400474af3f8935b64a25292a11bfda599f4d99471657af3099a4701",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "12월 15일 새벽에 공개·관리자 API와 관리자 웹을 정산 수리판으로 다시 배포했고, Android는 1.0.3 (27)을 Play 내부 테스트에 올렸습니다. 같은 날 11월 9일 충전 대사의 미해결 두 건을 정리하고 무료 예시 모임 46개를 공개했습니다. iPhone은 서명한 설치 파일까지 준비했습니다. 정식 공개는 두 플랫폼 모두 남았습니다.",
@@ -1942,12 +1914,12 @@
       "12월 15일 배포로 정산 예외 검토에서 찾은 확정·조건부 결함 각 14건의 수리와, 옛 앱이 같은 초안을 두 번 저장하던 길을 걷은 변경이 운영에 들어갔습니다. 운영 DB에 정산 전환 SQL을 한 번 적용했고, 정산 관련 표가 비어 있어 바꿀 과거 자료는 없었습니다. 실제 결제를 열기 전에 설치한 앱으로 이중 납부 차단과 닫힌 지갑, 재전송을 확인합니다.",
       "Android 내부 테스트 27번은 26번의 화면에 정산 변경을 더한 판입니다. 두 버전의 판 이름이 같아 최소 판 정책만으로는 27번으로 갱신되지 않습니다. 홈의 참가비 결제·일정 변경 안내, 주최자 영역, 곧 열리는 이벤트 3건과 사람 추천 전체 보기, 변동형 정기모임의 빈 결제 구역을 감춘 변경은 다음 판에 실립니다.",
       "12월 15일 관리자 API로 11월 9일 임시 결제 대사를 다시 만들었습니다. 남아 있던 두 건은 승인되지 않은 주문이고 결제 회사에도 거래가 없어 대사에서 빠졌습니다(미해결 0건). 호스트 신청 6번을 승인하고 1월 31일까지 날마다 열리는 무료 공개 예시 모임 46개를 만들었습니다.",
-      "출시 전에 할 수 있는 일 17개 가운데 15개를 마쳤습니다. 정산 상태 이름을 화면마다 통일했습니다. 홈을 열면 결제 기한과 답할 일정 변경을 가까운 순서로 보여 주고, 이미 입금을 신고한 모임의 결제 안내는 거두도록 구현했습니다. 신청 목록에 입금 신고 여부를 담는 서버 변경을 앱보다 먼저 배포합니다. 노쇼 확정·제재·숨김으로 열린 분쟁의 목록과 상세에 모임 이름과 원래 조치의 사유, 조치자 역할과 시각을 보이는 수리를 마쳤습니다. 클럽 제재를 건 운영진의 신원은 그 운영진 본인에게만 보입니다. 다음 서버 배포와 다음 앱 판에 실립니다. 제재 대상자에게 운영진 신원과 신고 처리 메모가 보이는 기존 경로 셋은 이어서 고칩니다.",
+      "출시 전에 할 수 있는 일 17개 가운데 15개를 마쳤습니다. 정산 상태 이름을 화면마다 통일했습니다. 홈을 열면 결제 기한과 답할 일정 변경을 가까운 순서로 보여 주고, 이미 입금을 신고한 모임의 결제 안내는 거두도록 구현했습니다. 신청 목록에 입금 신고 여부를 담는 서버 변경을 앱보다 먼저 배포합니다. 노쇼 확정·제재·숨김으로 열린 분쟁의 목록과 상세에 모임 이름과 원래 조치의 사유, 조치자 역할과 시각을 보이는 수리를 마쳤습니다. 클럽 제재를 건 운영진의 신원은 그 운영진 본인에게만 보입니다. 다음 서버 배포와 다음 앱 판에 실립니다. 제재 대상자에게 운영진 신원과 신고 처리 메모가 보이던 기존 경로도 같은 날 막았습니다. 신고에서 나온 제재·경고는 사유 없이 종류와 기간만 보이고, 운영진의 회원 번호는 그 운영진 본인에게만 갑니다. 이 수리도 다음 서버 배포에 실립니다.",
       "플랜과 마켓 상품을 회원에게 하나로 보이게 하기로 정했습니다(12월 14일). 무료 플랜은 심사 없이 바로 공개하고, 무료·유료는 한 영역의 탭으로 나누며, 유료 플랜은 운영자가 승인하면 바로 판매합니다. 서버·관리자 웹·앱 구현을 시작했습니다.",
       "플랜 마켓에 유료 플랜 12개(겨울 눈꽃 산행·국내 1박 2일·일본 겨울 여행·정기모임 운영 키트 각 3개)와 꾸러미 4개를 운영 마켓에 올려 판매를 시작했습니다(12월 14일). 표지를 바꿀 실사 풍경·인물 사진 40장도 반영했습니다."
     ],
     "checks": "12월 15일 운영 서버의 배포 묶음과 컨테이너를 읽기 전용으로 다시 확인했습니다. 12월 15일 배포와 충전 대사, 예시 모임, 플랜 블록·파일 처리의 근거 파일은 문서 저장소에 올렸습니다. 운영 계정으로 정산·차량 배정이나 실제 송금은 하지 않았습니다. 최신 내부 테스트판을 기존 앱 위에 갱신하는 실기기 확인은 아직 하지 않았습니다. 앞서 나눠 실행해 통과한 181개 사례는 같은 출시 후보에서 다시 확인해야 합니다.",
-    "inventory": "추적 항목 63개와 운영자가 결정할 질문 4개를 따로 셉니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.",
+    "inventory": "추적 항목 62개와 운영자가 결정할 질문 4개를 따로 셉니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.",
     "categoryCounts": {
       "2": 0,
       "3": 2,
@@ -1957,7 +1929,7 @@
       "7": 4,
       "8": 4,
       "9": 15,
-      "10": 35
+      "10": 34
     },
     "actions": [
       {
@@ -2068,20 +2040,25 @@
         "분쟁 화면",
         "원격 main 위에서 서버 단위·실 DB·구조 검사와 앱 시험을 돌렸고, Codex 검수를 세 번 거쳐 이 변경이 만든 지적을 모두 고쳤습니다. 실패한 시험은 수리 전부터 있던 것뿐입니다.",
         "docs/plan/READY_WORK_2026-12-14/BOARD.md"
+      ],
+      [
+        "운영진 신원 가리기",
+        "원격 main 위에서 바꾼 클래스를 직접 부르는 시험 117개 클래스와 구조 검사 613건을 돌렸고, Codex 검수에서 찾은 다른 노출 경로 둘(분쟁 첨부 파일 이름, 가입 신청 철회 응답)도 함께 막았습니다. 운영 DB 에는 클럽 제재 기록이 0건이라 이미 드러난 자료는 없습니다.",
+        "docs/plan/NEXT_WORK.md"
       ]
     ],
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-15T17:35:23+09:00",
-    "sourceBranch": "w/rw3-docs",
-    "sourceCommit": "04ec28a47c0fbb85d746f69460e46c32d2422314",
+    "updatedAt": "2026-12-15T20:26:50+09:00",
+    "sourceBranch": "w/h688-done",
+    "sourceCommit": "dddb201e07a82b68aa5270175e121c8d78259135",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "0d055a8226ef5ae1507de2619f60620c25beac3450f9592bce86dee739549049",
-    "worklistSha256": "a106094401f81d9593fb120802d49a613bfe08c5a9bb8c04d6b7d9cf5a62ddc8",
+    "sourceSha256": "d153dd4bf77db448a309987daf40aa076ccd406c3b9f8c15d24a35e368bd34fa",
+    "worklistSha256": "faec79a05f81013b90ce7ae6460fc0813825eca920275913bcc725fbca583af0",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "a106094401f81d9593fb120802d49a613bfe08c5a9bb8c04d6b7d9cf5a62ddc8",
-      "docs/plan/NEXT_WORK.md": "0d055a8226ef5ae1507de2619f60620c25beac3450f9592bce86dee739549049",
+      "docs/plan/WORKLIST.md": "faec79a05f81013b90ce7ae6460fc0813825eca920275913bcc725fbca583af0",
+      "docs/plan/NEXT_WORK.md": "d153dd4bf77db448a309987daf40aa076ccd406c3b9f8c15d24a35e368bd34fa",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
       "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "141134d65b25150d31270659fffa45016e2512501a6600af588de8b1de0d278c",
@@ -2092,9 +2069,9 @@
       "docs/release-gate/evidence/API-RELEASE-20261215a.json": "d92a14eeb6b420b3d6595e7b051d894f35780bef9d7fcd7e8f7a75cb5bb3bd50",
       "docs/release-gate/evidence/ANDROID-RELEASE-20261214-26.json": "6112b7e8819e901550e3caeb046289dfdaa341b70c43728cf29afda7a2614b54",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/README.md": "76094aa71e5f02b454f91a5bb3b671fec7a1c93a7fef952fb321c14ae9f86b7d",
-      "docs/plan/PLAN_MARKET_UNIFY_2026-12-14/PLAN.md": "c2f9706f9103bf7c9aa7dd2df4931354f35f78f48ddc5e1f4e796b9dcc17cfaa",
+      "docs/plan/PLAN_MARKET_UNIFY_2026-12-14/PLAN.md": "6dc224d2d165615fc68ccb07c762f478620639efd68521c549a09905d8001fd7",
       "docs/plan/MARKET_PAID_CONTENT_2026-12-14/PLAN.md": "34641b232b0ae584e08cadc32a7b48f16ad42a05b009d82b6335434ee4994fd5",
-      "docs/plan/READY_WORK_2026-12-14/BOARD.md": "add2ddc1318a5eebad6adc471dd89c5e6bfbe8088a3ae655d6471fb24126cbab",
+      "docs/plan/READY_WORK_2026-12-14/BOARD.md": "24a61f873550eef6fc0182c0a8f1a1b18a49fd93368e62a5153d6083ba45536c",
       "docs/release-gate/evidence/PUBLIC-EXAMPLES-20261215.json": "605f6b5351668a0dd20112cf494ac2bb5669e1346bb1839a7c26b8d2584bc310",
       "docs/release-gate/evidence/PLAN-BLOCK-AND-FILE-20261215.json": "babb954154b548788037ba6f88a99c18c07689bd2399debe00d1e14da4e34a79",
       "docs/release-gate/evidence/ADMIN-WEB-VIEW-20261215.json": "16aecf11df1a5d5a5d1ca2f0afd8768504fd29acfc1a05f1ec5219bb37b13f0c"
@@ -2126,8 +2103,18 @@
   },
   "units": [
     {
+      "name": "클럽 댓글 공통화",
+      "state": "댓글 공통화, 1,000자 제한과 차단 관계의 좋아요 정책을 검증했습니다.",
+      "remaining": ""
+    },
+    {
       "name": "지금 할 수 있는 일 현황판",
       "state": "현황판과 일마다의 상세 계획, 막힌 일 목록을 만들었습니다(2026-12-14, 2026-12-15 Codex 검토와 운영 확인 반영).",
+      "remaining": ""
+    },
+    {
+      "name": "클럽 제재 대상자에게 운영진 신원과 신고 처리 메모 가리기",
+      "state": "원격 main에 들어갔습니다(2026-12-15, 공개 API `05d09f25e`).",
       "remaining": ""
     },
     {
@@ -2152,8 +2139,8 @@
     },
     {
       "name": "플랜과 마켓 상품 하나로 보이기",
-      "state": "구현을 main 에 올렸습니다(이 PC, 2026-12-15: 공개 API·관리자 API `5ad829c9d`, 앱 `58c29ed40`, 관리자 웹 `5aad6f9`, 소개 웹 `989199e`).",
-      "remaining": "① 운영 반영(운영 DB 에 공개 API 저장소의 `docs/sql/add_plan_market_unify_columns_2026-12-15.sql`·`docs/sql/sync_notification_templates_2026-12-15_plan_market.sql` 실행)과 운영 데이터를 새 구조로 다시 만들기(사용자 승인 뒤) ② 맥에서 할 일: 앱 기준 그림 다시 찍기(`plan_fixed_color_visual`, `plan_production_wrapper_theme`, `plan_publish_button_scope`, `q0_editor_golden`, `w15_plan1002_editor_light`, `plan-detail-bottom-actions-published-*`), 사용 설명서 그림 62·63·64·67 다시 찍기와 PDF 다시 만들기(`scripts/user_guides/render_manual.py`), 에뮬레이터 E2E 여정(`integration_test/plan_navigation_journey_test.dart`·`plan_read_server_journey_test.dart`·`emulator_screen_tour_test.dart`)과 `scripts/e2e/navigation_scenarios.json` 의 플랜 줄을 새 흐름으로 고쳐 돌리기, 시나리오 다시 짜기(플랜으로 모임 만들기 권리 없음, 작성자 장면 둘, 무료 플랜에 상품을 손으로 만드는 `MARKET_CREATOR` 장면과 `market_creator_navigation`), 관리자 웹 브라우저 시험 두 파일(`e2e/marketplace-workflows.spec.ts`·`api-timeout.spec.ts`, 이 PC 작업 자리에서 돌리지 않음) ③ MCP 플랜 검색은 마켓이 닫히면 410 을 받고, 플랜 창구가 분류 매개변수를 받지 않으므로 `plans_search` 도구의 `category` 입력을 걷는다. 도구 설명·시험과 플랜 검색의 가격·분류는 [MCP 계획 17번 섹션](mcp/MCP_ADVANCEMENT_PLAN_2026-12-13.md#17-플랜과-마켓-상품을-합친-뒤-mcp에서-바꿀-것)대로 맞춘다"
+      "state": "구현을 main 에 올렸습니다(이 PC, 2026-12-15: 공개 API·관리자 API `5ad829c9d`, 앱 `58c29ed40`, 관리자 웹 `5aad6f9`, 소개 웹 `989199e`, MCP `cdf113c`).",
+      "remaining": "① 운영 반영은 [계획 8.1](PLAN_MARKET_UNIFY_2026-12-14/PLAN.md#81-운영-반영-차례)의 차례대로 합니다. 공개·관리자 API·관리자 웹·MCP 와 새 앱을 함께 내고(옛 앱 27번은 플랜 공개와 무료 플랜 받기가 깨집니다), 배포 직후 관리자 계정으로 심사 대기에 멈춘 무료 플랜 상품 18개를 승인하고 예시 글 하나를 반려·숨깁니다. 배포는 맥에서 합니다 ② 맥에서 할 일: 앱 기준 그림, 사용 설명서 그림 62·63·64·67 과 PDF, 에뮬레이터 E2E 여정과 `scripts/e2e/navigation_scenarios.json` 의 플랜 줄, 시나리오 다시 짜기(플랜으로 모임 만들기 권리 없음, 작성자 장면 둘, `MARKET_CREATOR` 와 `market_creator_navigation`), 관리자 웹 브라우저 시험 두 파일(`e2e/marketplace-workflows.spec.ts`·`api-timeout.spec.ts`) ③ 시험: 근거 표(돈 핵심 8번 섹션, 환불 경로 15번 섹션)를 새 코드에 맞췄고, 지키는 시험이 없는 결과 아홉 가지가 남았습니다([앞으로 할 일](NEXT_WORK.md)의 H-684)"
     },
     {
       "name": "홈 바로가기·지금 확인할 일·주최자 영역",

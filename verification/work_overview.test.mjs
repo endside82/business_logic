@@ -73,7 +73,7 @@ test('published sections, resource cards and dependencies link to the current in
   const ids = [...html.matchAll(/<article class="item" id="task-([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids.sort(), data.tasks.map(t => t.id).sort());
   const inScope = scope => data.tasks.filter(t => t.scope === scope).map(t => t.id);
-  assert.deepEqual(inScope('conditional'), []);
+  assert.deepEqual(inScope('conditional'), ['H-683']);
   assert.deepEqual(inScope('maintenance'), ['H-599']);
   assert.equal(data.tasks.find(t => t.id === 'H-599').title, '공개 API의 OSIV 끄기');
   assert.ok(inScope('now').includes('H-568'));
