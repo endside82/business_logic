@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 // Checks the screenshot registry without starting the app or contacting services.
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 import vm from 'node:vm';
+import { webpDimensions } from './check_app_tour_catalog.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const context = { window: {} };
@@ -48,6 +50,10 @@ for (const date of await readdir(captureRoot)) {
   const expected = [...data.shots].filter(shot => (shot.date || '2026-09-15') === date).map(shot => shot.id + '.' + (shot.format || 'jpg')).sort();
   assert.deepEqual(files, expected, `${date}: files and captions must match exactly`);
 }
+// The 2026-12-17 pictures must be the exact files listed in their capture record.
+const record2026 = JSON.parse(await readFile(resolve(root, 'verification/production-screenshots-2026-12-17.json'), 'utf8'));
+const recordedHashes = new Map([...record2026.captures, ...record2026.localExampleReplacements.captures].map(item => [item.id, item.sha256]));
+const captureSources = { 'production-api': 'android-emulator', 'local-example': 'flutter-widget' };
 let totalBytes = 0;
 for (const shot of data.shots) {
   assert.match(shot.id, /^[a-z][a-z0-9-]*$/);
@@ -59,19 +65,30 @@ for (const shot of data.shots) {
   assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
   const format = shot.format || 'jpg';
   const ratio = shot.pixelRatio || 1;
-  assert.ok(['jpg', 'png'].includes(format), `${shot.id}: unsupported capture format`);
+  assert.ok(['jpg', 'png', 'webp'].includes(format), `${shot.id}: unsupported capture format`);
+  if (shot.captureSource || shot.captureDevice) assert.equal(captureSources[shot.captureSource], shot.captureDevice, `${shot.id}: unknown capture source`);
+  if (shot.replacedBy) {
+    assert.ok(ids.has(shot.replacedBy), `${shot.id}: replacement screenshot missing`);
+    assert.equal(shot.showcase, false, `${shot.id}: replaced screenshot must leave the guide view`);
+  }
   assert.ok([1, 2].includes(ratio), `${shot.id}: unsupported device pixel ratio`);
   const bytes = await readFile(resolve(captureRoot, date, shot.id + '.' + format));
   let size;
   if (format === 'png') {
     assert.equal(bytes.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', 'Not an original PNG');
     size = { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
+  } else if (format === 'webp') {
+    size = webpDimensions(bytes);
   } else {
     size = jpegSize(bytes);
+  }
+  if (date === '2026-12-17') {
+    assert.equal(createHash('sha256').update(bytes).digest('hex'), recordedHashes.get(shot.id), `${shot.id}: file differs from the capture record`);
   }
   assert.deepEqual(size, { width: 390 * ratio, height: 844 * ratio }, `${shot.id}: capture size changed`);
   totalBytes += bytes.length;
 }
+assert.equal(recordedHashes.size, data.shots.filter(shot => shot.date === '2026-12-17').length, '2026-12-17 record and registry must list the same pictures');
 const reviewHtml = await readFile(resolve(root, 'docs/qa/screen-review.html'), 'utf8');
 const followupReview = reviewHtml.match(/<section id="transport-followup-review">([\s\S]*?)<\/section>/)?.[1];
 assert.ok(followupReview, '추가 웹 시나리오 결과 구분 필요');

@@ -1,0 +1,803 @@
+{
+  "schemaVersion": 1,
+  "task": "지금 앱 화면과 운영 데이터 화면으로 앱 촬영 기록의 소개 사진 교체",
+  "date": "2026-12-17",
+  "status": "capture_update_in_worktree",
+  "documentBaseCommit": "1d643501c81e83541249ef15006e36595f567f28",
+  "appSourceCommit": "05532a16ed10570d0eb2d7ecb25af4e6fcba4d50",
+  "runtime": {
+    "app": "Flutter lib/main.dart production-config debug APK",
+    "appVersion": "1.0.3+29",
+    "apiBaseUrl": "https://api.saisoop.co.kr",
+    "device": "Android emulator Saisoop_Plan_Read_API_36",
+    "displaySetup": [
+      "adb shell wm size 780x1688",
+      "adb shell wm density 320"
+    ],
+    "logicalViewport": [
+      390,
+      844
+    ],
+    "pixelRatio": 2,
+    "captureMethod": "adb exec-out screencap -p",
+    "storedFormat": "WebP quality 85 converted from the captured PNG, 780x1688 kept",
+    "fixturesOrProviderOverrides": false,
+    "newImagesGeneratedOrUploaded": false
+  },
+  "account": {
+    "type": "dedicated documentation capture account created 2026-11-23",
+    "writesPerformed": false,
+    "notPerformed": [
+      "참석 신청",
+      "클럽 가입 신청",
+      "정기모임 신청",
+      "좋아요",
+      "플랜 구매"
+    ]
+  },
+  "publicDataShown": "운영자가 올린 ‘[예시]’ 표시 모임·클럽·정기모임과 사이숲 에디터 계정이 공개한 플랜",
+  "captures": [
+    {
+      "id": "live-home-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-home-20261217.webp",
+      "sha256": "a205b3beba934435d67b256774ee159829b8c36f3b8b1ea42087477eb5b3c72a",
+      "bytes": 94858,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [
+        "live-home-discovery-20261123"
+      ],
+      "sourcePng": "captures/live/live-home-20261217.png",
+      "sourcePngSha256": "5a92f104a0d1e485278cabde1a8043762256b33f120427afd496178aff6866f3",
+      "sourceFileModifiedAt": "2026-12-17T03:28:08.173475+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-recommend-detail-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-recommend-detail-20261217.webp",
+      "sha256": "f8312db8cf14ee6849db33ba793502b5066017816be1c09ff63b7c9d07fbb4bd",
+      "bytes": 91150,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [],
+      "sourcePng": "captures/live/live-recommend-detail-20261217.png",
+      "sourcePngSha256": "d9868f3b140950a946a46c0d65549453fff0689d53f212330c4dce1486967f0d",
+      "sourceFileModifiedAt": "2026-12-17T03:28:19.700080+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-event-cover-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-event-cover-20261217.webp",
+      "sha256": "1902fd20623105140533aa0360f8d55ed53d55c30d061959681b0765680125e6",
+      "bytes": 105308,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [
+        "live-event-cover-20261123",
+        "live-open-event-20261123"
+      ],
+      "sourcePng": "captures/live/live-event-cover-20261217.png",
+      "sourcePngSha256": "cfc389bf1a33736a13933059d1d5a015dd4cdd62e0c8459b36c54a6de9a72465",
+      "sourceFileModifiedAt": "2026-12-17T03:28:30.665232+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-event-description-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-event-description-20261217.webp",
+      "sha256": "b8722b1218dccfd4b1249de61d1aedbe796e91b4437276f9489ef0bd0b9c763f",
+      "bytes": 36574,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [
+        "live-event-description-20261123"
+      ],
+      "sourcePng": "captures/live/live-event-description-20261217.png",
+      "sourcePngSha256": "17ae9c1fd3ff9f6caf288aa8852c5d051832bbd88d43bd5a934c56f16e1a1f83",
+      "sourceFileModifiedAt": "2026-12-17T03:28:38.172126+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-event-list-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-event-list-20261217.webp",
+      "sha256": "6d501b32aff5e5ef4172d5219c3923e62dd27a08e595035a7a32079490ff2311",
+      "bytes": 59610,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [
+        "live-event-list-20261123"
+      ],
+      "sourcePng": "captures/live/live-event-list-20261217.png",
+      "sourcePngSha256": "cb1b1da24c96b26b855001d54d557bfb4428e208a208afa6727c7a2973f9056b",
+      "sourceFileModifiedAt": "2026-12-17T03:28:52.198110+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-club-discovery-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-club-discovery-20261217.webp",
+      "sha256": "a9b2028bc65bcaafd801f3891ed83d4c91af450303d9e00e31014d10a0f62126",
+      "bytes": 62180,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [
+        "live-club-discovery-20261123"
+      ],
+      "sourcePng": "captures/live/live-club-discovery-20261217.png",
+      "sourcePngSha256": "60f578cc697ed380f2e7f6bdf65e35f288dbeda17894a2f11fd21eaa3b2ad0dc",
+      "sourceFileModifiedAt": "2026-12-17T03:29:32.088165+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-club-home-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-club-home-20261217.webp",
+      "sha256": "c712e0695982887d7481f16ab0210d83ca732e4879eaada9664c8759a4162b63",
+      "bytes": 58712,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [
+        "live-club-home-20261123"
+      ],
+      "sourcePng": "captures/live/live-club-home-20261217.png",
+      "sourcePngSha256": "557bb20fa20884f7486d497b08fdbe2a5364e432e94c90c84932d785c04f4ef5",
+      "sourceFileModifiedAt": "2026-12-17T03:29:54.524222+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-search-results-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-search-results-20261217.webp",
+      "sha256": "5043ade962b2b707b2f8e266a3a534d43ebc4333f72ae6a19a2c08b09b6e3ae8",
+      "bytes": 31972,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [
+        "live-search-results-20261123"
+      ],
+      "sourcePng": "captures/live/live-search-results-20261217.png",
+      "sourcePngSha256": "616f91df5e41628cc849b76ecb89c30abbcb32ba7c70d5e6b07ff7b29d46fdec",
+      "sourceFileModifiedAt": "2026-12-17T03:30:15.908127+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-plan-market-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-plan-market-20261217.webp",
+      "sha256": "397dd24912881fe96034a9067d50ac0920ce2074544f9faa07a8420c78d49d81",
+      "bytes": 113118,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [],
+      "sourcePng": "captures/live/live-plan-market-20261217.png",
+      "sourcePngSha256": "6302ed733b7482a00713b722fc5d39a8239a2bfa486c8c948321b57131a48299",
+      "sourceFileModifiedAt": "2026-12-17T03:31:06.683002+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-plan-detail-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-plan-detail-20261217.webp",
+      "sha256": "851cba3ad3237939937b01c3c8ee1b11a5113cf31ceb8377947f11c156a4c4f7",
+      "bytes": 59282,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [],
+      "sourcePng": "captures/live/live-plan-detail-20261217.png",
+      "sourcePngSha256": "b770659797c2cf62371d2c2a46019008c6d6190c06e752a1eb7ab10bdbd6b805",
+      "sourceFileModifiedAt": "2026-12-17T03:31:16.445663+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    },
+    {
+      "id": "live-regular-detail-20261217",
+      "path": "docs/assets/screenshots/app-tour/2026-12-17/live-regular-detail-20261217.webp",
+      "sha256": "dc01ebb5ba7c364bec228d29f9fb25fba25b2eb4a55071d1dfcb429492cee760",
+      "bytes": 70132,
+      "width": 780,
+      "height": 1688,
+      "captureSource": "production-api",
+      "captureDevice": "android-emulator",
+      "replacesInGuide": [],
+      "sourcePng": "captures/live/live-regular-detail-20261217.png",
+      "sourcePngSha256": "fb7d489eb0e1ff4ee5eac8fc345b207c5234284323a020ab0199c30a924cfc5b",
+      "sourceFileModifiedAt": "2026-12-17T03:31:46.671993+09:00",
+      "storedAsWebp": true,
+      "visuallyReviewed": true
+    }
+  ],
+  "localExampleReplacements": {
+    "captureSource": "local-example",
+    "captureDevice": "flutter-widget",
+    "description": "지금 앱 소스(Flutter 위젯)로 그린 화면에 가상 회원·금액·사진을 넣은 사진. 서버 저장 결과나 실제 휴대전화 확인이 아님",
+    "logicalViewport": [
+      390,
+      844
+    ],
+    "pixelRatio": 2,
+    "appSourceCommit": "community_app 05532a16e (origin main) with the test-only capture changes committed with the 2026-12-17 website screenshots; originals in community_app docs/user-guides/website-screenshots/2026-12-17/",
+    "selection": "notes/tour-mapping.json of the screens-1217 workspace (outside this repository): 97 guide rows, 30 marked replace",
+    "captures": [
+      {
+        "id": "now-settlement-items-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-settlement-items-20261217.webp",
+        "sha256": "74c5ef50adf04e80750394b1eaa76e73a8a8d34f7bee8c008f1cbca662b4ac24",
+        "bytes": 42422,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "settlement-first-cost-saved"
+        ],
+        "sourcePng": "captures/final/guide/guide-all-settlement-2.png",
+        "sourcePngSha256": "4d1763c6f5e025f9378854f0f24ce417f9bb8a9da05b08e92718601a78b88263",
+        "sourceFileModifiedAt": "2026-12-17T03:18:56.028612+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-settlement-balances-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-settlement-balances-20261217.webp",
+        "sha256": "21bb26b322d46327f1d2c37f793622e944e2c2896a108acf259fe21f99d90daa",
+        "bytes": 43486,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "settlement-personal-balances"
+        ],
+        "sourcePng": "captures/final/guide/menu-task-money.settlementHistory-appbar-destination-light.png",
+        "sourcePngSha256": "5ce05f79f53638d201465a02ce2b92095c7e491a5bf0fe91c87d27997191b405",
+        "sourceFileModifiedAt": "2026-12-17T03:19:18.997591+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-settlement-payable-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-settlement-payable-20261217.webp",
+        "sha256": "c8ba36f91ac0615d1554d2da6f8ff4671e905835a7628a5ba17b6e98991c0f7e",
+        "bytes": 52402,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "settlement-personal-payable"
+        ],
+        "sourcePng": "captures/final/guide/guide-settlement-entries.png",
+        "sourcePngSha256": "b66b9c4a910a2fe82a19e05efb2b9de258b90278931851bcc1e0e9e174f78542",
+        "sourceFileModifiedAt": "2026-12-17T03:19:20.943727+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-settlement-receiver-confirm-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-settlement-receiver-confirm-20261217.webp",
+        "sha256": "e594b151a64d9c0e10b93c5f80c1974f0a1f5b56f2bdbd54fe08d9890d09411b",
+        "bytes": 47574,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "settlement-receiver-confirm"
+        ],
+        "sourcePng": "captures/final/guide/guide-all-settlement-4.png",
+        "sourcePngSha256": "2d0229c4dacc4d12731bf36e305599cdc2b85bad488f651e3859b1858af00c1b",
+        "sourceFileModifiedAt": "2026-12-17T03:18:57.209297+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-club-members-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-club-members-20261217.webp",
+        "sha256": "7da29f9ecf8baa97fdbc84ef5601f43db513c6df4d858729f0541795c37060d5",
+        "bytes": 48802,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "club-members"
+        ],
+        "sourcePng": "captures/final/guide/guide-club-members.png",
+        "sourcePngSha256": "b3ea2c0aefaeb018491dae2a9aa69fade5f5d065d250e235aa31d09fc52e5a02",
+        "sourceFileModifiedAt": "2026-12-17T03:19:35.507084+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-event-joined-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-event-joined-20261217.webp",
+        "sha256": "8deb6258d5b7c9add14e6ed7c5b337e9eb53a0d36ab88b66a5442614f3498be3",
+        "bytes": 77138,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-attendance-joined"
+        ],
+        "sourcePng": "captures/final/guide/join.png",
+        "sourcePngSha256": "a2bf7af1baccc25a6ad0de5329ff2223338e58ebc0ba3450e4dae2deb4838bad",
+        "sourceFileModifiedAt": "2026-12-17T03:19:23.960603+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-event-attendees-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-event-attendees-20261217.webp",
+        "sha256": "bef565a4a01072a18d8a411c46e0bc45f805fc928889e2afc32c67cd78631598",
+        "bytes": 25124,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "event-attendees"
+        ],
+        "sourcePng": "captures/final/guide/guide-event-attendees.png",
+        "sourcePngSha256": "6990ff67c90063d663f153b9edca2cea76a1eaf7c2856e45be468e29137e0fe8",
+        "sourceFileModifiedAt": "2026-12-17T03:19:36.290924+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-community-photo-post-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-community-photo-post-20261217.webp",
+        "sha256": "5add4de0f25d70d4498b5bf604ec876d53743f5c2df990724f04db9c7b15d747",
+        "bytes": 139640,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-community-photo-post"
+        ],
+        "sourcePng": "captures/final/guide/community.png",
+        "sourcePngSha256": "1b06db119651036ae9910c61f16caf797a0cef7d1d684489060e955ca362d8ba",
+        "sourceFileModifiedAt": "2026-12-17T03:19:19.513895+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-community-comments-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-community-comments-20261217.webp",
+        "sha256": "cb63a0cc4fea74e2237107ef9312d79f079bd870be312f31507602dbc4af8447",
+        "bytes": 80158,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-community-comments"
+        ],
+        "sourcePng": "captures/final/guide/guide-post-comments.png",
+        "sourcePngSha256": "2dbe62182235b481bbd45d4bbb8d931629dda10d7886364131aaab34e4073859",
+        "sourceFileModifiedAt": "2026-12-17T03:19:19.837845+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-photo-album-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-photo-album-20261217.webp",
+        "sha256": "cd0fd68a415c0a01f1f826660792b573e383483e2f09c6cf52204b4300fce2aa",
+        "bytes": 257950,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-photo-grid"
+        ],
+        "sourcePng": "captures/final/guide/guide-photo-album-detail.png",
+        "sourcePngSha256": "6303aa1be01ca6b3800e2b9a9b9cbabbd0e35a01e7f2f728fcfb0dd0a0605ab0",
+        "sourceFileModifiedAt": "2026-12-17T03:19:20.626409+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-poll-result-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-poll-result-20261217.webp",
+        "sha256": "feaa5b63be5521579da5318325003ca9f320c431719a1483847640237d5ca79e",
+        "bytes": 43198,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-poll-result"
+        ],
+        "sourcePng": "captures/final/guide/poll.png",
+        "sourcePngSha256": "f2ec55b5be5f8fb561b85b3dc1aa3cab80290ea23c5952d0142a7be197606e42",
+        "sourceFileModifiedAt": "2026-12-17T03:19:20.016686+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-regular-introduction-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-regular-introduction-20261217.webp",
+        "sha256": "ba73935f0a72b4a146fdd8a33f4fbe41be90b003ca4e14c096a2376913de01aa",
+        "bytes": 77792,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-regular-introduction"
+        ],
+        "sourcePng": "captures/final/guide/guide-all-regular-1.png",
+        "sourcePngSha256": "cde4b732945aacc56128ce91340aaaa80d58d29104297320022b9d00dc205d68",
+        "sourceFileModifiedAt": "2026-12-17T03:19:06.470413+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-transfer-instructions-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-transfer-instructions-20261217.webp",
+        "sha256": "7f7435868eb2244752386b8d747c989a4afc82a70628d6f89057853915c7bf34",
+        "bytes": 78008,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-transfer-bank-instructions"
+        ],
+        "sourcePng": "captures/final/guide/guide-all-events-4.png",
+        "sourcePngSha256": "1fac4ed781b74bea1e2e2f74d67c2946d7b6e3c033ad43117fd3f3a0875d41e5",
+        "sourceFileModifiedAt": "2026-12-17T03:19:11.595738+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-transfer-host-queue-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-transfer-host-queue-20261217.webp",
+        "sha256": "c61fb32ce725fec3ace381be6b30622451df3ec48487a51f6cb463932b6e6616",
+        "bytes": 45020,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-transfer-host-queue"
+        ],
+        "sourcePng": "captures/final/guide/guide-all-hosting-3.png",
+        "sourcePngSha256": "48cf500f1deb3ad3e15e569fccd5932155e7b63a804f3d3edee6d9787ee149df",
+        "sourceFileModifiedAt": "2026-12-17T03:19:01.725750+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-event-create-basics-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-event-create-basics-20261217.webp",
+        "sha256": "66779e12f9b4abd3af6055afb3961bc4e2dead4c3e71b5048166567df206bca3",
+        "bytes": 49180,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "event-create-basics"
+        ],
+        "sourcePng": "captures/final/walk/event-create-entry-light.png",
+        "sourcePngSha256": "d1db923de249e868973df1c632b03d69276bd77fd608ef7e65023d1613100b46",
+        "sourceFileModifiedAt": "2026-12-17T03:20:43.007506+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-event-create-time-place-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-event-create-time-place-20261217.webp",
+        "sha256": "f1aca8073b212aafb2e1f72bbbf33f6076a4500d58ef3d398533b8d7ba3f07ef",
+        "bytes": 49752,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "event-create-time-place"
+        ],
+        "sourcePng": "captures/final/walk/event-schedule-after-picker-light.png",
+        "sourcePngSha256": "a770107e83499cbbc0d1ece4661517cee41094e529427f6e7525b3abf33a138d",
+        "sourceFileModifiedAt": "2026-12-17T03:20:43.307206+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-event-create-preview-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-event-create-preview-20261217.webp",
+        "sha256": "07095290cd2aa2c1092898e4fac7b0996c21a96f0e156eec92442fbe7e366966",
+        "bytes": 70060,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "event-create-preview"
+        ],
+        "sourcePng": "captures/final/guide/event-create-preview-light.png",
+        "sourcePngSha256": "dfc68d25167bf315b2e31c6a935640d964a5f95b4d0726bc9184d8ce6f9da1ce",
+        "sourceFileModifiedAt": "2026-12-17T03:19:30.178421+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-plan-market-detail-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-plan-market-detail-20261217.webp",
+        "sha256": "5fb4282c233fe902d6c41f04951458301c68077b3b23da092304624da5a13bfa",
+        "bytes": 72046,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-plan-filled-introduction"
+        ],
+        "sourcePng": "captures/final/guide/guide-plan-preview.png",
+        "sourcePngSha256": "4ac1191e1c9122cc7c934788e5ed3170fecb0869437a78124a6c2002674283d2",
+        "sourceFileModifiedAt": "2026-12-17T03:19:26.040176+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-plan-editor-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-plan-editor-20261217.webp",
+        "sha256": "3d3cff714de57d09827d8394dbabe2d4e213a3c6e821e8cc132d6ee2c7f70263",
+        "bytes": 98710,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "showcase-plan-editor"
+        ],
+        "sourcePng": "community_app/design/synthetic-content/v1/website-captures/plan.png",
+        "sourcePngSha256": "03314447a392d909a6bd856de2965d3936aebe42a681b498f570e817101ae783",
+        "sourceFileModifiedAt": "2026-12-17T03:18:41.526968+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-plan-block-picker-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-plan-block-picker-20261217.webp",
+        "sha256": "158e404d02ebedaa23ab634100c8f8a900b5c54258e4d04fc5b7599a463f877e",
+        "bytes": 8890,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "plan-content-tools"
+        ],
+        "sourcePng": "captures/final/walk/plan-block-picker-light.png",
+        "sourcePngSha256": "7bb2476359cac8b6ca027bbed87eea9e31334124bb35f98d2612b0bceb981dcd",
+        "sourceFileModifiedAt": "2026-12-17T03:21:46.124131+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-stamp-create-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-stamp-create-20261217.webp",
+        "sha256": "78ab057a5cd31a293e57b66e46ad01122a1176beacb6c48fa4f0f4adeb08cd72",
+        "bytes": 37458,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "stamp-create-filled"
+        ],
+        "sourcePng": "captures/final/walk/stamp-create-input-appbar-light.png",
+        "sourcePngSha256": "b93bb78d26444b5e168dec13c3116f1c8c8db06623aa6a5327bf52fbc5083156",
+        "sourceFileModifiedAt": "2026-12-17T03:21:30.962405+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-stamp-member-card-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-stamp-member-card-20261217.webp",
+        "sha256": "96aac2a976fe8b327c88509d015cf4344730bc68eaa9669170f427dc88cf765e",
+        "bytes": 39748,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "stamp-member-progress"
+        ],
+        "sourcePng": "captures/final/walk/member-stamp-card-appbar-light.png",
+        "sourcePngSha256": "9d0eeb1b272cfee2bd3631b1d0f49e6b7051f605eeec15504feaef88170240eb",
+        "sourceFileModifiedAt": "2026-12-17T03:21:34.557261+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-mileage-grant-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-mileage-grant-20261217.webp",
+        "sha256": "1c776873dcc32ebd095fd3a6e5bb6caa41ae101717e85e6f8d1718e06af3f453",
+        "bytes": 27020,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "mileage-grant-filled"
+        ],
+        "sourcePng": "captures/final/guide/guide-all-club-points-5.png",
+        "sourcePngSha256": "269e0ea90b7c6b5eee6039910c082dd8f2e6b9a4997fb14db86b4c84ef1e126b",
+        "sourceFileModifiedAt": "2026-12-17T03:18:50.132149+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-mileage-balance-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-mileage-balance-20261217.webp",
+        "sha256": "b92bbd8d16202ca502ad28732d02fbddc44e7c56d7a3ee99acdc4207c2c1d874",
+        "bytes": 36938,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "mileage-member-balance"
+        ],
+        "sourcePng": "captures/final/guide/home-mileage.png",
+        "sourcePngSha256": "9acd95500556465395f60d908f24cdf9b6f33adb3a8621a84516b16070e75ef7",
+        "sourceFileModifiedAt": "2026-12-17T03:19:48.569767+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-calendar-month-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-calendar-month-20261217.webp",
+        "sha256": "086bb7e51b1cd97b46529d1723ca54677472655511e57f74a84897fb822e79b4",
+        "bytes": 29934,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "calendar-month"
+        ],
+        "sourcePng": "captures/final/guide/home-menu-activity.calendar-appbar-destination-light.png",
+        "sourcePngSha256": "61b52f2e421cc0ea9fd99aebe2422258b052aa8b0b79c90fe2d6695ae25af045",
+        "sourceFileModifiedAt": "2026-12-17T03:19:33.115695+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-support-entry-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-support-entry-20261217.webp",
+        "sha256": "a189cf99ae1fae4af5d0453667107377fd92897e14263d6953bc08d1f39a0a11",
+        "bytes": 29594,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "breadth-support-entry"
+        ],
+        "sourcePng": "captures/final/walk/menu-task-support.support-appbar-destination-light.png",
+        "sourcePngSha256": "b180e32d948345edb723659bf8685187bafc69320ca50370f5abfa636d5e7fd2",
+        "sourceFileModifiedAt": "2026-12-17T03:20:25.881145+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-help-guides-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-help-guides-20261217.webp",
+        "sha256": "0708d0785f4a5564587eee78986ec3aacde195bd8b3aa585b84ae8eeb4ea038e",
+        "bytes": 61046,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "breadth-help-topics"
+        ],
+        "sourcePng": "captures/final/guide/native-userGuides.png",
+        "sourcePngSha256": "8ed9946892f1bb2529307e7f4cdd77981d8d74f5adc7e92408637f9ac29c114d",
+        "sourceFileModifiedAt": "2026-12-17T03:19:52.860491+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-inquiry-host-reply-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-inquiry-host-reply-20261217.webp",
+        "sha256": "3bad64c34c91b66f1061e576460071cac665e22a9bb8de7b036d2aae2876dbdb",
+        "bytes": 35078,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "breadth-inquiry-host-reply"
+        ],
+        "sourcePng": "captures/final/guide/guide-all-feedback-and-help-8.png",
+        "sourcePngSha256": "80e6242311e3cf363656288ff05a4d6aac80454b8f84ebf69ef028979d7b445a",
+        "sourceFileModifiedAt": "2026-12-17T03:18:59.820541+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-dispute-detail-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-dispute-detail-20261217.webp",
+        "sha256": "03828d4673ab0084fd99217d66cb4a651ff0a04413284125f9dbda356597affd",
+        "bytes": 47516,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "breadth-dispute-timeline"
+        ],
+        "sourcePng": "captures/final/guide/special-case-detail-light.png",
+        "sourcePngSha256": "84227f0def52843f5da8682985352a2ed2c28a0981d7116e0305eacc366d5ddd",
+        "sourceFileModifiedAt": "2026-12-17T03:19:40.752715+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      },
+      {
+        "id": "now-warning-report-20261217",
+        "path": "docs/assets/screenshots/app-tour/2026-12-17/now-warning-report-20261217.webp",
+        "sha256": "b064ee75031bb69fdeaef25644d12741d238d6ca3bd3884dd5e6f36c25e87e76",
+        "bytes": 30606,
+        "width": 780,
+        "height": 1688,
+        "replacesInGuide": [
+          "breadth-warning-filled"
+        ],
+        "sourcePng": "captures/final/walk/member-report-compose-light.png",
+        "sourcePngSha256": "2c9a797a4fe5bac08f7bfd122691866e7aca1ab14dd53605a228785891197b40",
+        "sourceFileModifiedAt": "2026-12-17T03:20:58.800233+09:00",
+        "storedAsWebp": true,
+        "visuallyReviewed": true
+      }
+    ]
+  },
+  "guideView": {
+    "oldPicturesKeptInRecordView": true,
+    "hiddenFromGuide": 38,
+    "newInGuide": 41,
+    "liveScreensAdded": [
+      "live-recommend-detail-20261217",
+      "live-plan-market-20261217",
+      "live-plan-detail-20261217",
+      "live-regular-detail-20261217"
+    ]
+  },
+  "checks": [
+    {
+      "command": "node verification/check_app_tour.mjs",
+      "result": "PASS",
+      "registeredShots": 211,
+      "showcaseShots": 100
+    },
+    {
+      "command": "node verification/check_app_tour_catalog.mjs --strict-unregistered",
+      "result": "PASS",
+      "unregisteredImages": 0,
+      "localReferences": 79
+    },
+    {
+      "command": "node verification/check_app_tour_coverage.mjs",
+      "result": "PASS",
+      "areas": 21,
+      "features": 175,
+      "featuresWithPhotos": 44
+    },
+    {
+      "command": "node --test verification/check_app_tour_catalog.test.mjs",
+      "result": "PASS",
+      "tests": 16
+    },
+    {
+      "command": "node verification/check_release_scope.mjs",
+      "result": "PASS",
+      "pages": 234,
+      "checkedLinks": 4457
+    },
+    {
+      "check": "guide and record views rendered through docs/assets/app-tour.js in a script sandbox",
+      "result": "PASS",
+      "guideFigures": 100,
+      "recordFigures": 211
+    },
+    {
+      "check": "WebP files equal the sha256 listed in this record",
+      "result": "PASS",
+      "captures": 41
+    },
+    {
+      "command": "git diff --check",
+      "result": "PASS"
+    },
+    {
+      "command": "python3 verification/check_document_refresh.py",
+      "result": "FAIL before this change",
+      "reason": "stops at Document changed: .gitignore, a file this update did not touch"
+    }
+  ],
+  "historicalCapturesPreserved": true,
+  "deploymentPerformed": false,
+  "updatedAt": "2026-12-17T03:47:13+09:00",
+  "updatedDocumentation": [
+    "docs/assets/app-tour-coverage-data.js",
+    "docs/assets/app-tour-data.js",
+    "docs/assets/app-tour.js",
+    "docs/qa/screen-review.html",
+    "docs/tour/coverage.html",
+    "docs/tour/index.html",
+    "verification/check_app_tour.mjs",
+    "verification/check_app_tour_catalog.mjs",
+    "verification/check_app_tour_catalog.test.mjs"
+  ]
+}

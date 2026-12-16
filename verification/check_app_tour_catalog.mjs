@@ -31,6 +31,14 @@ export function jpegDimensions(bytes) {
   throw new Error('JPEG 크기 정보가 없습니다');
 }
 
+// Reads the lossy WebP frame header only; it is not a WebP decoder.
+export function webpDimensions(bytes) {
+  assert.ok(bytes.length >= 30 && bytes.toString('latin1', 0, 4) === 'RIFF' && bytes.toString('latin1', 8, 12) === 'WEBP', 'WebP 파일이 아닙니다');
+  assert.equal(bytes.toString('latin1', 12, 16), 'VP8 ', '지원하지 않는 WebP 형식(손실 압축 VP8만 허용)');
+  assert.equal(bytes.readUIntBE(23, 3), 0x9d012a, '잘못된 WebP 프레임 시작');
+  return { width: bytes.readUInt16LE(26) & 0x3fff, height: bytes.readUInt16LE(28) & 0x3fff };
+}
+
 function requireText(item, fields, label) {
   for (const field of fields) {
     assert.ok(typeof item[field] === 'string' && item[field].trim(), `${label}: ${field} 설명 누락`);
@@ -58,7 +66,7 @@ export function checkCatalog(data, files, readImage) {
     assert.equal(typeof shot.showcase, 'boolean', `${shot.id}: 소개용 구분 누락`);
     const format = shot.format || 'jpg';
     const ratio = shot.pixelRatio || 1;
-    assert.ok(['jpg', 'png'].includes(format), `${shot.id}: 사진 형식 오류`);
+    assert.ok(['jpg', 'png', 'webp'].includes(format), `${shot.id}: 사진 형식 오류`);
     assert.ok([1, 2].includes(ratio), `${shot.id}: 촬영 배율 오류`);
     const file = `${shot.id}.${format}`;
     assert.ok(files.includes(file), `사진 파일 누락: ${file}`);
@@ -67,7 +75,8 @@ export function checkCatalog(data, files, readImage) {
     if (format === 'png') {
       assert.ok(bytes.length >= 24 && bytes.subarray(0, 8).toString('hex') === '89504e470d0a1a0a', `${file}: PNG 헤더 오류`);
       dimensions = { width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) };
-    } else dimensions = jpegDimensions(bytes);
+    } else if (format === 'webp') dimensions = webpDimensions(bytes);
+    else dimensions = jpegDimensions(bytes);
     assert.deepEqual(dimensions, { width: 390 * ratio, height: 844 * ratio }, `${file}: 촬영 크기 불일치`);
     registeredFiles.add(file);
     shots.add(shot.id);
@@ -85,7 +94,7 @@ export function checkCatalog(data, files, readImage) {
     plannedGroups: groups.size,
     findings: data.findings.length,
     // New captures may be in progress in the main session. Do not delete or register them here.
-    unregisteredImages: files.filter(file => /\.(?:jpe?g|png)$/i.test(file) && !registeredFiles.has(file)),
+    unregisteredImages: files.filter(file => /\.(?:jpe?g|png|webp)$/i.test(file) && !registeredFiles.has(file)),
     groupsWithoutShowcase: started.filter(group => !data.shots.some(shot => shot.group === group.id && shot.showcase))
       .map(group => group.title),
   };
@@ -102,7 +111,7 @@ export function checkTourDocs(docs = fileURLToPath(new URL('../docs/', import.me
   for (const date of fs.readdirSync(imageRoot)) {
     assert.match(date, /^\d{4}-\d{2}-\d{2}$/);
     for (const file of fs.readdirSync(path.join(imageRoot, date))) {
-      if (!/\.(jpg|png)$/.test(file)) continue;
+      if (!/\.(jpg|png|webp)$/.test(file)) continue;
       assert.ok(!images.has(file), `여러 촬영 날짜의 중복 파일: ${file}`);
       images.set(file, path.join(imageRoot, date, file));
     }

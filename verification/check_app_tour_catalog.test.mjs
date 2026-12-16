@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import test from 'node:test';
 import vm from 'node:vm';
-import { checkCatalog, jpegDimensions } from './check_app_tour_catalog.mjs';
+import { checkCatalog, jpegDimensions, webpDimensions } from './check_app_tour_catalog.mjs';
 
 // Only frame metadata is needed for these tests; no screenshot is generated or edited.
 function jpegHeader(width = 390, height = 844, marker = 0xc0) {
@@ -71,8 +71,9 @@ test('rejects non-JPEG and truncated frame metadata', () => {
 });
 
 // Exercises generated markup and filter callbacks, not browser layout or visual QA.
-function renderFixture(view = 'guide') {
+function renderFixture(view = 'guide', adjust = () => {}) {
   const data = fixture();
+  adjust(data);
   data.groups.push({ ...data.groups[0], id: 'profile-support', title: '내 정보·고객지원' });
   data.shots.push({ ...data.shots[0], id: 'profile-summary', group: 'profile-support', showcase: false });
   data.guideOrder = ['stamp', 'profile-support'];
@@ -113,4 +114,32 @@ test('review retains screenshots that are excluded from the introduction', () =>
   const elements = renderFixture('review');
   assert.ok(elements['tour-content'].innerHTML.includes('id="shot-profile-summary"'));
   assert.ok(elements['tour-findings'].innerHTML.includes('href="#shot-stamp-card"'));
+});
+function webpHeader(width = 780, height = 1688) {
+  const bytes = Buffer.alloc(30);
+  bytes.write('RIFF', 0, 'latin1');
+  bytes.write('WEBPVP8 ', 8, 'latin1');
+  bytes.writeUIntBE(0x9d012a, 23, 3);
+  bytes.writeUInt16LE(width, 26);
+  bytes.writeUInt16LE(height, 28);
+  return bytes;
+}
+test('reads lossy WebP frame sizes and rejects other WebP layouts', () => {
+  assert.deepEqual(webpDimensions(webpHeader()), { width: 780, height: 1688 });
+  const data = fixture();
+  Object.assign(data.shots[0], { format: 'webp', pixelRatio: 2 });
+  assert.equal(check(data, ['stamp-card.webp'], webpHeader()).registeredShots, 1);
+  assert.throws(() => check(data, ['stamp-card.webp'], webpHeader(390, 844)), /촬영 크기 불일치/);
+  const lossless = webpHeader();
+  lossless.write('VP8L', 12, 'latin1');
+  assert.throws(() => webpDimensions(lossless), /지원하지 않는 WebP 형식/);
+});
+test('labels current-app example renders apart from production captures', () => {
+  const elements = renderFixture('review', data => Object.assign(data.shots[0], {
+    date: '2026-12-17', format: 'webp', pixelRatio: 2, captureSource: 'local-example', captureDevice: 'flutter-widget',
+  }));
+  const html = elements['tour-content'].innerHTML;
+  assert.ok(html.includes('촬영 날짜 2026-12-17 · 지금 앱 화면 · 가상 예시 자료'));
+  assert.ok(html.includes('서버 저장과 실제 휴대전화는 확인하지 않음'));
+  assert.ok(!html.includes('운영 데이터'));
 });

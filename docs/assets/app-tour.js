@@ -11,6 +11,8 @@
   };
   const prose = value => escape(value).replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
   const isProductionCapture = shot => shot.captureSource === 'production-api' && shot.captureDevice === 'android-emulator';
+  // Rendered from the current app source with fictional example data; no server state is behind it.
+  const isCurrentAppExample = shot => shot.captureSource === 'local-example' && shot.captureDevice === 'flutter-widget';
   const orderedGroups = review ? data.groups : [...data.groups].sort((a, b) =>
     data.guideOrder.indexOf(a.id) - data.guideOrder.indexOf(b.id));
   const groupsWithShots = data.groups.filter(group => data.shots.some(shot => shot.group === group.id));
@@ -22,16 +24,19 @@
   function figure(shot) {
     const proof = { form: '입력·선택 화면 확인', read: '조회 화면 확인', saved: '명시된 조작·저장 결과 확인' }[shot.kind];
     const production = isProductionCapture(shot);
+    const example = isCurrentAppExample(shot);
     const capture = production
       ? '촬영 날짜 ' + shot.date + ' · 운영 데이터 · Android 에뮬레이터 직접 촬영'
+      : example ? '촬영 날짜 ' + shot.date + ' · 지금 앱 화면 · 가상 예시 자료'
       : '보관 날짜 ' + (shot.date || '2026-09-15 (기존 기본 경로)') + ' · 촬영 당시 기록';
-    const resolution = production && shot.format === 'png' && shot.pixelRatio === 2
-      ? ' · 390×844 화면·780×1688 PNG 원본' : '';
+    const resolution = (production || example) && shot.pixelRatio === 2
+      ? ' · 390×844 화면·780×1688 ' + (shot.format === 'webp' ? 'PNG를 WebP로 변환' : 'PNG 원본') : '';
     return '<figure class="tour-shot" id="shot-' + escape(shot.id) + '"><a class="tour-image-link" href="' + imagePath(shot.id) + '" target="_blank" rel="noopener" aria-label="' + escape(shot.title) + ' 원본 사진 열기">' +
       '<img src="' + imagePath(shot.id) + '" width="390" height="844" loading="lazy" alt="' + escape(shot.title + '. ' + shot.action) + '"></a><figcaption>' +
       '<p class="tour-boundary">' + escape(capture + resolution) + '</p><span class="tour-role">' + escape(shot.role) + '의 화면</span><h3>' + escape(shot.title) + '</h3><p>' + prose(!review && shot.guideAction || shot.action) + '</p>' +
       '<p class="tour-result">' + prose(!review && shot.guideResult || shot.result) + '</p>' +
-      (review ? '<p class="tour-boundary">' + escape(proof) + (production ? ' · Android 에뮬레이터에서 확인' : ' · 실제 휴대전화 확인 대기') + '</p>' : '') + '</figcaption></figure>';
+      (review ? '<p class="tour-boundary">' + escape(example ? '앱 소스로 그린 예시 화면 · 서버 저장과 실제 휴대전화는 확인하지 않음'
+        : proof + (production ? ' · Android 에뮬레이터에서 확인' : ' · 실제 휴대전화 확인 대기')) + '</p>' : '') + '</figcaption></figure>';
   }
   function render(selected) {
     const visible = orderedGroups.filter(group => selected === 'all' || group.id === selected);
@@ -87,7 +92,7 @@
   const coverage = document.getElementById('tour-coverage');
   if (coverage) coverage.innerHTML = '<table class="tour-review-table"><thead><tr><th>기능</th><th>촬영</th><th>조작·저장 확인</th><th>당시 남긴 확인 범위</th></tr></thead><tbody>' + data.groups.map(group => {
     const shots = data.shots.filter(shot => shot.group === group.id);
-    const saved = shots.filter(shot => shot.kind === 'saved').length;
+    const saved = shots.filter(shot => shot.kind === 'saved' && !isCurrentAppExample(shot)).length;
     return '<tr><td>' + (shots.length ? '<a href="#feature-' + escape(group.id) + '">' + escape(group.title) + '</a>' : escape(group.title)) + '</td><td>' + (shots.length ? shots.length + '장 · 일부 촬영' : '보관된 촬영 기록 없음') + '</td><td>' + (saved ? '사진별 명시 범위만 확인' : '이 기록에 조작·저장 근거 없음') + '</td><td>' + escape(group.next) + '</td></tr>';
   }).join('') + '</tbody></table>';
   const findings = document.getElementById('tour-findings');

@@ -311,6 +311,19 @@ F21-07|회차 묶음과 제공자, 배정 결과, 회차별 정산
     'F18-01': '내 분쟁 목록과 진행 상태', 'F18-05': '주최자의 문의·분쟁 처리함',
     'F20-02': '거래·운영 문제 접수', 'F20-03': '문의할 상황에 맞는 추천 답변',
   };
+  // 2026-12-17 pictures are listed beside the records they replaced in the guide view.
+  const tourShots = window.APP_TOUR?.shots || [];
+  for (const list of [...Object.values(evidence), ...supplemental.map(item => item.shots).filter(Boolean)]) {
+    for (const id of [...list]) {
+      const next = tourShots.find(shot => shot.id === id)?.replacedBy;
+      if (tourShots.find(shot => shot.id === next)?.date === '2026-12-17' && !list.includes(next)) list.push(next);
+    }
+  }
+  const newScreens = {
+    'F02-03': ['live-recommend-detail-20261217'], 'F08-08': ['live-plan-market-20261217'],
+    'F08-10': ['live-plan-detail-20261217', 'now-plan-market-detail-20261217'], 'F17-02': ['live-regular-detail-20261217'],
+  };
+  for (const [id, shots] of Object.entries(newScreens)) evidence[id] = [...new Set([...(evidence[id] || []), ...shots])];
   window.APP_TOUR_COVERAGE = { areas, scenes: Object.fromEntries(scenes), evidence, notes, supplemental, complete, blocked, titles };
 })();
 
