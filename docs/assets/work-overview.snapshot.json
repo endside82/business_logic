@@ -1773,7 +1773,7 @@
       "commit": "e4476d7"
     }
   ],
-  "sourceDigest": "d99b5d0f9696045854b472af6375ab4fd528c77a1ac334d0dce3d7819b593644",
+  "sourceDigest": "52dfca790a69176f6e2a9421e2900a35c41c953796fc8c698ddfbba6c79968e1",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 21개입니다. 첫 출시 필수 17개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 4개, 검증 11개, 결정·외부 답변 5개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 25개는 따로 관리합니다.",
@@ -1978,14 +1978,14 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-16T19:59:38+09:00",
-    "sourceBranch": "HEAD",
-    "sourceCommit": "ab44ad10e69f3485738bd0cb02fcc306e8a6b50f",
+    "updatedAt": "2026-12-16T20:12:40+09:00",
+    "sourceBranch": "main",
+    "sourceCommit": "fe2920f0d11b5052acba8496d9d8bf007a030a1d",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "1aa3563eae717baedabb40bafad98aaa6768ce64246820f2c828a83e2c66e3d0",
-    "worklistSha256": "0ec73bc78f828ae86f21e4f390b1d6c3cdee8c75277fd9d146079da6ffb35e3e",
+    "worklistSha256": "6c9e9ff70a0f3c8a1fec14c237898c98d0e8c56b43f9b2116ef5a046d2a7d626",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "0ec73bc78f828ae86f21e4f390b1d6c3cdee8c75277fd9d146079da6ffb35e3e",
+      "docs/plan/WORKLIST.md": "6c9e9ff70a0f3c8a1fec14c237898c98d0e8c56b43f9b2116ef5a046d2a7d626",
       "docs/plan/NEXT_WORK.md": "1aa3563eae717baedabb40bafad98aaa6768ce64246820f2c828a83e2c66e3d0",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
@@ -2005,7 +2005,7 @@
       "docs/release-gate/evidence/ADMIN-WEB-VIEW-20261215.json": "16aecf11df1a5d5a5d1ca2f0afd8768504fd29acfc1a05f1ec5219bb37b13f0c",
       "docs/plan/CLUB_COMMENT_UNIFY_2026-12-15/PLAN.md": "939a06f0d3cac6ef4decc1f2ffd89e7360c4f6dad7d8c3568011f3b063c49a5e",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
-      "docs/plan/NAVIGATION_E2E_2026-11-27/BOARD.md": "abea2f6580341feacb01da9df36771d7aceb15639df82b32dfe03514a6e65b50",
+      "docs/plan/NAVIGATION_E2E_2026-11-27/BOARD.md": "0ed7a5c88d06097b0e397328403ffcf30faea8b3124c778676b2af5f9756eeea",
       "docs/plan/READY_WORK_2026-12-14/PLAN.md": "cb768fd6e027bf663282e183507e877d15d416586fcc10b005575e98875c5256",
       "docs/release-gate/evidence/VER-01/README.md": "e2299bd11248b05922b8adb21f9376f56179d19e175769c88eaaa8613753db7b",
       "docs/plan/mcp/CLUB_INVITATION_MAC_SIMULATOR.md": "d3e2be2285d00b3ea1aaf5b8bccacd56f6fd08bb6160634e52ebe8def78b0622",
