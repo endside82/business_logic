@@ -1866,26 +1866,26 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "6b4d8df01"
+      "commit": "ca97b7389"
     },
     {
       "name": "관리자 API",
-      "commit": "6b4d8df01"
+      "commit": "ca97b7389"
     },
     {
       "name": "앱",
-      "commit": "d61decf80"
+      "commit": "085df483f"
     },
     {
       "name": "관리자 웹",
-      "commit": "f535e2b"
+      "commit": "9811e33"
     },
     {
       "name": "실시간",
       "commit": "e4476d7"
     }
   ],
-  "sourceDigest": "013d496dc06de71dbf95515c0db685403ebed68bf69931059ff0d945853979ed",
+  "sourceDigest": "1325260a04f58e128429b2e30cd1413e314b42809b2dd59804f67790605399a3",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 25개입니다. 첫 출시 필수 20개와 출시 전 개선 5개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 7개, 검증 11개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 25개는 따로 관리합니다.",
@@ -2091,14 +2091,14 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-16T22:33:02+09:00",
-    "sourceBranch": "legal-review-20261216",
+    "updatedAt": "2026-12-17T00:50:00+09:00",
+    "sourceBranch": "docs-20261217",
     "sourceCommit": "ce4b4f5be71418135d2583e8055d21eec540730b",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "c82eda2a486e6d061cfd63287b0ae5b6da48c9b1ebef1d13ab7fc31269250a43",
-    "worklistSha256": "f7981b496e71db918361f3f063ce68bcf4efbab64cd9b28428fa687fc8053e48",
+    "worklistSha256": "f4bbaaf0e3a1f14f00c779365a9912ee678400cecbf6e6a498d2626c6182cd1f",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "f7981b496e71db918361f3f063ce68bcf4efbab64cd9b28428fa687fc8053e48",
+      "docs/plan/WORKLIST.md": "f4bbaaf0e3a1f14f00c779365a9912ee678400cecbf6e6a498d2626c6182cd1f",
       "docs/plan/NEXT_WORK.md": "c82eda2a486e6d061cfd63287b0ae5b6da48c9b1ebef1d13ab7fc31269250a43",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
