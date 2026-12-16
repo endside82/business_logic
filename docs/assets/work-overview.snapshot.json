@@ -1649,7 +1649,7 @@
       "commit": "99fa70c"
     }
   ],
-  "sourceDigest": "5cbef4a41b5b748126de87d675319e6c8aec9eafa26f497aefbe9dfb560f48dc",
+  "sourceDigest": "268b3950edf81c8c5fc6b7c289cf44adb68f20afdded7feba6c41f04037e7c17",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1851,14 +1851,14 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-17T03:48:53+09:00",
-    "sourceBranch": "w/doc-align17",
-    "sourceCommit": "bc3af458ea7bc8fec3bf0ea71f3368786e8d3424",
+    "updatedAt": "2026-12-17T03:54:21+09:00",
+    "sourceBranch": "w/doc-latest17",
+    "sourceCommit": "605345613e47f30364052fc1c5cce55892cea771",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "5f0faef990c8bbc433056db88bff174466a9d21b54d052fb4e8468374cdc1b4f",
-    "worklistSha256": "bb28fc2d3c494cd0d5f259a086354167aef21925031e2fa5c136bc02b12c7470",
+    "worklistSha256": "12cb47e243b7f20044585436fa44c08d38e6b35d10e397ea4f91a84551e6c549",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "bb28fc2d3c494cd0d5f259a086354167aef21925031e2fa5c136bc02b12c7470",
+      "docs/plan/WORKLIST.md": "12cb47e243b7f20044585436fa44c08d38e6b35d10e397ea4f91a84551e6c549",
       "docs/plan/NEXT_WORK.md": "5f0faef990c8bbc433056db88bff174466a9d21b54d052fb4e8468374cdc1b4f",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
