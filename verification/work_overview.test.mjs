@@ -106,7 +106,7 @@ test('published sections, resource cards and dependencies link to the current in
   assert.ok(inScope('now').includes('H-694') && inScope('now').includes('H-696'));
   assert.ok(inScope('launch').includes('H-695'));
   assert.ok(inScope('launch').includes('H-531'));
-  for (const id of [511, 528, 542, 505, 497, 525, 526, 527, 578, 579, 676, 679, 680]) {
+  for (const id of [511, 528, 542, 505, 497, 525, 526, 527, 578, 579, 673, 676, 679, 680]) {
     assert.ok(!ids.includes('H-' + id), '완료한 항목을 되살리지 않음 H-' + id);
   }
   assert.ok(!html.includes('id="decision-118"'));
