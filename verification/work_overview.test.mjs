@@ -77,7 +77,7 @@ test('shared links show the task details, open folded groups and clear stale sea
 
 test('completed reviews and merged checks lead to their successors without double counting', () => {
   const page = open();
-  for (const [oldId, currentId] of [[563, 694], [544, 695], [568, 531], [655, 531]]) {
+  for (const [oldId, currentId] of [[544, 695], [568, 531], [655, 531]]) {
     const old = 'H-' + oldId;
     const current = 'H-' + currentId;
     assert.ok(!data.tasks.some(task => task.id === old));
@@ -103,10 +103,14 @@ test('published sections, resource cards and dependencies link to the current in
   assert.deepEqual(inScope('conditional'), ['H-683']);
   assert.deepEqual(inScope('maintenance'), ['H-599']);
   assert.equal(data.tasks.find(t => t.id === 'H-599').title, '공개 API의 OSIV 끄기');
-  assert.ok(inScope('now').includes('H-694') && inScope('now').includes('H-696'));
+  assert.ok(inScope('now').includes('H-696'));
+  for (const id of ['H-147', 'H-651', 'H-697', 'H-698']) assert.ok(inScope('feature').includes(id), id);
+  assert.ok(inScope('candidate').includes('H-189'));
+  assert.match(data.tasks.find(t => t.id === 'H-147').summary, /개설 알림/);
+  assert.match(data.tasks.find(t => t.id === 'H-651').summary, /반환 내역/);
   assert.ok(inScope('launch').includes('H-695'));
   assert.ok(inScope('launch').includes('H-531'));
-  for (const id of [511, 528, 542, 505, 497, 525, 526, 527, 578, 579, 673, 676, 679, 680]) {
+  for (const id of [140, 144, 187, 563, 682, 694, 511, 528, 542, 505, 497, 525, 526, 527, 578, 579, 673, 676, 679, 680]) {
     assert.ok(!ids.includes('H-' + id), '완료한 항목을 되살리지 않음 H-' + id);
   }
   assert.ok(!html.includes('id="decision-118"'));
