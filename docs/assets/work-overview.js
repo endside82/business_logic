@@ -21,7 +21,8 @@
       count.textContent=query?`${shown}개 찾음`:'';
     }
     function showTarget(){
-      const target=document.getElementById(location.hash.slice(1));
+      const anchor=document.getElementById(location.hash.slice(1));
+      const target=anchor?.dataset?.previous !== undefined ? anchor.closest('article.item') : anchor;
       if(!target)return;
       if(input.value){input.value='';filter();}
       const group=target.closest('details');

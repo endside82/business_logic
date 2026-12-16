@@ -32,6 +32,12 @@ function open(hash = '') {
       scrollIntoView: () => { scrolled = id; },
     };
     if (id) elements[id] = node;
+    if (id?.startsWith('task-')) {
+      const content = html.slice(match.index, html.indexOf('</article>', match.index));
+      for (const [, alias] of content.matchAll(/<span id="(task-[^"]+)" data-previous>/g)) {
+        elements[alias] = { dataset: { previous: '' }, closest: sel => sel === 'article.item' ? node : null };
+      }
+    }
     if (!section) {
       items.push(node);
       group.items.push(node);
@@ -69,6 +75,27 @@ test('shared links show the task details, open folded groups and clear stale sea
   assert.equal(page.elements['task-H-248'].hidden, true);
 });
 
+test('completed reviews and merged checks lead to their successors without double counting', () => {
+  const page = open();
+  for (const [oldId, currentId] of [[563, 694], [544, 695], [568, 531], [655, 531]]) {
+    const old = 'H-' + oldId;
+    const current = 'H-' + currentId;
+    assert.ok(!data.tasks.some(task => task.id === old));
+    assert.ok(data.tasks.find(task => task.id === current).previous.includes(old));
+    assert.ok(html.includes(`id="task-${old}"`));
+    page.search(old);
+    assert.equal(page.elements['task-' + current].hidden, false);
+    page.route('#task-' + old);
+    assert.equal(page.target(), 'task-' + current);
+    assert.ok(page.elements['task-' + current].raw.open);
+  }
+  const release = data.tasks.filter(t => ['launch', 'now'].includes(t.scope));
+  assert.deepEqual(data.tasks.filter(t => t.action && t.category), release);
+  assert.ok(html.includes(`출시 관련 업무는 ${release.length}개`));
+  const checks = data.tasks.find(t => t.id === 'H-531').description;
+  for (const text of ['현금 정기모임', 'pnpm api:check:live', 'P71·P72']) assert.ok(checks.includes(text));
+});
+
 test('published sections, resource cards and dependencies link to the current inventory', () => {
   const ids = [...html.matchAll(/<article class="item" id="task-([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids.sort(), data.tasks.map(t => t.id).sort());
@@ -76,7 +103,8 @@ test('published sections, resource cards and dependencies link to the current in
   assert.deepEqual(inScope('conditional'), ['H-683']);
   assert.deepEqual(inScope('maintenance'), ['H-599']);
   assert.equal(data.tasks.find(t => t.id === 'H-599').title, '공개 API의 OSIV 끄기');
-  assert.ok(inScope('now').includes('H-568'));
+  assert.ok(inScope('now').includes('H-694') && inScope('now').includes('H-696'));
+  assert.ok(inScope('launch').includes('H-695'));
   assert.ok(inScope('launch').includes('H-531'));
   for (const id of [511, 528, 542, 505, 497, 525, 526, 527, 578, 579, 676, 679, 680]) {
     assert.ok(!ids.includes('H-' + id), '완료한 항목을 되살리지 않음 H-' + id);
