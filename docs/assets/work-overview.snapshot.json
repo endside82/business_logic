@@ -111,7 +111,7 @@
       "state": "운영 서비스 8개 정상",
       "tone": "partial",
       "owner": "운영자",
-      "current": "12월 20일에 마지막으로 배포했습니다.",
+      "current": "12월 21일에 마지막으로 배포했습니다.",
       "need": "다음 배포에서 옛 목록 주소가 닫혔는지 확인합니다. 실시간 서버는 시작 경고 수정판을 배포한 뒤 타이머 누수 경고가 사라졌는지 봅니다.",
       "unlock": "출시할 서버 구성을 확정할 수 있습니다.",
       "stages": [
@@ -202,7 +202,7 @@
       "state": "Play 내부 테스트",
       "tone": "partial",
       "owner": "운영자·개발",
-      "current": "Play 내부 테스트에 1.0.3 (30) 판을 올렸습니다(12월 20일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다.",
+      "current": "Play 내부 테스트에 1.0.3 (31) 판을 올렸습니다(12월 21일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다.",
       "need": "기존 앱 위에 설치해 로그인이 유지되는지 확인하고 지도, 사진 선택, 알림과 채팅을 실제 기기에서 써 봅니다.",
       "unlock": "기존 회원이 업데이트한 뒤에도 같은 계정으로 이용하는지 확인할 수 있습니다.",
       "stages": [
@@ -684,9 +684,9 @@
       "summary": "TestFlight 내부 그룹에 30번을 연결했습니다. 실제 iPhone에서 설치와 푸시 수신을 확인합니다. 두 스토어의 정책 입력과 심사 자료, 위치 안내 문구 검토가 남았습니다.",
       "owner": "운영자",
       "category": "배포·설정",
-      "action": "TestFlight 로 iPhone 에 30번을 설치한다. 스토어 정책 입력·심사 자료를 채운다. 정식 출시 전에 App Store 배포 국가에서 프랑스를 뺀다.",
+      "action": "TestFlight 로 iPhone 에 30번을 설치한다(iOS 새 빌드 전송은 2026-12-21 사용자 결정으로 당분간 멈춤). 스토어 정책 입력·심사 자료를 채운다. 정식 출시 전에 App Store 배포 국가에서 프랑스를 뺀다.",
       "previous": [],
-      "description": "암호화 신고(2026-12-20 사용자 결정 「프랑스에는 배포하지 않는다」) — 앱은 Apple 운영체제 밖의 표준 암호화를 담고 있다. 카카오 로그인 도구가 토큰을 저장할 때 쓰는 AES 와 화면 엔진의 HTTPS 구현이다. App Store Connect 질문에 「표준 암호화 알고리즘」, 프랑스 배포 「아니요」 로 답했고 추가 서류 요구가 없었다. Apple 은 이런 앱도 프랑스에 배포하면 프랑스 암호화 신고서를 요구한다([Apple 안내](https://developer.apple.com/help/app-store-connect/reference/export-compliance-documentation-for-encryption/)). 빌드를 올릴 때마다 같은 질문에 답해야 한다. 그래서 정식 출시 전에 배포 국가에서 프랑스를 빼고, 미국 연말 자체 분류 보고 대상인지 확인한다. 업로드 키에는 이 답과 그룹 만들기, 배포 국가 읽기 권한이 없어 화면에서 했다. 2026-12-20 14시 45분 iOS `1.0.3 (30)`(앱 `397a583c2`)을 TestFlight 에 올렸다([근거](../release-gate/evidence/API-RELEASE-20261220a.json)). 아이폰 전용 설정과 위치 「항상 허용」 요청 코드 제거가 처음 들어갔다. 같은 날 내부 그룹 「사이숲 내부 테스트」 를 만들어(자동 배포 끔) 30번을 연결하고 계정 소유자를 초대했다. 새 빌드는 그룹에 직접 추가한다. 2026-12-16 저녁 `1.0.3 (28)`(앱 원격 main `50e3ab423`)을 Play 내부 테스트에 배포(18:49 completed, 번들 지문 일치, [기록](../../community_app/docs/ANDROID_RELEASE.md#빌드-28-배포-기록2026-12-16))하고 TestFlight 에 처음 올렸다(18:54, 처리 상태 VALID). Apple 경고 둘: ITMS-90683 위치 「항상 허용」 안내 문구 없음, ITMS-90725 2027년 4월부터 iOS 27 SDK 필요. 90683 은 같은 날 앱 `650eb057d` 로 고쳤다(쓰지 않는 geolocator 의 항상 허용 요청 코드를 출시 빌드에서 빼고 IPA 에 남으면 빌드 실패, 다음 iOS 전송부터 적용). 90725 는 iOS 27 SDK 가 든 Xcode 가 나오면 바꾼다. 28번은 테스트 그룹 0·수출 규정 미답변이라 아직 아무도 설치할 수 없다. [Android 29번 배포 기록](../../community_app/docs/ANDROID_RELEASE.md#현재-배포된-빌드-292026-12-16) 최신 내부 트랙은 Android `1.0.3 (30)`이다(2026-12-20 13:53, 앱 `397a583c2`, 임시 결제 포함, [12월 20일 배포 근거](../release-gate/evidence/API-RELEASE-20261220a.json)). 위치 동의·제공 알림, 끝난 모임 표시, 초안 보호를 담았다. 29번은 정기모임 개설 알림·선입금 계좌 안내·이용 제한 중 문의를 담았다. 28번은 27번의 화면(숲빛 로즈 카드·받은 일정 요청 탭)을 플랜·마켓 통합판에 합친 판이다. 최소 판은 2026-12-14 `1.0.3` 으로 올려 그보다 오래된 판은 업데이트를 요구한다. 모임·플랜·서비스 카드와 받은 일정 변경 요청의 상태 탭을 실기기에서 확인한다. 2026-11-09 Play 에서 받은 15번 판으로 실기기에서 결제 흐름 일부를 확인했고([실기 시험 근거](../release-gate/evidence/TEMPORARY-PAYMENT-DEVICE-20261109a.json)), 지도·푸시·번호 인증 같은 나머지 실기 확인과 지금 판의 운영 계정 확인은 남았다. 인기 클럽 전체 보기의 동률 정렬(공개 API `576663c68`)은 2026-12-14 운영에 나갔으니 실기기에서 다시 확인한다. 저녁 재서명 기준 `50e3ab423`에는 송금 탭과 비공개 모임 단계 표시, 카드와 일정 요청 탭이 포함됐다. [그 뒤의 30개 파일](../release-gate/evidence/VER-01/README.md#28번-서명-뒤-두-플랫폼에-다시-담을-변경)을 포함하는 후보는 두 플랫폼 모두 다시 서명한다(다음 판 번호로). `50e3ab423` 의 28번은 저녁에 Play 내부 테스트와 TestFlight 에 냈다. TestFlight 내부 그룹 연결·설치가 남았다. APNs 실제 연결이 남았다. 스토어 정책·메타데이터와 iOS 로그인 구성 조건이 남았다. 지도·푸시·번호 인증 등의 기기 검증이 남았다. 운영 App Links는 현재 패키지다. Play 앱 서명 SHA-256 을 2026-11-07 소스(`saisoop-web/src/deeplinks.mjs`, 공개 API 정적 파일)와 운영 `saisoop.co.kr` 파일에 더했다. Google 공개 확인 창구(`assetlinks:check`)가 두 지문 모두 연결됨으로 답한다. API 사본(공개 API `2dbac0ae2`)은 2026-11-09 서버 배포(`prd-20261109a`)로 나갔다(앱 링크 호스트는 `saisoop.co.kr` 이다). 2026-11-07 Play 에서 받은 내부 테스트 12 를 Android 15 기기에서 확인했다. 앱의 실제 서명이 `CF:85:…:8C:E5` 이고 다시 검증하니 `verified` 이며 공개 주소가 앱으로 풀린다. 그 전 설치는 실패 상태(`1024`)가 남아 있었으니, 파일을 올리기 전에 깐 다른 기기는 앱 갱신이나 재설치 뒤 다시 본다. iOS 는 별도다. 합격 조건은 [공유 실행 계획](event-sharing/EXECUTION_PLAN.md)에 있다. 기존 키·앱·프로파일을 다시 만들지 않는다. 6자리 인증으로 바꾼 뒤 옛 인증 링크 계약 정리와 실제 설치 앱 복귀가 남았다. 앱에 옛 주소 처리(`core/links/public_link_parser.dart`, `core/links/incoming_link.dart`, `core/network/auth_interceptor.dart`)가 남아 있는데 지워도 되는지 본다([출시 인계](../release-gate/LAUNCH_COMPLETION_OVERVIEW.md)).",
+      "description": "암호화 신고(2026-12-20 사용자 결정 「프랑스에는 배포하지 않는다」) — 앱은 Apple 운영체제 밖의 표준 암호화를 담고 있다. 카카오 로그인 도구가 토큰을 저장할 때 쓰는 AES 와 화면 엔진의 HTTPS 구현이다. App Store Connect 질문에 「표준 암호화 알고리즘」, 프랑스 배포 「아니요」 로 답했고 추가 서류 요구가 없었다. Apple 은 이런 앱도 프랑스에 배포하면 프랑스 암호화 신고서를 요구한다([Apple 안내](https://developer.apple.com/help/app-store-connect/reference/export-compliance-documentation-for-encryption/)). 빌드를 올릴 때마다 같은 질문에 답해야 한다. 그래서 정식 출시 전에 배포 국가에서 프랑스를 빼고, 미국 연말 자체 분류 보고 대상인지 확인한다. 업로드 키에는 이 답과 그룹 만들기, 배포 국가 읽기 권한이 없어 화면에서 했다. 2026-12-21 6시 31분 Android `1.0.3 (31)`(앱 `2f973e017`)을 다시 빌드하지 않고 Play 내부 테스트에 올렸다(completed, 번들 지문 일치, [근거](../release-gate/evidence/API-RELEASE-20261221a.json)). iOS 31번 IPA 도 서명과 운영 주소까지 확인했지만, 사용자 결정(「IOS는 당분간 올리지 마」)으로 TestFlight 에 올리지 않고 보관한다. iPhone 테스터는 30번에 머물러, 새 서버가 코드로 돌려주는 취향 선호가 선택되지 않은 것으로 보인다. 2026-12-20 14시 45분 iOS `1.0.3 (30)`(앱 `397a583c2`)을 TestFlight 에 올렸다([근거](../release-gate/evidence/API-RELEASE-20261220a.json)). 아이폰 전용 설정과 위치 「항상 허용」 요청 코드 제거가 처음 들어갔다. 같은 날 내부 그룹 「사이숲 내부 테스트」 를 만들어(자동 배포 끔) 30번을 연결하고 계정 소유자를 초대했다. 새 빌드는 그룹에 직접 추가한다. 2026-12-16 저녁 `1.0.3 (28)`(앱 원격 main `50e3ab423`)을 Play 내부 테스트에 배포(18:49 completed, 번들 지문 일치, [기록](../../community_app/docs/ANDROID_RELEASE.md#빌드-28-배포-기록2026-12-16))하고 TestFlight 에 처음 올렸다(18:54, 처리 상태 VALID). Apple 경고 둘: ITMS-90683 위치 「항상 허용」 안내 문구 없음, ITMS-90725 2027년 4월부터 iOS 27 SDK 필요. 90683 은 같은 날 앱 `650eb057d` 로 고쳤다(쓰지 않는 geolocator 의 항상 허용 요청 코드를 출시 빌드에서 빼고 IPA 에 남으면 빌드 실패, 다음 iOS 전송부터 적용). 90725 는 iOS 27 SDK 가 든 Xcode 가 나오면 바꾼다. 28번은 테스트 그룹 0·수출 규정 미답변이라 아직 아무도 설치할 수 없다. [Android 29번 배포 기록](../../community_app/docs/ANDROID_RELEASE.md#현재-배포된-빌드-292026-12-16) 최신 내부 트랙은 Android `1.0.3 (31)`이다(2026-12-21 06:31, 앱 `2f973e017`, 임시 결제 포함, [12월 21일 배포 근거](../release-gate/evidence/API-RELEASE-20261221a.json)). 주소 검색과 「정산 만들기」 고침, 회원 서비스 결함 묶음, 검수에서 나온 안내와 화면 고침을 담았다. 30번은 위치 동의·제공 알림, 끝난 모임 표시, 초안 보호를 담았다. 29번은 정기모임 개설 알림·선입금 계좌 안내·이용 제한 중 문의를 담았다. 28번은 27번의 화면(숲빛 로즈 카드·받은 일정 요청 탭)을 플랜·마켓 통합판에 합친 판이다. 최소 판은 2026-12-14 `1.0.3` 으로 올려 그보다 오래된 판은 업데이트를 요구한다. 모임·플랜·서비스 카드와 받은 일정 변경 요청의 상태 탭을 실기기에서 확인한다. 2026-11-09 Play 에서 받은 15번 판으로 실기기에서 결제 흐름 일부를 확인했고([실기 시험 근거](../release-gate/evidence/TEMPORARY-PAYMENT-DEVICE-20261109a.json)), 지도·푸시·번호 인증 같은 나머지 실기 확인과 지금 판의 운영 계정 확인은 남았다. 인기 클럽 전체 보기의 동률 정렬(공개 API `576663c68`)은 2026-12-14 운영에 나갔으니 실기기에서 다시 확인한다. 저녁 재서명 기준 `50e3ab423`에는 송금 탭과 비공개 모임 단계 표시, 카드와 일정 요청 탭이 포함됐다. [그 뒤의 30개 파일](../release-gate/evidence/VER-01/README.md#28번-서명-뒤-두-플랫폼에-다시-담을-변경)을 포함하는 후보는 두 플랫폼 모두 다시 서명한다(다음 판 번호로). `50e3ab423` 의 28번은 저녁에 Play 내부 테스트와 TestFlight 에 냈다. TestFlight 내부 그룹 연결·설치가 남았다. APNs 실제 연결이 남았다. 스토어 정책·메타데이터와 iOS 로그인 구성 조건이 남았다. 지도·푸시·번호 인증 등의 기기 검증이 남았다. 운영 App Links는 현재 패키지다. Play 앱 서명 SHA-256 을 2026-11-07 소스(`saisoop-web/src/deeplinks.mjs`, 공개 API 정적 파일)와 운영 `saisoop.co.kr` 파일에 더했다. Google 공개 확인 창구(`assetlinks:check`)가 두 지문 모두 연결됨으로 답한다. API 사본(공개 API `2dbac0ae2`)은 2026-11-09 서버 배포(`prd-20261109a`)로 나갔다(앱 링크 호스트는 `saisoop.co.kr` 이다). 2026-11-07 Play 에서 받은 내부 테스트 12 를 Android 15 기기에서 확인했다. 앱의 실제 서명이 `CF:85:…:8C:E5` 이고 다시 검증하니 `verified` 이며 공개 주소가 앱으로 풀린다. 그 전 설치는 실패 상태(`1024`)가 남아 있었으니, 파일을 올리기 전에 깐 다른 기기는 앱 갱신이나 재설치 뒤 다시 본다. iOS 는 별도다. 합격 조건은 [공유 실행 계획](event-sharing/EXECUTION_PLAN.md)에 있다. 기존 키·앱·프로파일을 다시 만들지 않는다. 6자리 인증으로 바꾼 뒤 옛 인증 링크 계약 정리와 실제 설치 앱 복귀가 남았다. 앱에 옛 주소 처리(`core/links/public_link_parser.dart`, `core/links/incoming_link.dart`, `core/network/auth_interceptor.dart`)가 남아 있는데 지워도 되는지 본다([출시 인계](../release-gate/LAUNCH_COMPLETION_OVERVIEW.md)).",
       "condition": "플랫폼마다 올리기, 처리, 설치, 실제 사용, 공개 심사를 나눠 기록했을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -1630,15 +1630,15 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "9f3b267ba"
+      "commit": "7cc64a90a"
     },
     {
       "name": "관리자 API",
-      "commit": "9f3b267ba"
+      "commit": "7cc64a90a"
     },
     {
       "name": "앱",
-      "commit": "397a583c2"
+      "commit": "2f973e017"
     },
     {
       "name": "관리자 웹",
@@ -1646,10 +1646,10 @@
     },
     {
       "name": "실시간",
-      "commit": "cf82fe7"
+      "commit": "c196a01"
     }
   ],
-  "sourceDigest": "87c53cad65fdb01ce37c70ee4e26b68bf1c6be99bac458167a66cdf0004a61b4",
+  "sourceDigest": "9f606aa8076f4f14d32047e64a75fd7591c04e009f7af11a383dcd271f51f3c4",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1697,12 +1697,12 @@
       ],
       [
         "서버",
-        "12월 20일에 마지막으로 배포했습니다.",
+        "12월 21일에 마지막으로 배포했습니다.",
         "위치 동의와 광고 문안은 앱과 함께 배포합니다. 실시간 서버의 타이머 종료 수정은 배포 후 재접속 경고를 다시 확인합니다."
       ],
       [
         "Android",
-        "Play 내부 테스트에 1.0.3 (30) 판을 올렸습니다(12월 20일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다.",
+        "Play 내부 테스트에 1.0.3 (31) 판을 올렸습니다(12월 21일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다.",
         "기존 설치본 위에 갱신하고 개설 알림, 입금 신고, 계정 전환과 앱 링크를 확인합니다."
       ],
       [
@@ -1851,15 +1851,15 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-20T16:47:45+09:00",
-    "sourceBranch": "w/tf30",
-    "sourceCommit": "db5438d03a21cd5d9123787969a61349737cfc85",
+    "updatedAt": "2026-12-21T06:53:03+09:00",
+    "sourceBranch": "w/rel-20261221",
+    "sourceCommit": "c3089a3193f3410adbfff44bfb62c8c9a9993ebc",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "339e714a9c5f56af24ad6a4b8d7672a2697c85dae23e798e9ce5bc6c2825ee4f",
-    "worklistSha256": "daf91d9ac4ecd04a9812a14da97bf9c5f90f74df1198af56616e00384eb07b6b",
+    "sourceSha256": "519a08417ce052a8806df5d6087fa76d170f47c6b8dd63b567c439c436884a50",
+    "worklistSha256": "f917442de105726b617b01f86a0b85105c8497818ffa7b65a4b633dc98bfc1e6",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "daf91d9ac4ecd04a9812a14da97bf9c5f90f74df1198af56616e00384eb07b6b",
-      "docs/plan/NEXT_WORK.md": "339e714a9c5f56af24ad6a4b8d7672a2697c85dae23e798e9ce5bc6c2825ee4f",
+      "docs/plan/WORKLIST.md": "f917442de105726b617b01f86a0b85105c8497818ffa7b65a4b633dc98bfc1e6",
+      "docs/plan/NEXT_WORK.md": "519a08417ce052a8806df5d6087fa76d170f47c6b8dd63b567c439c436884a50",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
       "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "0aea2d8fa81c2b6bfc3a0a59fa65660e1054452f3b310796eca0559354cae993",
@@ -1892,15 +1892,15 @@
     "check": "python3 verification/refresh_work_overview.py --check; node --test verification/work_overview.test.mjs"
   },
   "status": {
-    "date": "2026년 12월 20일",
+    "date": "2026년 12월 21일",
     "facts": [
       [
         "운영 서버",
-        "12월 20일에 마지막으로 배포했습니다."
+        "12월 21일에 마지막으로 배포했습니다."
       ],
       [
         "Android 앱",
-        "Play 내부 테스트에 1.0.3 (30) 판을 올렸습니다(12월 20일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다."
+        "Play 내부 테스트에 1.0.3 (31) 판을 올렸습니다(12월 21일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다."
       ],
       [
         "iPhone 앱",
@@ -1914,6 +1914,241 @@
     "localVerification": "[12월 17일 검증 기록](../release-gate/evidence/LOCAL-DEVICE-20261217.json)에 따라 정기모임 개설 알림, 표 편집과 한글 입력, 지도 링크, 로그아웃·계정 전환, 플랜 마켓을 완료 처리했습니다. 댓글·홈·목록 복귀·배정·주최자 이관 등 화면 점검도 반영했습니다. 앱 2,607건, 서버 782건, MCP 72건이 통과했습니다. Windows에서 후기·캘린더·송금의 기준 이미지 비교 9건이 일치하지 않았습니다. 실제 수신·외부 앱 실행과 서명본 설치는 별도로 기록합니다."
   },
   "units": [
+    {
+      "name": "API 공통 업무 후속",
+      "state": "서버 운영 반영(2026-12-21).",
+      "remaining": ""
+    },
+    {
+      "name": "회원 서비스 결함 수정 통합",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "마켓·플랜·배정",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "주최자·제공자·분쟁",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "클럽 마일리지·스탬프",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "경고·제재·문의",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "알림·채팅",
+      "state": "서버 운영 반영(2026-12-21).",
+      "remaining": ""
+    },
+    {
+      "name": "데이트·후기",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "검색·캘린더·위치",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "홈·미리보기·투표·성향",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "모임 출석과 대기열",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "공개 API·앱 기존 실패",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "클럽 모임·구독·통계",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "클럽 코어·채팅·권한",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "모임 이동수단·선결제·일정 변경",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "모임 코어·참가·규칙·사진첩",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "출금·결제사 연동",
+      "state": "서버 운영 반영(2026-12-21).",
+      "remaining": ""
+    },
+    {
+      "name": "지갑·결제 수단·거래 내역",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "모임 정산",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "계정·인증·세션",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "공개 API 공통 처리",
+      "state": "서버 운영 반영(2026-12-21).",
+      "remaining": ""
+    },
+    {
+      "name": "출결 제보와 경고 부여",
+      "state": "서버 운영 반영(2026-12-21).",
+      "remaining": ""
+    },
+    {
+      "name": "취향 선호 허용 목록",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "경고·분쟁·알림·공통 표시",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "결제·정산·마일리지 표시",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "클럽·정기모임·플랜·마켓 표시",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "모임·홈과 이동",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "공통 UI 2",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "공통 UI 1",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "알림과 캘린더",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "분쟁·경고·문의 화면",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "신고·후기·분쟁 처리",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "경고 제재 시각·본인 대상 제보",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "마일리지·도장 관리 화면",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "마일리지·도장·평판",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "클럽 멤버·기금·구독",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "플랜·편집",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "결제·지갑·출금·환불",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "모임 정산",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "마켓·제공자·호스트",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "정기모임 참가와 운영",
+      "state": "Android 31번 Play 내부 반영(2026-12-21), iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "정기모임·클럽 공개 범위",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "공통 검사와 환불",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "앱 채팅과 데이트",
+      "state": "서버 운영 반영(2026-12-21), Android 31번 Play 내부 반영, iOS 보류.",
+      "remaining": ""
+    },
+    {
+      "name": "실시간 서버",
+      "state": "운영 반영(2026-12-21), 실제 계정 확인 대기.",
+      "remaining": ""
+    },
+    {
+      "name": "소개 웹",
+      "state": "소개 웹 배포 대기.",
+      "remaining": ""
+    },
+    {
+      "name": "회원 MCP 도구와 연결",
+      "state": "운영 반영(2026-12-21), 실제 계정 확인 대기.",
+      "remaining": ""
+    },
     {
       "name": "플랜 블록 편집",
       "state": "서버와 앱 30번으로 운영 반영(2026-12-20), 실기기 확인 대기.",
@@ -1936,8 +2171,8 @@
     },
     {
       "name": "실시간 서버 시작 경고",
-      "state": "기본 타이머 종료 수정과 시험 완료.",
-      "remaining": "실시간 서버 배포 후 시작과 재접속 때 경고가 재발하는지 확인합니다."
+      "state": "운영 반영, 경고 재발 확인 대기.",
+      "remaining": "시작과 재접속 때 경고가 재발하는지 확인합니다."
     },
     {
       "name": "약관·위치·광고 메일 법령 반영",
