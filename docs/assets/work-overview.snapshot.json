@@ -1638,7 +1638,7 @@
     },
     {
       "name": "앱",
-      "commit": "2f973e017"
+      "commit": "d8da5a614"
     },
     {
       "name": "관리자 웹",
@@ -1649,7 +1649,7 @@
       "commit": "c196a01"
     }
   ],
-  "sourceDigest": "22bb52d1eb1eff54022a76c029ff4aaf84f64b4db3550b54fdf4b5d11222276e",
+  "sourceDigest": "09269df216ebffe71f9a28f6cf80e938251dd4c27a45ee733b5242a8af115710",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1851,14 +1851,14 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-21T07:35:17+09:00",
-    "sourceBranch": "w/drop-ui-20261221",
-    "sourceCommit": "9987f43cc5d50503f3751da2b0cdbcfe6f1ce9d0",
+    "updatedAt": "2026-12-21T15:03:43+09:00",
+    "sourceBranch": "w/newobs-docs",
+    "sourceCommit": "d5a1a12086c9d57a600dede64c537d0d24c2af42",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "519a08417ce052a8806df5d6087fa76d170f47c6b8dd63b567c439c436884a50",
-    "worklistSha256": "0a9f1656b156476e442545e16a7f6f30f55c88fedd8823f1ac70b3697f1b57aa",
+    "worklistSha256": "2693eaf17e8c12c2014fb6c83d6714d1e418eafe46d32bdcb0920de75597faea",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "0a9f1656b156476e442545e16a7f6f30f55c88fedd8823f1ac70b3697f1b57aa",
+      "docs/plan/WORKLIST.md": "2693eaf17e8c12c2014fb6c83d6714d1e418eafe46d32bdcb0920de75597faea",
       "docs/plan/NEXT_WORK.md": "519a08417ce052a8806df5d6087fa76d170f47c6b8dd63b567c439c436884a50",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
