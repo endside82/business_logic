@@ -770,7 +770,7 @@
       "summary": "2026-12-16 법령 원문과 소관 기관 안내서를 대조한 검토를 마쳤다([첫 출시 법령 검토 기록](../policy/07_launch_legal_review_2026-12.md)). 위치기반서비스 이용약관을 새로 만들고 이용약관·개인정보처리방침을 고쳤다. 서버와 앱에 위치 선택 동의·일시 중지·철회, 이용·제공 사실 확인자료 6개월 보관, 위치 공유 확인과 처음 볼 때마다 보내는 제공 알림, 탈퇴 때 위치 자료 즉시 파기, 통신판매중개자 고지를 넣었다. 반영 커밋은 공개 API `ca97b7389`, 앱 `085df483f`, 소개 웹 `103eb9c` 다. 운영 반영과 실기기 확인이 남았다.",
       "owner": "운영자",
       "category": "배포·설정",
-      "action": "서버와 앱 30번은 12월 20일에 나갔다. 실기기에서 위치 동의·공유 확인·제공 알림을 확인하고, 사업자 정보가 정해지면 소개 웹을 낸다.",
+      "action": "서버와 앱 30번은 12월 20일에 나갔다. 소개 웹은 12월 23일에 나갔다([근거](../release-gate/evidence/WEB-RELEASE-2026-12-23.txt)). 실기기에서 위치 동의·공유 확인·제공 알림을 확인한다.",
       "previous": [
         "H-492"
       ],
@@ -1649,7 +1649,7 @@
       "commit": "c196a01"
     }
   ],
-  "sourceDigest": "651c43738d529db6a6b6ca808ba5b334a3386e6a1bb5dabd7daf54ed440d71f5",
+  "sourceDigest": "35fbc82425142982a5185eadefb3627bb82acb312000a8eb2361ff03f49cf0e0",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1851,15 +1851,15 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-23T07:59:14+09:00",
+    "updatedAt": "2026-12-23T08:05:00+09:00",
     "sourceBranch": "main",
     "sourceCommit": "8d30314a3ba3ffcc95dcec1b866e4b3d70be59f1",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "74e6710e66a4e92681869b4f0ee9b9fb1c3069ff6b1bca763473417d090db8bc",
-    "worklistSha256": "da717479a0da39e2d8e7cf7b1680b11ae0bbd262e665aa1227e82cf4abebd7b1",
+    "sourceSha256": "ce9a773db5acd2f41c702e842f7235b4081fce8ff8ffc35c66c675f280dda3ba",
+    "worklistSha256": "74136d9381131c0bb72ddb0820bf381a0a41d89d44c9f53f39207c3b721792aa",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "da717479a0da39e2d8e7cf7b1680b11ae0bbd262e665aa1227e82cf4abebd7b1",
-      "docs/plan/NEXT_WORK.md": "74e6710e66a4e92681869b4f0ee9b9fb1c3069ff6b1bca763473417d090db8bc",
+      "docs/plan/WORKLIST.md": "74136d9381131c0bb72ddb0820bf381a0a41d89d44c9f53f39207c3b721792aa",
+      "docs/plan/NEXT_WORK.md": "ce9a773db5acd2f41c702e842f7235b4081fce8ff8ffc35c66c675f280dda3ba",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
       "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "aa4b8f9444329a5c401098fca5911243d133bf79c1654fa90d64821cdeb5b1e2",
@@ -1916,7 +1916,7 @@
   "units": [
     {
       "name": "여섯 묶음 써 보기와 결정 열여덟",
-      "state": "서버·관리자 웹 운영 반영(2026-12-23), 앱과 소개 웹이 남았습니다.",
+      "state": "서버·관리자 웹·소개 웹 운영 반영(2026-12-23), 앱이 남았습니다.",
       "remaining": ""
     },
     {
@@ -2166,7 +2166,7 @@
     },
     {
       "name": "소개 웹",
-      "state": "소개 웹 배포 대기.",
+      "state": "소개 웹 운영 반영(2026-12-23).",
       "remaining": ""
     },
     {
@@ -2201,8 +2201,8 @@
     },
     {
       "name": "약관·위치·광고 메일 법령 반영",
-      "state": "서버·앱 운영 반영(2026-12-20), 소개 웹 대기.",
-      "remaining": "운영 DB 에 공개 API 의 `docs/sql/add_location_legal_2026-12-17.sql` 과 알림 틀 SQL 둘을 적용 → 서버 → 새 앱 → 소개 웹 배포, 실기기에서 위치 동의·공유 확인·제공 알림, 운영자 메일함으로 광고 메일·처리 결과 메일 확인."
+      "state": "서버·앱 운영 반영(2026-12-20), 소개 웹 운영 반영(2026-12-23).",
+      "remaining": "실기기에서 위치 동의·공유 확인·제공 알림, 운영자 메일함으로 광고 메일·처리 결과 메일 확인."
     },
     {
       "name": "모임 위반 제한",
