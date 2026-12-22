@@ -1630,26 +1630,26 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "1e6909ec5"
+      "commit": "955095ed5"
     },
     {
       "name": "관리자 API",
-      "commit": "1e6909ec5"
+      "commit": "955095ed5"
     },
     {
       "name": "앱",
-      "commit": "8b8345012"
+      "commit": "f091a5e20"
     },
     {
       "name": "관리자 웹",
-      "commit": "368104c"
+      "commit": "c453e3b"
     },
     {
       "name": "실시간",
       "commit": "c196a01"
     }
   ],
-  "sourceDigest": "728ad58f5b9c7b80d7db7a2e160b52788df99d4249032169a740acb79bd7f660",
+  "sourceDigest": "49d21e1f85efea7d583fb10a3d0fd878c9f7e5d09428b01239a3aeebde3b6e84",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1851,14 +1851,14 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-23T05:48:02+09:00",
+    "updatedAt": "2026-12-23T07:21:50+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "42d968b7a33a705742c5ecc23865cd9d7904880c",
+    "sourceCommit": "946ef89cc7408ea2dc96165d2d3d42d4479b871c",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "90cf18068cb4229392e6aed62af8216630661075dc8c792feffd46eb898615f4",
-    "worklistSha256": "0bddbba4a25957c5e7bf8b16715fe8532c056c92b348a9b588afe61242daff34",
+    "worklistSha256": "a72ed194ba1d7daa2eca5e1ffa826eccd9e1df5d16919e78d24057a07de6000f",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "0bddbba4a25957c5e7bf8b16715fe8532c056c92b348a9b588afe61242daff34",
+      "docs/plan/WORKLIST.md": "a72ed194ba1d7daa2eca5e1ffa826eccd9e1df5d16919e78d24057a07de6000f",
       "docs/plan/NEXT_WORK.md": "90cf18068cb4229392e6aed62af8216630661075dc8c792feffd46eb898615f4",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
@@ -1921,7 +1921,7 @@
     },
     {
       "name": "써 보기에서 나온 결함과 헷갈림 44가지",
-      "state": "로컬 확인을 마쳤고 원격 main 반영을 기다립니다(2026-12-23).",
+      "state": "원격 main 반영(2026-12-23), 배포가 남았습니다.",
       "remaining": ""
     },
     {
