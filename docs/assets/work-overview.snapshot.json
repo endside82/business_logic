@@ -111,7 +111,7 @@
       "state": "운영 서비스 8개 정상",
       "tone": "partial",
       "owner": "운영자",
-      "current": "12월 21일에 마지막으로 배포했습니다.",
+      "current": "12월 23일에 마지막으로 배포했습니다.",
       "need": "다음 배포에서 옛 목록 주소가 닫혔는지 확인합니다. 실시간 서버는 시작 경고 수정판을 배포한 뒤 타이머 누수 경고가 사라졌는지 봅니다.",
       "unlock": "출시할 서버 구성을 확정할 수 있습니다.",
       "stages": [
@@ -1649,7 +1649,7 @@
       "commit": "c196a01"
     }
   ],
-  "sourceDigest": "49d21e1f85efea7d583fb10a3d0fd878c9f7e5d09428b01239a3aeebde3b6e84",
+  "sourceDigest": "651c43738d529db6a6b6ca808ba5b334a3386e6a1bb5dabd7daf54ed440d71f5",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1697,7 +1697,7 @@
       ],
       [
         "서버",
-        "12월 21일에 마지막으로 배포했습니다.",
+        "12월 23일에 마지막으로 배포했습니다.",
         "위치 동의와 광고 문안은 앱과 함께 배포합니다. 실시간 서버의 타이머 종료 수정은 배포 후 재접속 경고를 다시 확인합니다."
       ],
       [
@@ -1851,15 +1851,15 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-23T07:21:50+09:00",
+    "updatedAt": "2026-12-23T07:56:17+09:00",
     "sourceBranch": "main",
     "sourceCommit": "946ef89cc7408ea2dc96165d2d3d42d4479b871c",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "90cf18068cb4229392e6aed62af8216630661075dc8c792feffd46eb898615f4",
-    "worklistSha256": "a72ed194ba1d7daa2eca5e1ffa826eccd9e1df5d16919e78d24057a07de6000f",
+    "sourceSha256": "74e6710e66a4e92681869b4f0ee9b9fb1c3069ff6b1bca763473417d090db8bc",
+    "worklistSha256": "da717479a0da39e2d8e7cf7b1680b11ae0bbd262e665aa1227e82cf4abebd7b1",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "a72ed194ba1d7daa2eca5e1ffa826eccd9e1df5d16919e78d24057a07de6000f",
-      "docs/plan/NEXT_WORK.md": "90cf18068cb4229392e6aed62af8216630661075dc8c792feffd46eb898615f4",
+      "docs/plan/WORKLIST.md": "da717479a0da39e2d8e7cf7b1680b11ae0bbd262e665aa1227e82cf4abebd7b1",
+      "docs/plan/NEXT_WORK.md": "74e6710e66a4e92681869b4f0ee9b9fb1c3069ff6b1bca763473417d090db8bc",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
       "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "aa4b8f9444329a5c401098fca5911243d133bf79c1654fa90d64821cdeb5b1e2",
@@ -1892,11 +1892,11 @@
     "check": "python3 verification/refresh_work_overview.py --check; node --test verification/work_overview.test.mjs"
   },
   "status": {
-    "date": "2026년 12월 21일",
+    "date": "2026년 12월 23일",
     "facts": [
       [
         "운영 서버",
-        "12월 21일에 마지막으로 배포했습니다."
+        "12월 23일에 마지막으로 배포했습니다."
       ],
       [
         "Android 앱",
@@ -1916,17 +1916,17 @@
   "units": [
     {
       "name": "여섯 묶음 써 보기와 결정 열여덟",
-      "state": "원격 main 반영(2026-12-23), 배포가 남았습니다.",
+      "state": "서버·관리자 웹 운영 반영(2026-12-23), 앱과 소개 웹이 남았습니다.",
       "remaining": ""
     },
     {
       "name": "써 보기에서 나온 결함과 헷갈림 44가지",
-      "state": "원격 main 반영(2026-12-23), 배포가 남았습니다.",
+      "state": "서버·관리자 웹 운영 반영(2026-12-23), 앱이 남았습니다.",
       "remaining": ""
     },
     {
       "name": "이벤트 열기 심사",
-      "state": "원격 main 반영(2026-12-23), 배포가 남았습니다.",
+      "state": "서버·관리자 웹 운영 반영(2026-12-23), 앱이 남았습니다.",
       "remaining": ""
     },
     {
