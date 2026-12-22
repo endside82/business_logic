@@ -1630,15 +1630,15 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "1ad376825"
+      "commit": "1958af01e"
     },
     {
       "name": "관리자 API",
-      "commit": "1ad376825"
+      "commit": "1958af01e"
     },
     {
       "name": "앱",
-      "commit": "038bb652a"
+      "commit": "08c006128"
     },
     {
       "name": "관리자 웹",
@@ -1649,7 +1649,7 @@
       "commit": "c196a01"
     }
   ],
-  "sourceDigest": "d174df77bc1676d97cbcceaf5a4a09b896fa7c73194ba1d611984a4d36645eb2",
+  "sourceDigest": "84c5ed5384be8c3f6dfe59d060d7e108fefb9fb67eed3d1fde56492362c789f8",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1851,18 +1851,18 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-22T03:00:24+09:00",
-    "sourceBranch": "w/kr22",
-    "sourceCommit": "7eb78c20ae8c975f8f4ca687354ae1603827e92b",
+    "updatedAt": "2026-12-23T02:03:06+09:00",
+    "sourceBranch": "w/walk6",
+    "sourceCommit": "d1d8161aece7c58903ec4be2c140de8af7229170",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "90cf18068cb4229392e6aed62af8216630661075dc8c792feffd46eb898615f4",
-    "worklistSha256": "b7e41c3cd354a67bfaf8d583b9e9e100c5ddfd3786b1ab8e7eab261e561bc89f",
+    "worklistSha256": "50aa143c27a087a6f15044b0ff213e92220bb434808377ebc874d13433f2e13e",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "b7e41c3cd354a67bfaf8d583b9e9e100c5ddfd3786b1ab8e7eab261e561bc89f",
+      "docs/plan/WORKLIST.md": "50aa143c27a087a6f15044b0ff213e92220bb434808377ebc874d13433f2e13e",
       "docs/plan/NEXT_WORK.md": "90cf18068cb4229392e6aed62af8216630661075dc8c792feffd46eb898615f4",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
-      "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "0aea2d8fa81c2b6bfc3a0a59fa65660e1054452f3b310796eca0559354cae993",
+      "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "aa4b8f9444329a5c401098fca5911243d133bf79c1654fa90d64821cdeb5b1e2",
       "docs/plan/RELEASE_2026-12/PLAN.md": "b7750cb0e48f22ec1becab3efb7ace789f74edd2acf053354ade2f652183d70a",
       "docs/plan/PHOTO_COPY_ERASURE_2026-12-12/REPLACEMENT.md": "f982f94fe6bced32a1f3baa8bfc8692e42c6d574c1b0a333c7109f635cc99f48",
       "docs/ui-ux/04-shared-flows.md": "6359a72ba4c08164645601667e68647a24196a2995384123cb3916faa1050a71",
@@ -1914,6 +1914,21 @@
     "localVerification": "[12월 17일 검증 기록](../release-gate/evidence/LOCAL-DEVICE-20261217.json)에 따라 정기모임 개설 알림, 표 편집과 한글 입력, 지도 링크, 로그아웃·계정 전환, 플랜 마켓을 완료 처리했습니다. 댓글·홈·목록 복귀·배정·주최자 이관 등 화면 점검도 반영했습니다. 앱 2,607건, 서버 782건, MCP 72건이 통과했습니다. Windows에서 후기·캘린더·송금의 기준 이미지 비교 9건이 일치하지 않았습니다. 실제 수신·외부 앱 실행과 서명본 설치는 별도로 기록합니다."
   },
   "units": [
+    {
+      "name": "여섯 묶음 써 보기와 결정 열여덟",
+      "state": "로컬 확인이 끝났고 원격 main 반영과 배포가 남았습니다.",
+      "remaining": ""
+    },
+    {
+      "name": "온보딩 뒤 화면 개선",
+      "state": "화면 확인이 남았습니다.",
+      "remaining": "Mac 기준 그림 검토, 기기 확인과 앱 배포."
+    },
+    {
+      "name": "가입 후 첫 화면",
+      "state": "화면 확인이 남았습니다.",
+      "remaining": "기기 확인과 앱 배포."
+    },
     {
       "name": "API 공통 업무 후속",
       "state": "서버 운영 반영(2026-12-21).",
@@ -2237,7 +2252,7 @@
     {
       "name": "레이아웃과 공통 부품",
       "state": "화면 확인이 남았습니다.",
-      "remaining": "캔버스를 보완하고 밝은 화면과 어두운 화면에서 동작과 문구를 확인합니다."
+      "remaining": "캔버스를 보완하고 밝은 화면과 어두운 화면에서 동작과 문구를 확인합니다. 화면 어긋남 바로잡기 1차(앱 `ab134e85f`)와 2차(앱 `b850d0e4a`), 3차(앱 `8bb00fa74`, 날짜 고르는 달력과 가상 기기에서 찾은 것)는 2026-12-22 에 올렸습니다. 맥에서 세 차례를 합한 기준 그림 123장을 다시 찍어야 합니다."
     },
     {
       "name": "클럽 공개 사진과 미리 보기",
