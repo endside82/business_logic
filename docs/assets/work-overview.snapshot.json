@@ -1851,9 +1851,9 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-23T07:56:17+09:00",
+    "updatedAt": "2026-12-23T07:59:14+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "946ef89cc7408ea2dc96165d2d3d42d4479b871c",
+    "sourceCommit": "8d30314a3ba3ffcc95dcec1b866e4b3d70be59f1",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "74e6710e66a4e92681869b4f0ee9b9fb1c3069ff6b1bca763473417d090db8bc",
     "worklistSha256": "da717479a0da39e2d8e7cf7b1680b11ae0bbd262e665aa1227e82cf4abebd7b1",
@@ -1865,7 +1865,7 @@
       "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "aa4b8f9444329a5c401098fca5911243d133bf79c1654fa90d64821cdeb5b1e2",
       "docs/plan/RELEASE_2026-12/PLAN.md": "b7750cb0e48f22ec1becab3efb7ace789f74edd2acf053354ade2f652183d70a",
       "docs/plan/PHOTO_COPY_ERASURE_2026-12-12/REPLACEMENT.md": "f982f94fe6bced32a1f3baa8bfc8692e42c6d574c1b0a333c7109f635cc99f48",
-      "docs/ui-ux/04-shared-flows.md": "3b39e56682a3599f406bf4251447d9c2f1d096b5cc20c9bd6fc9e0d040f5c133",
+      "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/plan/ASSIGNMENT_COVERAGE_ACTIONS_2026-12-12/PLAN.md": "32c85e4b0abb1f3f33eb56042f88d8d3ae2deb452f18a99972df5e1a4cb4b429",
       "docs/release-gate/evidence/API-RELEASE-20261215a.json": "d92a14eeb6b420b3d6595e7b051d894f35780bef9d7fcd7e8f7a75cb5bb3bd50",
       "docs/release-gate/evidence/ANDROID-RELEASE-20261214-26.json": "6112b7e8819e901550e3caeb046289dfdaa341b70c43728cf29afda7a2614b54",
