@@ -1630,15 +1630,15 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "955095ed5"
+      "commit": "71a59f03f"
     },
     {
       "name": "관리자 API",
-      "commit": "955095ed5"
+      "commit": "71a59f03f"
     },
     {
       "name": "앱",
-      "commit": "b942f9ef6"
+      "commit": "587210325"
     },
     {
       "name": "관리자 웹",
@@ -1649,7 +1649,7 @@
       "commit": "c196a01"
     }
   ],
-  "sourceDigest": "afa57d527a1d8c1f78570a03be6297480ed941bb746f0336b0009fd602f002b8",
+  "sourceDigest": "d6a6963c47178cebba4629a3a7d40fd64e66c09fd7fcdcf2982210641601f076",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1851,14 +1851,14 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-23T09:35:18+09:00",
+    "updatedAt": "2026-12-23T13:48:01+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "476c842a3054c0a78cfff26031a9f2bc1429edf1",
+    "sourceCommit": "7d9f918248f92cef2a2cf9636f676e5065059085",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "9e8700a5a46f9ec4b796255d102025f6232888c6327125dcf85efb8243786482",
-    "worklistSha256": "f7744e7d6e11157ede197caaa0ca7abb46257847646891b77e95b969b779f297",
+    "worklistSha256": "5302b4e27311ef27c1ff13693775bac89069dc2ca7dab44098c9221440d92378",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "f7744e7d6e11157ede197caaa0ca7abb46257847646891b77e95b969b779f297",
+      "docs/plan/WORKLIST.md": "5302b4e27311ef27c1ff13693775bac89069dc2ca7dab44098c9221440d92378",
       "docs/plan/NEXT_WORK.md": "9e8700a5a46f9ec4b796255d102025f6232888c6327125dcf85efb8243786482",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
@@ -1923,6 +1923,16 @@
       "name": "써 보기에서 나온 결함과 헷갈림 44가지",
       "state": "서버·관리자 웹 운영 반영, Android 32번 Play 내부 반영(2026-12-23), iOS 보류.",
       "remaining": ""
+    },
+    {
+      "name": "일정 변경 이의와 같은 상대 제한",
+      "state": "원격 main 반영(2026-12-23), 배포 전.",
+      "remaining": "배포, 실기기 확인."
+    },
+    {
+      "name": "써 보기의 남은 다듬기와 접수 결함",
+      "state": "고쳐 작업 가지에 두었고 원격 main 반영은 사용자 허락을 기다립니다(2026-12-23).",
+      "remaining": "원격 반영, 서버와 관리자 웹 배포, 앱 새 버전, 정할 것 열한 가지와 고치다가 본 것([#386](https://github.com/endside82/saisoop_docs/issues/386), [#387](https://github.com/endside82/saisoop_docs/issues/387))의 결정. 에뮬레이터에서 여덟 장면을 확인했고 실기기로는 보지 않았습니다."
     },
     {
       "name": "이벤트 열기 심사",
