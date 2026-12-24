@@ -19,10 +19,12 @@ WALLET은 서버 moneyLiveGate, BANK_TRANSFER는 hostDirectCashReady 판정을 �
 | GET /{id}/payment/bank-instructions | 납부 의무 또는 진행 중 은행 결제를 가진 본인 | RegularMeetingBankInstructionsVo |
 | POST /{id}/payment/bind-account | 현재 호스트 | RegularMeetingBankBindingVo |
 | GET /{id}/payment/queue | 현재 호스트 | List<RegularMeetingPaymentVo> |
-| GET /{id}/payment/me | 본인의 가장 최근 결제 | RegularMeetingPaymentVo |
+| GET /{id}/payment/me | 본인의 가장 최근 결제. 앞서 낸 내 결제가 있으면 `priorPayments`에 최근 순으로 함께 싣는다 | RegularMeetingPaymentVo |
 | GET /{id}/payment/{paymentId} | 결제 본인 또는 현재 호스트 | RegularMeetingPaymentVo |
 | POST /{id}/payment/{paymentId}/confirm | 현재 호스트 | RegularMeetingPaymentVo |
 | POST /{id}/payment/{paymentId}/reject | 현재 호스트, reason query | RegularMeetingPaymentVo |
+
+등록을 취소한 뒤 다시 등록하면 한 정기모임에 내 납부가 여럿 생긴다. 앱의 정기모임 상세와 결제 화면은 지금 납부 아래에 「앞선 납부」를 보인다. 앞선 납부의 환불 증빙 열기, 환불을 받았다는 확인, 분쟁 열기는 그 결제에서 이어서 한다.
 
 pay는 판매 조건을 적용하고 기존 결제 조회·확인·거절 등은 CASH_EVENT의 safetyExit로 선언돼 있다. 신규 결제가 막혔다는 이유로 기존 금전 처리를 함께 막는 것으로 설명하지 않는다. 계좌 보완은 현재 호스트의 FIXED·유료·은행 수납·OPEN 모임만 허용한다. 본체 계좌가 없을 때 연결하고, 계좌가 없는 납부 대기 등록에만 전파한다. 이미 계좌가 있거나 살아 있는 은행 결제가 있는 등록은 덮어쓰지 않으며 처리 내역을 감사 기록으로 남긴다. 기존 등록·결제의 계좌를 최신 기본 계좌로 임의 치환하지 않는다.
 

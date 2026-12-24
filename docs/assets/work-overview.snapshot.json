@@ -1607,26 +1607,26 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "9d855c279"
+      "commit": "2345c0901"
     },
     {
       "name": "관리자 API",
-      "commit": "9d855c279"
+      "commit": "2345c0901"
     },
     {
       "name": "앱",
-      "commit": "7a0f8c6c2"
+      "commit": "b0709b650"
     },
     {
       "name": "관리자 웹",
-      "commit": "326f976"
+      "commit": "42cae1b"
     },
     {
       "name": "실시간",
       "commit": "4931dab"
     }
   ],
-  "sourceDigest": "0d807c27cca377578953383cb9728f6d50af8b5b1ed8af56c980a29c5f8b4e5f",
+  "sourceDigest": "01847815a968084f77f73fe548b74c883fcafb9dd657d31224d1f3689e4dc855",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1684,7 +1684,7 @@
       ],
       [
         "관리자 웹",
-        "12월 24일 판이 운영에 있습니다. 계좌이체 나머지 환불의 처리 화면이 들어 있습니다.",
+        "12월 25일 판이 운영에 있습니다. 결제 목록에서 환불 확인증을 여는 기능은 다음 배포에 나갑니다.",
         "실제 지급 내역과 화면 금액, 관리자 역할별 동작을 대조합니다."
       ],
       [
@@ -1696,8 +1696,8 @@
     "evidenceRows": [
       [
         "마지막 배포",
-        "12월 24일 20시 23분에 공개·관리자 서버, 관리자 웹, 실시간 서버, AI 연결 서버를 교체했습니다. 운영 사본에서 DB 변경을 먼저 돌려 확인했고, 교체 뒤 오류 기록은 0건입니다. 공개 서버는 85초, 관리자 서버는 91초 동안 멈췄습니다.",
-        "docs/release-gate/evidence/API-RELEASE-20261224a.json"
+        "12월 25일 1시 26분에 공개·관리자 서버와 관리자 웹을 교체했습니다. 운영 사본에서 DB 변경을 먼저 돌려 확인했고, 교체 뒤 오류 기록은 0건입니다. 공개 서버는 83초, 관리자 서버는 89초 동안 멈췄습니다.",
+        "docs/release-gate/evidence/API-RELEASE-20261225a.json"
       ],
       [
         "앱 화면 이동과 복귀",
@@ -1753,20 +1753,20 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-25T02:13:53+09:00",
+    "updatedAt": "2026-12-25T06:57:56+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "83734e32af69ec90e64379e8a28a8b2db8390617",
+    "sourceCommit": "84fcd76628ea684e376d50a669af1f7b368bc913",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "ca60808a85419b3b122247b58fa78de60d5bcbe34f793a6979966f8a6f5ce880",
-    "worklistSha256": "9d89df15bdc60dce99894969d17da993c4b0bd6939646d0efbe1e8fa14963ce7",
+    "worklistSha256": "722869e0b23767c40a6f94efad1ab5b2c0154a0800d18ca741f3b63b1e9389b1",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "9d89df15bdc60dce99894969d17da993c4b0bd6939646d0efbe1e8fa14963ce7",
+      "docs/plan/WORKLIST.md": "722869e0b23767c40a6f94efad1ab5b2c0154a0800d18ca741f3b63b1e9389b1",
       "docs/plan/NEXT_WORK.md": "ca60808a85419b3b122247b58fa78de60d5bcbe34f793a6979966f8a6f5ce880",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/evidence/API-RELEASE-20261215a.json": "d92a14eeb6b420b3d6595e7b051d894f35780bef9d7fcd7e8f7a75cb5bb3bd50",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "4ff279439e8e9ab940fc770ec9d6fa62ef69cf82070470edb6f92811ab2fb29a",
+      "docs/plan/NEXT_DEPLOY.md": "5e36569a9f0b9e31aa8f834067001e5545204ccb34678523add030951d1901f2",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "7a29bf2a388924874d414169698779d2f8ad2c9ca6a795ddc08118fc8265506d"
     },
@@ -1803,6 +1803,11 @@
       "remaining": "실기기 확인."
     },
     {
+      "name": "써 보기에서 목록 밖에 남은 문제 열두 가지",
+      "state": "고쳐 원격 `main` 에 올림(2026-12-25, 맥).",
+      "remaining": "서버와 관리자 웹 배포, 앱 새 버전, 실기기 확인."
+    },
+    {
       "name": "앱을 써 보며 찾은 불편(키보드·작은 화면·큰 글자·쓰는 흐름)",
       "state": "고치는 중(2026-12-24, Windows. 앱 가지 `w/app-ui9-*`, 서버 가지 `w/api-ui9`).",
       "remaining": "고침과 확인, 원격 `main` 반영과 배포. 반영과 배포는 사용자가 정할 때 합니다."
@@ -1820,7 +1825,7 @@
     {
       "name": "참가 옵션(모임을 코스처럼 나누기)",
       "state": "운영 반영(2026-12-24, 서버 20시 23분, Android 34번 20시 55분).",
-      "remaining": "실기기 확인, 기능을 열기 전에 iOS 새 판."
+      "remaining": "열두 가지를 고칠지 정하기, 앞 고침의 배포와 앱 새 버전, 실기기 확인, 기능을 열기 전에 iOS 새 판."
     },
     {
       "name": "계좌이체 나머지 환불과 환불 다시 받기",
