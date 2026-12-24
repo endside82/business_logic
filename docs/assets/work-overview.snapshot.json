@@ -1602,15 +1602,15 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "2345c0901"
+      "commit": "5b8eb7fc7"
     },
     {
       "name": "관리자 API",
-      "commit": "2345c0901"
+      "commit": "5b8eb7fc7"
     },
     {
       "name": "앱",
-      "commit": "b0709b650"
+      "commit": "b5a18ea6c"
     },
     {
       "name": "관리자 웹",
@@ -1618,10 +1618,10 @@
     },
     {
       "name": "실시간",
-      "commit": "4931dab"
+      "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "1965fa0668a83c605036a19231a08f04e8292bfc5964b861f833bcd8441a4d43",
+  "sourceDigest": "152def5ad8c3970be110f0892dbe0fff956776ba7dd687213396a9966337c522",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1679,7 +1679,7 @@
       ],
       [
         "관리자 웹",
-        "12월 25일 판이 운영에 있습니다. 결제 목록에서 환불 확인증을 여는 기능은 다음 배포에 나갑니다.",
+        "12월 25일 판이 운영에 있습니다. 결제 목록에서 환불 확인증을 열 수 있습니다.",
         "실제 지급 내역과 화면 금액, 관리자 역할별 동작을 대조합니다."
       ],
       [
@@ -1691,8 +1691,8 @@
     "evidenceRows": [
       [
         "마지막 배포",
-        "12월 25일 1시 26분에 공개·관리자 서버와 관리자 웹을 교체했습니다. 운영 사본에서 DB 변경을 먼저 돌려 확인했고, 교체 뒤 오류 기록은 0건입니다. 공개 서버는 83초, 관리자 서버는 89초 동안 멈췄습니다.",
-        "docs/release-gate/evidence/API-RELEASE-20261225a.json"
+        "12월 25일 7시 53분에 공개·관리자 서버와 관리자 웹을 교체했습니다. DB 변경은 없었고, 교체 뒤 오류 기록은 0건입니다. 공개 서버는 84초, 관리자 서버는 89초 동안 멈췄습니다.",
+        "docs/release-gate/evidence/API-RELEASE-20261225b.json"
       ],
       [
         "앱 화면 이동과 복귀",
@@ -1748,19 +1748,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-25T07:18:55+09:00",
-    "sourceBranch": "w/docs-tidy",
-    "sourceCommit": "84fcd76628ea684e376d50a669af1f7b368bc913",
+    "updatedAt": "2026-12-25T07:55:19+09:00",
+    "sourceBranch": "main",
+    "sourceCommit": "c3ed4d6b63ed56a507ff97bbc808080859572aa0",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "02391e18e37b4dcba5147abed1211d38c1e000ea4da70780d21aba3804fa1885",
-    "worklistSha256": "a9f1a208b88e16be53ad2ab215bf10ea3fc96e70d5004a6358a2069c282174e3",
+    "worklistSha256": "8a04077525fe8ba8810451ad4307c554b740a784ea64cbd76a08c9ab0933b2d3",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "a9f1a208b88e16be53ad2ab215bf10ea3fc96e70d5004a6358a2069c282174e3",
+      "docs/plan/WORKLIST.md": "8a04077525fe8ba8810451ad4307c554b740a784ea64cbd76a08c9ab0933b2d3",
       "docs/plan/NEXT_WORK.md": "02391e18e37b4dcba5147abed1211d38c1e000ea4da70780d21aba3804fa1885",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "a00d78b14e054c692d071a5ff92816a910e094bc87191fc3d4550e55ec067479",
+      "docs/plan/NEXT_DEPLOY.md": "338a87848645ece6815a24358a8eef37703a687ebff65b8fa0e4a46e6d7911f3",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "7a29bf2a388924874d414169698779d2f8ad2c9ca6a795ddc08118fc8265506d"
     },
@@ -1793,8 +1793,8 @@
   "units": [
     {
       "name": "다음 배포에 나갈 고침",
-      "state": "고쳐서 원격 `main` 에 있고 배포를 기다립니다(2026-12-25).",
-      "remaining": "서버와 관리자 웹 배포, 앱 새 버전, 실기기 확인."
+      "state": "서버와 관리자 웹은 운영에 나갔고 앱은 다음 버전을 기다립니다(2026-12-25 7시 53분).",
+      "remaining": "앱 새 버전, 실기기 확인."
     },
     {
       "name": "12월 24일과 25일 배포에 나간 고침",
