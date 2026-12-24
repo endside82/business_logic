@@ -1,18 +1,18 @@
 /* 이 파일은 verification/build_scenario_audit_data.mjs가 현재 저장소에서 생성한다. */
 window.SCENARIO_AUDIT = {
-  "asOf": "2026-12-24",
+  "asOf": "2026-12-25",
   "sourceReferenceCheck": {
     "method": "exact-controller-method-and-http-route",
     "endpointIdentityChecked": true,
-    "sourceRevision": "b417adafb2d13478cd804b96fff810a733bfd64c"
+    "sourceRevision": "2345c0901195be6e05f0ad582038d518aa0609d3"
   },
   "countingNote": "시나리오 1,276개는 상세 시나리오 문서 117개에서 식별한 제목 수이고, 상세 시나리오 문서가 없는 기능 58개는 0으로 센다. 어느 숫자도 테스트 통과율의 분모로 쓰지 않는다.",
   "totals": {
     "features": 175,
     "documentedScenarioItems": 1276,
     "definedFeatures": 117,
-    "automatedTestFilesScanned": 6082,
-    "journeyFilesScanned": 429,
+    "automatedTestFilesScanned": 6088,
+    "journeyFilesScanned": 430,
     "unitScenarioDocuments": 117,
     "directlyLinkedAutomatedTests": 75,
     "automatedFeatureMarkers": 68,
@@ -19532,8 +19532,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myPayment",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/me",
-                "targetLine": 632,
-                "methodLine": 635
+                "targetLine": 633,
+                "methodLine": 636
               }
             ]
           },
@@ -19549,8 +19549,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payment",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}",
-                "targetLine": 661,
-                "methodLine": 664
+                "targetLine": 662,
+                "methodLine": 665
               }
             ]
           },
@@ -19566,8 +19566,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmPayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/confirm",
-                "targetLine": 693,
-                "methodLine": 696
+                "targetLine": 694,
+                "methodLine": 697
               }
             ]
           },
@@ -19583,8 +19583,8 @@ window.SCENARIO_AUDIT = {
                 "method": "rejectPayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/reject",
-                "targetLine": 722,
-                "methodLine": 725
+                "targetLine": 723,
+                "methodLine": 726
               }
             ]
           }
@@ -19642,8 +19642,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmRefund",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/refund-confirm",
-                "targetLine": 738,
-                "methodLine": 741
+                "targetLine": 739,
+                "methodLine": 742
               }
             ]
           },
@@ -19659,8 +19659,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refundedPayments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/refunds",
-                "targetLine": 646,
-                "methodLine": 649
+                "targetLine": 647,
+                "methodLine": 650
               }
             ]
           },
@@ -19676,8 +19676,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refundEvidenceDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/refund-evidence/{fileId}/download-url",
-                "targetLine": 676,
-                "methodLine": 679
+                "targetLine": 677,
+                "methodLine": 680
               }
             ]
           }
@@ -19735,8 +19735,8 @@ window.SCENARIO_AUDIT = {
                 "method": "finalizeSession",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize",
-                "targetLine": 833,
-                "methodLine": 834
+                "targetLine": 834,
+                "methodLine": 835
               }
             ]
           },
@@ -19752,8 +19752,8 @@ window.SCENARIO_AUDIT = {
                 "method": "finalizePreview",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize-preview",
-                "targetLine": 863,
-                "methodLine": 864
+                "targetLine": 864,
+                "methodLine": 865
               }
             ]
           }
@@ -19811,8 +19811,8 @@ window.SCENARIO_AUDIT = {
                 "method": "settlement",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/settlement",
-                "targetLine": 905,
-                "methodLine": 906
+                "targetLine": 906,
+                "methodLine": 907
               }
             ]
           }

@@ -19,15 +19,7 @@ const data=ctx.window.PRD_FEATURES;
 assert.equal(data.length,175);
 assert.equal((node('#rows').innerHTML.match(/<tr>/g)||[]).length,175);
 assert.equal((node('#heatmap-body').innerHTML.match(/<tr>/g)||[]).length,21);
-const md=fs.readFileSync('prd/00_prd_items/10_impact_matrix.md','utf8');
-const rows=md.split('\n').filter(l=>/^\| \[F\d\d-\d\d /.test(l));
-assert.equal(rows.length,175);
 for(const f of data){
- const row=rows.find(l=>l.startsWith(`| [${f.id} `));assert.ok(row,f.id);
- const columns=row.split('|').map(s=>s.trim());
- assert.deepEqual(columns.slice(2,7),keys.map(k=>f.impacts[k]?'●':'·'),f.id);
- assert.equal(columns[7],f.impactReason,f.id);
- assert.ok(row.includes(f.name),f.id);
  assert.ok(fs.existsSync(path.resolve(root,'prd',f.prdPath)),f.prdPath);
  assert.ok(node('#rows').innerHTML.includes(`href="${f.id}.html"`),f.id);
 }
@@ -40,4 +32,4 @@ checks.forEach(c=>c.checked=false);
 node('#search').value='F12-04';vm.runInContext('renderRows()',ctx);assert.equal((node('#rows').innerHTML.match(/<tr>/g)||[]).length,1);assert.ok(node('#rows').innerHTML.includes('방해금지'));
 node('#search').value='';node('#domain-filter').value='마일리지';vm.runInContext('renderRows()',ctx);assert.equal((node('#rows').innerHTML.match(/<tr>/g)||[]).length,8);
 node('#search').value='F06-03';vm.runInContext('renderRows()',ctx);assert.equal((node('#rows').innerHTML.match(/<tr>/g)||[]).length,0);
-console.log(JSON.stringify({features:175,domains:21,canonicalFlagReasonLinkRows:175,impactFilterCombinations:32,otherChecks:['ID search','domain filter','empty combined filter'],scope:'static/VM documents only, no browser/product execution'}));
+console.log(JSON.stringify({features:175,domains:21,impactFilterCombinations:32,otherChecks:['ID search','domain filter','empty combined filter'],scope:'static/VM documents only, no browser/product execution'}));

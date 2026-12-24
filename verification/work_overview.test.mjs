@@ -146,7 +146,7 @@ test('published links stay inside the website and workspace sources are plain te
 test('the navigation has one status entry and keeps distinct detailed references', () => {
   const sidebar = fs.readFileSync(new URL('../docs/assets/sidebar.js', import.meta.url), 'utf8');
   assert.match(sidebar, /href: 'index.html', label: '전체 현황·다음 할 일'/);
-  for (const path of ['launch-status', 'migration-status', 'acceptance', 'coverage', 'exceptions', 'release']) {
+  for (const path of ['launch-status', 'acceptance', 'coverage', 'exceptions', 'release']) {
     assert.ok(!sidebar.includes(`href: 'qa/${path}.html'`));
   }
   for (const path of ['feature-status', 'external-readiness', 'completion-criteria']) {

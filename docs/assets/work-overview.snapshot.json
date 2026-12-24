@@ -552,12 +552,12 @@
     {
       "id": "H-576",
       "title": "운영 DB 의 관리자 계정 쓰기 권한 줄이기",
-      "summary": "관리자 서버의 운영 DB 계정은 아직 전체 표에 쓸 수 있습니다. 12월 16일 기준 `main`(`49f7a466f`)과 그날 저녁 운영에 낸 `31781c69e` 의 관리자 쓰기 목록은 각각 82개 표입니다(12월 15일 운영 `61558631b` 와 비교한 차이는 `market_item` 경로 칸 한 줄). 운영자가 배포본의 목록에 맞춰 쓰기 권한을 줄이고 하루 동안 권한 오류가 없는지 확인합니다.",
+      "summary": "관리자 서버의 운영 DB 계정은 아직 전체 표에 쓸 수 있습니다. 운영자가 배포본의 쓰기 목록에 맞춰 쓰기 권한을 줄이고 하루 동안 권한 오류가 없는지 확인합니다.",
       "owner": "운영자",
       "category": "배포·설정",
       "action": "관리자 DB 계정의 쓰기 범위를 승인된 표로 제한하고 필요한 쓰기와 나머지 표의 거절을 확인한다.",
       "previous": [],
-      "description": "관리자 서버의 [쓰기 대상 표 목록](../../community_api/admin-app/src/test/resources/admin-write-tables/admin-write-tables.tsv)은 구조 검사로 코드와 대조한다. `manual` 줄은 이미 센 표의 근거다. `admin-grants`는 표마다 권한을 추가하지만 기존 전체 쓰기 권한은 유지한다. [관리자 DB 계정의 표 단위 쓰기](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md#관리자-db-계정의-표-단위-쓰기)에 따라 운영 이미지와 같은 커밋의 전환 SQL을 적용하고 관리자 API를 다시 띄워 주요 명령을 확인한다. `SHOW GRANTS`가 목록과 일치하고 하루 뒤에도 권한 거절(1142)이 0건이면 마친다. **기능을 열 때 남은 결정.** 공개 창구가 생기면 M2를 적용한다. 강사·업체 배정을 열 때 되돌린 행의 원금, 원금 0인 `REVERSED` 행, 종결 표지의 뜻을 정한다. 클럽 감독 입구를 관리자 웹에 둘지도 남았다(결정 122). 감독 스위치(`community.club.platform-oversight-enabled`)는 기본 닫힘으로 410 을 내고 관리자 웹에 입구가 없다(2026-10-27 결정 5, `docs/ui-ux/screens/13-event.md`, `docs/ui-ux/screens/15-club.md`). 입구를 둘지는 결정 122 다. 모듈 정리가 끝나는 조건: 돈·정산 밖에서 예외 문구(`e.getMessage()`)를 로그에 남기는 곳 0, 클럽·이벤트·큐레이션·정기모임이 자기 모듈 밖에서 돈을 쓰는 기준선 0, 관리자 API 가 원장·원천세·구독 상태를 직접 쓰지 않고 내부 창구로 보냄.",
+      "description": "관리자 서버의 [쓰기 대상 표 목록](../../community_api/admin-app/src/test/resources/admin-write-tables/admin-write-tables.tsv)은 구조 검사로 코드와 대조한다. `manual` 줄은 이미 센 표의 근거다. `admin-grants`는 표마다 권한을 추가하지만 기존 전체 쓰기 권한은 유지한다. [관리자 DB 계정의 표 단위 쓰기](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md#관리자-db-계정의-표-단위-쓰기)에 따라 운영 이미지와 같은 커밋의 전환 SQL을 적용하고 관리자 API를 다시 띄워 주요 명령을 확인한다. `SHOW GRANTS`가 목록과 일치하고 하루 뒤에도 권한 거절(1142)이 0건이면 마친다. **기능을 열 때 남은 결정.** 공개 창구가 생기면 M2를 적용한다. 강사·업체 배정을 열 때 되돌린 행의 원금, 원금 0인 `REVERSED` 행, 종결 표지의 뜻을 정한다. 클럽 감독 입구를 관리자 웹에 둘지도 남았다(결정 122). 모듈 정리가 끝나는 조건: 돈·정산 밖에서 예외 문구(`e.getMessage()`)를 로그에 남기는 곳 0, 클럽·이벤트·큐레이션·정기모임이 자기 모듈 밖에서 돈을 쓰는 기준선 0, 관리자 API 가 원장·원천세·구독 상태를 직접 쓰지 않고 내부 창구로 보냄.",
       "condition": "사용자가 운영 DB에 적용할 때. 클럽 감독 입구는 [기능을 넓히거나 열 때 정할 것](#기능을-넓히거나-열-때-정할-것)에 남긴다.",
       "scope": "now",
       "kind": "구조 개선",
@@ -583,7 +583,7 @@
       "category": "검증",
       "action": "최종 앱으로 카풀·버스의 배정과 변경, 취소를 포함한 전체 경로를 확인한다.",
       "previous": [],
-      "description": "이전 계정의 배정 요청이 늦게 끝나도 새 계정의 차량과 처리 중인 요청이 유지되는 것을 로컬에서 확인했다(12월 17일). 교통편 편집 중 앱을 강제로 끄고 다시 켜는 확인은 앱 `integration_test/transport_edit_restart_test.dart` 로 한다. `flutter build ios --simulator --debug --dart-define=ENV=dev --dart-define=TRANSPORT_RESTART=true --target=integration_test/transport_edit_restart_test.dart` 로 만든 같은 앱을 세 번 켜서 `TRANSPORT_READY` 표지가 `draft writes=0 queries=0`, `pending writes=1 queries=0`, `receipt writes=0 queries=1` 차례로 나오는지 본다. 관리자 좌석표는 저장이 늦는 동안 닫기가 잠기고, 409 뒤 최신본과 비교하며, 「계속 비교」 뒤에도 편집안이 남아야 한다. 계정별 복원·취소·저장 후 참가자 화면과 관리자 기록을 대조한다. 관리자 여정 서버(`TransportAdminJourneyServer`)의 바깥 여정은 2026-10-25 차수 3 의 관리자 세션 쿠키 뒤로 `ADMIN_API_ORIGIN`·`ADMIN_SESSION_COOKIE_SECURE=false` 를 줘야 돈다. 제조사 후보 도면 16종(K5 5인승, 카니발 하이리무진 4인승, 카니발 7·9인승, EV9 6·7인승, 스타리아 투어러 9·11인승, 쏠라티 15·16인승, 카운티 25·29인승, 유니버스 FCEV 29·41·42·45인승)은 시드에 사용 안 함·미확인으로 들어 있다. 운영자가 실제 차량과 대조해 켠다. 대조 전에는 차량별 배정으로 운영한다([차량 좌석 계획](transport/VEHICLE_SEAT_LAYOUT_PLAN.md)). [관리자와 앱에서 같은 도면 확인하기](transport/MANUFACTURER_LAYOUTS.md#관리자와-앱에서-같은-도면-확인하기)의 후보 16종을 실차와 대조하고 운영 배포 후 실기기에서 배정까지 확인한다. 서명 앱(Android·iPhone)에서 주최자가 배정해 저장하고 참가자가 내 차량을 보는 것, 조율 알림을 실제로 받아 눌러 그 화면으로 가는 것(역할이 겹친 사람은 알림 한 번), 쓸 도면이 실제 차와 맞는 것을 본다. 개별 확인이 모두 통과한 뒤 처음부터 끝까지 한 번 한다.",
+      "description": "교통편 편집 중 앱을 강제로 끄고 다시 켜는 확인은 앱 `integration_test/transport_edit_restart_test.dart` 로 한다. `flutter build ios --simulator --debug --dart-define=ENV=dev --dart-define=TRANSPORT_RESTART=true --target=integration_test/transport_edit_restart_test.dart` 로 만든 같은 앱을 세 번 켜서 `TRANSPORT_READY` 표지가 `draft writes=0 queries=0`, `pending writes=1 queries=0`, `receipt writes=0 queries=1` 차례로 나오는지 본다. 관리자 좌석표는 저장이 늦는 동안 닫기가 잠기고, 409 뒤 최신본과 비교하며, 「계속 비교」 뒤에도 편집안이 남아야 한다. 계정별 복원·취소·저장 후 참가자 화면과 관리자 기록을 대조한다. 관리자 여정 서버(`TransportAdminJourneyServer`)의 바깥 여정은 2026-10-25 차수 3 의 관리자 세션 쿠키 뒤로 `ADMIN_API_ORIGIN`·`ADMIN_SESSION_COOKIE_SECURE=false` 를 줘야 돈다. [관리자와 앱에서 같은 도면 확인하기](transport/MANUFACTURER_LAYOUTS.md#관리자와-앱에서-같은-도면-확인하기)의 후보 16종을 실차와 대조하고 운영 배포 후 실기기에서 배정까지 확인한다. 서명 앱(Android·iPhone)에서 주최자가 배정해 저장하고 참가자가 내 차량을 보는 것, 조율 알림을 실제로 받아 눌러 그 화면으로 가는 것(역할이 겹친 사람은 알림 한 번), 쓸 도면이 실제 차와 맞는 것을 본다. 개별 확인이 모두 통과한 뒤 처음부터 끝까지 한 번 한다.",
       "condition": "검사 환경과 출시 후보가 준비된 뒤",
       "scope": "launch",
       "kind": "정비",
@@ -639,7 +639,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "공개 API의 기본·운영 설정은 모두 `spring.jpa.open-in-view=true`다. 설정을 끈 뒤 전체 실 DB 테스트로 응답을 만들 때 지연 로딩에 의존하는 곳이 있는지 확인한다. 중복 요청 방지 장치(`ApiIdempotencyExecutor`)를 이미 시작한 DB 작업 안에서 부르면 키 조회와 본업 전에 거부하는 수리는 공개 API `582b45ca9`(2026-12-13)로 들어가 같은 날 운영 배포 `prd-20261213f` 에 실렸다. 별도 예방 과제는 두지 않는다([현재 적용하는 결정](#현재-적용하는-결정)의 2026-12-13).",
+      "description": "공개 API의 기본·운영 설정은 모두 `spring.jpa.open-in-view=true`다. 설정을 끈 뒤 전체 실 DB 테스트로 응답을 만들 때 지연 로딩에 의존하는 곳이 있는지 확인한다.",
       "condition": "첫 출시 뒤 전체 실 DB 테스트를 실행할 때",
       "scope": "maintenance",
       "kind": "조사·확인",
@@ -681,7 +681,7 @@
       "category": "배포·설정",
       "action": "TestFlight 로 iPhone 에 30번을 설치한다(iOS 새 빌드 전송은 2026-12-21 사용자 결정으로 당분간 멈춤). 스토어 정책 입력·심사 자료를 채운다.",
       "previous": [],
-      "description": "배포 국가(2026-12-22 사용자 결정 「대한민국에만」) — App Store Connect 의 사용 가능 여부를 처음 설정했다. 대한민국 하나만 「앱 출시 후 사용 가능」 이고 프랑스를 포함한 174곳은 「사용 불가」 다. 가격은 아직 정하지 않았다. 나라를 더하기 전에 그 나라의 요구 사항을 확인하고, 프랑스를 더하려면 프랑스 암호화 신고서가 먼저 필요하다. 암호화 신고(2026-12-20 사용자 결정 「프랑스에는 배포하지 않는다」) — 앱은 Apple 운영체제 밖의 표준 암호화를 담고 있다. 카카오 로그인 도구가 토큰을 저장할 때 쓰는 AES 와 화면 엔진의 HTTPS 구현이다. App Store Connect 질문에 「표준 암호화 알고리즘」, 프랑스 배포 「아니요」 로 답했고 추가 서류 요구가 없었다. Apple 은 이런 앱도 프랑스에 배포하면 프랑스 암호화 신고서를 요구한다([Apple 안내](https://developer.apple.com/help/app-store-connect/reference/export-compliance-documentation-for-encryption/)). 빌드를 올릴 때마다 같은 질문에 답해야 한다. 정식 출시 전에 미국 연말 자체 분류 보고 대상인지 확인한다. 업로드 키에는 이 답과 그룹 만들기, 배포 국가 읽기 권한이 없어 화면에서 했다. 2026-12-25 2시 13분 Android `1.0.3 (35)`(앱 `ff7b0cd9e`)를 Play 내부 테스트에 올렸다(completed, 번들 지문 일치, [근거](../release-gate/evidence/API-RELEASE-20261225a.json)). 같은 날 새벽 서버 배포의 짝이다. iOS 는 34번을 만들어 보관하고 올리지 않았다. iPhone 의 30번에서는 이벤트 열기 신청이 거절되고 환불받을 계좌를 적을 수 없으며, 이미 고른 취향이 선택되지 않은 것으로 보인다. iOS 31번 IPA 는 서명과 운영 주소까지 확인했지만 사용자 결정(2026-12-21 「IOS는 당분간 올리지 마」)으로 올리지 않고 보관한다. 2026-12-20 14시 45분 iOS `1.0.3 (30)`(앱 `397a583c2`)을 TestFlight 에 올렸다([근거](../release-gate/evidence/API-RELEASE-20261220a.json)). 아이폰 전용 설정과 위치 「항상 허용」 요청 코드 제거가 처음 들어갔다. 같은 날 내부 그룹 「사이숲 내부 테스트」 를 만들어(자동 배포 끔) 30번을 연결하고 계정 소유자를 초대했다. 새 빌드는 그룹에 직접 추가한다. Apple 경고 ITMS-90725 에 따라 2027년 4월부터 iOS 27 SDK 로 빌드해야 한다. iOS 27 SDK 가 든 Xcode 가 나오면 바꾼다. 앱의 판별 기록은 [Android 배포 기록](../../community_app/docs/ANDROID_RELEASE.md)에 있다. 최소 판은 2026-12-14 `1.0.3` 으로 올려 그보다 오래된 판은 업데이트를 요구한다. 2026-11-09 Play 에서 받은 15번 판으로 실기기에서 결제 흐름 일부를 확인했다. 지도·푸시·번호 인증과 지금 판의 운영 계정 확인은 남았다. 실기기에서 볼 것은 [작업 목록](WORKLIST.md#실기기에서-볼-것)에 모아 두었다. APNs 실제 연결이 남았다. 스토어 정책·메타데이터와 iOS 로그인 구성 조건이 남았다. 지도·푸시·번호 인증 등의 기기 검증이 남았다. 운영 App Links는 현재 패키지다. Play 앱 서명 SHA-256 을 2026-11-07 소스(`saisoop-web/src/deeplinks.mjs`, 공개 API 정적 파일)와 운영 `saisoop.co.kr` 파일에 더했다. Google 공개 확인 창구(`assetlinks:check`)가 두 지문 모두 연결됨으로 답한다. API 사본(공개 API `2dbac0ae2`)은 2026-11-09 서버 배포(`prd-20261109a`)로 나갔다(앱 링크 호스트는 `saisoop.co.kr` 이다). 2026-11-07 Play 에서 받은 내부 테스트 12 를 Android 15 기기에서 확인했다. 앱의 실제 서명이 `CF:85:…:8C:E5` 이고 다시 검증하니 `verified` 이며 공개 주소가 앱으로 풀린다. 그 전 설치는 실패 상태(`1024`)가 남아 있었으니, 파일을 올리기 전에 깐 다른 기기는 앱 갱신이나 재설치 뒤 다시 본다. iOS 는 별도다. 합격 조건은 [공유 실행 계획](event-sharing/EXECUTION_PLAN.md)에 있다. 기존 키·앱·프로파일을 다시 만들지 않는다. 6자리 인증으로 바꾼 뒤 옛 인증 링크 계약 정리와 실제 설치 앱 복귀가 남았다. 앱에 옛 주소 처리(`core/links/public_link_parser.dart`, `core/links/incoming_link.dart`, `core/network/auth_interceptor.dart`)가 남아 있는데 지워도 되는지 본다([출시 인계](../release-gate/LAUNCH_COMPLETION_OVERVIEW.md)).",
+      "description": "배포 국가는 대한민국만이다(2026-12-22 사용자 결정). 가격은 아직 정하지 않았다. 나라를 더하기 전에 그 나라의 요구 사항을 확인하고, 프랑스를 더하려면 프랑스 암호화 신고서가 먼저 필요하다. 암호화 신고는 빌드를 올릴 때마다 「표준 암호화 알고리즘」, 프랑스 배포 「아니요」 로 답한다(2026-12-20 사용자 결정 「프랑스에는 배포하지 않는다」). 카카오 로그인 도구의 AES 와 화면 엔진의 HTTPS 구현이 들어 있기 때문이다([Apple 안내](https://developer.apple.com/help/app-store-connect/reference/export-compliance-documentation-for-encryption/)). 정식 출시 전에 미국 연말 자체 분류 보고 대상인지 확인한다. 업로드 키에는 이 답과 그룹 만들기, 배포 국가 읽기 권한이 없어 화면에서 한다. iPhone 의 30번에서는 이벤트 열기 신청이 거절되고 환불받을 계좌를 적을 수 없으며, 이미 고른 취향이 선택되지 않은 것으로 보인다. 새 iOS 판은 사용자 결정(2026-12-21 「IOS는 당분간 올리지 마」)으로 올리지 않고 보관만 한다. TestFlight 내부 그룹 「사이숲 내부 테스트」 는 자동 배포를 꺼 두었으니 새 빌드는 그룹에 직접 추가한다. Apple 경고 ITMS-90725 에 따라 2027년 4월부터 iOS 27 SDK 로 빌드해야 한다. iOS 27 SDK 가 든 Xcode 가 나오면 바꾼다. 앱의 판별 기록은 [Android 배포 기록](../../community_app/docs/ANDROID_RELEASE.md)에 있다. 지도·푸시·번호 인증과 지금 판의 운영 계정 확인은 남았다. 실기기에서 볼 것은 [작업 목록](WORKLIST.md#실기기에서-볼-것)에 모아 두었다. APNs 실제 연결이 남았다. 스토어 정책·메타데이터와 iOS 로그인 구성 조건이 남았다. 운영 App Links 는 Play 앱 서명까지 연결돼 있다(앱 링크 호스트는 `saisoop.co.kr`). 2026-11-07 전에 앱을 깐 기기는 실패 상태(`1024`)가 남아 있을 수 있으니 앱 갱신이나 재설치 뒤 다시 본다. iOS 는 별도다. 합격 조건은 [공유 실행 계획](event-sharing/EXECUTION_PLAN.md)에 있다. 기존 키·앱·프로파일을 다시 만들지 않는다. 6자리 인증으로 바꾼 뒤 옛 인증 링크 계약 정리와 실제 설치 앱 복귀가 남았다. 앱에 옛 주소 처리(`core/links/public_link_parser.dart`, `core/links/incoming_link.dart`, `core/network/auth_interceptor.dart`)가 남아 있는데 지워도 되는지 본다([출시 인계](../release-gate/LAUNCH_COMPLETION_OVERVIEW.md)).",
       "condition": "플랫폼마다 올리기, 처리, 설치, 실제 사용, 공개 심사를 나눠 기록했을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -713,7 +713,7 @@
       "category": "검증",
       "action": "실제 수신 메일의 서명과 지도 설정을 확인하고 파일 접근·삭제·덮어쓰기 제한 및 외부 검사 결과를 대조한다.",
       "previous": [],
-      "description": "현재 운영 도메인의 가입·복구·Google 연결 6자리 번호 메일 실수신을 확인한다. 소유자 원본 대조와 삭제는 2026-12-15 에 끝났다. 대표 사진은 기본 파일 검사를 통과하면 `CLEAN` 으로 기록되고, 공개 API의 외부 악성코드 검사 기능은 활성화되지 않았다. 외부 검사 연동과 판정 확인이 남았다. 파일 접근 확인: 사용자 승인을 받은 뒤 운영 시험 계정 둘로 한다. A 가 시험 파일을 올리고, B 가 그 파일의 열람 주소를 받거나 지울 수 없는지, 발급받은 올리기 주소로 다른 키나 다른 내용을 넣을 수 없는지, 외부 검사기의 판정이 남는지 본다. 응답 코드와 시각을 근거 파일로 남기고 시험 파일을 지운다. 실제 회원의 파일은 건드리지 않는다. 메일 DKIM 레코드를 2026-11-07 되살렸다. 2026-10-26 Route 53 이전 때 빠진 CNAME `saisoop-yny-202610._domainkey.saisoop.co.kr` 을 템플릿(`deploy/production/aws/35_route53/zone.yaml`)에 넣고 사용자가 적용했으며, 네임서버 넷과 공개 해석기 둘에서 공개키까지 읽힌다. 남은 것은 실제 서명 확인이다. 앱에서 인증번호 메일을 받아 머리글의 `DKIM-Signature` 에 `s=saisoop-yny-202610` 이 있고 `Authentication-Results` 가 `dkim=pass` 인지 본다. 레코드 이름은 대상 주소 꼴에서 옮긴 것이고 Oracle 콘솔의 DKIM 상태는 보지 못했으니, 서명이 없거나 실패면 콘솔부터 본다. SPF 와 DMARC(`p=none`)는 있다. 지도 한도·경보·장애 안내는 결정 92-1 로 정했다. 카카오가 키를 거절하거나(401·403) 한도를 넘었다고 답하면(429) 서버가 경보 표지를 남겨 발송 실패 경보가 울리고, 회원에게는 종전대로 502 로 답한다(공개 API `7ecc50e8c`, 2026-11-13 새벽 운영 반영 `prd-20261113a`). 대응 차례는 [운영 서버 구성](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md)에 적었다. 남은 것은 Google 지도 콘솔의 한도·과금 확인이다. 지도 그림은 앱이 Google 지도 SDK 로 바로 그리고(서버를 거치지 않는다), 주소 찾기·장소 검색은 서버가 카카오 로컬 API 를 부른다(결과는 24시간 캐시). 길찾기는 API 가 아니라 지도 앱 링크다. 서버는 카카오 키가 비면 기동을 거부한다. 점검표(`docs/release-gate/checklists/03_maps.md`)는 공급자를 카카오 하나로 적고 있어 Google 지도 쪽 한도·과금이 빠져 있다. 같이 확인: 카카오 FAQ 는 로컬 API 응답을 따로 저장해 쓰는 것을 허용하지 않는다고 적는다. 서버의 24시간 캐시와 모임 장소 좌표 저장이 약관에 맞는지 최신 약관으로 확인한다. 반송·스팸 신고가 서버로 들어오는 길이 없다. 서버 수신구(`SesEventWebhookController`)는 SES 전용인데 운영 메일은 Oracle 이다. 결정 93-1 로 Oracle 억제 목록에 맡긴다. Oracle 은 영구 반송·신고 주소를 자기 억제 목록에 자동으로 올린다. 문의가 왔을 때 보는 차례는 [운영 서버 구성](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md)에 적었다. 2026-11-13 그 수신구의 결함을 고쳤다(공개 API `f1ac3d53b`, 2026-11-13 새벽 운영 반영(`prd-20261113a`), 배포 뒤 남의 주제를 단 요청이 401 로 거절되는 것을 운영 주소에서 확인). 수신구는 인증 없이 열려 있고 SNS 서명만 믿었는데, 서명은 AWS 의 어느 주제가 보냈다는 것까지만 증명한다. 그래서 남의 계정 주제가 수신구를 구독해(구독 확인이 자동으로 성립했다) 꾸민 반송 이벤트로 아무 주소나 억제 목록에 올려 그 주소의 인증 번호 메일을 막을 수 있었다. 운영에서도 수신구가 바깥에서 닿는다(해석할 수 없는 본문에 400). 이제 설정에 적은 주제만 받고 목록이 비면 닫힌다. 지금 운영은 SES 를 쓰지 않아 비워 두면 된다. 다른 수신구 둘(지급대행, 가상계좌)은 우리만 아는 비밀로 서명을 확인해 같은 문제가 없다. 2026-11-10 소개 웹에 공유 링크 규칙을 넣었다(사용자 실행). `/events/{id}`·`/clubs/{id}` 는 설치 안내 페이지를 저장 금지·검색 제외 머리와 함께 주고 접근 로그에 남지 않는다. 옛 메일 링크 `/verify-email`·`/password-reset/confirm` 은 404 다. 저장소 빌드보다 낡았던 앱 안내 화면과 iOS 앱 링크 확인 파일도 저장소 판으로 맞췄다. `.well-known` 두 파일은 `application/json` 으로 나간다. 2026-11-12 설치 안내 페이지에 운영 API 주소를 넣었다(사용자 결정 「공유주소-2」, 사용자 실행). 앱 없는 사람에게 모임·클럽 제목과 사진, QR 을 보이고 없는 번호는 「지금은 이 초대를 열 수 없어요」 로 답한다. 스토어 주소를 빌드에 넣는 일과 두 기기 확인은 [공유 기능의 남은 작업](event-sharing/EXECUTION_PLAN.md#현재-남은-작업과-완료-기준) 몫이다. Google 지도 콘솔의 사용 한도와 과금 설정을 확인한다. 본인확인 키는 데이트를 열 때 설정한다.",
+      "description": "현재 운영 도메인의 가입·복구·Google 연결 6자리 번호 메일 실수신을 확인한다. 대표 사진은 기본 파일 검사를 통과하면 `CLEAN` 으로 기록되고, 공개 API의 외부 악성코드 검사 기능은 활성화되지 않았다. 외부 검사 연동과 판정 확인이 남았다. 파일 접근 확인: 사용자 승인을 받은 뒤 운영 시험 계정 둘로 한다. A 가 시험 파일을 올리고, B 가 그 파일의 열람 주소를 받거나 지울 수 없는지, 발급받은 올리기 주소로 다른 키나 다른 내용을 넣을 수 없는지, 외부 검사기의 판정이 남는지 본다. 응답 코드와 시각을 근거 파일로 남기고 시험 파일을 지운다. 실제 회원의 파일은 건드리지 않는다. 메일 DKIM 의 실제 서명을 확인한다. 앱에서 인증번호 메일을 받아 머리글의 `DKIM-Signature` 에 `s=saisoop-yny-202610` 이 있고 `Authentication-Results` 가 `dkim=pass` 인지 본다. 레코드(`deploy/production/aws/35_route53/zone.yaml`)의 이름은 대상 주소 꼴에서 옮긴 것이고 Oracle 콘솔의 DKIM 상태는 보지 못했으니, 서명이 없거나 실패면 콘솔부터 본다. SPF 와 DMARC(`p=none`)는 있다. Google 지도 콘솔의 한도와 과금 설정을 확인한다. 지도 그림은 앱이 Google 지도 SDK 로 바로 그리고(서버를 거치지 않는다), 주소 찾기·장소 검색은 서버가 카카오 로컬 API 를 부른다(결과는 24시간 캐시). 점검표(`docs/release-gate/checklists/03_maps.md`)는 공급자를 카카오 하나로 적고 있어 Google 지도 쪽이 빠져 있다. 카카오 장애의 대응 차례는 [운영 서버 구성](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md)에 있다. 같이 확인: 카카오 FAQ 는 로컬 API 응답을 따로 저장해 쓰는 것을 허용하지 않는다고 적는다. 서버의 24시간 캐시와 모임 장소 좌표 저장이 약관에 맞는지 최신 약관으로 확인한다. 메일 반송·스팸 신고는 Oracle 억제 목록에 맡기고 서버에 잇지 않는다(결정 93-1). 문의가 왔을 때 보는 차례는 [운영 서버 구성](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md)에 있다. 서버 수신구(`SesEventWebhookController`)는 SES 전용이고, 설정에 적은 SNS 주제만 받으며 목록이 비면 닫힌다. 스토어 주소를 소개 웹 빌드에 넣는 일과 두 기기 확인은 [공유 기능의 남은 작업](event-sharing/EXECUTION_PLAN.md#현재-남은-작업과-완료-기준) 몫이다.",
       "condition": "실제로 받은 메일과 실제 파일로 확인했을 때. 설정만 있는 것은 치지 않습니다",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -741,7 +741,7 @@
       "category": "배포·설정",
       "action": "운영 비밀값을 교체하고 권한별 실제 관리자 계정으로 메뉴 접근과 조작 결과를 확인한다.",
       "previous": [],
-      "description": "관리자마다 2단계 인증 등록과 복구 코드 보관을 확인한다. 최고 관리자와 회원·회계 관리만 부여한 업무용 계정에서 같은 작업을 대조한다. 작업 PC 한 주소에서 운영 DB 로 들어오는 길은 사용자 결정(2026-11-10 「DB문-2」)으로 예외다. 보안 그룹 템플릿과 실제 스택, [운영 서버 구성 4번 섹션](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md#4-네트워크와-보안-그룹)에 반영이 끝났다. 그 길의 개인 DB 계정은 암호화 접속이 필수이고 서비스 스키마 권한을 전부 가진다(표 지우기 포함). 권한은 사용자 결정(2026-11-10 「DB권한-2」)으로 그대로 둔다. 운영 묶음은 DB 포트를 호스트에 열지 않아 지금은 그 주소에서도 닿지 않고, 포트를 호스트에 열게 되면 그때 권한을 다시 본다. 비밀 교체 절차를 운영 계정으로 확인한다. 결정 94-1에 따라 운영자가 [키별 제약](../release-gate/secrets_path_inventory.md#키별-제약)의 주기로 교체한다. [배포 대본으로 교체하는 순서](../release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md#3-배포-대본으로-교체하는-순서)와 [맥 격리 리허설 기록](../release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md#맥-격리-리허설-기록)을 확인한다. 실제 운영 변경은 별도 승인 후 [운영 비밀 교체 기록](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md#운영-비밀-교체-기록)에 남긴다. 새 DB 의 첫 관리자 계정을 만드는 절차는 [비상 최고 권한 절차서 8a 섹션](../release-gate/evidence/ADM-01/EMERGENCY_SUPER_ADMIN_PROCEDURE.md)에 있다. 2026-11-13 그 SQL 을 로컬 시험 DB 에서 되돌리는 트랜잭션으로 돌려 표·칸 이름이 지금 구조와 맞는 것을 확인했다. 격리 리허설도 같은 꼴로 관리자를 넣고 로그인·2단계 인증 등록까지 매번 확인한다. 운영 관리자 번호 1 을 만든 기록은 저장소에 없고 맥의 운영 폴더에만 있다(2026-11-02). 같이 확인: 권한별 실계정으로 메뉴 숨김·403·버튼 비활성·계정과 역할 교차 권한, 휴면 계정 자동 정지·비상 접근 계정 보관과 사용 경보·허용 IP 변경 승인·퇴사 회수.",
+      "description": "관리자마다 2단계 인증 등록과 복구 코드 보관을 확인한다. 최고 관리자와 회원·회계 관리만 부여한 업무용 계정에서 같은 작업을 대조한다. 작업 PC 한 주소에서 운영 DB 로 들어오는 길은 예외로 두고(2026-11-10 사용자 「DB문-2」), 그 개인 DB 계정의 권한도 그대로 둔다(「DB권한-2」). 지금은 DB 포트를 호스트에 열지 않아 닿지 않는다. 포트를 열게 되면 그때 권한을 다시 본다([운영 서버 구성 4번 섹션](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md#4-네트워크와-보안-그룹)). 결정 94-1에 따라 운영자가 [키별 제약](../release-gate/secrets_path_inventory.md#키별-제약)의 주기로 교체한다. [배포 대본으로 교체하는 순서](../release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md#3-배포-대본으로-교체하는-순서)와 [맥 격리 리허설 기록](../release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md#맥-격리-리허설-기록)을 확인한다. 실제 운영 변경은 별도 승인 후 [운영 비밀 교체 기록](../release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md#운영-비밀-교체-기록)에 남긴다. 새 DB 의 첫 관리자 계정을 만드는 절차는 [비상 최고 권한 절차서 8a 섹션](../release-gate/evidence/ADM-01/EMERGENCY_SUPER_ADMIN_PROCEDURE.md)에 있다. 운영 관리자 번호 1 을 만든 기록은 저장소에 없고 맥의 운영 폴더에만 있다. 같이 확인: 권한별 실계정으로 메뉴 숨김·403·버튼 비활성·계정과 역할 교차 권한, 휴면 계정 자동 정지·비상 접근 계정 보관과 사용 경보·허용 IP 변경 승인·퇴사 회수.",
       "condition": "격리 시험과 별도로 운영 교체 결과와 권한별 실제 계정의 메뉴·접근·단추 확인 기록이 남았을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -762,14 +762,14 @@
     {
       "id": "H-248",
       "title": "법령 검토 반영분의 운영 배포와 위치 동의 실기기 확인",
-      "summary": "2026-12-16 법령 원문과 소관 기관 안내서를 대조한 검토를 마쳤다([첫 출시 법령 검토 기록](../policy/07_launch_legal_review_2026-12.md)). 위치기반서비스 이용약관을 새로 만들고 이용약관·개인정보처리방침을 고쳤다. 서버와 앱에 위치 선택 동의·일시 중지·철회, 이용·제공 사실 확인자료 6개월 보관, 위치 공유 확인과 처음 볼 때마다 보내는 제공 알림, 탈퇴 때 위치 자료 즉시 파기, 통신판매중개자 고지를 넣었다. 반영 커밋은 공개 API `ca97b7389`, 앱 `085df483f`, 소개 웹 `103eb9c` 다. 운영 반영과 실기기 확인이 남았다.",
+      "summary": "법령 검토에 따라 위치기반서비스 이용약관, 위치 선택 동의, 공유 확인, 제공 알림을 서버·앱·소개 웹에 넣어 운영에 냈습니다([첫 출시 법령 검토 기록](../policy/07_launch_legal_review_2026-12.md)). 실기기 확인이 남았습니다.",
       "owner": "운영자",
       "category": "배포·설정",
-      "action": "서버와 앱 30번은 12월 20일에 나갔다. 소개 웹은 12월 23일에 나갔다. 실기기에서 위치 동의·공유 확인·제공 알림을 확인한다.",
+      "action": "실기기에서 위치 동의·공유 확인·제공 알림을 확인한다.",
       "previous": [
         "H-492"
       ],
-      "description": "위치 공유 켜기와 좌표 올리기는 위치 동의가 없으면 거절된다. 내부 시험 회원은 새 앱에서 동의한 뒤 공유를 다시 켠다. 실기기 확인: 가입 화면의 위치 동의 칸, 처음 위치를 쓸 때의 동의 시트, 설정 > 위치 정보(동의·철회·일시 중지·기록), 위치 공유 확인 시트와 상대가 처음 볼 때 오는 알림, 동네 설정이 주소의 좌표로 저장되는지, 거리순·검색 반경·길찾기의 동의 관문, 길찾기 지도 앱 링크에 현재 좌표가 없는지. 위치 질문 다섯의 답([검토 기록 2번 섹션](../policy/07_launch_legal_review_2026-12.md#2-위치정보h-248)): ① 신고 대상이다(소상공인은 사업 개시일부터 1개월 안, H-699) ② OS 권한과 별개로 위치 약관 선택 동의가 필요하다 ③ 위치 공유는 회원이 지정한 제3자 제공이라 켤 때 동의, 제공할 때마다 즉시 통보 ④ 확인자료는 6개월 이상 보관(보호조치 기준 제6조) ⑤ GPS 원좌표 보관은 해석이 갈려 회원이 확인한 주소의 좌표만 저장한다. 그 밖의 질문 답은 [검토 기록 5번 섹션](../policy/07_launch_legal_review_2026-12.md#5-그-밖의-검토-질문h-248)에 있다. 이동·직접 송금 책임 안내와 분쟁 결과 안내 문구는 지금대로 둔다. 대화 보관 기간(H-701), 개인 주최자 확인(H-700), 가입 동의 구조(H-703)로 나눴다. 접속 기록 보관은 두 운영 서버에서 설정했다. 종교 별도 동의 화면은 데이트를 열 때(H-250) 반영한다. 편집기 라이선스는 문제없다. 재동의: 위치 약관은 선택 동의라 재동의 관문에 넣지 않는다. 정식 출시 때 이용약관·처리방침의 시행일과 판을 정하고(H-546·H-699) 재동의 강제(`POLICY_RECONSENT_ENFORCE`, 기본 꺼짐)를 켤지 그때 정한다.",
+      "description": "위치 공유 켜기와 좌표 올리기는 위치 동의가 없으면 거절된다. 내부 시험 회원은 새 앱에서 동의한 뒤 공유를 다시 켠다. 실기기 확인: 가입 화면의 위치 동의 칸, 처음 위치를 쓸 때의 동의 시트, 설정 > 위치 정보(동의·철회·일시 중지·기록), 위치 공유 확인 시트와 상대가 처음 볼 때 오는 알림, 동네 설정이 주소의 좌표로 저장되는지, 거리순·검색 반경·길찾기의 동의 관문, 길찾기 지도 앱 링크에 현재 좌표가 없는지. 그 밖의 질문 답은 [검토 기록 5번 섹션](../policy/07_launch_legal_review_2026-12.md#5-그-밖의-검토-질문h-248)에 있다. 종교 별도 동의 화면은 데이트를 열 때(H-250) 반영한다. 재동의: 위치 약관은 선택 동의라 재동의 관문에 넣지 않는다. 정식 출시 때 이용약관·처리방침의 시행일과 판을 정하고(H-546·H-699) 재동의 강제(`POLICY_RECONSENT_ENFORCE`, 기본 꺼짐)를 켤지 그때 정한다.",
       "condition": "운영 SQL 과 서버·앱·소개 웹을 함께 내고 실기기에서 위치 동의·공유 확인·제공 알림을 확인했을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -799,7 +799,7 @@
       "category": "결정·외부 답변",
       "action": "저녁 재서명본 이후 변경 중 출시할 범위를 정한 뒤 다섯 프로그램의 소스·이미지·설정·서명본을 고정한다.",
       "previous": [],
-      "description": "사용자 2026-10-31: 출시 후보 고정은 아직이다. Android 35번과 iOS 30번 뒤에 바뀐 소스를 각각 대조합니다. 확인할 것은 [버전 확인 기록](../release-gate/evidence/VER-01/README.md)에 있습니다. 새 후보는 두 플랫폼을 다시 서명합니다. [출시 후보와 서명본 대조](../../deploy/production/aws/README.md#출시-후보와-서명본-대조)로 빌드 출처·이미지 ID·앱 파일을 확인합니다. 번호 인증이 반영된 앱 main의 운영 AAB·IPA까지 포함해 다섯 프로그램(공개 API·관리자 API·관리자 웹·실시간·앱)의 소스·이미지·설정을 한 목록으로 고정하고 실제 이용을 검증한다. 차수 9 부터 마일리지 뱃지·차감 프리셋·시즌 추가는 서버가 `Idempotency-Key` 를 필수로 받으므로 공개 API 와 앱을 같은 후보로 낸다(서버만 먼저 나가면 옛 앱의 추가가 400). 차수 10 에도 짝이 있다. 모임 만들기 멱등 열쇠와 검색 기록 창구 걷기는 앱이 먼저, 새 알림 종류 183~191 은 서버가 먼저다. 첫 설치는 둘을 함께 올리고, 출시 뒤라면 두 단계로 나눈다. 차수 11 은 운영 DB 접속 주소에 세션 시간대 고정 인자(`connectionTimeZone=%2B09:00&forceConnectionTimeZoneToSession=true`)가 있어야 하고 배포 도구가 넣는다(빠지면 DB 기본값 시각이 9시간 어긋남). 배포 입력은 H-546 이다.",
+      "description": "Android 35번과 iOS 30번 뒤에 바뀐 소스를 각각 대조합니다. 확인할 것은 [버전 확인 기록](../release-gate/evidence/VER-01/README.md)에 있습니다. 새 후보는 두 플랫폼을 다시 서명합니다. [출시 후보와 서명본 대조](../../deploy/production/aws/README.md#출시-후보와-서명본-대조)로 빌드 출처·이미지 ID·앱 파일을 확인합니다. 차수 11 은 운영 DB 접속 주소에 세션 시간대 고정 인자(`connectionTimeZone=%2B09:00&forceConnectionTimeZoneToSession=true`)가 있어야 하고 배포 도구가 넣는다(빠지면 DB 기본값 시각이 9시간 어긋남). 배포 입력은 H-546 이다.",
       "condition": "목록 하나만 보고 같은 후보를 다시 설치할 수 있고, 서명한 앱과 서버·이미지가 서로 맞을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -822,12 +822,12 @@
     {
       "id": "H-242",
       "title": "출시 후보로 빈 DB 새 설치 다시 기록",
-      "summary": "12월 17일 격리 설치에서 배포 소스에 변경 SQL을 적용한 결과와 새 설치의 표 353개 및 문안 558개가 일치했습니다. 실제 배포 DB와는 규모가 다릅니다. 고정한 후보의 설치·반복 적재, 두 API 기동과 연결 대상 확인이 남았습니다.",
+      "summary": "고정한 후보의 설치·반복 적재, 두 API 기동과 연결 대상 확인이 남았습니다.",
       "owner": "개발",
       "category": "검증",
       "action": "고정한 후보로 빈 DB 설치와 기준 데이터 반복 적재, 두 API 기동 및 연결 대상을 확인한다.",
       "previous": [],
-      "description": "사용자 2026-10-31: 출시 후보 고정은 아직이라 그때 한다. 10월 26일 운영 최초 설치는 이전 배포 소스로 수행됐다. 최신 후보의 V1·기준 데이터 재적용·두 API 기동·연결 대상·옛 키 명령 0행을 격리 빈 DB에서 다시 기록한다. 최신 W00·W53과 필수 환경변수도 확인한다. 운영 DB를 임의로 지우거나 옛 데이터를 보강하지 않는다. 리허설 대본(`deploy/production/verify_rehearsal.py`)으로 관리자 마일리지 정정을 같은 키로 두 번 요청하면 같은 결과가 나오고 다른 키로 요청하면 409가 나오는지 확인한다. 정정 원장 한 건, 아웃박스 두 건과 회원 알림을 대조하고 세 주기 더 지나도 중복되지 않는지 확인한다. 끝내는 기준: 최신 후보의 빈 설치·seed 멱등·두 API 기동 기록. 관리자 필수 입력과 공개 APP_HMAC_SECRET 포함.",
+      "description": "최신 후보의 V1·기준 데이터 재적용·두 API 기동·연결 대상·옛 키 명령 0행을 격리 빈 DB에서 다시 기록한다. 최신 W00·W53과 필수 환경변수도 확인한다. 운영 DB를 임의로 지우거나 옛 데이터를 보강하지 않는다. 리허설 대본(`deploy/production/verify_rehearsal.py`)으로 관리자 마일리지 정정을 같은 키로 두 번 요청하면 같은 결과가 나오고 다른 키로 요청하면 409가 나오는지 확인한다. 정정 원장 한 건, 아웃박스 두 건과 회원 알림을 대조하고 세 주기 더 지나도 중복되지 않는지 확인한다. 끝내는 기준: 최신 후보의 빈 설치·seed 멱등·두 API 기동 기록. 관리자 필수 입력과 공개 APP_HMAC_SECRET 포함.",
       "condition": "최신 코드 사전 검사 통과. 고정한 후보에서 필수 설정과 연결 대상, 빈 설치·반복 적재·두 API 기동을 확인했을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -857,7 +857,7 @@
       "category": "검증",
       "action": "서명 앱을 두 기기에 설치해 역할별 핵심 기능과 운영 푸시, 링크 진입을 확인한다.",
       "previous": [],
-      "description": "운영자 확인 순서(2026-12-13 준비) — Android에서 기존 앱을 지우지 않고 최신 Play 내부 테스트판(지금 `1.0.3 (30)`)으로 갱신한다. 로그인 유지와 계정·판을 확인하고 아래 기능을 주최자와 참가자 양쪽에서 진행한다. 기기·OS·판·시각·역할·예상 결과·실제 결과를 남기고 미실행은 구분한다. 탈퇴는 전용 시험 계정으로 마지막에 확인한다. 로컬 검증과 구분해 실제 푸시 수신과 알림창 삭제, 소셜 SDK와 FCM 재발급, 외부 지도 앱에서의 목적지 표시를 서명본에서 기록한다. 주최자 넘기기 — 돈 기록 없는 무료 클럽 모임의 상세 더보기에서 「주최자 넘기기」를 열고 운영진을 고른다. 「넘긴 뒤 공동주최자로 남기」 선택에 따라 확인 문구가 바뀌는지, 7일 안이면서 모임 시작 전까지라는 기한이 보이는지 확인한다. 「제안하기」 뒤 수락 전에는 기존 주최자가 유지돼야 한다. 상대가 거절하거나 제안을 취소해도 그대로여야 한다. 수락 후 두 기기에서 새 주최자와 이전 주최자의 관리 권한을 다시 확인한다. 결제·정산 기록이 있는 모임은 넘길 수 없어야 한다. 사용자 2026-10-31: 나중에 Android 실기기를 연결해 한다. 서명 앱으로 모임·송금·이동·투표·사진·마일리지·스탬프·프로필·알림·채팅·탈퇴를 확인한다. 함께 볼 것은 본문 아래 사진 첨부의 실제 Android·iOS 사진 선택 권한과 객체 저장소 업로드·운영 왕복이다. 함께 볼 것은 비가입자 목록과 프로필 열람의 실제 계정으로 가입·참가·탈퇴 뒤 권한이다. 함께 볼 것은 운영 서버의 실제 모임으로 본 모임 홈과 관리 메뉴다. 함께 볼 것은 이메일 번호 인증의 가입·비밀번호 찾기·Google 로그인 A·B·C 를 끝까지 해 본 기록이다(Android 로그인은 2026-10-30 사용자 확인). 서버 배포 뒤에는 12월 13일 사본 교체 시점부터 배포 전까지 추가된 사진의 방향과 투명도를 확인한다. 고르다가 저장하지 않은 대표 사진의 자동 정리는 먼저 개수만 집계하고, 보관 기간을 정할 때까지 켜지 않는다. 운영 서버의 임시 파일 `/tmp/census.t8y7dl` 은 다음 운영 작업 때 허락을 받고 지운다. 일정 파일을 실제 Android·iOS 캘린더로 가져와 제목, 시간대, 장소를 확인한다. 호스트 1명·참가자 2명으로 변동형과 고정형 정기모임을 3회차씩 실제 시간 흐름대로 운영하고 실기기 푸시 이동을 본다. 보안 저장소를 `flutter_secure_storage` 11.2.0 으로 올린 뒤(2026-11-06 판 최신화) 로그인이 남는지 실기기에서 확인한다. ① 빌드 12 위에 지금 빌드를 덮어 설치해 다시 로그인하지 않아도 되는지 본다. ② 앱 백업을 복원한 기기에서 토큰 읽기가 실패해도 다시 로그인해 이어 쓸 수 있는지 본다. 앱은 자동 백업을 끄지 않았고(`android/app/src/main/AndroidManifest.xml`), 패키지 안내는 복원 뒤 `Failed to unwrap key` 를 경고하며, `resetOnError: false` 라 읽기 실패가 그대로 던져진다(`lib/core/storage/token_storage.dart`). ③ 로그아웃 뒤 토큰 칸이 지워지는지와 저장이 실패했을 때의 동작을 본다. 9 계열 스토어 빌드는 없어 그 길은 보지 않아도 된다. 시험은 흉내 저장소뿐이다. 근거: 최신 플랫폼 검토, 판 최신화 결과. 사진 심사 적립을 회원 제출, 운영진 반려, 회원 재심, 운영진 승인, 승인 취소까지 역할별로 실제 앱과 서버에서 돌려 적립·회수·잔액 부족 처리와 알림을 확인한다([마일리지 출시 계획](../archive/features/MILEAGE_RELEASE_PLAN.md) 5.1 섹션). 함께 볼 것은 신고 처리와 강제 탈퇴다. 코드는 닫혔지만 실제 두 계정으로 빈 DB 제약, 실패 주입과 재시도, 역할 회수, 증빙 주소, 알림, 보존 만료를 같은 후보에서 왕복한 기록이 없다. 완료 조건은 신고 처리 증거와 [신고 정책](../policy/01_report_handling.md)에 있다. 함께 볼 것은 모임 정산의 내 정산 목록과 항목별 입금 화면이다. 서버·앱 읽기 계약은 구현했지만 실제 화면 통합 확인이 없다([모임 정산 구현 계획](../meeting_settlement/MEETING_SETTLEMENT_IMPLEMENTATION_PLAN_2026-09-24.md)). 2026-11-06 판 최신화로 앱의 네이티브 판이 많이 바뀌어 셋을 먼저 본다: 이미지 자르기(uCrop·TOCropViewController), 푸시(Firebase Apple SDK 13, 포그라운드·백그라운드·종료), 보안 저장소(flutter_secure_storage 11, 빌드 12 에서 올렸을 때 로그인 유지). 근거는 판 최신화 결과 5번 섹션이다.",
+      "description": "운영자 확인 순서 — Android에서 기존 앱을 지우지 않고 최신 Play 내부 테스트판으로 갱신한다. 로그인 유지와 계정·판을 확인하고 아래 기능을 주최자와 참가자 양쪽에서 진행한다. 기기·OS·판·시각·역할·예상 결과·실제 결과를 남기고 미실행은 구분한다. 탈퇴는 전용 시험 계정으로 마지막에 확인한다. 로컬 검증과 구분해 실제 푸시 수신과 알림창 삭제, 소셜 SDK와 FCM 재발급, 외부 지도 앱에서의 목적지 표시를 서명본에서 기록한다. 주최자 넘기기 — 돈 기록 없는 무료 클럽 모임의 상세 더보기에서 「주최자 넘기기」를 열고 운영진을 고른다. 「넘긴 뒤 공동주최자로 남기」 선택에 따라 확인 문구가 바뀌는지, 7일 안이면서 모임 시작 전까지라는 기한이 보이는지 확인한다. 「제안하기」 뒤 수락 전에는 기존 주최자가 유지돼야 한다. 상대가 거절하거나 제안을 취소해도 그대로여야 한다. 수락 후 두 기기에서 새 주최자와 이전 주최자의 관리 권한을 다시 확인한다. 결제·정산 기록이 있는 모임은 넘길 수 없어야 한다. 함께 볼 것은 본문 아래 사진 첨부의 실제 Android·iOS 사진 선택 권한과 객체 저장소 업로드·운영 왕복이다. 함께 볼 것은 비가입자 목록과 프로필 열람의 실제 계정으로 가입·참가·탈퇴 뒤 권한이다. 함께 볼 것은 운영 서버의 실제 모임으로 본 모임 홈과 관리 메뉴다. 함께 볼 것은 이메일 번호 인증의 가입·비밀번호 찾기·Google 로그인 A·B·C 를 끝까지 해 본 기록이다(Android 로그인은 2026-10-30 사용자 확인). 고르다가 저장하지 않은 대표 사진의 자동 정리는 먼저 개수만 집계하고, 보관 기간을 정할 때까지 켜지 않는다. 운영 서버의 임시 파일 `/tmp/census.t8y7dl` 은 다음 운영 작업 때 허락을 받고 지운다. 일정 파일을 실제 Android·iOS 캘린더로 가져와 제목, 시간대, 장소를 확인한다. 호스트 1명·참가자 2명으로 변동형과 고정형 정기모임을 3회차씩 실제 시간 흐름대로 운영하고 실기기 푸시 이동을 본다. 보안 저장소(`flutter_secure_storage` 11.2.0)를 실기기에서 확인한다. ① 옛 빌드 위에 지금 빌드를 덮어 설치해 다시 로그인하지 않아도 되는지 본다. ② 앱 백업을 복원한 기기에서 토큰 읽기가 실패해도 다시 로그인해 이어 쓸 수 있는지 본다. 앱은 자동 백업을 끄지 않았고(`android/app/src/main/AndroidManifest.xml`), 패키지 안내는 복원 뒤 `Failed to unwrap key` 를 경고하며, `resetOnError: false` 라 읽기 실패가 그대로 던져진다(`lib/core/storage/token_storage.dart`). ③ 로그아웃 뒤 토큰 칸이 지워지는지와 저장이 실패했을 때의 동작을 본다. 사진 심사 적립을 회원 제출, 운영진 반려, 회원 재심, 운영진 승인, 승인 취소까지 역할별로 실제 앱과 서버에서 돌려 적립·회수·잔액 부족 처리와 알림을 확인한다([마일리지 출시 계획](../archive/features/MILEAGE_RELEASE_PLAN.md) 5.1 섹션). 함께 볼 것은 신고 처리와 강제 탈퇴다. 코드는 닫혔지만 실제 두 계정으로 빈 DB 제약, 실패 주입과 재시도, 역할 회수, 증빙 주소, 알림, 보존 만료를 같은 후보에서 왕복한 기록이 없다. 완료 조건은 신고 처리 증거와 [신고 정책](../policy/01_report_handling.md)에 있다. 함께 볼 것은 모임 정산의 내 정산 목록과 항목별 입금 화면이다. 서버·앱 읽기 계약은 구현했지만 실제 화면 통합 확인이 없다([모임 정산 구현 계획](../meeting_settlement/MEETING_SETTLEMENT_IMPLEMENTATION_PLAN_2026-09-24.md)). 앱의 네이티브 판이 많이 바뀌어 셋을 먼저 본다: 이미지 자르기(uCrop·TOCropViewController), 푸시(Firebase Apple SDK 13, 포그라운드·백그라운드·종료), 보안 저장소(flutter_secure_storage 11, 로그인 유지).",
       "condition": "기기, 역할, 앱 판, 실제 결과를 기록했을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -887,7 +887,7 @@
       "category": "검증",
       "action": "서버 확정 후 외부 보관본을 격리 복구하고 이전 판으로 되돌려 데이터와 서비스 기동을 확인한다.",
       "previous": [],
-      "description": "[복구 훈련](../../deploy/production/aws/90_bootstrap/restore-drill.sh)은 양쪽 표마다 행 수를 빠짐없이 얻었는지 검사하고, 행 수가 다른 표를 표시합니다. **2026-12-16 격리 연습에서 오류 3105 확인.** MariaDB 11.8.10 덤프는 무결성 검사와 복호화 뒤 `mileage_integrity_incident.open_dedup_key`에서 멈췄다. 같은 백업 사본에서 이 열과 `users.open_nickname`의 값 총 네 칸을 `DEFAULT`로 바꾼 경우와 MySQL 8.4.13 도구로 새로 백업한 경우 모두 351개 표의 행 수·체크섬이 일치했다. 새 백업은 SQL 수정 없이 복원했다. 운영 도구를 교체하고 서버가 확정되면 실제 백업 생성·외부 보관·격리 복구·이전 판 복귀를 확인한다. 기존 보관본은 [기존 백업 복구 대본](../../deploy/production/aws/90_bootstrap/restore-drill.sh)으로 검증한다.",
+      "description": "[복구 훈련](../../deploy/production/aws/90_bootstrap/restore-drill.sh)은 양쪽 표마다 행 수를 빠짐없이 얻었는지 검사하고, 행 수가 다른 표를 표시합니다. 운영 도구를 교체하고 서버가 확정되면 실제 백업 생성·외부 보관·격리 복구·이전 판 복귀를 확인한다. 기존 보관본은 [기존 백업 복구 대본](../../deploy/production/aws/90_bootstrap/restore-drill.sh)으로 검증한다.",
       "condition": "기존 백업과 새 백업의 복구 절차를 검증하고 확정 서버의 외부 보관본으로 격리 복구·이전 판 복귀를 확인했을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -922,7 +922,7 @@
         "H-568",
         "H-655"
       ],
-      "description": "**현금 정기모임** · 출시 후보로 등록부터 계좌 안내, 입금 신고, 호스트 확인, 회원 등록 완료와 다음 일정까지 확인한다. 첫 출시 현금 정기모임(현금 코스·인증 계좌·계좌이체 접수) 출시 여정을 한 번 실제로 돌린다. 서버 여정 자리(공개 API 저장소의 `CashRegularMeetingJourneyServer`, `scripts/run-cash-rm-journey-server.sh`)와 앱 장면(`integration_test/cash_regular_meeting_journey_test.dart` 1~8단계와 선택 5b, 실행 대본 `scripts/e2e/run_cash_regular_meeting_journey.sh`, 앱 시나리오 색인의 「현금 정기모임」 줄)은 2026-11-08 에 만들었다. 2026-12-13 시험 자료의 은행 코드와 한글 표시 이름을 나누고 역할마다 로그인 저장 공간을 분리했다. 돌리는 법: 공개 API 저장소에서 `CASH_RM_JOURNEY_FIXTURE=/절대/새.json bash scripts/run-cash-rm-journey-server.sh` 로 띄워 `CASH_RM_JOURNEY_READY` 를 기다린 뒤, 앱 저장소에서 `bash scripts/e2e/run_cash_regular_meeting_journey.sh /절대/새.json --android`. 서버는 API 38882, Android 전용 시험기는 Saisoop_Plan_Read_API_36(emulator-5582), 앱 웹 3264, 새 DB `community_cash_rm_journey_<14자리>_test` 다. 장면은 고정형 「전체 과정 참여」 다. 회비 계좌이체 신고·확인은 고정형만 받는다. 변동형 유료 일정의 계좌이체(모임 선입금 길)는 이 여정에 없다. 여정 서버는 받을 계좌 인증을 강제하고 돌며 운영 기본값은 강제하지 않는다(결정 67-2, [현재 적용하는 결정](#현재-적용하는-결정)). 장면이 처음 단계 표와 다른 곳 둘: 고정물 코스의 노쇼 정책이 없음이라 등록 화면에 노쇼 정책 확인 칸이 없고(앱은 한도 넘으면 몰수하는 정책일 때만 보인다), 결제 수단 이름은 「계좌 이체」(띄어 씀)다. 입금 확인 기한을 신고 뒤 5일로 보는 단언은 서버 계산식과 맞다(신고 때 기한 = 지금 + `event-bank-confirm.stale-days`, 기본 5, 공개 API `RegularMeetingPaymentEntryService`, 2026-11-15 대조). 출시 여정 묶음 실행기(P75)에는 이 여정을 넣지 않았다. 같은 출시 후보 검수 때 격리 시험 서버 `money` 모드 기동과 브라우저 여정(P71·P72·현금·투표, P75 묶음) 실행 기록도 남긴다. 현금 정기모임 근거 · 차수 14 발견 대장, 2026-11-08 현금 정기모임 여정 서버 자리와 앱 장면 **관리자 응답 세 가지** · 출시 후보에서 관리자 웹의 `pnpm api:check:live`로 자료를 만들고 정산 두 건의 금액·상태, 전자세금계산서와 결제 대사의 상태별 건수를 대조한다. 결제 대사 재대조는 본문과 재전송 키가 없는 요청입니다. 결과를 모르는 앞 요청을 따로 보여 주지는 않습니다. 결과가 불분명하면 새로 읽은 목록에서 상태를 확인합니다. Play 설치본에서 도메인 자동 인증과 앱을 종료한 상태로 공유 링크 진입, 구매, 보관함 재열람을 확인한다. 크리에이터 프로필에서 원래 목록으로 돌아오는지, 실제 저장소에서 환불 자료를 열 수 있는지도 확인한다. 실기기에서 [iPhone에서 메일 QR로 클럽 가입과 모임 참석](../../community_app/scripts/e2e/SCENARIO_MATRIX_INDEX.md#iphone에서-메일-qr로-클럽-가입과-모임-참석)과 같은 절차로 초대 QR을 확인한다. 자유 가입과 승인 가입 모두 참석이 확정될 때만 마지막 자리를 차지해야 한다. 실제 AI 서비스 연결은 개인정보 검토 후 확인한다. 플랜 상세에서 모임 만들기, 검색어·상품 목록과 홈 위치 복원, 회차 댓글 등록과 재조회·복귀를 확인한다. 차수 7: 앱 통합 시험 열네 개(실서버, 이번에는 컴파일·형만 확인: `regular_meeting_content_journey`·`seed_admin_console_surface`·`seed_event_authoring_surface`·`club_activity/governance_e2e`·`club_activity/warning_e2e`(셋은 앱 서버 값 갈래가 화면 문구를 바꾸며 찾는 글자를 고쳤다)·`seed_wallet_monetization_detail`·`seed_lifecycle_state_surface`·`release_core_journey`·`seed_event_application_mutation`·`seed_payment_refund`·`seed_club_mutation`·`seed_regular_meeting_matrix`·`auth_flow`·`seed_post_0615_changed_source`)을 돌린다. 실제 관리자 API를 연결하고 두 창에서 같은 운영 이슈의 같은 문의를 동시에 연결한다. 두 요청이 200과 같은 연결 번호를 받고, 활성 연결과 확정 감사가 각 한 건이며, 두 창 모두 다시 연결할 수 없는지 확인한다. [두 창 시험](../../community_admin_front/e2e/support-workspace.spec.ts)은 모의 응답을 사용한다. 차수 7: 운영 묶음으로 띄운 공개·관리자 API 의 기동 리허설 둘(`deploy/production/verify_rehearsal.py`, 풀 꼬리표가 다른 두 풀에서 복제본 기동 검사가 지나는지)을 돌린다. 차수 8의 공유 publication_blocked 열·운영자 숨김/해제 후 재발행·실제 완료 푸시 뒤 지갑 갱신도 같은 배포본에서 확인한다. 실서버·시드 준비는 앱의 `scripts/e2e/README.md` 와 `docs/testing/SCENARIO_TEST_RUNBOOK.md` 를 따르고, 전용 시험 DB·시드와 공개·관리자 API 또는 격리 리허설 묶음이 있어야 한다. 영수증 창구는 `Idempotency-Key` 가 필수라 실서버 장면이 그 창구를 직접 부르면 키를 싣는다. 차수 10 이 바꾼 길의 앱 통합·e2e 시험 여섯 파일(검수표 줄 다섯: `integration_test/seed_event_authoring_surface_test.dart`·`seed_event_application_mutation_test.dart`, `seed_regular_meeting_matrix_test.dart`, `seed_search_memory_surface_test.dart`, `bulk_screen_smoke_test.dart`, `seed_login_flow_test.dart` 의 앱 버전 검사)도 같은 출시 후보 전체 실행에서 한 번 돌린다(앱 시험은 맥 전체에서 하나씩). 차수 11 VD 의 기기 확인 넷과 관리자 대사 화면의 정산 합계도 같은 출시 후보에서 본다(VD 검수표 손 확인 M3~M7). 기기 확인 ①: 정산 이의 알림 64·65 를 누르면 이의 화면이 나온다. 기기 확인 ②: 모집 마감 뒤 정원 설정을 저장해도 마감이 유지된다. 기기 확인 ③: 플랜 모임 만들기에 반복 토글이 없다. 기기 확인 ④: 클럽 반복을 오늘 시작·종료일 지정으로 만들면 오늘 늦은 회차와 종료일 당일 회차가 생긴다. 브라우저 전체 흐름 시험 P75 전체 프로필(`community_app/scripts/e2e/run_p75_flutter_full_flow_recheck.sh --profile full`)도 같은 출시 후보 전체 실행에서 한 번 돌린다. 마지막 전체 실행(2026-05-14)은 50단계 중 22단계가 실패했고, 그 뒤에는 스모크의 실패 축 둘만 다시 돌린 기록뿐이라 22단계가 지금 어떤지 모른다. 먼저 볼 것은 사진첩 화면의 세로 넘침과 500(43단계), 내 정보 처리 상태 글(14·17단계), 알림의 깨진 글(36단계)이다. 기록은 git 에 없는 이 맥의 로컬 파일 `community_app/docs/testing/P75_FULL_RECHECK_HANDOFF_2026-05-14.md` 다. 후보 전체 실행의 차례와 멈추는 기준은 [출시 후보 전체 재검사](NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md), 업무 사례 목록은 `docs/plan/NAVIGATION_E2E_2026-11-27/coverage.json` 에 있다. 출시 후보에서 따로 볼 것: 실제 결제·취소·지급, 소셜 로그인과 Calendar, 운영 푸시·메일·저장소, Android·iPhone 실기기, 관리자 웹 `pnpm api:check:live`, 서명 앱의 새 설치·업데이트·링크·계정 바꾸기. 새 경로 `/profile/my-events/requested` 와 `/profile/host-application/events/:eventId` 는 에뮬레이터에서 아직 열어 보지 않았다. 공개·관리자 서버를 실제로 함께 띄워 관리자 비상 권한 변경과 스탬프 명령의 교착을 확인한다. 지금 시험은 SQL 잠금 차례만 흉내 낸다([스탬프 계획](../archive/features/CLUB_STAMP_PLAN_2026-09-05.md)). 운영에서 푸시 부하가 커지면 `NOTIFICATION_DELIVERY_PUSH_WORKERS=2` 로 낮춘다. 환불 증빙 실제 열람(H-245 를 합침, 2026-11-08 밤 늦게 권고 재검토): 운영 S3 는 있고 시험용 S3 대역(`ScenarioStorageDouble`)으로 서명 주소 길은 증명됐다. 손 검사에서 참가자와 호스트가 각각 정기모임 환불 증빙을 실제 저장소에서 한 번 열어 기록한다(근거: 출시 후 보완 항목 — 남은 작업).",
+      "description": "**현금 정기모임** · 출시 후보로 등록부터 계좌 안내, 입금 신고, 호스트 확인, 회원 등록 완료와 다음 일정까지 확인한다. 첫 출시 현금 정기모임(현금 코스·인증 계좌·계좌이체 접수) 출시 여정을 한 번 실제로 돌린다. 서버 자리는 공개 API 저장소의 `CashRegularMeetingJourneyServer`(`scripts/run-cash-rm-journey-server.sh`)이고, 앱 장면은 `integration_test/cash_regular_meeting_journey_test.dart`(1~8단계와 선택 5b, 실행 대본 `scripts/e2e/run_cash_regular_meeting_journey.sh`)다. 돌리는 법: 공개 API 저장소에서 `CASH_RM_JOURNEY_FIXTURE=/절대/새.json bash scripts/run-cash-rm-journey-server.sh` 로 띄워 `CASH_RM_JOURNEY_READY` 를 기다린 뒤, 앱 저장소에서 `bash scripts/e2e/run_cash_regular_meeting_journey.sh /절대/새.json --android`. 서버는 API 38882, Android 전용 시험기는 Saisoop_Plan_Read_API_36(emulator-5582), 앱 웹 3264, 새 DB `community_cash_rm_journey_<14자리>_test` 다. 장면은 고정형 「전체 과정 참여」 다. 회비 계좌이체 신고·확인은 고정형만 받는다. 변동형 유료 일정의 계좌이체(모임 선입금 길)는 이 여정에 없다. 여정 서버는 받을 계좌 인증을 강제하고 돌며 운영 기본값은 강제하지 않는다(결정 67-2, H-181). 장면이 처음 단계 표와 다른 곳 둘: 고정물 코스의 노쇼 정책이 없음이라 등록 화면에 노쇼 정책 확인 칸이 없고(앱은 한도 넘으면 몰수하는 정책일 때만 보인다), 결제 수단 이름은 「계좌 이체」(띄어 씀)다. 입금 확인 기한을 신고 뒤 5일로 보는 단언은 서버 계산식과 맞다(신고 때 기한 = 지금 + `event-bank-confirm.stale-days`, 기본 5, 공개 API `RegularMeetingPaymentEntryService`, 2026-11-15 대조). 출시 여정 묶음 실행기(P75)에는 이 여정을 넣지 않았다. 같은 출시 후보 검수 때 격리 시험 서버 `money` 모드 기동과 브라우저 여정(P71·P72·현금·투표, P75 묶음) 실행 기록도 남긴다. **관리자 응답 세 가지** · 출시 후보에서 관리자 웹의 `pnpm api:check:live`로 자료를 만들고 정산 두 건의 금액·상태, 전자세금계산서와 결제 대사의 상태별 건수를 대조한다. 결제 대사 재대조는 본문과 재전송 키가 없는 요청입니다. 결과를 모르는 앞 요청을 따로 보여 주지는 않습니다. 결과가 불분명하면 새로 읽은 목록에서 상태를 확인합니다. Play 설치본에서 도메인 자동 인증과 앱을 종료한 상태로 공유 링크 진입, 구매, 보관함 재열람을 확인한다. 크리에이터 프로필에서 원래 목록으로 돌아오는지, 실제 저장소에서 환불 자료를 열 수 있는지도 확인한다. 실기기에서 [iPhone에서 메일 QR로 클럽 가입과 모임 참석](../../community_app/scripts/e2e/SCENARIO_MATRIX_INDEX.md#iphone에서-메일-qr로-클럽-가입과-모임-참석)과 같은 절차로 초대 QR을 확인한다. 자유 가입과 승인 가입 모두 참석이 확정될 때만 마지막 자리를 차지해야 한다. 실제 AI 서비스 연결은 개인정보 검토 후 확인한다. 플랜 상세에서 모임 만들기, 검색어·상품 목록과 홈 위치 복원, 회차 댓글 등록과 재조회·복귀를 확인한다. 차수 7: 앱 통합 시험 열네 개(실서버: `regular_meeting_content_journey`·`seed_admin_console_surface`·`seed_event_authoring_surface`·`club_activity/governance_e2e`·`club_activity/warning_e2e`·`seed_wallet_monetization_detail`·`seed_lifecycle_state_surface`·`release_core_journey`·`seed_event_application_mutation`·`seed_payment_refund`·`seed_club_mutation`·`seed_regular_meeting_matrix`·`auth_flow`·`seed_post_0615_changed_source`)을 돌린다. 실제 관리자 API를 연결하고 두 창에서 같은 운영 이슈의 같은 문의를 동시에 연결한다. 두 요청이 200과 같은 연결 번호를 받고, 활성 연결과 확정 감사가 각 한 건이며, 두 창 모두 다시 연결할 수 없는지 확인한다. [두 창 시험](../../community_admin_front/e2e/support-workspace.spec.ts)은 모의 응답을 사용한다. 차수 7: 운영 묶음으로 띄운 공개·관리자 API 의 기동 리허설 둘(`deploy/production/verify_rehearsal.py`, 풀 꼬리표가 다른 두 풀에서 복제본 기동 검사가 지나는지)을 돌린다. 차수 8의 공유 publication_blocked 열·운영자 숨김/해제 후 재발행·실제 완료 푸시 뒤 지갑 갱신도 같은 배포본에서 확인한다. 실서버·시드 준비는 앱의 `scripts/e2e/README.md` 와 `docs/testing/SCENARIO_TEST_RUNBOOK.md` 를 따르고, 전용 시험 DB·시드와 공개·관리자 API 또는 격리 리허설 묶음이 있어야 한다. 영수증 창구는 `Idempotency-Key` 가 필수라 실서버 장면이 그 창구를 직접 부르면 키를 싣는다. 차수 10 이 바꾼 길의 앱 통합·e2e 시험 여섯 파일(검수표 줄 다섯: `integration_test/seed_event_authoring_surface_test.dart`·`seed_event_application_mutation_test.dart`, `seed_regular_meeting_matrix_test.dart`, `seed_search_memory_surface_test.dart`, `bulk_screen_smoke_test.dart`, `seed_login_flow_test.dart` 의 앱 버전 검사)도 같은 출시 후보 전체 실행에서 한 번 돌린다(앱 시험은 맥 전체에서 하나씩). 차수 11 VD 의 기기 확인 넷과 관리자 대사 화면의 정산 합계도 같은 출시 후보에서 본다(VD 검수표 손 확인 M3~M7). 기기 확인 ①: 정산 이의 알림 64·65 를 누르면 이의 화면이 나온다. 기기 확인 ②: 모집 마감 뒤 정원 설정을 저장해도 마감이 유지된다. 기기 확인 ③: 플랜 모임 만들기에 반복 토글이 없다. 기기 확인 ④: 클럽 반복을 오늘 시작·종료일 지정으로 만들면 오늘 늦은 회차와 종료일 당일 회차가 생긴다. 브라우저 전체 흐름 시험 P75 전체 프로필(`community_app/scripts/e2e/run_p75_flutter_full_flow_recheck.sh --profile full`)도 같은 출시 후보 전체 실행에서 한 번 돌린다. 마지막 전체 실행(2026-05-14)은 50단계 중 22단계가 실패했고, 그 뒤에는 스모크의 실패 축 둘만 다시 돌린 기록뿐이라 22단계가 지금 어떤지 모른다. 먼저 볼 것은 사진첩 화면의 세로 넘침과 500(43단계), 내 정보 처리 상태 글(14·17단계), 알림의 깨진 글(36단계)이다. 기록은 git 에 없는 이 맥의 로컬 파일 `community_app/docs/testing/P75_FULL_RECHECK_HANDOFF_2026-05-14.md` 다. 후보 전체 실행의 차례와 멈추는 기준은 [출시 후보 전체 재검사](NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md), 업무 사례 목록은 `docs/plan/NAVIGATION_E2E_2026-11-27/coverage.json` 에 있다. 출시 후보에서 따로 볼 것: 실제 결제·취소·지급, 소셜 로그인과 Calendar, 운영 푸시·메일·저장소, Android·iPhone 실기기, 관리자 웹 `pnpm api:check:live`, 서명 앱의 새 설치·업데이트·링크·계정 바꾸기. 새 경로 `/profile/my-events/requested` 와 `/profile/host-application/events/:eventId` 는 에뮬레이터에서 아직 열어 보지 않았다. 공개·관리자 서버를 실제로 함께 띄워 관리자 비상 권한 변경과 스탬프 명령의 교착을 확인한다. 지금 시험은 SQL 잠금 차례만 흉내 낸다([스탬프 계획](../archive/features/CLUB_STAMP_PLAN_2026-09-05.md)). 운영에서 푸시 부하가 커지면 `NOTIFICATION_DELIVERY_PUSH_WORKERS=2` 로 낮춘다. 환불 증빙 실제 열람: 손 검사에서 참가자와 호스트가 각각 정기모임 환불 증빙을 실제 저장소에서 한 번 열어 기록한다.",
       "condition": "같은 후보로 전체 여정, 서명 앱 링크 자동 연결·종료 상태 진입, 현금 정기모임과 관리자 응답 세 건의 결과를 각각 남겨 모두 통과했을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -939,14 +939,14 @@
     {
       "id": "H-695",
       "title": "광고 메일 문구 운영 반영과 실제 수신 확인",
-      "summary": "정보통신망법 시행령 별표 6과 KISA 「불법스팸 방지를 위한 정보통신망법 안내서」 제8차 개정본에 맞춰 메일 하단과 수신 거부 화면을 한글·영문으로 고쳤다. 거부 완료 화면에 전송자·거부 사실·날짜·처리 결과를 보이고, 처리 결과를 메일로도 보낸다. 관리자가 보내는 광고 푸시는 `(광고)` 로 시작하고 전송자와 수신 거부 방법을 싣고 밤 9시~아침 8시에는 아침 8시로 미룬다. 탈퇴 진행 회원은 주간 요약에서 뺀다. 운영 반영과 실제 메일 수신 확인이 남았다.",
+      "summary": "광고 메일의 하단 표기와 수신 거부 화면, 처리 결과 메일을 법 기준에 맞춰 고쳐 운영에 냈습니다. 운영자 메일함에서 실제로 받아 보는 확인이 남았습니다.",
       "owner": "운영자",
       "category": "배포·설정",
-      "action": "서버와 알림 틀은 12월 20일에 나갔다. 운영자 메일함으로 주간 요약, 수신 거부 완료 화면, 처리 결과 메일을 받아 본다.",
+      "action": "운영자 메일함으로 주간 요약, 수신 거부 완료 화면, 처리 결과 메일을 받아 본다.",
       "previous": [
         "H-544"
       ],
-      "description": "2026-12-16 운영 DB 읽기 전용 대조: 광고 동의 원장 36건 모두 처리 결과 통지가 1분 안에 알림함에 들어갔다(14일 기한 충족). 푸시는 36건 모두 「활성 기기 없음」 으로 건너뛰었다(가입 직후라 기기 토큰이 아직 없다). 그래서 처리 결과를 메일로도 보내게 고쳤다. 2년 확인은 가장 이른 동의(2026-10-29)의 첫 기한이 2028-10-28이라 아직 대상이 없다. 주간 요약 메일은 2026-11-02부터 12-14까지 20통 보낸 기록이 있다(제목 「(광고) 주간 활동 요약」). 임시 사업자 정보 교체는 H-546 이다.",
+      "description": "",
       "condition": "알림 틀 SQL 을 적용한 서버에서 주간 요약·수신 거부 완료 화면·처리 결과 메일을 실제로 받아 확인했을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -972,7 +972,7 @@
       "category": "결정·외부 답변",
       "action": "사업자 정보를 확정하고 광고 메일의 발신자 표기에 실제 값을 넣어 배포 결과를 확인한다.",
       "previous": [],
-      "description": "운영 배포 입력 `external.marketing_sender_name`·`marketing_contact_email`·`marketing_phone`·`marketing_address`(`deployment.json` 의 `external.marketing_*`)에는 2026-10-29 사용자 지시로 임시 값(전화 `000-0000-0000`, 주소 `출시 전 확정 예정` 등)이 들어 있다. 광고 메일 하단 표기의 실제 값을 넣는다. 실제 상호·전화·주소로 확정하고 교체한다. 주간 요약 광고 메일 본문 끝과 처리 결과 통지에 싣는 전송자 명칭·연락처·주소다. 마케팅 수신 동의 처리 결과 통지와 광고 메일에 실린다. 정식 출시 후보는 `deploy.py check --launch`와 `render --launch`에서 임시 전화번호·상호·주소와 연락 메일 형식까지 확인한다. 내부 배포의 임시 입력 허용은 유지한다. 출시 전에 사업자 정보를 정한 뒤 넣는다.",
+      "description": "운영 배포 입력 `external.marketing_sender_name`·`marketing_contact_email`·`marketing_phone`·`marketing_address`(`deployment.json` 의 `external.marketing_*`)에는 2026-10-29 사용자 지시로 임시 값(전화 `000-0000-0000`, 주소 `출시 전 확정 예정` 등)이 들어 있다. 정식 출시 후보는 `deploy.py check --launch`와 `render --launch`에서 임시 전화번호·상호·주소와 연락 메일 형식까지 확인한다. 내부 배포의 임시 입력 허용은 유지한다.",
       "condition": "사업자 정보를 정해 운영 배포 입력에 넣고 배포 검사를 통과한 기록이 남았을 때",
       "scope": "launch",
       "kind": "실제 환경 확인",
@@ -1118,7 +1118,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "남은 것: 충전 복구가 실패로 닫은 뒤 결제사 승인이 늦게 성공하는 틈(유예 10분). 유예 값은 결제사 처리 시간(H-13 ⑧)을 받아 정하고, 받을 때까지 10분을 둔다(2026-11-08 결정 15).",
+      "description": "",
       "condition": "결제 회사에서 승인·취소 처리 시간을 받은 뒤. 그때까지는 유예 10분을 둡니다",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1144,7 +1144,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "내부 테스트에서 포인트 충전·사용·정산·출금·대사를 시험하려고 넣은 임시 결제를 걷는다. 그 데이터에는 실제 돈이 없으므로 운영 데이터도 함께 지운다. 걷는 곳과 차례는 [임시 결제](TEMPORARY_PAYMENT.md) 문서의 「걷는 법」 에 있다. 실제 결제사 키가 있으면 서버가 뜨지 않으므로 함께 켜질 일은 없다.",
+      "description": "걷는 곳과 차례는 [임시 결제](TEMPORARY_PAYMENT.md) 문서의 「걷는 법」 에 있다. 실제 결제사 키가 있으면 서버가 뜨지 않으므로 함께 켜질 일은 없다.",
       "condition": "사이숲 결제를 실제로 열기 직전",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1165,7 +1165,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "플랫폼 기간권 편성·판매 시작·중지와 앱 표시를 만든다. 회원이 기간권을 만드는 경로는 폐쇄돼 현재 판매를 시작할 길이 없다. 설계 문서에 남은 몫: 대사·집계 남은 몫(`unpaidCreatorEarningGross` 회원 필터, 대사 두 조회, 관리자 일일 대사 줄, 플랫폼 매출 보고), 관리자 번들 저장·수정·판매 시작의 기간권 검사 I12·I13, 관리자 웹의 새로고침에도 남는 멱등 키. 운영자 환불 심사는 이미 있다(`/api/internal/market-refunds`, 관리자 `market-refund-escalations`). 열 때 `release.scope.enabled-domains` 에 `MARKET_PERIOD_PASS` 와 `MARKET` 을 둘 다 넣는다. `MARKET` 을 빼면 열리지 않고, 결제 기반을 열기 전에는 넣지 않는다(설계 8번 섹션).",
+      "description": "설계 문서에 남은 몫: 대사·집계 남은 몫(`unpaidCreatorEarningGross` 회원 필터, 대사 두 조회, 관리자 일일 대사 줄, 플랫폼 매출 보고), 관리자 번들 저장·수정·판매 시작의 기간권 검사 I12·I13, 관리자 웹의 새로고침에도 남는 멱등 키. 운영자 환불 심사는 이미 있다(`/api/internal/market-refunds`, 관리자 `market-refund-escalations`). 열 때 `release.scope.enabled-domains` 에 `MARKET_PERIOD_PASS` 와 `MARKET` 을 둘 다 넣는다. `MARKET` 을 빼면 열리지 않고, 결제 기반을 열기 전에는 넣지 않는다(설계 8번 섹션).",
       "condition": "기간권을 팔기로 정하고 결제 기반을 준비한 뒤",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1222,13 +1222,8 @@
         "contracts"
       ],
       "source": "NEXT_WORK.md#10-첫-출시-뒤에-볼-것",
-      "evidence": "[PRD 5 — 외부 송금 Phase 2 (AML / 세무 / 자동 결산 / 다중 PG)](../todo/prd/05_withdrawal_phase2.md)",
-      "evidenceLinks": [
-        {
-          "label": "PRD 5 — 외부 송금 Phase 2 (AML / 세무 / 자동 결산 / 다중 PG)",
-          "href": "../todo/prd/05_withdrawal_phase2.md"
-        }
-      ]
+      "evidence": "2026-05 의 외부 송금 요구사항 초안(원문은 Git 이력). 이상 거래 감지, 원천징수, 일일 대사는 서버에 있고, 주 결제사가 멈추면 다른 결제사로 넘기는 장치는 없다.",
+      "evidenceLinks": []
     },
     {
       "id": "H-225",
@@ -1238,7 +1233,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "카드 등록 거절·삭제 뒤 공급자에 남는 빌링키의 삭제 계약을 확인한다. 청구가 생기는 문제는 아니다.",
+      "description": "",
       "condition": "결제 회사 계약을 확인한 뒤",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1259,7 +1254,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "토스 샌드박스 키를 받으면 값 대신 보관 위치를 기록한다.",
+      "description": "",
       "condition": "다음 결제 기능을 준비할 때",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1285,7 +1280,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "지급대행 셀러 심사가 수취인 추가 행동 없이 완료되는지 확인한다. 아니라면 탈퇴 환급 계좌 선택을 다시 설계한다.",
+      "description": "",
       "condition": "지급 대행 실제 계정으로 승인 과정을 확인할 때",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1306,7 +1301,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "마켓을 상품 유형별로 공개한다. [메뉴](../ui-ux/02-navigation.md)에서 판매 현황은 실제 판매 건수로, 구매·환불은 유료 구매 또는 환불 신청 이력으로 판정한다. [마켓](../ui-ux/screens/22-plan-market.md)에서 단품·묶음의 구매 한도를 안내한다. 환불을 다시 신청하면 접수 회차와 운영팀 검토 여부를 알리고 접수 여부가 불분명하면 내역 확인을 안내한다. 디지털 상품은 마지막에 연다. 실제 파일 저장소를 잇고 업로드·구매·다운로드, 저장소 장애, 다운로드 주소 만료, 권리 회수 뒤 새 주소 거부를 확인한다.",
+      "description": "[메뉴](../ui-ux/02-navigation.md)에서 판매 현황은 실제 판매 건수로, 구매·환불은 유료 구매 또는 환불 신청 이력으로 판정한다. [마켓](../ui-ux/screens/22-plan-market.md)에서 단품·묶음의 구매 한도를 안내한다. 환불을 다시 신청하면 접수 회차와 운영팀 검토 여부를 알리고 접수 여부가 불분명하면 내역 확인을 안내한다.",
       "condition": "[판매·구매 판정과 환불 안내](WORKLIST.md#공개-전-개발과-검증)를 확인했습니다. 유형별 공개와 디지털 상품 저장소 검증이 남았습니다.",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1327,7 +1322,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "닫힌 기능을 열 때 함께 할 차수 11 의 넘김이다. ① 광고 푸시·인앱 광고(PROMOTION) 입구는 출시 전에 만들지 않는다(2026-10-28 결정 Q10). 그 입구를 열 때 아래 셋을 함께 만든다. 미동의 회원 건너뜀 코드는 방어선으로 남아 있다. ①-1 야간(21~08시) 광고 미루기를 만든다. ①-2 푸시·인앱의 「(광고)」 표기를 만든다. ①-3 관리자 방송의 미동의 회원 제외 표시를 만든다. ② 데이트·마켓·플랫폼 결제의 예약 값과 설계 판단(데이트 채팅 IMAGE·SYSTEM, 마켓 CONSUME·ARCHIVED, EVENT_PAYMENT, PG_FEE, IN_PROGRESS, REFUND_FAILED 알림)은 걷지 않았고 그 기능을 열 때 정한다(결정 U7).",
+      "description": "① 광고 푸시·인앱 광고(PROMOTION) 입구는 출시 전에 만들지 않는다(2026-10-28 결정 Q10). 그 입구를 열 때 아래 셋을 함께 만든다. 미동의 회원 건너뜀 코드는 방어선으로 남아 있다. ①-1 야간(21~08시) 광고 미루기를 만든다. ①-2 푸시·인앱의 「(광고)」 표기를 만든다. ①-3 관리자 방송의 미동의 회원 제외 표시를 만든다. ② 데이트·마켓·플랫폼 결제의 예약 값과 설계 판단(데이트 채팅 IMAGE·SYSTEM, 마켓 CONSUME·ARCHIVED, EVENT_PAYMENT, PG_FEE, IN_PROGRESS, REFUND_FAILED 알림)은 걷지 않았고 그 기능을 열 때 정한다(결정 U7).",
       "condition": "광고 푸시나 앱 안 광고를 열 때. 예약 값은 그 기능을 열 때 정합니다",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1395,7 +1390,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "2026-11-14 사용자 지시(출시 뒤로 미뤘던 줄 가운데 코드로만 할 수 있는 몫을 끝낸다)로 코드 몫을 만들었다(공개 API·관리자 웹 main, 2026-11-15 운영 반영). 만든 것(돈 운영·조치 안전): 운영 요약의 정산·클럽 기금 인출·정산 보정 대기 건수, 실패 환불의 정기모임 번호·출처 거르기, 정기모임 결제 CSV, 원천세 납부 이력과 세 내보내기(거래·정기모임 결제·원천징수)의 같은 1만 행 상한·동시 호출 거절, 정기모임 정산 추적의 결제별 산출 근거, 돈 추적 시간줄의 복구 힌트와 실패 합계, 세금계산서·출금 실패를 운영 이슈에 잇기, 모임 정산 송금 처리(재시도·상각·보상·은행 확인)의 미리보기, 정기모임 강제 취소·강제 환불의 미리보기 확인 토큰(서버·관리자 웹), 회계 분개 줄의 정기모임 거르기(고정형 참가비만, 2026-11-14 결정 101). 만든 것(운영 편의): 지원 작업 공간의 이벤트 시간줄·알림 요약과 다음 조치 셋(거절된 신청 안내·알림 실패·안전 증거 열람 안내), 회원 상세의 「클럽 경고·제재」 탭(결정 U2 가 정한 그 하나만), 정기모임 지표와 자동 출석 확정 설정 조회, 리뷰 편집 이력·호스트 답글 조회, 관리자 조치 지표(신고 일괄 해결·내보내기·수동 배치·권한 거절의 계수기와 로그 표지 `[ADMIN_ACTION][METRIC]`(로그 태그 통일 `9a1ebf7cf` 이 운영에 나가기 전의 서버는 옛 글자 `[ADMIN-ACTION][METRIC]` 로 낸다. 세는 패턴은 둘 다 받게 쓴다)). 이미 정한 결정과 부딪혀 만들지 않았다: 마일리지 통계·회원·설정 화면과 경고 원장·신고·이의·통계 화면(2026-10-27 결정 U2: 시스템 관리자는 클럽 경고·마일리지를 판단하지 않는다, `docs/ui-ux/admin/32-admin-users.md` 「클럽 경고·제재」), 파일 통계와 마켓 매출(차수 10 에 사용자 승인으로 걷은 창구), 캘린더 가용시간·연동 실패 조회(2026-10-27 걷은 기능), 클럽 가격 정책(2026-10-28 걷음). 클럽 이벤트 통계는 2026-10-28 결정 2(`docs/ui-ux/admin/31-admin-dashboard.md`)와 어긋나 결정 115 로 묻는다. 데이트 안전 증거 화면은 이미 있다. 닫힌 기능의 몫이라 그 기능을 켤 때 한다: 마켓 컬렉션·번들 큐레이터 조회(마켓을 켤 때, H-180), 클럽 사진 자체를 관리하는 화면(앨범 공개를 켤 때, H-581의 댓글 관리와 구분). 결정이 필요해 만들지 않았다: 회원 통합 시간줄(결정 113), 문의 응답 매크로(결정 114), 저장 검색·추천 근거·클럽 좋아요 조회(결정 116). 남은 결정·바깥 입력: 재무제표(회계사가 계정 분류와 양식을 준다), 지급명세의 식별 칸·소득 구분(세무·법무 검토, H-601 개발은 보류), 차지백 웹훅(결제사 통지 계약), 개인정보 처리 보고서(법무), SMS 발송·콜백(공급자), 켤 때 정할 돈·관리자 결정 여덟(결정 123).",
+      "description": "이미 정한 결정과 부딪혀 만들지 않았다: 마일리지 통계·회원·설정 화면과 경고 원장·신고·이의·통계 화면(2026-10-27 결정 U2: 시스템 관리자는 클럽 경고·마일리지를 판단하지 않는다, `docs/ui-ux/admin/32-admin-users.md` 「클럽 경고·제재」), 파일 통계와 마켓 매출(차수 10 에 사용자 승인으로 걷은 창구), 캘린더 가용시간·연동 실패 조회(2026-10-27 걷은 기능), 클럽 가격 정책(2026-10-28 걷음). 클럽 이벤트 통계는 2026-10-28 결정 2(`docs/ui-ux/admin/31-admin-dashboard.md`)와 어긋나 결정 115 로 묻는다. 데이트 안전 증거 화면은 이미 있다. 닫힌 기능의 몫이라 그 기능을 켤 때 한다: 마켓 컬렉션·번들 큐레이터 조회(마켓을 켤 때, H-180), 클럽 사진 자체를 관리하는 화면(앨범 공개를 켤 때, H-581의 댓글 관리와 구분). 남은 결정·바깥 입력: 재무제표(회계사가 계정 분류와 양식을 준다), 지급명세의 식별 칸·소득 구분(세무·법무 검토, H-601 개발은 보류), 차지백 웹훅(결제사 통지 계약), 개인정보 처리 보고서(법무), SMS 발송·콜백(공급자), 켤 때 정할 돈·관리자 결정 여덟(결정 123).",
       "condition": "관리자 운영 기능을 열 때. 남은 결정(113~117·123)과 바깥 답이 있어야 하고, 정기모임 강제 조치의 두 사람 승인은 사이숲 돈 기능을 켤 때 함께 합니다",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1425,7 +1420,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "꺼진 모듈 안의 상태 칸·명령을 전이 주인과 부품으로 다시 만들고 결제사 계약과 실제 공급자 동작으로 검증한다. 켜기 1(플랫폼 돈)에 넣는다: 지갑·충전·PG·출금 지급·탈퇴 회원 보류. 켜기 1(플랫폼 돈)에 넣는다(2026-12-16 법령 검토): 이용약관 제7조의2 의 유료 포인트 환불 기준(충전 7일 안 전액, 마지막 충전 잔액의 60%(1만원 이하 80%) 사용 뒤 잔액, 탈퇴 때 환급, 서비스 종료·불리한 변경 때 전액)과 결제 수단·현금 환불이 실제로 되는지 확인한다. 다른 회원 상품에 쓰이면 선불전자지급수단 등록 면제 기준(발행잔액 30억원·연 500억원)을 본다([검토 기록 3.3](../policy/07_launch_legal_review_2026-12.md#33-무료-포인트-유효기간)). 켜기 1(플랫폼 돈)에 넣는다: 관리자 돈 운영(회계 분개 하나로, 지불 거절, 구독 행, 세금계산서, 결제사 대사, 수수료 정책). 켜기 1(플랫폼 돈)에 넣는다: 결제사 지급 키 없음 응답(H-13). 켜기 1 에 넣는다(결정 88-1, 2026-11-08): 정기모임 강제 환불·취소의 이중 승인. 미리보기(확인 토큰)는 2026-11-14 에 만들었다(H-600). 이중 승인의 자격과 만료는 결정 123 이다. 켜기 2~5 는 개인 구독, 마켓, 데이트, 강사·업체다. 켜진 흐름이 꺼진 코드를 부르는 자리 187 주입(꺼진 기능의 경계 M1)도 그 기능을 켤 때 본다. 켜기 1 에 더할 것: 사용자 요청 부분 취소, 런타임 자격 만료, 클럽 기금 인출의 실제 은행 송금과 결제 취소 연동, 개인 구독 출시 증명(최초 구독, 동시 재시도, 자동 갱신 실패, 기간권 연장, 직접 결제 환불), 통합 분쟁의 실계정 왕복. 플랫폼 결제를 열기 전에 [금액 불일치 모아보기와 출금 내역](../ui-ux/admin/35-admin-payments.md#금액-불일치와-탈퇴-환급)에서 네 출처의 금액과 탈퇴 환급 출금을 대조한다. 대기열의 마지막 오류와 해소 재개 실패 횟수·최근 원인이 구분되는지 확인한다. 운영 목록에 남은 일은 클럽 기금 인출 기록이 빠지거나 한 출금 요청에 여러 건 연결된 경우 점검, 조치 표지가 없는 큐 넷(실패 환불·탈퇴 보류·PG 대사·출금 결산 차이)에 서버 표지 두기, 출금 화면의 승인 전 반려자·해소한 운영자 표시, 정산 지급 실패의 원인 칸, 자동 충전 승인 뒤 적립이 거듭 실패할 때의 횟수 세기와 운영자 검토 승급. 탈퇴 시 무료 잔액 소멸, 무료 원천 만료와 충전 취소 기록 두 곳은 기존 별도 절차를 유지한다. 등록하지 않은 경로에서 지갑 잔액을 줄이면 구조 검사에서 실패해야 한다. 결제를 열 때 받을 문구: 실제 PG 오류 코드 목록으로 앱 안내 분류 바꾸기(`pg_error_action_dialog.dart` 의 임시 판별. 본문은 결제사 문구 그대로이고 제목만 추정이라, 카드 한도가 아닌 코드에 `LIMIT` 이 들면 제목이 「카드 한도를 확인해주세요」 가 된다), 영수증·환불 정책 카드의 사업자·세금·청약철회 문구 승인(`money_receipt_sheet.dart`, `refund_policy_card.dart`. 승인 전에는 두 칸을 그리지 않고, 넣을 자리는 두 파일 머리 주석에 있다). 켜기 4(데이트)에 더할 것: 경찰 요청 로그 제공 절차(권한 확인·최소 추출·승인·감사·보존 충돌). 큐레이션을 열 때: 참가자 부분 예약금과 취소 뒤 재과금. 데이트를 열 때 매칭 목록의 메뉴 위치를 정한다. 플랜 마켓은 이미 [메뉴 표](../ui-ux/02-navigation.md#27-메뉴-표)에 등록돼 마켓을 열면 회원의 홈 바로가기와 전체 메뉴에 보인다(앱 `9034c9519`). 본인 프로필 조회·수정과 차단 목록은 [닫힌 데이트의 안전 출구](../ui-ux/screens/24-private-date.md#닫힌-데이트의-안전-출구)로 유지한다. 켜기 4(데이트)에 넣는다(2026-11-08 기능 문서 판정): 후보 카드를 끌어 넘길지 단추로 할지 그때 정한다(F09-03). 데이트 결함 셋(30일 방 닫힘의 활동 셈, 후보 카드 단추 잠금, 확정 카드의 위치 공유 문구)은 닫힌 기능이라도 출시 전에 고친다는 결정대로 2026-11-08 에 서버와 앱을 고쳤다. 달력의 비공개 만남 일정을 누르면 만남 상세로 잇는다(F10-02). 켜기 1 에 넣을 것: 실결제 스위치 전환 절차를 실행한다. 대기열 조사·소진, 무검증 빌링키 폐기, 자동 충전 끄기, 건수 검증은 MNY-02 증거 4번 섹션에 있다. 자동 충전은 `customerKey` 없는 옛 행만 건너뛰어 그 칸이 있는 무검증 행은 청구까지 가므로, 절차를 빠뜨린 채 스위치를 켜면 서버가 기동을 거부한다(공개 API `MoneyLiveSwitchBootGuard`, H-620). 구독 등 다른 저장 카드 청구 길은 보지 않았다(2026-11-07 코드 대조)(MNY-01·02 계획 D13, 6번 섹션). 켜기 1 에 넣을 것: 빌링키 검증 상태 저장(실제 결제사 계약 뒤, 같은 계획 8.4 섹션). 켜기 1 에 넣을 것: `/webhooks/**` 앞단의 IP·ASN 차단과 WAF, 결제사 계약 뒤의 mTLS·IP 허용 목록(MNY-03 계획 8.4 섹션). 켜기 1 에 넣을 것: 분쟁 룰북의 자동 환불 상한과 일일 손실 한도, 운영팀·법무 워크숍(분류와 과거 문의 대조), 영업일 정의를 정한다([분쟁 룰북](../../community_app/plan/cross-cutting/32-dispute-resolution-rulebook.md) 14·16번 섹션).",
+      "description": "꺼진 모듈 안의 상태 칸·명령을 전이 주인과 부품으로 다시 만들고 결제사 계약과 실제 공급자 동작으로 검증한다. 켜기 1(플랫폼 돈)에 넣는다: 지갑·충전·PG·출금 지급·탈퇴 회원 보류. 켜기 1(플랫폼 돈)에 넣는다(2026-12-16 법령 검토): 이용약관 제7조의2 의 유료 포인트 환불 기준(충전 7일 안 전액, 마지막 충전 잔액의 60%(1만원 이하 80%) 사용 뒤 잔액, 탈퇴 때 환급, 서비스 종료·불리한 변경 때 전액)과 결제 수단·현금 환불이 실제로 되는지 확인한다. 다른 회원 상품에 쓰이면 선불전자지급수단 등록 면제 기준(발행잔액 30억원·연 500억원)을 본다([검토 기록 3.3](../policy/07_launch_legal_review_2026-12.md#33-무료-포인트-유효기간)). 켜기 1(플랫폼 돈)에 넣는다: 관리자 돈 운영(회계 분개 하나로, 지불 거절, 구독 행, 세금계산서, 결제사 대사, 수수료 정책). 켜기 1(플랫폼 돈)에 넣는다: 결제사 지급 키 없음 응답(H-13). 켜기 1 에 넣는다(결정 88-1, 2026-11-08): 정기모임 강제 환불·취소의 이중 승인. 미리보기(확인 토큰)는 2026-11-14 에 만들었다(H-600). 이중 승인의 자격과 만료는 결정 123 이다. 켜기 2~5 는 개인 구독, 마켓, 데이트, 강사·업체다. 켜진 흐름이 꺼진 코드를 부르는 자리 187 주입(꺼진 기능의 경계 M1)도 그 기능을 켤 때 본다. 켜기 1 에 더할 것: 사용자 요청 부분 취소, 런타임 자격 만료, 클럽 기금 인출의 실제 은행 송금과 결제 취소 연동, 개인 구독 출시 증명(최초 구독, 동시 재시도, 자동 갱신 실패, 기간권 연장, 직접 결제 환불), 통합 분쟁의 실계정 왕복. 플랫폼 결제를 열기 전에 [금액 불일치 모아보기와 출금 내역](../ui-ux/admin/35-admin-payments.md#금액-불일치와-탈퇴-환급)에서 네 출처의 금액과 탈퇴 환급 출금을 대조한다. 대기열의 마지막 오류와 해소 재개 실패 횟수·최근 원인이 구분되는지 확인한다. 운영 목록에 남은 일은 클럽 기금 인출 기록이 빠지거나 한 출금 요청에 여러 건 연결된 경우 점검, 조치 표지가 없는 큐 넷(실패 환불·탈퇴 보류·PG 대사·출금 결산 차이)에 서버 표지 두기, 출금 화면의 승인 전 반려자·해소한 운영자 표시, 정산 지급 실패의 원인 칸, 자동 충전 승인 뒤 적립이 거듭 실패할 때의 횟수 세기와 운영자 검토 승급. 탈퇴 시 무료 잔액 소멸, 무료 원천 만료와 충전 취소 기록 두 곳은 기존 별도 절차를 유지한다. 등록하지 않은 경로에서 지갑 잔액을 줄이면 구조 검사에서 실패해야 한다. 결제를 열 때 받을 문구: 실제 PG 오류 코드 목록으로 앱 안내 분류 바꾸기(`pg_error_action_dialog.dart` 의 임시 판별. 본문은 결제사 문구 그대로이고 제목만 추정이라, 카드 한도가 아닌 코드에 `LIMIT` 이 들면 제목이 「카드 한도를 확인해주세요」 가 된다), 영수증·환불 정책 카드의 사업자·세금·청약철회 문구 승인(`money_receipt_sheet.dart`, `refund_policy_card.dart`. 승인 전에는 두 칸을 그리지 않고, 넣을 자리는 두 파일 머리 주석에 있다). 켜기 4(데이트)에 더할 것: 경찰 요청 로그 제공 절차(권한 확인·최소 추출·승인·감사·보존 충돌). 큐레이션을 열 때: 참가자 부분 예약금과 취소 뒤 재과금. 데이트를 열 때 매칭 목록의 메뉴 위치를 정한다. 플랜 마켓은 이미 [메뉴 표](../ui-ux/02-navigation.md#27-메뉴-표)에 등록돼 마켓을 열면 회원의 홈 바로가기와 전체 메뉴에 보인다(앱 `9034c9519`). 본인 프로필 조회·수정과 차단 목록은 [닫힌 데이트의 안전 출구](../ui-ux/screens/24-private-date.md#닫힌-데이트의-안전-출구)로 유지한다. 켜기 4(데이트)에 넣는다: 후보 카드를 끌어 넘길지 단추로 할지 그때 정한다(F09-03). 달력의 비공개 만남 일정을 누르면 만남 상세로 잇는다(F10-02). 켜기 1 에 넣을 것: 실결제 스위치 전환 절차를 실행한다. 대기열 조사·소진, 무검증 빌링키 폐기, 자동 충전 끄기, 건수 검증은 MNY-02 증거 4번 섹션에 있다. 자동 충전은 `customerKey` 없는 옛 행만 건너뛰어 그 칸이 있는 무검증 행은 청구까지 가므로, 절차를 빠뜨린 채 스위치를 켜면 서버가 기동을 거부한다(공개 API `MoneyLiveSwitchBootGuard`, H-620). 구독 등 다른 저장 카드 청구 길은 보지 않았다(2026-11-07 코드 대조)(MNY-01·02 계획 D13, 6번 섹션). 켜기 1 에 넣을 것: 빌링키 검증 상태 저장(실제 결제사 계약 뒤, 같은 계획 8.4 섹션). 켜기 1 에 넣을 것: `/webhooks/**` 앞단의 IP·ASN 차단과 WAF, 결제사 계약 뒤의 mTLS·IP 허용 목록(MNY-03 계획 8.4 섹션). 켜기 1 에 넣을 것: 분쟁 룰북의 자동 환불 상한과 일일 손실 한도, 운영팀·법무 워크숍(분류와 과거 문의 대조), 영업일 정의를 정한다([분쟁 룰북](../../community_app/plan/cross-cutting/32-dispute-resolution-rulebook.md) 14·16번 섹션).",
       "condition": "[금액 불일치와 출금 내역 조회](WORKLIST.md#공개-전-개발과-검증)를 보완했습니다. 기능별 운영 정책과 실제 결제사 연동 검증이 남았습니다.",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1446,7 +1441,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "결제·추가 로그인·데이트 등 후속 기능을 실제 계약·계정·기기로 확인한다. 데이트를 열려면 NICE 가맹 계약, 운영 자격, 복귀 주소, 실기기 확인이 필요하다. 어댑터는 있고 값이 비면 거절한다(`privatedate/provider/NiceVerificationProvider.java`). 운영 입력에 `verification.providers.nice` 의 enabled, client-id, client-secret, product-id, return-url, api-url, window-url, success-scheme, fail-scheme 이 없다. 개인 구독을 열려면 빈 DB 설치, 실계정 최초 구독·동시 재시도·자동 갱신 실패·기간권 연장·직접 결제 환불을 확인한 뒤 `money.live.enabled` 를 켠다([개인 구독 계획](payment/SUB01_SUBSCRIPTION_UNIFICATION_PLAN_2026-08-14.md)). Kakao 를 열 때 옛 SHA-256 ID 이전은 대상이 없다(첫 설치가 빈 DB).",
+      "description": "데이트를 열려면 NICE 가맹 계약, 운영 자격, 복귀 주소, 실기기 확인이 필요하다. 어댑터는 있고 값이 비면 거절한다(`privatedate/provider/NiceVerificationProvider.java`). 운영 입력에 `verification.providers.nice` 의 enabled, client-id, client-secret, product-id, return-url, api-url, window-url, success-scheme, fail-scheme 이 없다. 개인 구독을 열려면 빈 DB 설치, 실계정 최초 구독·동시 재시도·자동 갱신 실패·기간권 연장·직접 결제 환불을 확인한 뒤 `money.live.enabled` 를 켠다([개인 구독 계획](payment/SUB01_SUBSCRIPTION_UNIFICATION_PLAN_2026-08-14.md)). Kakao 를 열 때 옛 SHA-256 ID 이전은 대상이 없다(첫 설치가 빈 DB).",
       "condition": "각 기능을 공개할 때. 거래와 계정마다 확인 기록을 남깁니다",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1474,7 +1469,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "제공자 서류의 보관 의무를 법무에 확인하고 파기 처리·안내에 반영한다. 제공자 거래를 열기 전에 수수료 5%, 원천징수 3.3%, 통신판매중개 고지 문구를 법무·세무가 승인해야 한다. 승인 전에는 출시하지 않는다. 승인 뒤 개인·사업자 구분 칸과 정책 표(요율, 원천징수 여부와 세율, 계산 순서), 정산·세무 정보 항목을 만든다([제공자 코드 완료 계획](provider/PROVIDER_CODE_CLOSURE_PLAN.md)).",
+      "description": "승인 뒤 개인·사업자 구분 칸과 정책 표(요율, 원천징수 여부와 세율, 계산 순서), 정산·세무 정보 항목을 만든다([제공자 코드 완료 계획](provider/PROVIDER_CODE_CLOSURE_PLAN.md)). 보존 정책 표는 제공자 서류를 관계가 끝난 뒤 5년 보존한다고 적었는데, 계정 파기는 서류를 바로 지운다. 보존 의무가 있으면 파기할 때 서류를 「대체됨」 으로 바꿔 5년 뒤 정리 작업이 지우게 하고 파기 안내와 처리방침도 고친다. 의무가 없으면 정책 표의 5년 문구를 지운다. 법무 답을 받기 전의 권고는 앞의 것이다.",
       "condition": "제공자 거래를 공개하기 전. 답을 받고 반영한 기록을 남깁니다",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1485,11 +1480,11 @@
         "contracts"
       ],
       "source": "NEXT_WORK.md#10-첫-출시-뒤에-볼-것",
-      "evidence": "[봉인 기능의 코드 공백 결정 요청 — 기간권·시즌·이벤트별 규칙·고급 검토·후기 작성 기간](../archive/decisions/SEAL_CODE_GAP_DECISIONS_2026-09-04.md)",
+      "evidence": "[제공자 코드 완료 계획](provider/PROVIDER_CODE_CLOSURE_PLAN.md)",
       "evidenceLinks": [
         {
-          "label": "봉인 기능의 코드 공백 결정 요청 — 기간권·시즌·이벤트별 규칙·고급 검토·후기 작성 기간",
-          "href": "../archive/decisions/SEAL_CODE_GAP_DECISIONS_2026-09-04.md"
+          "label": "제공자 코드 완료 계획",
+          "href": "provider/PROVIDER_CODE_CLOSURE_PLAN.md"
         }
       ]
     },
@@ -1501,7 +1496,7 @@
       "category": "",
       "action": "",
       "previous": [],
-      "description": "로컬 검증(12월 17일)에서 연결 해제·갱신과 동기화 처리를 확인했다. 아이폰의 실제 구글 계정 재연결과 일정 반영 기록을 남긴다. 운영 OAuth 공개 뒤 물리 기기 왕복을 확인한다. 구글 캘린더 예약 작업은 2026-11-07 고쳤다(공개 `419e64a07`, 앱 `9e9e578c8`). 열 때 실제 왕복으로 증명한다: 구글 연결 경합과 업무 트랜잭션 실패 격리(저장은 회원 행과 토큰 행을 잠근 뒤 판정하고, 업무에는 요청 행 INSERT 한 줄만 들어간다), 연결이 끊긴 순간의 알림 한 통. 남긴 것: 수동 전송이 새 행을 만들다 다른 요청이 막 만든 같은 (회원, 모임) 행에 부딪히면 그 행을 먼저 잠그는 좁은 틈이 있다(막 만든 대기 행이라 재구독 회수와 겹치기 어렵다). 재구독 회수는 한 번 도는 일이 한 트랜잭션이라 한 행이 실패하면 그 번의 회수가 모두 되돌아가고 경보만 낸다. 포기한 자동 행은 다시 시도하지 않는다(계약 61~62·279줄과 [캘린더 화면 명세](../ui-ux/screens/25-calendar.md) 「Google 캘린더 변경 선택과 프리미엄 자동 동기화」: 실패는 화면에 남고 회원이 다시 고르면 다시 돈다).",
+      "description": "로컬 검증(12월 17일)에서 연결 해제·갱신과 동기화 처리를 확인했다. 아이폰의 실제 구글 계정 재연결과 일정 반영 기록을 남긴다. 운영 OAuth 공개 뒤 물리 기기 왕복을 확인한다. 구글 캘린더 예약 작업은 열 때 실제 왕복으로 증명한다: 구글 연결 경합과 업무 트랜잭션 실패 격리(저장은 회원 행과 토큰 행을 잠근 뒤 판정하고, 업무에는 요청 행 INSERT 한 줄만 들어간다), 연결이 끊긴 순간의 알림 한 통. 남긴 것: 수동 전송이 새 행을 만들다 다른 요청이 막 만든 같은 (회원, 모임) 행에 부딪히면 그 행을 먼저 잠그는 좁은 틈이 있다(막 만든 대기 행이라 재구독 회수와 겹치기 어렵다). 재구독 회수는 한 번 도는 일이 한 트랜잭션이라 한 행이 실패하면 그 번의 회수가 모두 되돌아가고 경보만 낸다. 포기한 자동 행은 다시 시도하지 않는다(계약 61~62·279줄과 [캘린더 화면 명세](../ui-ux/screens/25-calendar.md) 「Google 캘린더 변경 선택과 프리미엄 자동 동기화」: 실패는 화면에 남고 회원이 다시 고르면 다시 돈다).",
       "condition": "캘린더 기능을 나중에 공개할 때. iPhone 다시 연결과 일정 반영 기록을 남깁니다",
       "scope": "feature",
       "kind": "후속 기능",
@@ -1626,7 +1621,7 @@
       "commit": "4931dab"
     }
   ],
-  "sourceDigest": "01847815a968084f77f73fe548b74c883fcafb9dd657d31224d1f3689e4dc855",
+  "sourceDigest": "1965fa0668a83c605036a19231a08f04e8292bfc5964b861f833bcd8441a4d43",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1707,7 +1702,7 @@
       [
         "정산 예외",
         "확정·조건부 결함 각 14건의 수리를 12월 15일에 배포했습니다. 실제 계정의 이중 납부 차단과 닫힌 지갑 입금 차단은 아직 확인하지 않았습니다.",
-        "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md · docs/release-gate/evidence/API-RELEASE-20261215a.json"
+        "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md"
       ],
       [
         "후속 기능 5건",
@@ -1753,20 +1748,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-25T06:57:56+09:00",
-    "sourceBranch": "main",
+    "updatedAt": "2026-12-25T07:18:55+09:00",
+    "sourceBranch": "w/docs-tidy",
     "sourceCommit": "84fcd76628ea684e376d50a669af1f7b368bc913",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "ca60808a85419b3b122247b58fa78de60d5bcbe34f793a6979966f8a6f5ce880",
-    "worklistSha256": "722869e0b23767c40a6f94efad1ab5b2c0154a0800d18ca741f3b63b1e9389b1",
+    "sourceSha256": "02391e18e37b4dcba5147abed1211d38c1e000ea4da70780d21aba3804fa1885",
+    "worklistSha256": "a9f1a208b88e16be53ad2ab215bf10ea3fc96e70d5004a6358a2069c282174e3",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "722869e0b23767c40a6f94efad1ab5b2c0154a0800d18ca741f3b63b1e9389b1",
-      "docs/plan/NEXT_WORK.md": "ca60808a85419b3b122247b58fa78de60d5bcbe34f793a6979966f8a6f5ce880",
+      "docs/plan/WORKLIST.md": "a9f1a208b88e16be53ad2ab215bf10ea3fc96e70d5004a6358a2069c282174e3",
+      "docs/plan/NEXT_WORK.md": "02391e18e37b4dcba5147abed1211d38c1e000ea4da70780d21aba3804fa1885",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
-      "docs/release-gate/evidence/API-RELEASE-20261215a.json": "d92a14eeb6b420b3d6595e7b051d894f35780bef9d7fcd7e8f7a75cb5bb3bd50",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "5e36569a9f0b9e31aa8f834067001e5545204ccb34678523add030951d1901f2",
+      "docs/plan/NEXT_DEPLOY.md": "a00d78b14e054c692d071a5ff92816a910e094bc87191fc3d4550e55ec067479",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "7a29bf2a388924874d414169698779d2f8ad2c9ca6a795ddc08118fc8265506d"
     },
@@ -1798,24 +1792,19 @@
   },
   "units": [
     {
-      "name": "네 번째 써 보기(12월 23일 뒤에 바뀐 화면)",
-      "state": "운영 반영(2026-12-25, 서버 1시 26분, Android 35번 2시 13분)(맥).",
-      "remaining": "실기기 확인."
+      "name": "다음 배포에 나갈 고침",
+      "state": "고쳐서 원격 `main` 에 있고 배포를 기다립니다(2026-12-25).",
+      "remaining": "서버와 관리자 웹 배포, 앱 새 버전, 실기기 확인."
     },
     {
-      "name": "써 보기에서 목록 밖에 남은 문제 열두 가지",
-      "state": "고쳐 원격 `main` 에 올림(2026-12-25, 맥).",
-      "remaining": "서버와 관리자 웹 배포, 앱 새 버전, 실기기 확인."
+      "name": "12월 24일과 25일 배포에 나간 고침",
+      "state": "운영과 Android 35번에 나갔습니다(2026-12-25).",
+      "remaining": "실제 휴대전화에서 보기."
     },
     {
       "name": "앱을 써 보며 찾은 불편(키보드·작은 화면·큰 글자·쓰는 흐름)",
       "state": "고치는 중(2026-12-24, Windows. 앱 가지 `w/app-ui9-*`, 서버 가지 `w/api-ui9`).",
       "remaining": "고침과 확인, 원격 `main` 반영과 배포. 반영과 배포는 사용자가 정할 때 합니다."
-    },
-    {
-      "name": "플랜 블록 편집기 쓰기 개선",
-      "state": "운영 반영(2026-12-24, 서버 20시 23분, Android 34번 20시 55분)(Windows).",
-      "remaining": "실기기 확인."
     },
     {
       "name": "플랜 편집기에서 글쓰기가 끊기는 곳",
@@ -1824,43 +1813,8 @@
     },
     {
       "name": "참가 옵션(모임을 코스처럼 나누기)",
-      "state": "운영 반영(2026-12-24, 서버 20시 23분, Android 34번 20시 55분).",
-      "remaining": "열두 가지를 고칠지 정하기, 앞 고침의 배포와 앱 새 버전, 실기기 확인, 기능을 열기 전에 iOS 새 판."
-    },
-    {
-      "name": "계좌이체 나머지 환불과 환불 다시 받기",
-      "state": "운영 반영(2026-12-24, 서버 20시 23분, Android 34번 20시 55분).",
-      "remaining": "실기기 확인."
-    },
-    {
-      "name": "써 보기에서 정한 것과 목록 밖에서 본 것",
-      "state": "운영 반영(2026-12-24, 서버 20시 23분, Android 34번 20시 55분).",
-      "remaining": "실기기 확인, 보관금 포기 동의 글의 [법률 검토](../policy/07_launch_legal_review_2026-12.md#남은-것)."
-    },
-    {
-      "name": "세 번째 써 보기(채팅, 사진첩, 어두운 화면, 데이트)",
-      "state": "운영 반영(2026-12-24, 서버 20시 23분, Android 34번 20시 55분)(맥).",
-      "remaining": "실기기 확인."
-    },
-    {
-      "name": "한쪽으로만 가고 막힌 흐름 35가지",
-      "state": "운영 반영(2026-12-24, 서버 20시 23분, Android 34번 20시 55분)(Windows).",
-      "remaining": "아이폰·실제 결제사·푸시·관리자 웹 화면 확인."
-    },
-    {
-      "name": "앱 화면 다듬기(실제로 켜서 본 것)",
-      "state": "Android 34번에 반영(2026-12-24 20시 55분, Windows).",
-      "remaining": "실기기 확인. 송금 내역의 「지금 확인 가능 N건」 과 제재 내역의 「운영팀이 내 계정에 적용한 제재가 없어요.」 가 명세와 같은지 보기."
-    },
-    {
-      "name": "체크인 QR 유효시간",
-      "state": "운영 반영(2026-12-24, 서버 20시 23분, Android 34번 20시 55분).",
-      "remaining": "실기기 확인."
-    },
-    {
-      "name": "숨긴 정기모임, 배정 취소 창, 선입금 화면",
-      "state": "운영 반영(2026-12-24, 서버 20시 23분, Android 34번 20시 55분)(Windows).",
-      "remaining": "기기에서 눌러 보기."
+      "state": "운영에 있고 옵션으로 나누기와 유료 대기는 닫혀 있습니다(2026-12-24).",
+      "remaining": "열두 가지를 고칠지 정하기, 기능을 열기 전에 iOS 새 판."
     },
     {
       "name": "정기모임이 일반 모임과 구분되게",

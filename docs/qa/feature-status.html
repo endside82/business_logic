@@ -17,57 +17,11 @@
         <h1>현재 기능 계약과 과거 검사 기록</h1>
         <p class="lede">2026-11-22 문서 대조. 현재 기능 이름·확인 범위와 이전 구현·검사 기록을 구분합니다. 표의 과거 출시 분류와 시험 건수는 현재 공개 설정·미완료 작업 수·통과율이 아닙니다.</p>
       </header>
-<section id="source-range-current"><h2>현재 정본과 변경 추적</h2><p>175개 기능의 현재 계약은 아래 기능 문서와 <a href="../features/catalog.html">기능 카탈로그</a>에서 확인합니다. <a href="changes-since-2026-10-23.html">10월 23일 이후의 당시 변경 대조 기록</a>은 기록된 기준 버전의 이력입니다. 현재 작업·조건부·보류 항목은 <a href="../index.html">앞으로 할 일</a>을 따릅니다.</p></section>
+<section id="source-range-current"><h2>현재 정본과 변경 추적</h2><p>175개 기능의 현재 계약은 아래 기능 문서와 <a href="../features/catalog.html">기능 카탈로그</a>에서 확인합니다. 현재 작업·조건부·보류 항목은 <a href="../index.html">앞으로 할 일</a>을 따릅니다.</p></section>
 <!-- current-work-status:start -->
 <section id="source-update-current"><h2>2026-12-24 최근 구현·검증 반영</h2><p>출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.</p><div class="table-wrap"><table><thead><tr><th scope="col">최근 범위</th><th scope="col">상태</th><th scope="col">후속</th></tr></thead><tbody><tr><td>서버</td><td>12월 25일에 마지막으로 배포했습니다.</td><td>실제 휴대전화와 운영 계정으로 새 기능을 확인합니다.</td></tr><tr><td>Android</td><td>Play 내부 테스트에 1.0.3 (35) 판을 올렸습니다(12월 25일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다.</td><td>기존 설치본 위에 갱신하고 개설 알림, 입금 신고, 계정 전환과 앱 링크를 확인합니다.</td></tr><tr><td>iPhone</td><td>TestFlight에 1.0.3 (30) 판을 올려 내부 그룹에 연결했습니다. 기기 설치가 남았습니다.</td><td>새 빌드는 당분간 올리지 않습니다. 올릴 때 실제 기기에서 설치·푸시·앱 링크를 확인합니다.</td></tr><tr><td>관리자 웹</td><td>12월 25일 판이 운영에 있습니다. 결제 목록에서 환불 확인증을 여는 기능은 다음 배포에 나갑니다.</td><td>실제 지급 내역과 화면 금액, 관리자 역할별 동작을 대조합니다.</td></tr></tbody></table></div><p>12월 16일 회귀 186개 사례는 실행 기록 통과 146개, 원본 재확인 6개, 별도 절차 포함 34개로 나눴습니다. 그 뒤의 변경은 걸리는 테스트와 Android 에뮬레이터로 확인했습니다. 같은 출시 후보의 전체 재검사와 실제 휴대전화 확인은 남았습니다.</p><p>아래 기능별 상세 표는 기존 기능 검사 기록입니다. 위 변경을 모든 기능의 새 검증으로 확대하지 않습니다. <a href="launch-status.html#development-current">최근 개발·병합 현황</a>과 <a href="launch-status.html#validation-current">확인한 범위와 남은 일</a>를 함께 확인합니다.</p></section>
 <!-- current-work-status:end -->
       <p class="document-purpose">전체 우선순위·출시 흐름·준비할 자원은 <a href="../index.html">전체 현황·다음 할 일</a>에서 봅니다. 이 표는 기능 하나의 구현과 검사 근거를 찾을 때 사용합니다.</p>
-      <details class="callout"><summary>이전 반영 기록과 확인 범위</summary><p>아래 실행·미실행·배포·후속 계획은 각 날짜의 기록입니다. 현재 해야 할 일이나 결함 수로 자동 승계하지 않습니다.</p>
-      <section id="completion-standard"><div class="callout info"><span class="label">2026년 10월 13일 — 출시 완료 판정 기준</span>
-        <p><a href="completion-criteria.html">출시 완료 기준과 승인 기록</a>에서 구현·자동 검사·사용 흐름·실환경·공개 승인 단계를 구분합니다.
-          175개 기능의 구체적인 결과와 권한·실패 조건, 투표·스탬프·프라이빗 모임의 기준을 연결했습니다.
-          현재 상태표와 시나리오 개수는 완료율이 아닙니다.</p></div></section>
-
-      <section id="source-update-2026-10-13">
-        <div class="callout">
-          <span class="label">2026년 10월 13일 구현 현황 갱신</span>
-          <p><a href="../domains/13-profile.html#authored-club-posts">프로필의 클럽 글 모아보기</a>와
-            <a href="../features/F17-02.html#review-person-links">정기모임 후기 이름 링크</a>는 첫 출시 기능으로 구현·자동 검사를 반영했습니다.
-            실제 서버·서명 앱에서 권한 회수와 탐색 복귀를 확인하는 단계가 남아 있습니다.</p>
-          <p>클럽 폐쇄 확인·운영자 환불·행동 제한·탈퇴 정리도 현재 소스에 맞췄습니다.
-            <a href="launch-status.html#document-sync-2026-10-13">10월 13일 구현 반영과 남은 실제 확인</a>에서 범위를 확인합니다.</p>
-        </div>
-      </section>
-
-      <section>
-        <div class="callout">
-          <span class="label">외부 서비스 준비 절차</span>
-          <p><a href="external-readiness.html#progress-2026-10-12">10월 12일 진행 결과 — 실제 공급자와 Android 시험 앱 연결</a>을 반영했다.
-            Google 신규 가입·로그인 유지, 지도·Kakao 주소 변환, 인증·복구 메일과 Firebase 연결의 확인 범위를 기능별로 구분한다.
-            현재 Apple 로그인 비활성 상태와 별개로 <a href="external-readiness.html#ios-login-review">iOS 로그인 구성과 심사 준비</a>는 첫 공개 전에 끝내야 한다.</p>
-        </div>
-        <div class="callout warn">
-          <span class="label">현재 공개는 보류 중</span>
-          <p><strong>첫 출시 포함</strong>은 제공하기로 정한 범위이며, 고객에게 이미 공개했다는 뜻이 아니다.
-            개발용 환경의 이용 확인도 실제 휴대전화·외부 서비스 검사와는 다르다.
-            공통 준비와 승인 기준은 <a href="launch-status.html#blocking">공개 전에 할 일</a>에서 확인한다.</p>
-          <p>버스·카풀은 <strong>소스 검수 24개·추가 웹 검사 6개 통과</strong>다. 배정 해제·개별 이동 처리·전 운전자까지 포함한 교체·참가 취소·모임 종료·도면 변경 사유를 <a href="screen-review.html#transport-followup-review">실제 화면과 저장 결과</a>로 확인했다. <strong>남은 것은 휴대전화·실제 푸시·사용할 실차 도면 확인</strong>이며, <a href="launch-status.html#transport-rework">준비물과 다음 행동</a>을 따로 적었다.</p>
-        </div>
-        <div class="callout">
-          <span class="label">모임 정산 편의 기능: 구현과 변경 화면 확인 완료</span>
-          <p>첫 비용과 금액 검토, 항목별 입금 확인, <strong>보낼 돈·받을 돈·지난 내역</strong> 및 월·기간 검색을 구현하고 실제 웹 화면에서 확인했습니다. 수취인의 입금 관리 진입과 잘못된 결제액 표시도 수정했습니다. <a href="../tour/index.html#feature-settlement">새 소개 화면</a>과 <a href="launch-status.html#settlement-ux">검사 결과·휴대전화 확인의 남은 일</a>을 구분합니다. <strong>기본 브랜치 반영은 완료</strong>했으며 운영 배포는 아직입니다.</p>
-        </div>
-        <div class="callout" id="source-update-2026-10-07">
-          <span class="label">10월 7일 원본 문서 변경 반영</span>
-          <p>프로필·알림·환불·클럽 폐쇄·제재·탈퇴의 구현과 남은 보완을 기능별로 갱신했습니다. <a href="launch-status.html#document-sync-2026-10-07">10월 7일 문서 반영 기록</a>에서 기준 시점과 검사 범위를 확인합니다.</p>
-        </div>
-        <div class="callout" id="source-update-2026-09-26">
-          <span class="label">9월 26일 소스 대조 반영</span>
-          <p><a href="../features/F07-01.html#first-expense-recovery">첫 비용 저장 복구</a>와 <a href="../features/F07-07.html#reminder-targets">직접 송금의 미납 알림 대상</a> 수정은 기본 브랜치·자동 검사 기록까지 확인했습니다. 수정 후 실제 웹·휴대전화 확인은 아직입니다.</p>
-          <p><a href="../features/F01-02.html#login-metrics">소셜 로그인 결과 집계·관리자 화면</a>은 추가 개발 목록에서 실제 환경 확인으로 옮겼습니다.
-            <a href="../features/F08-06.html#platform-period-pass">플랫폼 기간권</a>은 소유·구매 조건·판매 제한·구매 수익 처리를 반영했으며 편성·판매 운영·환불의 나머지 작업은 남아 있습니다.</p>
-        </div>
-      </section></details>
       <section>
         <div class="metrics">
           <div class="metric"><div class="label">당시 첫 출시 분류</div><div class="value" id="m-open">–</div><div class="hint">일부 기능만 포함된 경우도 집계</div></div>
@@ -119,8 +73,7 @@
           <li><strong>공통 출시 준비</strong>: 배포할 버전·외부 서비스·휴대전화 검사·장애 복구·스토어 자료와 공개 승인을 준비한다.</li>
           <li><strong>문서 검토 후보</strong>: 아직 사실 확인이 끝나지 않은 문장 수다. 확인된 결함 수와 다르며 기능의 검사 범위를 펼치면 볼 수 있다.</li>
         </ul>
-        <p>상세 근거는 <a href="scenario-completeness.html">기능별 시나리오 완성도</a>,
-          문서 작성 상태는 <a href="migration-status.html">기능 문서 점검 상태</a>에서 확인한다.</p>
+        <p>상세 근거는 <a href="scenario-completeness.html">기능별 시나리오 완성도</a>에서 확인한다.</p>
         <p class="release-note" id="asof"></p>
       </section>
     </main>
