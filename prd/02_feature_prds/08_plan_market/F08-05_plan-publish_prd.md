@@ -121,5 +121,5 @@
 - 앱: `plan_publish_screen.dart`, `plan_publish_draft.dart`, `plan_publish_readiness_provider.dart`, `plan_block_provider.dart`, `block_editor_screen.dart`, `editor_transition_coordinator.dart`; `schedule_publish_sheet.dart`, `scheduled_publish_list_screen.dart`, `authoring_api.dart`, `authoring_repository.dart`, `authoring_providers.dart`.
 
 <!-- source-references:start -->
-서버 창구: `PlanController#getPublishReadiness`, `PlanController#publishPlan`, `PlanController#updatePlan`, `ScheduledPublishController#schedule`, `ScheduledPublishController#list`, `ScheduledPublishController#cancel`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `PlanController#getPublishReadiness`, `PlanController#publishPlan`, `PlanController#modifyPlan`, `ScheduledPublishController#schedule`, `ScheduledPublishController#search`, `ScheduledPublishController#cancel`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

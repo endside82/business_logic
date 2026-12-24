@@ -75,7 +75,7 @@ currentTermsVersion이 있으면 기존 취소되지 않은 금전 과금 합계
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `ServiceAssignmentController#freeExclude`, `ServiceAssignmentController#cancelFreeExclude`, `ServiceAssignmentController#subsidize`, `ServiceAssignmentController#listCoverages`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `ServiceAssignmentController#freeExclude`, `ServiceAssignmentController#cancelFreeExclude`, `ServiceAssignmentController#subsidize`, `ServiceAssignmentController#getCoverages`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

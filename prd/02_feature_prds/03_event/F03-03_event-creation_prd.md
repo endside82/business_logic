@@ -16,7 +16,7 @@
 앱: event_host_routes.dart·route_guards.dart, event_create_screen.dart·event_create_provider.dart·event_draft_storage.dart·event_add_param.dart, event_create_step2.dart·event_create_step3.dart·event_create_step4.dart, event_detail_screen.dart·next_occurrence_flow.dart·event_lifecycle_provider.dart, recurring_event_create_sheet.dart·recurring_event_provider.dart·recurring_event_group_screen.dart.
 
 <!-- source-references:start -->
-서버 창구: `EventController#createEvent`, `EventController#publishEvent`, `EventController#createRecurringEvents`, `EventController#getRecurringGroup`, `EventController#createNextOccurrence`, `EventCoHostController#updatePermissions`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventController#addEvent`, `EventController#publishEvent`, `EventController#addRecurringEvents`, `EventController#getRecurringGroup`, `EventController#addNextOccurrence`, `EventCoHostController#modifyPermissions`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 입구와 권한

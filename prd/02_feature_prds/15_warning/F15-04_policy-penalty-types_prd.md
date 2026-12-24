@@ -40,7 +40,7 @@ GET /penalty-type-catalog는 카탈로그를, GET /penalty-types는 사용 가�
 서버: WarningAdminPolicyController, WarningProgramConfigService, WarningPenaltyTypeConfigService, WarningMapper, WarningMemberSummaryService, WarningAbilityPolicy, ClubMemberPermissionFlag. 앱: warning_policy_screen.dart, warning_admin_policy_api.dart, warning_admin_providers.dart.
 
 <!-- source-references:start -->
-서버 창구: `WarningAdminPolicyController#getConfig`, `WarningAdminPolicyController#updateConfig`, `WarningAdminPolicyController#previewConfig`, `WarningAdminPolicyController#getPenaltyTypes`, `WarningAdminPolicyController#updatePenaltyType`, `WarningAdminPolicyController#getPenaltyTypeCatalog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `WarningAdminPolicyController#getConfig`, `WarningAdminPolicyController#modifyConfig`, `WarningAdminPolicyController#previewConfig`, `WarningAdminPolicyController#getPenaltyTypes`, `WarningAdminPolicyController#modifyPenaltyType`, `WarningAdminPolicyController#getPenaltyTypeCatalog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

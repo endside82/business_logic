@@ -5,7 +5,7 @@
 
 ## 읽는 기준
 
-기능의 현재 설명은 [기능별 PRD](../02_feature_prds/), 공통 규칙은 [공통 정책](../03_policy_prds/)을 먼저 읽는다. 이 폴더는 여러 기능을 가로지르는 읽기 안내와 요약이다. [문서 전환·대조 상태](../PRD_MIGRATION_STATUS.md)와 [문서별 대조 기록](../../verification/document-refresh-2026-11-22.json)에서 실제 확인 범위를 구분한다.
+기능의 현재 설명은 [기능별 PRD](../02_feature_prds/), 공통 규칙은 [공통 정책](../03_policy_prds/)을 먼저 읽는다. 이 폴더는 여러 기능을 가로지르는 읽기 안내와 요약이다. [문서 전환·대조 상태](../PRD_MIGRATION_STATUS.md)에서 실제 확인 범위를 구분한다.
 
 새 문서는 [기능 PRD 작성·검수 기준](../FEATURE_PRD_STANDARD.md)을 따른다. 아래의 검토 질문을 곧바로 확정된 정책이나 출시 약속으로 옮기지 않는다.
 

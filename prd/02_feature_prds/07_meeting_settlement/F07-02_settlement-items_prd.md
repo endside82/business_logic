@@ -14,7 +14,7 @@
 서버는 `MeetingSettlementController`, `MeetingSettlementItemService`, `SettlementAccountAbilityPolicy`, `MeetingSettlementCalculator`, `EvidenceFileValidator`, `RecentSettlementItemController`와 최근 항목 조회 서비스·쿼리를 대조했다. 앱은 `settlement_items_screen.dart`, `settlement_item_form_dialog.dart`, `settlement_item_card_widget.dart`, 항목·배분·미리보기·최근 항목 Provider와 모델·API·Repository를 확인했다.
 
 <!-- source-references:start -->
-서버 창구: `MeetingSettlementController#addItem`, `MeetingSettlementController#updateItem`, `MeetingSettlementController#deleteItem`, `RecentSettlementItemController#getRecentSettlementItems`, `MeetingSettlementController#getItems`, `MeetingSettlementController#getItemAllocation`, `MeetingSettlementCalculatorController#preview`, `MeetingSettlementController#getReceiptDownloadUrl`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `MeetingSettlementController#addDraftItem`, `MeetingSettlementController#modifyItem`, `MeetingSettlementController#deleteItem`, `RecentSettlementItemController#getRecentSettlementItems`, `MeetingSettlementController#getItems`, `MeetingSettlementController#getItemAllocation`, `MeetingSettlementCalculatorController#preview`, `MeetingSettlementController#getReceiptDownloadUrl`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 목록·진입과 권한

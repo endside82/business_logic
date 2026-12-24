@@ -16,7 +16,7 @@
 앱: TransportCoordinationScreen·TransportCoordinationSettingsScreen, TransportPolicyForm·TransportEditorFrame, transport_coordination_provider.dart, transport_coordination_api.dart·transport_coordination_repository.dart, transport_coordination_param.dart·transport_coordination_vo.dart, event_host_routes.dart·event_permission_provider.dart.
 
 <!-- source-references:start -->
-서버 창구: `TransportCoordinationController#overview`, `TransportCoordinationController#policy`, `EventTransportController#getConfig`, `EventTransportController#updateConfig`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `TransportCoordinationController#overview`, `TransportCoordinationController#policy`, `EventTransportController#getConfig`, `EventTransportController#modifyConfig`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 실제 입구와 권한
@@ -88,7 +88,9 @@
 
 현재 application-prod.yaml의 공개 도메인 기본값에는 TRANSPORT가 포함된다. 다만 환경 변수로 바뀔 수 있으므로 저장소 기본값만으로 운영 환경의 실제 활성 상태를 확정하지 않는다. 서버 컨트롤러와 앱 경로의 출시 범위 검사도 유지된다.
 
-이전 [통합 이동 기능 근거](../../../../docs/release-gate/evidence/MOV-01/README.md)는 과거 범위의 기록으로 보존한다. 행동별 실행 결과는 [이동 조율 E2E의 이미 확인한 행동과 정확한 확인 범위](../../../../docs/plan/transport/TRANSPORT_E2E_SCENARIOS_2026-09-20.md#이미-확인한-행동과-정확한-확인-범위)와 [웹 검사로 대신할 수 없는 확인](../../../../docs/plan/transport/TRANSPORT_E2E_SCENARIOS_2026-09-20.md#웹-검사로-대신할-수-없는-확인)을 따른다.
+바뀐 이동 기능 전체의 최종 확인과 서명한 앱의 실기기 확인은 남아 있다. [앞으로 할 일](../../../../docs/plan/NEXT_WORK.md)의 H-209와 H-243에서 관리한다.
+
+`TRANSPORT`를 닫아도 운행 취소, 이동 조율 이탈, 본인의 차량 지원과 조정 요청 철회, 자리·차량 신고는 할 수 있다. 운행 취소는 차량 주인이 하거나, 호스트·공동호스트가 사유를 적고 한다. 새 배정과 자리 비우기는 함께 닫힌다. 예전 자차(`SELF`) 기록의 정산 금액은 0원이다.
 
 ## 현재 제한과 확인 범위
 

@@ -139,5 +139,5 @@ APPROVED·ON_SALE·STOP_SELLING 상품에서 연결 콘텐츠·제목·설명/�
 - 앱: `app_menu.dart`, `plan_market_routes.dart`, `creator_market_items_screen.dart`, `market_item_create_screen.dart`, `market_item_edit_screen.dart`, `market_item_moderation_status.dart`, `market_item_provider.dart`, `creator_catalog_provider.dart`, `market_api.dart`, `market_repository.dart`.
 
 <!-- source-references:start -->
-서버 창구: `MarketItemController#createItem`, `MarketItemController#updateItem`, `MarketItemController#publishItem`, `MarketItemController#stopSelling`, `MarketItemController#removeItem`, `MarketItemController#getMyItems`, `MarketItemController#activateSale`, `MarketItemController#getReviewHistory`, `MarketItemModerationController#submitForReview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `MarketItemController#addItem`, `MarketItemController#modifyItem`, `MarketItemController#publishItem`, `MarketItemController#stopSelling`, `MarketItemController#deleteItem`, `MarketItemController#getMyItems`, `MarketItemController#activateSale`, `MarketItemController#getReviewHistory`, `MarketItemModerationController#submitForReview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

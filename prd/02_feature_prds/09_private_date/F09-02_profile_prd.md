@@ -46,7 +46,7 @@ DELETE /profile/photos/{photoId}는 사진 소유권을 확인하며 이미 삭�
 서버: DateProfileController, DateProfileService, DateProfileAddParam, DateProfilePhotoVo, VerificationService#evaluateDateProfileIdentity, DateAbilityPolicy. 앱: date_profile_api.dart, date_profile_param.dart, date_profile_photo_vo.dart, date_profile_provider.dart, date_profile_create_screen.dart, date_profile_screen.dart, date_profile_edit_screen.dart, dating_routes.dart, release_scope_routes.dart.
 
 <!-- source-references:start -->
-서버 창구: `DateProfileController#createProfile`, `DateProfileController#getMyProfile`, `DateProfileController#updateProfile`, `DateProfileController#toggleActive`, `DateProfileController#addPhoto`, `DateProfileController#deletePhoto`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `DateProfileController#addProfile`, `DateProfileController#getMyProfile`, `DateProfileController#modifyProfile`, `DateProfileController#toggleActive`, `DateProfileController#addPhoto`, `DateProfileController#deletePhoto`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

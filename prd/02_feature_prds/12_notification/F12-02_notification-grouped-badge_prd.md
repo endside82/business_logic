@@ -70,4 +70,4 @@
 
 ## 10. 검증 근거
 
-`notification_cursor_wire_test.dart`는 요청 커서와 응답 필드를, `grouped_notification_paging_test.dart`는 이어 읽기와 빈 응답 후 진행을, `grouped_notification_merge_test.dart`는 같은 그룹의 합계를 다룬다. 이번 문서 작업에서는 이 시험의 대상과 소스를 확인했으며 새 실행 통과를 주장하지 않는다. 기준 저장소 버전과 문서별 처리 기록은 [전체 문서 최신화 대조 기록](../../../verification/document-refresh-2026-11-22.json)에 있다.
+`notification_cursor_wire_test.dart`는 요청 커서와 응답 필드를, `grouped_notification_paging_test.dart`는 이어 읽기와 빈 응답 후 진행을, `grouped_notification_merge_test.dart`는 같은 그룹의 합계를 다룬다. 이번 문서 작업에서는 이 시험의 대상과 소스를 확인했으며 새 실행 통과를 주장하지 않는다.

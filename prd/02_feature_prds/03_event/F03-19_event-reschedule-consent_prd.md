@@ -16,7 +16,7 @@
 앱: event_edit_provider.dart·event_edit_screen.dart, reschedule_proposal_api.dart·reschedule_proposal_providers.dart, 현황·응답·받은 요청 목록 화면, event_detail_screen.dart, my_profile_screen.dart, event_host_routes.dart·notification_router.dart. 다음 연결은 현재 공개 API의 7개 창구다.
 
 <!-- source-references:start -->
-서버 창구: `RescheduleProposalController#createProposal`, `RescheduleProposalController#getBatch`, `RescheduleProposalController#applyBatch`, `RescheduleProposalController#withdrawBatch`, `RescheduleProposalController#respond`, `RescheduleProposalController#getMyProposal`, `RescheduleProposalController#getMyProposals`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `RescheduleProposalController#addProposal`, `RescheduleProposalController#getBatch`, `RescheduleProposalController#applyBatch`, `RescheduleProposalController#withdrawBatch`, `RescheduleProposalController#respond`, `RescheduleProposalController#getMyProposal`, `RescheduleProposalController#getMyProposals`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 입구와 실제 이동 경로

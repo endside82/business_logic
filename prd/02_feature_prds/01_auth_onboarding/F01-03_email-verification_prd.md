@@ -61,7 +61,7 @@
 - **AC-07 발송·수신 실패:** 발송 예외·수신 제한·늦은 메일·오류 응답 유실을 구분하며 정상 응답만으로 실제 수신을 완료 처리하지 않는다.
 - **AC-08 과거 방식·운영 환경:** 옛 인증 링크 기록을 현재 번호 방식의 증거로 쓰지 않는다. 운영 우회 비활성과 실제 외부 수신은 별도 근거로 확인한다.
 
-`EmailCodeServiceTest`는 목적 분리·만료·재발송·오입력·발송 실패·수신 제한을 다룬다. 앱의 `email_code_auth_flow_test.dart`와 `email_code_auth_wire_test.dart`는 번호 흐름과 요청 계약의 근거다. 이번 문서 갱신은 시험의 목적과 소스를 확인했으며 새 실행 통과를 기록하지 않는다. 검토 버전과 파일 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
+`EmailCodeServiceTest`는 목적 분리·만료·재발송·오입력·발송 실패·수신 제한을 다룬다. 앱의 `email_code_auth_flow_test.dart`와 `email_code_auth_wire_test.dart`는 번호 흐름과 요청 계약의 근거다. 이번 문서 갱신은 시험의 목적과 소스를 확인했으며 새 실행 통과를 기록하지 않는다.
 
 <!-- source-references:start -->
 서버 창구: `AuthController#requestSignupCode`, `AuthController#verifySignupCode`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.

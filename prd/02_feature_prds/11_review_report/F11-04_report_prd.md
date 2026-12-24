@@ -63,7 +63,7 @@ Enum에 존재한다는 이유만으로 일반 신고 POST나 모든 출시 환�
 서버: `ReportController/Service`, `ReportJurisdictionResolver`, `ReportParam/Vo`, 대상·사유·범위 Enum, `EvidenceFileValidator`, `DateProfilePhotoReportService`. 앱: `report_param.dart`, `report_reason.dart`, `report_provider.dart`, `report_screen.dart`, `my_reports_screen.dart`, `member_tools_routes.dart`, `profile_branch_routes.dart`, `review_list_screen.dart`.
 
 <!-- source-references:start -->
-서버 창구: `ReportController#createReport`, `ReportController#getMyReports`, `ReportController#getMyReport`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `ReportController#addReport`, `ReportController#getMyReports`, `ReportController#getMyReport`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

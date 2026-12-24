@@ -50,7 +50,7 @@ fileReport=true면 DATE_USER 신고를 만들고 reportId·증빙 ID를 차단 �
 서버: DateBlockController, DateBlockService, DateBlockGuard, DateBlockQueryRepository, RealtimeControlEventListener#onPairBlocked, DisputeCaseRetentionScheduler#expireDateBlocks/isDateBlockExpired/isReportExpired. 앱: date_block_api.dart, date_block_param.dart, date_match_repository.dart, date_match_provider.dart, date_block_provider.dart, date_block_reason_sheet.dart, date_blocks_screen.dart, candidate_card_screen.dart, match_list_screen.dart, chat_screen.dart.
 
 <!-- source-references:start -->
-서버 창구: `DateBlockController#listBlocks`, `DateBlockController#blockUser`, `DateBlockController#unblockUser`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `DateBlockController#getBlocks`, `DateBlockController#blockUser`, `DateBlockController#unblockUser`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

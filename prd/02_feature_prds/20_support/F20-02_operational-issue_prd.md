@@ -79,7 +79,7 @@ REGULAR_MEETING_PAYMENT는 거래 참조가 REGULAR_MEETING_PAYMENT 또는 REGUL
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `OperationalIssueController#createIssue`, `OperationalIssueController#getMyIssues`, `OperationalIssueController#getMyIssuesBySource`, `OperationalIssueController#getMyIssue`, `OperationalIssueController#addMessage`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `OperationalIssueController#addIssue`, `OperationalIssueController#getMyIssues`, `OperationalIssueController#getMyIssuesBySource`, `OperationalIssueController#getMyIssue`, `OperationalIssueController#addMessage`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

@@ -61,8 +61,8 @@
 - **AC-09 소비와 공개:** 공통 태그만 공개하고 보는 사람의 순서·5개 한도·사람 추천의 2점 상한을 확인한다. 데이팅의 양측 동의를 별도로 검사한다.
 - **AC-10 복귀와 갱신:** 뒤로 가기·건너뛰기·저장 중 이동 뒤 저장 결과와 다음 화면을 확인한다. 변경된 태그가 각 소비 화면에 반영되는지는 별도로 관찰한다.
 
-`UserPreferenceTagServiceTest`는 회원 잠금 순서·카탈로그 라벨·공백 정리·중복·과거 태그의 조회/수정/삭제를 다룬다. 이번 갱신은 소스와 시험 목적을 확인했으며 새 실행 통과 기록은 아니다. 검토 버전과 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
+`UserPreferenceTagServiceTest`는 회원 잠금 순서·카탈로그 라벨·공백 정리·중복·과거 태그의 조회/수정/삭제를 다룬다. 이번 갱신은 소스와 시험 목적을 확인했으며 새 실행 통과 기록은 아니다.
 
 <!-- source-references:start -->
-서버 창구: `UserPreferenceTagController#getMyTags`, `UserPreferenceTagController#addTag`, `UserPreferenceTagController#updateTag`, `UserPreferenceTagController#deleteTag`, `InterestCatalogController#getCatalog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `UserPreferenceTagController#getMyTags`, `UserPreferenceTagController#addTag`, `UserPreferenceTagController#modifyTag`, `UserPreferenceTagController#deleteTag`, `InterestCatalogController#getCatalog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

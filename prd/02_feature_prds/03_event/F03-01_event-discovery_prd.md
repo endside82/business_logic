@@ -16,7 +16,7 @@
 앱: app_menu.dart·home_feed_screen.dart·full_menu_screen.dart, event_branch_routes.dart·home_branch_routes.dart·routes.dart, event_list_screen.dart·event_list_provider.dart·event_api.dart·event_repository.dart, event_detail_screen.dart·event_detail_provider.dart·similar_events_screen.dart, paged_list.dart.
 
 <!-- source-references:start -->
-서버 창구: `EventController#listOpenEvents`, `EventController#getRecommendations`, `EventController#getSimilarEvents`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventController#searchOpenEvents`, `EventController#getRecommendations`, `EventController#getSimilarEvents`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 실제 입구와 사용자별 행동

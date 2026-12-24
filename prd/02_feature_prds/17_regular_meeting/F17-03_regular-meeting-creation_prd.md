@@ -66,7 +66,7 @@ FIXED 입력은 기간·총 회차·정원·가격·승인·선결제·환불·�
 서버: RegularMeetingController, RegularMeetingCourseCommandService, RegularMeetingCourseRules, RegularMeetingCourseTransitions, RegularMeeting, Category, RegularMeetingAddParam/ModParam. 앱: regular_meeting_create_screen.dart, regular_meeting_edit_screen.dart, regular_meeting_add_param.dart, regular_meeting_mod_param.dart, regular_meeting_creation_draft.dart, regular_meeting_write_command.dart, event_recap_screen.dart.
 
 <!-- source-references:start -->
-서버 창구: `RegularMeetingController#create`, `RegularMeetingController#createFromEvent`, `RegularMeetingController#update`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `RegularMeetingController#add`, `RegularMeetingController#addFromEvent`, `RegularMeetingController#modify`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

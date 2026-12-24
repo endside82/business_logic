@@ -34,7 +34,7 @@
 서버: `ReviewController#updateReview/deleteReview`, `ReviewService#updateReview/deleteReview`, `ReviewEditAllowance`, `ReviewRepository`, `ReviewParam`, `ReviewVo`. 앱: `review_api.dart`, `review_write_provider.dart`, `review_write_screen.dart`, `review_list_screen.dart`, `review_vo.dart`.
 
 <!-- source-references:start -->
-서버 창구: `ReviewController#updateReview`, `ReviewController#deleteReview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `ReviewController#modifyReview`, `ReviewController#deleteReview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

@@ -60,7 +60,7 @@ SERVICE_ASSIGNMENT 접수는 배정 행을 첫 접근으로 잠그고 당사자�
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `DisputeCaseController#createMyDispute`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `DisputeCaseController#addMyDispute`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

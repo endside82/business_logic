@@ -58,12 +58,12 @@
 - **AC-07 실패·복귀:** 쓰기 실패 안내 누락·결과 유실·연속 조작·화면 이동 후 서버의 실제 저장 상태를 확인한다.
 - **AC-08 소비와 공개:** 관계 열람·양쪽 동의·추천 입력을 구분하고 타인 전체 태그나 수치 궁합을 노출하지 않는다.
 
-2026-11-22 관심사 태그 검토에서 읽은 서버·앱·시험 관련 23개 파일의 지문이 그대로임을 확인해 재사용했다. 프로필 쓰기 실패와 명세 불일치는 남은 차이이며 새 실행 통과로 기록하지 않는다. 버전과 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 둔다.
+2026-11-22 관심사 태그 검토에서 읽은 서버·앱·시험 관련 23개 파일의 지문이 그대로임을 확인해 재사용했다. 프로필 쓰기 실패와 명세 불일치는 남은 차이이며 새 실행 통과로 기록하지 않는다.
 
 ## 코드 위치
 
 앱은 `preference_tag_screen.dart`·`preference_tag_provider.dart`, 서버는 태그·카탈로그 창구와 공통 관심사 PRD의 소비부를 확인한다.
 
 <!-- source-references:start -->
-서버 창구: `UserPreferenceTagController#getMyTags`, `UserPreferenceTagController#addTag`, `UserPreferenceTagController#updateTag`, `UserPreferenceTagController#deleteTag`, `InterestCatalogController#getCatalog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `UserPreferenceTagController#getMyTags`, `UserPreferenceTagController#addTag`, `UserPreferenceTagController#modifyTag`, `UserPreferenceTagController#deleteTag`, `InterestCatalogController#getCatalog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

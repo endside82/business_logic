@@ -62,7 +62,7 @@
 - **AC-07 결과 유실:** 서버 오류·통신 단절·늦은 응답에서 변경 성공 여부를 섣불리 확정하지 않고 로그인 확인 또는 새 번호 인증으로 복구한다.
 - **AC-08 실제 수신:** 발송 예외·수신 제한·Google 안내·정상 번호 수신을 실제 외부 수신함에서 구분한다. 과거 링크 메일 기록으로 대신하지 않는다.
 
-`EmailCodeServiceTest`는 목적 분리·만료·재발송·오입력·발송 실패·수신 제한을 다룬다. 앱의 `email_code_auth_flow_test.dart`와 `email_code_auth_wire_test.dart`는 번호 흐름과 요청 계약의 근거다. 이번 문서 갱신은 시험의 목적과 소스를 확인했으며 새 실행 통과를 기록하지 않는다. 검토 버전과 파일 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
+`EmailCodeServiceTest`는 목적 분리·만료·재발송·오입력·발송 실패·수신 제한을 다룬다. 앱의 `email_code_auth_flow_test.dart`와 `email_code_auth_wire_test.dart`는 번호 흐름과 요청 계약의 근거다. 이번 문서 갱신은 시험의 목적과 소스를 확인했으며 새 실행 통과를 기록하지 않는다.
 
 <!-- source-references:start -->
 서버 창구: `AuthController#requestPasswordReset`, `AuthController#verifyPasswordResetCode`, `AuthController#confirmPasswordReset`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.

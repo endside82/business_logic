@@ -5,7 +5,7 @@
 
 ## 지금 확인할 기준
 
-- 제품 동작은 [기능별 PRD](../02_feature_prds/), 공통 규칙은 [공통 정책](../03_policy_prds/), 내용 대조 범위는 [문서 전환·대조 상태](../PRD_MIGRATION_STATUS.md)와 [문서별 대조 기록](../../verification/document-refresh-2026-11-22.json)을 따른다.
+- 제품 동작은 [기능별 PRD](../02_feature_prds/), 공통 규칙은 [공통 정책](../03_policy_prds/), 내용 대조 범위는 [문서 전환·대조 상태](../PRD_MIGRATION_STATUS.md)를 따른다.
 - 현재 작업과 승인된 답은 [앞으로 할 일](../../../docs/plan/NEXT_WORK.md)을 따른다. 이 노트의 과거 결함·후속 후보를 현재 미완료 목록으로 다시 등록하지 않는다. 반대로 과거라는 이유만으로 모두 해결됐다고 판정하지도 않는다.
 - 현재 인벤토리는 [21개 영역·175개 기능 목록](../00_prd_items/05_feature_definitions.md)과 [기능별 수용 기준 표](../04_qa_acceptance/acceptance_criteria_matrix.md)를 따른다. 당시 시나리오·도식 숫자를 현재 집계나 시험 통과 수로 재사용하지 않는다.
 - 관리자 서버는 현재 `community_api/admin-app` 모듈이다. 원문에 있는 옛 `community_admin_api` 명칭은 조사 이력이다. 현재 저장소 관계와 로컬 원천 자료의 역할은 [PRD 문서 입구](../README.md)를 따른다.

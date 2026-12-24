@@ -80,7 +80,7 @@ NONE 이외는 sourceId가 필요하며 원천 없음·권한 없음을 나누�
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `InquiryController#createInquiry`, `InquiryController#getMyInquiries`, `InquiryController#getMyInquiryPage`, `InquiryController#getInquiry`, `InquiryController#addMessage`, `HostInquiryController#getInquiry`, `HostInquiryController#reply`, `HostInquiryController#escalate`, `HostInquiryController#transferToClub`, `HostInquiryController#close`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `InquiryController#addInquiry`, `InquiryController#getMyInquiryPage`, `InquiryController#getInquiry`, `InquiryController#addMessage`, `HostInquiryController#getInquiry`, `HostInquiryController#reply`, `HostInquiryController#escalate`, `HostInquiryController#transferToClub`, `HostInquiryController#close`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

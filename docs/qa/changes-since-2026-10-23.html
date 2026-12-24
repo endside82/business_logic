@@ -19,7 +19,7 @@
 <tr><td>community_admin_front</td><td><code>253d3df89</code></td><td><code>2725c7334</code></td><td>10</td><td>83</td></tr>
 <tr><td>community-realtime</td><td><code>41c756317</code></td><td><code>41c756317</code></td><td>0</td><td>0</td></tr>
 </tbody></table></div><p>문서 정본은 <code>f5eaf58d2</code>부터 <code>143ae6409</code>까지 101개 커밋을 보조 이력으로 남겼습니다. 이는 제품 커밋 365개와 별도입니다. 다른 세션의 AWS·공유 원천 문서를 수정하거나 원격에 올리지 않았습니다.</p></section>
-<section id="method"><h2>추적과 문서 반영 방법</h2><p>모든 제품 커밋의 변경 파일·차이 지문을 수집하고 현재 동작별로 묶어 서버 계약·정책·앱·관리자 호출을 대조했습니다. 각 커밋에는 아래 반영 위치 또는 검사·내부 구조·정리라는 처리 이유를 남겼습니다. 여러 동작에 걸친 커밋은 둘 이상의 문서로 연결하므로 묶음별 건수는 중복될 수 있습니다.</p><p>전체 커밋 식별자·파일 목록·차이 지문·현재 소스 지문과 문서 검사 결과는 작업공간의 <code>business_logic/verification/document-sync-2026-10-26.json</code>에 보존합니다. 이 갱신은 모든 변경 행의 코드 리뷰나 제품 시험 재실행을 뜻하지 않습니다.</p></section>
+<section id="method"><h2>추적과 문서 반영 방법</h2><p>모든 제품 커밋의 변경 파일·차이 지문을 수집하고 현재 동작별로 묶어 서버 계약·정책·앱·관리자 호출을 대조했습니다. 각 커밋에는 아래 반영 위치 또는 검사·내부 구조·정리라는 처리 이유를 남겼습니다. 여러 동작에 걸친 커밋은 둘 이상의 문서로 연결하므로 묶음별 건수는 중복될 수 있습니다.</p><p>이 갱신은 모든 변경 행의 코드 리뷰나 제품 시험 재실행을 뜻하지 않습니다.</p></section>
 <section id="changes"><h2>현재 동작으로 고친 문서</h2><div class="table-wrap"><table><thead><tr><th>변경 묶음</th><th>반영한 내용</th><th>현재 문서</th></tr>
 </thead><tbody><tr><td>로그인 세션과 계정 전환</td><td>이전 세션의 응답·대기 작업을 현재 계정에 적용하지 않고 다른 기기 로그인 종료를 안내합니다.</td><td><a href="../policies/state.html#session-and-retry">계정 전환·화면 복귀·실패 뒤의 상태를 맞춥니다</a></td></tr>
 <tr><td>서버 권한과 화면 동작</td><td>허용 정보의 부재·갱신·거절을 포함해 화면과 서버의 실행 조건을 맞춥니다.</td><td><a href="../policies/permission.html#server-actions">화면의 동작과 서버의 권한 판정을 맞춥니다</a></td></tr>

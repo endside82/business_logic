@@ -68,12 +68,10 @@
 
 `profile_edit_safety_test.dart`는 화면이 닫힌 뒤 같은 계정 갱신, 계정 전환 뒤 늦은 응답 무시, 초안 교체·이탈 확인을 다룬다. 사진·스크롤 시험과 `UserServiceTest`도 관련 확인 위치이며 이번 대조에서 새 실행 통과로 기록하지 않는다.
 
-검토 버전과 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 둔다.
-
 ## 코드 위치
 
 현재 서버·앱의 함수와 연결은 검토 기록에서 확인한다. 기술 계약의 정본은 코드다.
 
 <!-- source-references:start -->
-서버 창구: `UserController#updateMyProfile`, `UserController#getMyProfile`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `UserController#modifyMyProfile`, `UserController#getMyProfile`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

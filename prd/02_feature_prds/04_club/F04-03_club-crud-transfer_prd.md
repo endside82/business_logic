@@ -16,7 +16,7 @@
 앱: club_create_screen.dart·club_edit_screen.dart·club_management_screen.dart·club_delete_dialog.dart, club_form_provider.dart·club_form_draft.dart·club_detail_provider.dart, club_ownership_transfer_create_screen.dart·club_ownership_transfer_detail_screen.dart·club_ownership_transfer_provider.dart, club_branch_routes.dart, club_api.dart·club_repository.dart와 생성/수정/승계 모델.
 
 <!-- source-references:start -->
-서버 창구: `ClubController#createClub`, `ClubController#updateClub`, `ClubController#deleteClub`, `ClubController#transferOwnership`, `ClubController#getMyOwnershipTransfers`, `ClubController#getOwnershipTransfer`, `ClubController#acceptOwnershipTransfer`, `ClubController#declineOwnershipTransfer`, `ClubController#cancelOwnershipTransfer`, `ClubController#getFundDebt`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `ClubController#addClub`, `ClubController#modifyClub`, `ClubController#deleteClub`, `ClubController#transferOwnership`, `ClubController#getMyOwnershipTransfers`, `ClubController#getOwnershipTransfer`, `ClubController#acceptOwnershipTransfer`, `ClubController#declineOwnershipTransfer`, `ClubController#cancelOwnershipTransfer`, `ClubController#getFundDebt`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 실제 입구와 복귀

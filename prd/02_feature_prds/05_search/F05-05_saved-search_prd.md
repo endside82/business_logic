@@ -66,5 +66,5 @@
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `SavedSearchController#getSavedSearches`, `SavedSearchController#createSavedSearch`, `SavedSearchController#updateSavedSearch`, `SavedSearchController#deleteSavedSearch`, `SavedSearchController#executeSavedSearch`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `SavedSearchController#getSavedSearches`, `SavedSearchController#addSavedSearch`, `SavedSearchController#modifySavedSearch`, `SavedSearchController#deleteSavedSearch`, `SavedSearchController#executeSavedSearch`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

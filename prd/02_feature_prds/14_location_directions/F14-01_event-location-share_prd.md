@@ -38,7 +38,7 @@
 서버: LocationController, LocationService, EventActionPolicy, LocationModParam, LocationVo. 앱: event_location_api.dart, event_location_provider.dart, event_location_screen.dart, event_map_widget.dart, event_time_boundary.dart, home_branch_routes.dart.
 
 <!-- source-references:start -->
-서버 창구: `LocationController#optIn`, `LocationController#updateLocation`, `LocationController#getEventLocations`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `LocationController#optIn`, `LocationController#modifyLocation`, `LocationController#getEventLocations`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

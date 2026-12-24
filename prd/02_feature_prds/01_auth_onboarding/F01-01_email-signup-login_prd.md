@@ -55,8 +55,6 @@
 
 `AuthServiceTest`와 `auth_state_transition_test.dart`, 번호 흐름 시험은 서버 검증과 앱 상태 전환의 확인 위치다. 이번에는 현재 코드와 시험 목적을 대조했으며 새 실행 통과를 기록하지 않는다.
 
-검토 버전과 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
-
 <!-- source-references:start -->
 서버 창구: `AuthController#signup`, `AuthController#login`, `UserController#getMyProfile`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

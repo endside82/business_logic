@@ -87,7 +87,7 @@
 
 ## 문서 운영과 미결정
 
-[PRD 문서 입구](README.md)에서 전체 구성과 정본 관계를, [작성·검수 기준](FEATURE_PRD_STANDARD.md)에서 근거와 완료 판정을 확인한다. 현재 대조 상태는 [문서 전환 현황](PRD_MIGRATION_STATUS.md)과 [전체 대조 기록](../verification/document-refresh-2026-11-22.json)을 따른다.
+[PRD 문서 입구](README.md)에서 전체 구성과 정본 관계를, [작성·검수 기준](FEATURE_PRD_STANDARD.md)에서 근거와 완료 판정을 확인한다. 현재 대조 상태는 [문서 전환 현황](PRD_MIGRATION_STATUS.md)을 따른다.
 
 KPI·운영 응답 기한·외부 계약·고지 문구 등은 [결정 등록부](05_planning_artifacts/decision_register.md)에서 승인 근거와 남은 질문을 구분한다. 제품 정책과 구현이 다르면 차이를 적고 승인 없이 정책을 바꾸지 않는다. 새로운 결정이나 실행 결과가 없는데 날짜·표 개수만 바꿔 완료 처리하지 않는다.
 

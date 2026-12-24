@@ -59,8 +59,6 @@
 
 `connected_accounts_screen_test.dart`는 활성 목록에 따른 노출·비활성 기존 연결·단일 Google 보호·새 연결 인증의 화면 조건을 다룬다. 기존 시험의 단일 수단 사례만으로 비활성 제공자가 섞인 조건까지 통과했다고 보지 않는다. 이번 확인은 시험 목적과 소스 대조이며 새 실행 기록은 아니다.
 
-검토 버전과 파일 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
-
 <!-- source-references:start -->
 서버 창구: `AuthController#unlinkSocial`, `AuthController#getSocialConnections`, `AuthController#getAuthProviderManifest`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

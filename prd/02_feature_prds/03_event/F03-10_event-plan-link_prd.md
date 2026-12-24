@@ -12,7 +12,7 @@
 서버: EventPlanMapController·EventPlanMapService·EventPlanCatalogAdapter·EventPlanMapMapper, 연결 추가/수정/순서 요청과 EventPlanMapVo, PlanService의 planEventUse·planVisible 및 MarketAbilityPolicy, EventActionPolicy의 manageEventPlans. 앱: event_plan_api.dart·event_plan_repository.dart·event_plan_provider.dart, event_plan_link_screen.dart·plan_search_sheet.dart·event_plan_override_sheet.dart·event_plan_card.dart와 연결 모델, 모임 상세와 홈 라우터.
 
 <!-- source-references:start -->
-서버 창구: `EventPlanMapController#getEventPlans`, `EventPlanMapController#addPlanToEvent`, `EventPlanMapController#updateMapping`, `EventPlanMapController#removePlanFromEvent`, `EventPlanMapController#toggleActive`, `EventPlanMapController#reorderPlans`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventPlanMapController#getEventPlans`, `EventPlanMapController#addPlanToEvent`, `EventPlanMapController#modifyMapping`, `EventPlanMapController#deletePlanFromEvent`, `EventPlanMapController#toggleActive`, `EventPlanMapController#reorderPlans`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 실제 입구와 관리 권한

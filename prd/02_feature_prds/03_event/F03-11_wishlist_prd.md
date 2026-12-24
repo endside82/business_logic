@@ -12,7 +12,7 @@
 서버: WishlistController·WishlistService·WishlistQueryRepository, EventActionPolicy의 wishlistAdd, EventViewerContextService의 상세 열람 판정. 앱: wishlist_api.dart·wishlist_repository.dart·wishlist_provider.dart, profile_wishlist_screen.dart·wishlist_heart_button.dart, event_detail_screen.dart·app_menu.dart·profile_branch_routes.dart.
 
 <!-- source-references:start -->
-서버 창구: `WishlistController#add`, `WishlistController#remove`, `WishlistController#getMyWishlist`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `WishlistController#add`, `WishlistController#delete`, `WishlistController#getMyWishlist`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 접근 경로와 하트 조작

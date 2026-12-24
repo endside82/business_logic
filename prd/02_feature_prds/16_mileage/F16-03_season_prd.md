@@ -49,7 +49,7 @@
 서버: MileageSeasonController, MileageSeasonService, MileageSeasonRankingSearchParam, MileageSeasonTransitionRunner/Worker, MileageSeasonMemberWorker, MileageSeasonSnapshotQueryRepository. 앱: mileage_season_api.dart, mileage_season_providers.dart, mileage_seasons_screen.dart, mileage_season_ranking_screen.dart, mileage_season_crud_screen.dart. 생성·수정의 정책 계약은 [적립 규칙·등급·배지·차감 사유·시즌 관리](F16-05_policy-presets_prd.md)를 따른다.
 
 <!-- source-references:start -->
-서버 창구: `MileageSeasonController#listSeasons`, `MileageSeasonController#getSeasonRanking`, `MileageSeasonController#getMySeasonSnapshot`, `MileageSeasonController#retryClose`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `MileageSeasonController#searchSeasons`, `MileageSeasonController#getSeasonRanking`, `MileageSeasonController#getMySeasonSnapshot`, `MileageSeasonController#retryClose`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

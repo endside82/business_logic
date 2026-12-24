@@ -14,7 +14,7 @@
 서버 정본은 DateMeetingController/Service, DateMeetingFeedbackController/Service, DateAbilityPolicy와 DateMeeting·DateMeetingFeedback이다. 앱은 date_meeting_api/repository/provider, meeting_proposal_screen, date_meeting_feedback_sheet, notification_router와 dating_routes를 따른다.
 
 <!-- source-references:start -->
-서버 창구: `DateMeetingController#proposeMeeting`, `DateMeetingController#updateMeetingStatus`, `DateMeetingController#getMeetings`, `DateMeetingFeedbackController#submitFeedback`, `DateMeetingFeedbackController#getMyFeedbackStatus`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `DateMeetingController#proposeMeeting`, `DateMeetingController#modifyMeetingStatus`, `DateMeetingController#getMeetings`, `DateMeetingFeedbackController#submitFeedback`, `DateMeetingFeedbackController#getMyFeedbackStatus`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 공개 API와 자료

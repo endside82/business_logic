@@ -112,7 +112,7 @@ assert.match(elements.get('rows').innerHTML, /F01-01/);
 assert.equal((elements.get('rows').innerHTML.match(/<tr>/g) ?? []).length, 1);
 
 const tracked = (repo) => new Set(execFileSync('git', ['ls-files'], {
-  cwd: repo, encoding: 'utf8',
+  cwd: repo, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
 }).trim().split('\n'));
 const documents = tracked(root);
 const sources = tracked(apiModules.root);

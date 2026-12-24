@@ -61,4 +61,3 @@
 - [캘린더](10_캘린더_prd.md): 개인 캘린더의 나머지 기능과 동기화.
 - [개인 구독](../02_feature_prds/06_payment/F06-08_personal-subscription_prd.md): 구독 구매·기간·혜택의 별도 업무.
 - [알림 정책](../03_policy_prds/notification_policy_prd.md): 생성·개인 설정·전송·수신과 과거 증거의 구분.
-- [문서 갱신 검토 기록](../../verification/document-refresh-2026-11-22.json): 현재 버전·검토 지문·문서 상태. 이 요약은 운영 공개 승인 기록이 아니다.

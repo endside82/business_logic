@@ -33,7 +33,6 @@
 | [QA 문서](04_qa_acceptance/) | 수용 기준·시나리오·출시 확인 조건 |
 | [기획 보조 자료](05_planning_artifacts/) | 결정 기록·소개 자료·워크숍·과거 조사 |
 | [보조 문서 인덱스](SUPPORTING_DOCS_INDEX.md) | 보조 자료의 역할과 읽는 순서 |
-| [전체 문서 대조 기록](../verification/document-refresh-2026-11-22.json) | 문서별 근거·대조 여부·처리 결과 |
 
 ## 로컬 원천 자료와 과거 조사
 
@@ -41,6 +40,6 @@
 
 `units/`와 `prd_tools/`는 로컬에 존재하지만 Git에서는 제외한다. 옛 `generate_prd.mjs`·`rebuild_feature_prds_from_units.mjs`는 초기 초안의 생성 도구다. 이후 교정한 현재 PRD에 일괄 실행하지 않는다.
 
-[2026년 7월 29일 소스 실측 노트](05_planning_artifacts/current_source_update_2026-07-29.md)와 [2026년 7월 8일 계약 노트](05_planning_artifacts/current_source_update_2026-07-08.md)는 당시 변경의 근거다. 현행 여부는 현재 코드와 [문서별 대조 기록](../verification/document-refresh-2026-11-22.json)에서 확인한다. 날짜가 오래됐다는 이유만으로 유효한 제품 결정을 삭제하지 않는다.
+[2026년 7월 29일 소스 실측 노트](05_planning_artifacts/current_source_update_2026-07-29.md)와 [2026년 7월 8일 계약 노트](05_planning_artifacts/current_source_update_2026-07-08.md)는 당시 변경의 근거다. 현행 여부는 현재 코드에서 확인한다. 날짜가 오래됐다는 이유만으로 유효한 제품 결정을 삭제하지 않는다.
 
 시나리오 등록 수와 상세 시나리오 수가 다를 수 있으며 어느 쪽도 자동으로 시험 통과율의 분모가 되지 않는다. [시나리오 완성도 대조](04_qa_acceptance/scenario_completeness_audit_2026-08-30.md)에서 원천과 확인 범위를 구분한다.

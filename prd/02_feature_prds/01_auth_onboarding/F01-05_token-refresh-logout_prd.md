@@ -65,8 +65,6 @@
 
 서버의 `DeviceSessionLogoutCommitTest`는 세션별 로그아웃·회전 전 토큰·반복 호출·만료 토큰의 적용 범위를 다룬다. 앱의 `session_store_refresh_test.dart`, `session_refresh_single_flight_test.dart`, `session_store_lost_refresh_reply_test.dart`, `refresh_interceptor_retry_test.dart`는 동시 갱신·명시적 거절·통신 오류·결과 유실·계정 전환의 시험 근거다. 시험 파일의 목적 확인이며 새 실행 통과 기록은 아니다.
 
-검토 버전과 파일 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
-
 <!-- source-references:start -->
 서버 창구: `AuthController#refreshToken`, `AuthController#logout`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

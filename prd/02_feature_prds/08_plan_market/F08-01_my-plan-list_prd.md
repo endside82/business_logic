@@ -14,7 +14,7 @@
 서버: PlanController#getMyCreatedPlans/getMyPurchasedPlans/createPlan, PlanService, PlanPurchaseService, PlanPurchaseQueryRepository, MarketAbilityPolicy, PlanAddParam, PlanSimpleVo, PlanPurchaseVo. 앱: app_menu.dart, plan_market_routes.dart, plan_api.dart, plan_repository.dart, plan_editor_provider.dart, plan_create_draft.dart, plan_list_screen.dart.
 
 <!-- source-references:start -->
-서버 창구: `PlanController#getMyCreatedPlans`, `PlanController#getMyPurchasedPlans`, `PlanController#createPlan`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `PlanController#getMyCreatedPlans`, `PlanController#getMyPurchasedPlans`, `PlanController#addPlan`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 목록 대상과 페이지

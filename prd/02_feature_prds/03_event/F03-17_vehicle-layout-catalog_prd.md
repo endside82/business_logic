@@ -16,7 +16,7 @@
 공개 API: VehicleLayoutController·VehicleLayoutQueryService, VehicleLayout·V1__init.sql, 실제 적용의 TransportLayoutService. 관리자 웹: features/vehicle-layouts의 vehicle-layout-api.ts·vehicle-layouts-screen.tsx, /vehicle-layouts 페이지와 admin-shell 메뉴. 앱의 확인된 목록·도면 전환 근거는 F03-16과 공유한다.
 
 <!-- source-references:start -->
-서버 창구: `ManageVehicleLayoutController#list`, `ManageVehicleLayoutController#detail`, `ManageVehicleLayoutController#create`, `ManageVehicleLayoutController#update`, `ManageVehicleLayoutController#cloneLayout`, `ManageVehicleLayoutController#delete`, `ManageVehicleLayoutController#registerSeatMap`, `ManageVehicleLayoutController#verify`, `ManageVehicleLayoutController#setActive`, `VehicleLayoutController#verified`, `VehicleLayoutController#seats`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `ManageVehicleLayoutController#get`, `ManageVehicleLayoutController#detail`, `ManageVehicleLayoutController#add`, `ManageVehicleLayoutController#modify`, `ManageVehicleLayoutController#cloneLayout`, `ManageVehicleLayoutController#delete`, `ManageVehicleLayoutController#registerSeatMap`, `ManageVehicleLayoutController#verify`, `ManageVehicleLayoutController#setActive`, `VehicleLayoutController#verified`, `VehicleLayoutController#seats`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 입구와 읽기·쓰기 권한

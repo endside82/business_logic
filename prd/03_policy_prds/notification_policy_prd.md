@@ -116,7 +116,7 @@ OS 권한 허용, 토큰 등록, 공급자 수락, 실제 수신은 각각 확�
 
 ## 이번 광고 정책 대조의 근거
 
-동의 기록은 `PolicyConsentService`와 `NotificationSettingService`, 재확인은 `MarketingConsentRecheckService`·스케줄러·후보 조회, 요약은 `WeeklyDigestScheduler`·수신자 조회·메일 발송기, 수신 거부는 `MarketingUnsubscribeController`·`MarketingUnsubscribeLink`, 메일 구성·결과는 `AdvertisingMailFormat`·`EmailMessageComposer`·`EmailDispatcher`를 읽었다. 앱의 두 스위치와 일괄 변경 요청도 대조했다. 상세 소스 범위와 해시는 [전체 문서 최신화 기록](../../verification/document-refresh-2026-11-22.json)의 알림 광고 정책 근거에 기록한다. 제품 코드 수정·메일 발송·브라우저·기기 시험은 실행하지 않았다.
+동의 기록은 `PolicyConsentService`와 `NotificationSettingService`, 재확인은 `MarketingConsentRecheckService`·스케줄러·후보 조회, 요약은 `WeeklyDigestScheduler`·수신자 조회·메일 발송기, 수신 거부는 `MarketingUnsubscribeController`·`MarketingUnsubscribeLink`, 메일 구성·결과는 `AdvertisingMailFormat`·`EmailMessageComposer`·`EmailDispatcher`를 읽었다. 앱의 두 스위치와 일괄 변경 요청도 대조했다. 제품 코드 수정·메일 발송·브라우저·기기 시험은 실행하지 않았다.
 
 ## 실제 지갑 반환 완료의 알림
 

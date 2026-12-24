@@ -69,4 +69,3 @@
 - [인증 기능별 문서 상태](../PRD_MIGRATION_STATUS.md)는 전체 제품 범위 안에서 읽는다.
 - 제한 계정의 허용 업무는 [제재 적용과 제한 계정 이용](../02_feature_prds/15_warning/F15-08_sanction-enforcement_prd.md)을 따른다.
 - 실제 외부 연동·기기 확인은 [외부 준비 현황](../../docs/qa/external-readiness.html), 완료 판정은 [출시 완료 기준](../../docs/qa/completion-criteria.html)을 따른다.
-- 검토 파일·버전·지문은 [문서 갱신 검토 기록](../../verification/document-refresh-2026-11-22.json)에 남긴다.

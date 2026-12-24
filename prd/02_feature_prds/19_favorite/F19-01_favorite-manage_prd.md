@@ -71,5 +71,5 @@
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `FavoriteController#addFavorite`, `FavoriteController#getFavorites`, `FavoriteController#removeFavorite`, `FavoriteController#getLimit`, `UserController#searchUsers`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `FavoriteController#addFavorite`, `FavoriteController#getFavorites`, `FavoriteController#deleteFavorite`, `FavoriteController#getLimit`, `UserController#searchUsers`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

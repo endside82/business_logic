@@ -75,7 +75,7 @@ SETTLEMENT_LOCKED는 배정 전이의 종결이지만 같은 제공자 활성 �
 | 검증·상품 | profile/document/history/offering/photo, 별도 공개·검증·정지 상태. [제공자 프로필과 검증 서류](../02_feature_prds/21_curated/F21-01_provider-assignment_prd.md#제공자-프로필과-검증-서류) |
 | 이벤트·정기모임 연결 | 실제 호스트/공동 주최자·참가·출석·종료와 회차 권위, 호스트 이전 뒤 회차 필터. [대상 회차와 호스트 이전](../02_feature_prds/21_curated/F21-07_regular-meeting-bulk_prd.md#대상-회차와-호스트-이전) |
 
-API별 정확한 위치는 각 기능 PRD의 코드 위치 표, 소스 SHA와 검토 범위는 [문서 최신화 근거 장부](../../verification/document-refresh-2026-11-22.json)에 기록한다. 과거 파일 수·메서드 수를 현재 검증 범위나 현재 API 총수로 사용하지 않는다.
+API별 정확한 위치는 각 기능 PRD의 코드 위치 표에 기록한다. 과거 파일 수·메서드 수를 현재 검증 범위나 현재 API 총수로 사용하지 않는다.
 
 ## 현재 제한과 확인 범위
 

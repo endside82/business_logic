@@ -12,7 +12,7 @@
 서버: PaymentMethodController, PaymentMethodService, PaymentMethodQueryRepository, PaymentMethodParam, PaymentMethodVo. 앱: payment_method_api.dart, payment_method_repository.dart, payment_method_provider.dart, payment_method_screen.dart, payment_method_card_widget.dart, billing_auth_factory.dart, payment_method.dart·payment_method_param.dart.
 
 <!-- source-references:start -->
-서버 창구: `PaymentMethodController#getPaymentMethods`, `PaymentMethodController#createPaymentMethod`, `PaymentMethodController#deletePaymentMethod`, `PaymentMethodController#setDefault`, `PaymentMethodController#createBillingSession`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `PaymentMethodController#getPaymentMethods`, `PaymentMethodController#addPaymentMethod`, `PaymentMethodController#deletePaymentMethod`, `PaymentMethodController#setDefault`, `PaymentMethodController#addBillingSession`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 입구와 목록

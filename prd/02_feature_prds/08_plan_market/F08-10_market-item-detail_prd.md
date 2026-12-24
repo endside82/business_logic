@@ -16,7 +16,7 @@
 서버는 `MarketItemController`, `MarketItemService`, `MarketAbilityPolicy`, `PurchaseAccessService`, `MarketItemVo`, `BundleController`, `BundleService`, `MarketItemReviewController`, `MarketItemReviewService`, `ViewCountIncrementService`를 대조했다. 앱은 `market_item_detail_screen.dart`, `market_item_provider.dart`, `bundle_provider.dart`, 마켓 API·Repository와 라우트/공개 범위 판정이 근거다.
 
 <!-- source-references:start -->
-서버 창구: `MarketItemController#getMarketItem`, `BundleController#listBundlesForItem`, `MarketItemReviewController#getReviews`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `MarketItemController#getMarketItem`, `BundleController#getBundlesForItem`, `MarketItemReviewController#getReviews`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 공개 범위와 상세 접근

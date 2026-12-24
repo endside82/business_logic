@@ -14,7 +14,7 @@
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `EventController#getEvent`, `EventController#deleteEvent`, `EventController#createNextOccurrence`, `EventController#exportCalendar`, `EventController#getSimilarEvents`, `EventFitPreviewController#getFitPreview`, `EventPrepaymentController#payByWallet`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventController#getEvent`, `EventController#deleteEvent`, `EventController#addNextOccurrence`, `EventController#exportCalendar`, `EventController#getSimilarEvents`, `EventFitPreviewController#getFitPreview`, `EventPrepaymentController#payByWallet`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 - 열람·응답·역할: `EventDetailQueryService`, `EventViewerContextService`, `EventVoAssembler`, `EventActionPolicy`.
@@ -108,7 +108,7 @@
 
 현재 앱에는 초안 삭제 메뉴와 목록 복귀, 다음 회차의 성공·실패·화면 이탈·계정 변경, 결제 CTA, 정산 입구의 구체적인 시험이 있다. 서버의 `EventPrepaymentServiceTest`는 기한 경과 뒤 지갑 차감·결제 행 생성이 없는지도 다룬다. 이번에는 시험 소스의 목적을 확인했으며 이 버전에서 재실행한 통과 결과를 주장하지 않는다.
 
-과거 2026-11-09 기록은 웹의 먼 미래 모임에서 발생한 반복 조회를 긴 타이머 분할로 수리한 결과다. 그 기록과 발송 복구의 남은 실행 확인은 [현재 남은 작업](../../../../docs/plan/NEXT_WORK.md)에서 확인하며, 이번 문서 검수 결과로 날짜를 바꾸지 않는다. 이번 검토 버전·파일 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
+과거 2026-11-09 기록은 웹의 먼 미래 모임에서 발생한 반복 조회를 긴 타이머 분할로 수리한 결과다. 그 기록과 발송 복구의 남은 실행 확인은 [현재 남은 작업](../../../../docs/plan/NEXT_WORK.md)에서 확인하며, 이번 문서 검수 결과로 날짜를 바꾸지 않는다.
 
 ## 관련 기능
 

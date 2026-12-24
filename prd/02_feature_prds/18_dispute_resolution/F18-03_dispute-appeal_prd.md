@@ -77,7 +77,7 @@ isClosed()는 PENDING 이외를 true로 반환하지만 보상 완료·사건 �
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `DisputeCaseController#getMyAppeals`, `DisputeCaseController#createAppeal`, `DisputeCaseController#withdrawAppeal`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `DisputeCaseController#getMyAppeals`, `DisputeCaseController#addAppeal`, `DisputeCaseController#withdrawAppeal`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

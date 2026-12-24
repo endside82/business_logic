@@ -66,4 +66,3 @@
 - [관심인 공개 범위](../02_feature_prds/19_favorite/F19-03_privacy-visibility-settings_prd.md): 검색 숨김·낯선 사람 숨김과 상세 공개의 차이.
 - [이벤트 상세](../02_feature_prds/03_event/F03-02_event-detail_prd.md): 결과 선택 후 권한·신청·복귀.
 - [알림 정책](../03_policy_prds/notification_policy_prd.md): 생성·개인 설정·전송·수신의 구분.
-- [문서 갱신 대조 기록](../../verification/document-refresh-2026-11-22.json): 검토 버전·지문·상태와 남은 전체 범위.

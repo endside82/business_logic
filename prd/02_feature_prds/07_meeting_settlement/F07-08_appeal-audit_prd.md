@@ -14,7 +14,7 @@
 서버: MeetingSettlementController·MeetingSettlementAppealService·MeetingSettlementAppealOperatorService·MeetingSettlementService·SettlementAccountAbilityPolicy, SettlementAuditLogService·MeetingSettlementEventLogQueryRepository·SettlementAuditLogSanitizer·SettlementAuditPublisher·SettlementAuditLogRetentionScheduler. 이의 중 막힘: MeetingSettlementTransferService·MeetingSettlementTransferConfirmationService·MeetingSettlementBankSentService·MeetingSettlementShareRefundService·MeetingSettlementEntryQueryService, MeetingTransferResolutionPolicy·MeetingTransferOperatorResolutionService·MeetingTransferResolutionOptionsService, 관리자 서버 ManageMeetingSettlementController·ManageMeetingSettlementService·MeetingTransferResolutionOptionsReader. 요청·응답: MeetingSettlementAppealCreateParam·MeetingSettlementAppealResolveParam·MeetingSettlementAuditLogSearchParam·MeetingSettlementAppealVo·MeetingSettlementAuditLogVo, MeetingSettlementEntryDetailVo·MeetingSettlementTransferVo·MeetingTransferResolutionOptionsVo·ManageMeetingSettlementTransferVo. 앱: appeals_provider.dart·audit_log_provider.dart, share_appeal_flow.dart·settlement_appeal_dialog.dart, settlement_appeals_screen.dart·settlement_audit_log_screen.dart, my_settlement_shares_screen.dart·settlement_item_payments_screen.dart·transfer_list_screen.dart·settlement_status_screen.dart·settlement_entry_detail_screen.dart.
 
 <!-- source-references:start -->
-서버 창구: `MeetingSettlementController#createAppeal`, `MeetingSettlementController#getAppeals`, `MeetingSettlementController#resolveAppeal`, `MeetingSettlementController#getAuditLog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `MeetingSettlementController#addAppeal`, `MeetingSettlementController#getAppeals`, `MeetingSettlementController#resolveAppeal`, `MeetingSettlementController#getAuditLog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 실제 입구와 조회 권한
@@ -164,7 +164,7 @@ GET /api/v1/events/{eventId}/settlement/audit-log는 page·size를 받아 Spring
 | 해소됨 | 완료된 정산의 받아들인 이의 | 결정 127-1(2026-11-26)로 정했다. 받아들여도 금액·송금·지갑은 바꾸지 않고 차액은 당사자끼리 정리하며, 판단 알림·앱 안내·관리자 판단 화면이 이를 보인다. 앱 안에서 차액까지 고치는 조정 기능은 없다. 진행 중 정산이 이의 중에 완료되는 길은 위 막힘이 닫았다 |
 | Risk | 호스트 답변 실패·응답 유실 | 입력 창이 먼저 닫히고 자동 복원·영구 요청 재생이 없음. 재시도 시 이미 처리됨과 실제 실패를 구분해야 함 |
 | Risk | 입력 한도·설계 설명 차이 | 분담 창 1,000자와 송금/서버 2,000자를 구분. 화면 명세의 enum 다섯 종류를 모두 접수 가능으로 해석하지 않음 |
-| 로컬 검증 | 반환 신고와 감사 기록 삭제 | [정산 종결과 신고 뒤 감사 기록 보존](../../../../docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/FIX_PLAN.md#정산-종결과-신고-뒤-감사-기록-보존)에서 90일 경계와 신고·재개 경합을 확인했다. 공유 서버 예약 실행과 실제 기기 수신은 미확인이다. |
+| 로컬 검증 | 반환 신고와 감사 기록 삭제 | 감사 기록 삭제의 90일 경계와 신고·재개 경합을 로컬에서 확인했다. 공유 서버 예약 실행과 실제 기기 수신은 미확인이다. |
 
 ## 수용 기준과 검증 근거
 

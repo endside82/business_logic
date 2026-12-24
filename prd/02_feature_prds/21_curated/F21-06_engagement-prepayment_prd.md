@@ -79,7 +79,7 @@ engagement가 있으면 PAID이고 아직 applicationType이 없는 계약금을
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `ServiceAssignmentController#payPrepaymentByWallet`, `ServiceAssignmentController#cancelPrepayment`, `ServiceAssignmentController#listByEvent`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `ServiceAssignmentController#payPrepaymentByWallet`, `ServiceAssignmentController#cancelPrepayment`, `ServiceAssignmentController#getByEvent`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

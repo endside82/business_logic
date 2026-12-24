@@ -14,7 +14,7 @@
 서버: EventController·EventService·MyEventSearchParam·ApplicationService·EventHistoryService, EventAttendanceQueryRepository, CapacityController·CapacityService·CapacityMapper·AttendanceLogVo·ChangeType. 앱: event_api.dart·event_repository.dart·my_events_provider.dart, my_events_screen.dart·my_events_tab_view.dart·attended_events_screen.dart, attendance_log_api.dart·attendance_log_repository.dart·attendance_log_provider.dart·attendance_log_screen.dart·attendance_log_type.dart, 메뉴와 프로필·정기모임·홈 라우터.
 
 <!-- source-references:start -->
-서버 창구: `EventController#listMyEvents`, `EventController#getMyApplications`, `CapacityController#getLogs`, `EventController#listMyEventHistory`, `EventController#listMyAttendedHistory`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventController#searchMyEvents`, `EventController#getMyApplications`, `CapacityController#getLogs`, `EventController#searchMyEventHistory`, `EventController#searchMyAttendedHistory`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 입구와 목록의 구분

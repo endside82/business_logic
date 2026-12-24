@@ -16,7 +16,7 @@
 앱: event_detail_screen.dart·event_action_bar.dart·event_more_menu.dart, event_edit_screen.dart·event_edit_provider.dart·event_edit_draft_storage.dart, event_lifecycle_provider.dart, event_announce_dialog.dart·event_announce_provider.dart, recurring_event_group_screen.dart·recurring_event_provider.dart, location_privacy_screen.dart.
 
 <!-- source-references:start -->
-서버 창구: `EventController#updateEvent`, `EventController#deleteEvent`, `EventController#publishEvent`, `EventController#closeEvent`, `EventController#cancelEvent`, `RescheduleProposalController#createProposal`, `EventController#announceToAttendees`, `EventController#updateFutureEvents`, `EventController#cancelAllFutureEvents`, `EventController#changeLocationShare`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventController#modifyEvent`, `EventController#deleteEvent`, `EventController#publishEvent`, `EventController#closeEvent`, `EventController#cancelEvent`, `RescheduleProposalController#addProposal`, `EventController#announceToAttendees`, `EventController#modifyFutureEvents`, `EventController#cancelAllFutureEvents`, `EventController#changeLocationShare`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 - 옛 reschedule PATCH는 제거됐으며 일정 변경 제안 생성으로 연결한다.
 - 같은 절에 함께 적힌 수정·취소 위치를 각각 연결했다.
 <!-- source-references:end -->

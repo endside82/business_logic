@@ -14,7 +14,7 @@
 `AvailabilityController`, `AvailabilityService`, `RecurringAvailabilityExtensionWorker/Scheduler`와 `recurring_rule_list_screen.dart`, `recurring_rule_screen.dart`, 가능 시간 공급자를 대조했다. 기존 적용 기간·변경 신호 단언을 읽었다.
 
 <!-- source-references:start -->
-서버 창구: `AvailabilityController#createRecurringAvailability`, `AvailabilityController#getRecurrenceRule`, `AvailabilityController#updateRecurrenceRule`, `AvailabilityController#deleteRecurrenceRule`, `AvailabilityController#expandRecurrence`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `AvailabilityController#addRecurringAvailability`, `AvailabilityController#getRecurrenceRule`, `AvailabilityController#modifyRecurrenceRule`, `AvailabilityController#deleteRecurrenceRule`, `AvailabilityController#expandRecurrence`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 서울 시간과 규칙 입력

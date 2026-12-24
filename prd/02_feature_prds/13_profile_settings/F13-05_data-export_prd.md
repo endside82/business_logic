@@ -87,4 +87,4 @@
 - **AC-07 중단·탈퇴 경합:** 중단 후 새 작업자가 이어받고 이전 작업자가 결과를 덮지 않는다. 탈퇴·만료 뒤 늦게 끝난 작업이 파일을 다시 공개하지 않는다.
 - **AC-08 관리자 복구:** 재처리·수동 만료·재발급 뒤 회원 화면과 실제 파일 접근이 일치하는지 확인한다. 관리자 요청 성공만으로 회원 수령을 완료 처리하지 않는다.
 
-앱의 `data_export_status_failure_test.dart`는 조회 실패 구분을, `entry_paths_data_export_result_test.dart`는 실제 메뉴 경로·요청·새로고침·복귀를 다루지만 외부 다운로드는 실행하지 않는다. 서버의 `DataExportRecoveryCommitTest`에는 제출 유실·작업 소유권·만료·탈퇴 경합 조건이 있다. 이번 문서 갱신에서는 이 시험의 목적과 소스를 확인했으며 재실행 통과를 주장하지 않는다. 검토 버전과 근거 파일 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 기록한다.
+앱의 `data_export_status_failure_test.dart`는 조회 실패 구분을, `entry_paths_data_export_result_test.dart`는 실제 메뉴 경로·요청·새로고침·복귀를 다루지만 외부 다운로드는 실행하지 않는다. 서버의 `DataExportRecoveryCommitTest`에는 제출 유실·작업 소유권·만료·탈퇴 경합 조건이 있다. 이번 문서 갱신에서는 이 시험의 목적과 소스를 확인했으며 재실행 통과를 주장하지 않는다.

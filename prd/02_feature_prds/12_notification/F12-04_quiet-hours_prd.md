@@ -17,7 +17,7 @@
 계약의 정본은 코드다. 서버: `NotificationController`, `QuietHoursVo`. 앱: `quiet_hours_screen.dart`.
 
 <!-- source-references:start -->
-서버 창구: `NotificationController#getQuietHours`, `NotificationController#updateQuietHours`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `NotificationController#getQuietHours`, `NotificationController#modifyQuietHours`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 3. 전체 동작 흐름

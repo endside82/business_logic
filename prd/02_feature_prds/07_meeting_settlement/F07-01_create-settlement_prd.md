@@ -14,7 +14,7 @@
 서버는 `MeetingSettlementController`, `MeetingSettlementService`, `MeetingSettlementItemService`, `MeetingSettlementRepository`와 주최자·출석 정책을 확인했다. 앱은 `settlement_create_screen.dart`, `settlement_first_expense_provider.dart`, `settlement_first_expense_recovery.dart`, `settlement_create_provider.dart`, `clone_settlement_sheet.dart`, `settlement_calculator_screen.dart`와 모델·API·Repository·라우터를 대조했다. 서버의 주소와 처리 함수는 아래 연결을 따른다.
 
 <!-- source-references:start -->
-서버 창구: `MeetingSettlementController#createSettlement`, `MeetingSettlementController#cloneSettlement`, `MeetingSettlementController#getParticipantSuggestions`, `MeetingSettlementController#importCalculation`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `MeetingSettlementController#addSettlement`, `MeetingSettlementController#cloneSettlement`, `MeetingSettlementController#getParticipantSuggestions`, `MeetingSettlementController#importDraftCalculation`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 실제 입구와 초안 생성

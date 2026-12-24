@@ -18,7 +18,7 @@
 앱은 `block_editor_screen.dart`와 인라인 편집 부분, `plan_block_provider.dart`, `draft_save_controller.dart`, `block_save_lane.dart`, `block_draft_session.dart`, `block_recovery_flow.dart`, `block_edit_command_flow.dart`, `block_clipboard_flow.dart`, 블록 분류·패턴·단축키·표 모델·TODO 편집기·업로드/미디어 갱신을 대조했다.
 
 <!-- source-references:start -->
-서버 창구: `PlanBlockController#getBlockTree`, `PlanBlockController#addBlock`, `PlanBlockController#updateBlock`, `PlanBlockController#deleteBlock`, `PlanBlockController#restoreBlock`, `PlanBlockController#pasteBlocks`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `PlanBlockController#getBlockTree`, `PlanBlockController#addBlock`, `PlanBlockController#modifyBlock`, `PlanBlockController#deleteBlock`, `PlanBlockController#restoreBlock`, `PlanBlockController#pasteBlocks`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 지원 블록과 편집 방식

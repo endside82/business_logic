@@ -14,7 +14,7 @@
 서버: CapacityController·AttendanceController, CapacitySettingsService·EventCapacitySettingsService·EventRegistrationCommandExecutor, CapacityPolicy·WaitlistService·CapacityService·EventAttendanceManagerGuard, CapacityEventAdapter·EventTransitions·EventPayerRoster, EventPartyService·EventAuthorizationService, CapacitySettingsParam·CapacitySettingsVo·WaitlistVo. 앱: capacity_settings_screen.dart·capacity_settings_provider.dart, waitlist_screen.dart·waitlist_provider.dart, attendee_list_screen.dart·attendee_list_provider.dart, attendance_api.dart·attendance_repository.dart·capacity_settings_vo.dart·waitlist_vo.dart. 요청 결과 재생은 공통 명령의 선행 확인 범위를 재사용한다.
 
 <!-- source-references:start -->
-서버 창구: `CapacityController#getSettings`, `CapacityController#updateSettings`, `AttendanceController#getWaitlist`, `CapacityController#promoteManual`, `CapacityController#promoteManualByAttendanceId`, `CapacityController#removeByHost`, `AttendanceController#closeEvent`, `CapacityController#closeEvent`, `AttendanceController#reopenEvent`, `CapacityController#reopenEvent`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `CapacityController#getSettings`, `CapacityController#modifySettings`, `AttendanceController#getWaitlist`, `CapacityController#promoteManual`, `CapacityController#promoteManualByAttendanceId`, `CapacityController#deleteByHost`, `AttendanceController#closeEvent`, `CapacityController#closeEvent`, `AttendanceController#reopenEvent`, `CapacityController#reopenEvent`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 실제 입구와 업무별 권한

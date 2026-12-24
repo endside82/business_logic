@@ -72,12 +72,10 @@
 
 `UserAddressServiceTest`는 잠금·상한·좌표·길이 검사, `user_address_contract_test.dart`는 수정의 기본 주소 값 직렬화를 다룬다. 현재 함수와 일부 시험 본문을 읽었으며 새 실행 통과로 기록하지 않는다.
 
-검토 버전과 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 둔다.
-
 ## 코드 위치
 
 현재 서버·앱의 함수와 연결은 검토 기록에서 확인한다. 기술 계약의 정본은 코드다.
 
 <!-- source-references:start -->
-서버 창구: `UserAddressController#getAddresses`, `UserAddressController#getAddress`, `UserAddressController#createAddress`, `UserAddressController#updateAddress`, `UserAddressController#deleteAddress`, `GeocodingController#geocode`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `UserAddressController#getAddresses`, `UserAddressController#getAddress`, `UserAddressController#addAddress`, `UserAddressController#modifyAddress`, `UserAddressController#deleteAddress`, `GeocodingController#geocode`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

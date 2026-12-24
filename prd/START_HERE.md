@@ -10,7 +10,7 @@
 ## 처음 읽는 순서
 
 1. [제품 전체 PRD](00_product_prd.md)와 [전체 기능 정의](00_prd_items/05_feature_definitions.md)에서 제품과 기능의 위치를 찾는다.
-2. [문서 전환·대조 상태](PRD_MIGRATION_STATUS.md)에서 해당 기능 PRD로 이동한다. 이번 전체 최신화의 검토 여부는 [문서별 갱신 기록](../verification/document-refresh-2026-11-22.json)과 함께 확인한다.
+2. [문서 전환·대조 상태](PRD_MIGRATION_STATUS.md)에서 해당 기능 PRD로 이동한다.
 3. 기능의 결론·사용자 흐름·권한과 상태·현재 제한·수용 기준을 읽는다.
 4. [공통 정책](03_policy_prds/)과 [기능과 코드의 연결 지도](../../docs/development/IMPLEMENTATION_CROSSWALK.md)에서 관련 기능과 구현의 경계를 찾는다.
 5. 현재 동작을 판단할 때는 실제 서버·앱 소스를 대조하고, 실행 결과는 버전·환경·날짜가 있는 시험 기록으로 따로 확인한다.

@@ -101,8 +101,6 @@
 
 `AccountDeactivationServiceTest`·`UserDeactivationFinalizerSessionEndTest`·`UserDeactivationFinalizerMembershipGuardTest`, 앱 `data_privacy_deactivation_gate_test.dart`·`account_deactivation_invalidation_test.dart`가 점검·재판정·세션·부분 처리 확인의 진입점이다. 현재 코드와 시험 목적·일부 본문을 읽었으며 새 실행 통과를 주장하지 않는다.
 
-검토 버전과 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
-
 ## 코드 위치
 
 계약의 정본은 코드다. 앱은 `data_privacy_screen.dart`, 서버는 `DataPrivacyController`·`UserController`와 계정 종료 서비스에서 확인한다.

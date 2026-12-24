@@ -16,7 +16,7 @@
 앱: club_member_list_screen.dart·member_action_sheet.dart·role_change_sheet.dart·club_membership_action_sheet.dart, club_member_provider.dart·club_member_api.dart·club_member_repository.dart·club_member.dart, club_management_screen.dart·club_branch_routes.dart. 위임은 club_member_permission_screen.dart·club_member_permission_provider.dart·club_member_permission_api.dart·club_member_permission_flag.dart. 강퇴의 동일 의도는 공통 member_money_command.dart를 사용한다.
 
 <!-- source-references:start -->
-서버 창구: `ClubController#getMembers`, `ClubController#changeRole`, `ClubController#kickMember`, `ClubMemberPermissionController#listAdmins`, `ClubMemberPermissionController#getPermissionFlags`, `ClubMemberPermissionController#updatePermissionFlags`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `ClubController#getMembers`, `ClubController#changeRole`, `ClubController#kickMember`, `ClubAdminMemberPermissionController#getAdmins`, `ClubAdminMemberPermissionController#getPermissionFlags`, `ClubAdminMemberPermissionController#modifyPermissionFlags`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 - 옛 DELETE 강퇴는 제거됐다. 현재 POST 명령과 요청 고유키를 사용한다.
 <!-- source-references:end -->
 

@@ -14,7 +14,7 @@
 서버: PlanController, PlanService, PlanBlockController, PlanBlockService, MarketAbilityPolicy, PurchaseAccessService, ViewCountIncrementService, PlanVo, Plan. 앱: plan_api.dart, plan_repository.dart, plan_detail_provider.dart, plan_preview_provider.dart, plan_editor_provider.dart, plan_block_provider.dart, plan_detail_screen.dart, plan_preview_screen.dart, plan_market_routes.dart.
 
 <!-- source-references:start -->
-서버 창구: `PlanController#getPlan`, `PlanController#getPreview`, `PlanController#updatePlan`, `PlanController#deletePlan`, `PlanController#copyPlan`, `PlanController#hidePlan`, `PlanBlockController#getBlockTree`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `PlanController#getPlan`, `PlanController#getPreview`, `PlanController#modifyPlan`, `PlanController#deletePlan`, `PlanController#copyPlan`, `PlanController#hidePlan`, `PlanBlockController#getBlockTree`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 상태별 열람과 전체 본문

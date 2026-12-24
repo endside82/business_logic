@@ -1,25 +1,25 @@
 /* 이 파일은 verification/build_scenario_audit_data.mjs가 현재 저장소에서 생성한다. */
 window.SCENARIO_AUDIT = {
-  "asOf": "2026-11-23",
+  "asOf": "2026-12-24",
   "sourceReferenceCheck": {
     "method": "exact-controller-method-and-http-route",
     "endpointIdentityChecked": true,
-    "sourceRevision": "199b34a05aa4a06ea578b03bafe21d6eb1635cd7"
+    "sourceRevision": "3bb87ed8bca5f8a90a6b12a8f4e5717c177f8be5"
   },
   "countingNote": "시나리오 1,276개는 상세 시나리오 문서 117개에서 식별한 제목 수이고, 상세 시나리오 문서가 없는 기능 58개는 0으로 센다. 어느 숫자도 테스트 통과율의 분모로 쓰지 않는다.",
   "totals": {
     "features": 175,
     "documentedScenarioItems": 1276,
     "definedFeatures": 117,
-    "automatedTestFilesScanned": 5074,
-    "journeyFilesScanned": 336,
+    "automatedTestFilesScanned": 6072,
+    "journeyFilesScanned": 429,
     "unitScenarioDocuments": 117,
     "directlyLinkedAutomatedTests": 75,
     "automatedFeatureMarkers": 68,
     "automatedScenarioReferences": 75,
-    "directlyLinkedJourneys": 26,
+    "directlyLinkedJourneys": 25,
     "journeyFeatureMarkers": 34,
-    "journeyScenarioReferences": 26,
+    "journeyScenarioReferences": 25,
     "featureLevelAutomatedProof": 127,
     "localServerE2eProof": 13,
     "localRealAccountProof": 34,
@@ -27,8 +27,8 @@ window.SCENARIO_AUDIT = {
     "completeEvidenceChain": 44,
     "partialEvidenceChain": 56,
     "definitionOnlyEvidence": 75,
-    "traceMarkers": 843,
-    "verifiedTraceRecords": 841,
+    "traceMarkers": 842,
+    "verifiedTraceRecords": 840,
     "unresolvedTraceRecords": 0,
     "retiredTraceMarkers": 2
   },
@@ -63,8 +63,8 @@ window.SCENARIO_AUDIT = {
                 "method": "signup",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/signup",
-                "targetLine": 65,
-                "methodLine": 66
+                "targetLine": 78,
+                "methodLine": 79
               }
             ]
           },
@@ -80,8 +80,8 @@ window.SCENARIO_AUDIT = {
                 "method": "login",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/login",
-                "targetLine": 71,
-                "methodLine": 72
+                "targetLine": 89,
+                "methodLine": 90
               }
             ]
           },
@@ -97,8 +97,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 53,
+                "methodLine": 54
               }
             ]
           }
@@ -156,8 +156,8 @@ window.SCENARIO_AUDIT = {
                 "method": "socialLogin",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/social",
-                "targetLine": 95,
-                "methodLine": 96
+                "targetLine": 124,
+                "methodLine": 125
               }
             ]
           },
@@ -173,8 +173,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestSocialLinkCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/social/existing-account/email-code",
-                "targetLine": 102,
-                "methodLine": 103
+                "targetLine": 135,
+                "methodLine": 136
               }
             ]
           },
@@ -190,8 +190,8 @@ window.SCENARIO_AUDIT = {
                 "method": "linkSocialToExistingAccount",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/social/existing-account/link",
-                "targetLine": 108,
-                "methodLine": 109
+                "targetLine": 145,
+                "methodLine": 146
               }
             ]
           },
@@ -207,8 +207,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAuthProviderManifest",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/auth/providers",
-                "targetLine": 113,
-                "methodLine": 114
+                "targetLine": 154,
+                "methodLine": 155
               }
             ]
           }
@@ -266,8 +266,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestSignupCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/signup/email-code",
-                "targetLine": 54,
-                "methodLine": 55
+                "targetLine": 58,
+                "methodLine": 59
               }
             ]
           },
@@ -283,8 +283,8 @@ window.SCENARIO_AUDIT = {
                 "method": "verifySignupCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/signup/email-code/verify",
-                "targetLine": 60,
-                "methodLine": 61
+                "targetLine": 68,
+                "methodLine": 69
               }
             ]
           }
@@ -342,8 +342,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestPasswordReset",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/password-reset/request",
-                "targetLine": 141,
-                "methodLine": 142
+                "targetLine": 202,
+                "methodLine": 203
               }
             ]
           },
@@ -359,8 +359,8 @@ window.SCENARIO_AUDIT = {
                 "method": "verifyPasswordResetCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/password-reset/verify",
-                "targetLine": 148,
-                "methodLine": 149
+                "targetLine": 213,
+                "methodLine": 214
               }
             ]
           },
@@ -376,8 +376,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmPasswordReset",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/password-reset/confirm",
-                "targetLine": 153,
-                "methodLine": 154
+                "targetLine": 223,
+                "methodLine": 224
               }
             ]
           }
@@ -435,8 +435,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refreshToken",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/refresh",
-                "targetLine": 77,
-                "methodLine": 78
+                "targetLine": 100,
+                "methodLine": 101
               }
             ]
           },
@@ -452,8 +452,8 @@ window.SCENARIO_AUDIT = {
                 "method": "logout",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/logout",
-                "targetLine": 87,
-                "methodLine": 88
+                "targetLine": 111,
+                "methodLine": 112
               }
             ]
           }
@@ -511,8 +511,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 53,
+                "methodLine": 54
               }
             ]
           },
@@ -525,11 +525,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/account/controller/UserController.java",
                 "controller": "UserController",
-                "method": "updateMyProfile",
+                "method": "modifyMyProfile",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 69,
-                "methodLine": 70
+                "targetLine": 90,
+                "methodLine": 91
               }
             ]
           },
@@ -545,8 +545,8 @@ window.SCENARIO_AUDIT = {
                 "method": "completeOnboarding",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/onboarding/complete",
-                "targetLine": 54,
-                "methodLine": 55
+                "targetLine": 65,
+                "methodLine": 66
               }
             ]
           },
@@ -559,11 +559,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/account/controller/UserAddressController.java",
                 "controller": "UserAddressController",
-                "method": "createAddress",
+                "method": "addAddress",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/addresses",
-                "targetLine": 43,
-                "methodLine": 44
+                "targetLine": 56,
+                "methodLine": 57
               }
             ]
           },
@@ -579,8 +579,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addTag",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/preference-tags",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
@@ -596,8 +596,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCatalog",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/interests/catalog",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           }
@@ -655,8 +655,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyTags",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/preference-tags",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -672,8 +672,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addTag",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/preference-tags",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
@@ -686,11 +686,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/account/controller/UserPreferenceTagController.java",
                 "controller": "UserPreferenceTagController",
-                "method": "updateTag",
+                "method": "modifyTag",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/users/me/preference-tags/{tagId}",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 58,
+                "methodLine": 59
               }
             ]
           },
@@ -706,8 +706,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteTag",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/users/me/preference-tags/{tagId}",
-                "targetLine": 53,
-                "methodLine": 54
+                "targetLine": 72,
+                "methodLine": 73
               }
             ]
           },
@@ -723,8 +723,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCatalog",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/interests/catalog",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           }
@@ -782,8 +782,8 @@ window.SCENARIO_AUDIT = {
                 "method": "unlinkSocial",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/auth/social/{providerType}",
-                "targetLine": 118,
-                "methodLine": 119
+                "targetLine": 164,
+                "methodLine": 165
               }
             ]
           },
@@ -799,8 +799,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSocialConnections",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/auth/social/connections",
-                "targetLine": 126,
-                "methodLine": 127
+                "targetLine": 177,
+                "methodLine": 178
               }
             ]
           },
@@ -816,8 +816,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAuthProviderManifest",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/auth/providers",
-                "targetLine": 113,
-                "methodLine": 114
+                "targetLine": 154,
+                "methodLine": 155
               }
             ]
           }
@@ -875,8 +875,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPopularClubs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/home/clubs",
-                "targetLine": 49,
-                "methodLine": 51
+                "targetLine": 48,
+                "methodLine": 49
               }
             ]
           },
@@ -892,8 +892,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getNewPlans",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/home/plans",
-                "targetLine": 64,
-                "methodLine": 66
+                "targetLine": 61,
+                "methodLine": 64
               }
             ]
           },
@@ -909,8 +909,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUpcomingEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/home/events",
-                "targetLine": 79,
-                "methodLine": 81
+                "targetLine": 78,
+                "methodLine": 79
               }
             ]
           },
@@ -926,8 +926,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 228,
-                "methodLine": 229
+                "targetLine": 325,
+                "methodLine": 326
               }
             ]
           },
@@ -943,8 +943,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPeopleRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/people-recommendations",
-                "targetLine": 31,
-                "methodLine": 32
+                "targetLine": 36,
+                "methodLine": 37
               }
             ]
           },
@@ -960,8 +960,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyApplications",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/users/me/applications",
-                "targetLine": 416,
-                "methodLine": 417
+                "targetLine": 543,
+                "methodLine": 544
               }
             ]
           },
@@ -977,8 +977,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyWishlist",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/wishlist",
-                "targetLine": 54,
-                "methodLine": 55
+                "targetLine": 74,
+                "methodLine": 75
               }
             ]
           },
@@ -994,8 +994,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 142,
-                "methodLine": 143
+                "targetLine": 150,
+                "methodLine": 151
               }
             ]
           }
@@ -1056,8 +1056,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPopularClubs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/home/clubs",
-                "targetLine": 49,
-                "methodLine": 51
+                "targetLine": 48,
+                "methodLine": 49
               }
             ]
           },
@@ -1073,8 +1073,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getNewPlans",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/home/plans",
-                "targetLine": 64,
-                "methodLine": 66
+                "targetLine": 61,
+                "methodLine": 64
               }
             ]
           },
@@ -1090,8 +1090,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUpcomingEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/home/events",
-                "targetLine": 79,
-                "methodLine": 81
+                "targetLine": 78,
+                "methodLine": 79
               }
             ]
           },
@@ -1107,8 +1107,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 228,
-                "methodLine": 229
+                "targetLine": 325,
+                "methodLine": 326
               }
             ]
           }
@@ -1169,8 +1169,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 142,
-                "methodLine": 143
+                "targetLine": 150,
+                "methodLine": 151
               }
             ]
           },
@@ -1186,8 +1186,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 228,
-                "methodLine": 229
+                "targetLine": 325,
+                "methodLine": 326
               }
             ]
           }
@@ -1247,8 +1247,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 228,
-                "methodLine": 229
+                "targetLine": 325,
+                "methodLine": 326
               }
             ]
           }
@@ -1349,11 +1349,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "listOpenEvents",
+                "method": "searchOpenEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events",
-                "targetLine": 183,
-                "methodLine": 184
+                "targetLine": 204,
+                "methodLine": 205
               }
             ]
           },
@@ -1369,8 +1369,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 228,
-                "methodLine": 229
+                "targetLine": 325,
+                "methodLine": 326
               }
             ]
           },
@@ -1386,8 +1386,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSimilarEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/similar",
-                "targetLine": 487,
-                "methodLine": 488
+                "targetLine": 655,
+                "methodLine": 656
               }
             ]
           }
@@ -1451,8 +1451,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 142,
-                "methodLine": 143
+                "targetLine": 150,
+                "methodLine": 151
               }
             ]
           },
@@ -1468,8 +1468,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 270,
-                "methodLine": 271
+                "targetLine": 375,
+                "methodLine": 376
               }
             ]
           },
@@ -1482,11 +1482,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "createNextOccurrence",
+                "method": "addNextOccurrence",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/next-occurrence",
-                "targetLine": 123,
-                "methodLine": 124
+                "targetLine": 130,
+                "methodLine": 131
               }
             ]
           },
@@ -1502,8 +1502,8 @@ window.SCENARIO_AUDIT = {
                 "method": "exportCalendar",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/calendar",
-                "targetLine": 474,
-                "methodLine": 475
+                "targetLine": 637,
+                "methodLine": 638
               }
             ]
           },
@@ -1519,8 +1519,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSimilarEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/similar",
-                "targetLine": 487,
-                "methodLine": 488
+                "targetLine": 655,
+                "methodLine": 656
               }
             ]
           },
@@ -1536,8 +1536,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFitPreview",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/fit-preview",
-                "targetLine": 30,
-                "methodLine": 31
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -1553,8 +1553,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payByWallet",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/wallet",
-                "targetLine": 128,
-                "methodLine": 130
+                "targetLine": 148,
+                "methodLine": 150
               }
             ]
           }
@@ -1609,11 +1609,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "createEvent",
+                "method": "addEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events",
-                "targetLine": 102,
-                "methodLine": 103
+                "targetLine": 111,
+                "methodLine": 112
               }
             ]
           },
@@ -1629,8 +1629,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/publish",
-                "targetLine": 286,
-                "methodLine": 287
+                "targetLine": 390,
+                "methodLine": 391
               }
             ]
           },
@@ -1643,11 +1643,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "createRecurringEvents",
+                "method": "addRecurringEvents",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/recurring",
-                "targetLine": 504,
-                "methodLine": 505
+                "targetLine": 671,
+                "methodLine": 672
               }
             ]
           },
@@ -1663,8 +1663,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecurringGroup",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/recurring",
-                "targetLine": 542,
-                "methodLine": 543
+                "targetLine": 725,
+                "methodLine": 726
               }
             ]
           },
@@ -1677,11 +1677,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "createNextOccurrence",
+                "method": "addNextOccurrence",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/next-occurrence",
-                "targetLine": 123,
-                "methodLine": 124
+                "targetLine": 130,
+                "methodLine": 131
               }
             ]
           },
@@ -1694,11 +1694,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventCoHostController.java",
                 "controller": "EventCoHostController",
-                "method": "updatePermissions",
+                "method": "modifyPermissions",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/co-hosts/{coHostUserId}/permissions",
-                "targetLine": 35,
-                "methodLine": 36
+                "targetLine": 107,
+                "methodLine": 108
               }
             ]
           }
@@ -1758,11 +1758,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "updateEvent",
+                "method": "modifyEvent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 239,
-                "methodLine": 240
+                "targetLine": 339,
+                "methodLine": 340
               }
             ]
           },
@@ -1778,8 +1778,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 270,
-                "methodLine": 271
+                "targetLine": 375,
+                "methodLine": 376
               }
             ]
           },
@@ -1795,8 +1795,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/publish",
-                "targetLine": 286,
-                "methodLine": 287
+                "targetLine": 390,
+                "methodLine": 391
               }
             ]
           },
@@ -1812,8 +1812,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/close",
-                "targetLine": 318,
-                "methodLine": 319
+                "targetLine": 430,
+                "methodLine": 431
               }
             ]
           },
@@ -1829,8 +1829,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/cancel",
-                "targetLine": 350,
-                "methodLine": 351
+                "targetLine": 461,
+                "methodLine": 462
               }
             ]
           },
@@ -1843,11 +1843,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/reschedule/controller/RescheduleProposalController.java",
                 "controller": "RescheduleProposalController",
-                "method": "createProposal",
+                "method": "addProposal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/reschedule-proposals",
-                "targetLine": 59,
-                "methodLine": 60
+                "targetLine": 65,
+                "methodLine": 66
               }
             ]
           },
@@ -1863,8 +1863,8 @@ window.SCENARIO_AUDIT = {
                 "method": "announceToAttendees",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/announce",
-                "targetLine": 582,
-                "methodLine": 583
+                "targetLine": 776,
+                "methodLine": 777
               }
             ]
           },
@@ -1877,11 +1877,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "updateFutureEvents",
+                "method": "modifyFutureEvents",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/recurring",
-                "targetLine": 519,
-                "methodLine": 520
+                "targetLine": 690,
+                "methodLine": 691
               }
             ]
           },
@@ -1897,8 +1897,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelAllFutureEvents",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/recurring",
-                "targetLine": 533,
-                "methodLine": 534
+                "targetLine": 710,
+                "methodLine": 711
               }
             ]
           },
@@ -1914,8 +1914,8 @@ window.SCENARIO_AUDIT = {
                 "method": "changeLocationShare",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/location-share",
-                "targetLine": 262,
-                "methodLine": 263
+                "targetLine": 362,
+                "methodLine": 363
               }
             ]
           }
@@ -1976,8 +1976,8 @@ window.SCENARIO_AUDIT = {
                 "method": "attend",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/capacity",
-                "targetLine": 51,
-                "methodLine": 52
+                "targetLine": 56,
+                "methodLine": 57
               }
             ]
           },
@@ -1993,8 +1993,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancel",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/capacity",
-                "targetLine": 77,
-                "methodLine": 78
+                "targetLine": 86,
+                "methodLine": 87
               }
             ]
           },
@@ -2010,8 +2010,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyAttendance",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/capacity/me",
-                "targetLine": 226,
-                "methodLine": 227
+                "targetLine": 276,
+                "methodLine": 277
               }
             ]
           },
@@ -2027,8 +2027,8 @@ window.SCENARIO_AUDIT = {
                 "method": "applyToEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/apply",
-                "targetLine": 372,
-                "methodLine": 373
+                "targetLine": 485,
+                "methodLine": 486
               }
             ]
           },
@@ -2044,8 +2044,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelApplication",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/apply",
-                "targetLine": 394,
-                "methodLine": 395
+                "targetLine": 509,
+                "methodLine": 510
               }
             ]
           },
@@ -2061,8 +2061,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyApplications",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/users/me/applications",
-                "targetLine": 416,
-                "methodLine": 417
+                "targetLine": 543,
+                "methodLine": 544
               }
             ]
           }
@@ -2071,7 +2071,7 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 1,
-        "featureMarkerCount": 6,
+        "featureMarkerCount": 7,
         "scenarioReferenceCount": 1,
         "files": [
           "community_app/test/widget/event/event_apply_confirm_sheet_message_test.dart"
@@ -2081,8 +2081,8 @@ window.SCENARIO_AUDIT = {
           "community_app/test/audit/entry_paths_support_case_result_test.dart",
           "community_app/test/core/router/user_guide_detail_public_route_test.dart",
           "community_app/test/presentation/event/event_attendance_guidance_cards_test.dart",
-          "community_app/test/widget/event/event_action_bar_payment_cta_test.dart",
-          "community_app/test/widget/event/event_apply_confirm_sheet_message_test.dart"
+          "community_app/test/showcase/guide_rest_c_test.dart",
+          "community_app/test/widget/event/event_action_bar_payment_cta_test.dart"
         ]
       },
       "journey": {
@@ -2129,8 +2129,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getApplications",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/applications",
-                "targetLine": 408,
-                "methodLine": 409
+                "targetLine": 530,
+                "methodLine": 531
               }
             ]
           },
@@ -2146,8 +2146,8 @@ window.SCENARIO_AUDIT = {
                 "method": "approveApplication",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/approve",
-                "targetLine": 428,
-                "methodLine": 429
+                "targetLine": 556,
+                "methodLine": 557
               }
             ]
           },
@@ -2163,8 +2163,8 @@ window.SCENARIO_AUDIT = {
                 "method": "rejectApplication",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/reject",
-                "targetLine": 444,
-                "methodLine": 445
+                "targetLine": 576,
+                "methodLine": 577
               }
             ]
           }
@@ -2225,8 +2225,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSettings",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/capacity/settings",
-                "targetLine": 259,
-                "methodLine": 260
+                "targetLine": 316,
+                "methodLine": 317
               }
             ]
           },
@@ -2239,11 +2239,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/capacity/controller/CapacityController.java",
                 "controller": "CapacityController",
-                "method": "updateSettings",
+                "method": "modifySettings",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/events/{eventId}/capacity/settings",
-                "targetLine": 241,
-                "methodLine": 242
+                "targetLine": 292,
+                "methodLine": 293
               }
             ]
           },
@@ -2259,8 +2259,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getWaitlist",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/waitlist",
-                "targetLine": 125,
-                "methodLine": 126
+                "targetLine": 139,
+                "methodLine": 140
               }
             ]
           },
@@ -2276,8 +2276,8 @@ window.SCENARIO_AUDIT = {
                 "method": "promoteManual",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/capacity/{userId}/promote",
-                "targetLine": 144,
-                "methodLine": 145
+                "targetLine": 169,
+                "methodLine": 170
               }
             ]
           },
@@ -2293,8 +2293,8 @@ window.SCENARIO_AUDIT = {
                 "method": "promoteManualByAttendanceId",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/capacity/attendance/{attendanceId}/promote",
-                "targetLine": 168,
-                "methodLine": 169
+                "targetLine": 193,
+                "methodLine": 194
               }
             ]
           },
@@ -2307,11 +2307,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/capacity/controller/CapacityController.java",
                 "controller": "CapacityController",
-                "method": "removeByHost",
+                "method": "deleteByHost",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/capacity/{userId}",
-                "targetLine": 119,
-                "methodLine": 120
+                "targetLine": 143,
+                "methodLine": 144
               }
             ]
           },
@@ -2327,8 +2327,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/registration/close",
-                "targetLine": 192,
-                "methodLine": 193
+                "targetLine": 204,
+                "methodLine": 205
               },
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/capacity/controller/CapacityController.java",
@@ -2336,8 +2336,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/capacity/close",
-                "targetLine": 207,
-                "methodLine": 208
+                "targetLine": 245,
+                "methodLine": 246
               }
             ]
           },
@@ -2353,8 +2353,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reopenEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/registration/reopen",
-                "targetLine": 204,
-                "methodLine": 205
+                "targetLine": 220,
+                "methodLine": 221
               },
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/capacity/controller/CapacityController.java",
@@ -2362,8 +2362,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reopenEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/capacity/reopen",
-                "targetLine": 217,
-                "methodLine": 218
+                "targetLine": 261,
+                "methodLine": 262
               }
             ]
           }
@@ -2423,8 +2423,8 @@ window.SCENARIO_AUDIT = {
                 "method": "generateQrToken",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/check-in/qr",
-                "targetLine": 32,
-                "methodLine": 33
+                "targetLine": 51,
+                "methodLine": 52
               }
             ]
           },
@@ -2440,8 +2440,8 @@ window.SCENARIO_AUDIT = {
                 "method": "checkIn",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/check-in",
-                "targetLine": 39,
-                "methodLine": 40
+                "targetLine": 65,
+                "methodLine": 66
               }
             ]
           },
@@ -2457,8 +2457,8 @@ window.SCENARIO_AUDIT = {
                 "method": "checkInByShortCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/check-in/short-code",
-                "targetLine": 49,
-                "methodLine": 50
+                "targetLine": 82,
+                "methodLine": 83
               }
             ]
           },
@@ -2474,8 +2474,8 @@ window.SCENARIO_AUDIT = {
                 "method": "batchManualCheckIn",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/check-in/batch",
-                "targetLine": 63,
-                "methodLine": 64
+                "targetLine": 101,
+                "methodLine": 102
               }
             ]
           },
@@ -2491,8 +2491,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCheckInStats",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/check-in/stats",
-                "targetLine": 73,
-                "methodLine": 74
+                "targetLine": 117,
+                "methodLine": 118
               }
             ]
           }
@@ -2554,8 +2554,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPhotos",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/photos",
-                "targetLine": 54,
-                "methodLine": 55
+                "targetLine": 55,
+                "methodLine": 56
               }
             ]
           },
@@ -2571,8 +2571,8 @@ window.SCENARIO_AUDIT = {
                 "method": "uploadPhoto",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/photos",
-                "targetLine": 62,
-                "methodLine": 63
+                "targetLine": 67,
+                "methodLine": 68
               }
             ]
           },
@@ -2588,8 +2588,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deletePhoto",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/photos/{photoId}",
-                "targetLine": 82,
-                "methodLine": 83
+                "targetLine": 95,
+                "methodLine": 96
               }
             ]
           },
@@ -2605,8 +2605,8 @@ window.SCENARIO_AUDIT = {
                 "method": "uploadPhotosBatch",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/photos/batch",
-                "targetLine": 72,
-                "methodLine": 73
+                "targetLine": 81,
+                "methodLine": 82
               }
             ]
           },
@@ -2622,8 +2622,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getDownloadLinks",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/photos/download-links",
-                "targetLine": 93,
-                "methodLine": 94
+                "targetLine": 109,
+                "methodLine": 110
               }
             ]
           },
@@ -2639,8 +2639,8 @@ window.SCENARIO_AUDIT = {
                 "method": "likePhoto",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/photos/{photoId}/like",
-                "targetLine": 105,
-                "methodLine": 106
+                "targetLine": 125,
+                "methodLine": 126
               }
             ]
           },
@@ -2656,8 +2656,8 @@ window.SCENARIO_AUDIT = {
                 "method": "unlikePhoto",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/photos/{photoId}/like",
-                "targetLine": 115,
-                "methodLine": 116
+                "targetLine": 139,
+                "methodLine": 140
               }
             ]
           },
@@ -2673,8 +2673,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reportPhoto",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/photos/{photoId}/report",
-                "targetLine": 126,
-                "methodLine": 127
+                "targetLine": 153,
+                "methodLine": 154
               }
             ]
           },
@@ -2690,8 +2690,8 @@ window.SCENARIO_AUDIT = {
                 "method": "setPhotoHidden",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/photos/{photoId}/hide",
-                "targetLine": 138,
-                "methodLine": 139
+                "targetLine": 168,
+                "methodLine": 169
               }
             ]
           },
@@ -2707,8 +2707,8 @@ window.SCENARIO_AUDIT = {
                 "method": "setAlbumCover",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/photo-album/cover",
-                "targetLine": 153,
-                "methodLine": 154
+                "targetLine": 187,
+                "methodLine": 188
               }
             ]
           },
@@ -2724,8 +2724,8 @@ window.SCENARIO_AUDIT = {
                 "method": "extendAlbum",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/photo-album/extend",
-                "targetLine": 164,
-                "methodLine": 165
+                "targetLine": 201,
+                "methodLine": 202
               }
             ]
           },
@@ -2741,8 +2741,8 @@ window.SCENARIO_AUDIT = {
                 "method": "setAlbumLocked",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/photo-album/lock",
-                "targetLine": 173,
-                "methodLine": 174
+                "targetLine": 214,
+                "methodLine": 215
               }
             ]
           },
@@ -2758,8 +2758,8 @@ window.SCENARIO_AUDIT = {
                 "method": "restoreAlbum",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/photo-album/restore",
-                "targetLine": 183,
-                "methodLine": 184
+                "targetLine": 228,
+                "methodLine": 229
               }
             ]
           },
@@ -2775,8 +2775,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cleanupAlbum",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/photo-album/cleanup",
-                "targetLine": 194,
-                "methodLine": 195
+                "targetLine": 241,
+                "methodLine": 242
               }
             ]
           }
@@ -2837,8 +2837,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEventPlans",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/plans",
-                "targetLine": 31,
-                "methodLine": 32
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           },
@@ -2854,8 +2854,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addPlanToEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/plans",
-                "targetLine": 38,
-                "methodLine": 39
+                "targetLine": 46,
+                "methodLine": 47
               }
             ]
           },
@@ -2868,11 +2868,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventPlanMapController.java",
                 "controller": "EventPlanMapController",
-                "method": "updateMapping",
+                "method": "modifyMapping",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/plans/{mapId}",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 60,
+                "methodLine": 61
               }
             ]
           },
@@ -2885,11 +2885,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventPlanMapController.java",
                 "controller": "EventPlanMapController",
-                "method": "removePlanFromEvent",
+                "method": "deletePlanFromEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/plans/{mapId}",
-                "targetLine": 68,
-                "methodLine": 69
+                "targetLine": 87,
+                "methodLine": 88
               }
             ]
           },
@@ -2905,8 +2905,8 @@ window.SCENARIO_AUDIT = {
                 "method": "toggleActive",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/plans/{mapId}/toggle-active",
-                "targetLine": 77,
-                "methodLine": 78
+                "targetLine": 101,
+                "methodLine": 102
               }
             ]
           },
@@ -2922,8 +2922,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reorderPlans",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/events/{eventId}/plans/order",
-                "targetLine": 60,
-                "methodLine": 61
+                "targetLine": 74,
+                "methodLine": 75
               }
             ]
           }
@@ -2981,8 +2981,8 @@ window.SCENARIO_AUDIT = {
                 "method": "add",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/wishlist",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 44,
+                "methodLine": 45
               }
             ]
           },
@@ -2995,11 +2995,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/WishlistController.java",
                 "controller": "WishlistController",
-                "method": "remove",
+                "method": "delete",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/wishlist",
-                "targetLine": 46,
-                "methodLine": 47
+                "targetLine": 59,
+                "methodLine": 60
               }
             ]
           },
@@ -3015,8 +3015,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyWishlist",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/wishlist",
-                "targetLine": 54,
-                "methodLine": 55
+                "targetLine": 74,
+                "methodLine": 75
               }
             ]
           }
@@ -3070,18 +3070,18 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F03-12:1",
-            "label": "GET /api/v1/events/my — 내가 호스트인 이벤트",
+            "label": "GET /api/v1/events/me — 내가 호스트인 이벤트",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "listMyEvents",
+                "method": "searchMyEvents",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/events/my",
-                "targetLine": 192,
-                "methodLine": 193
+                "httpPath": "/api/v1/events/me",
+                "targetLine": 218,
+                "methodLine": 219
               }
             ]
           },
@@ -3097,8 +3097,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyApplications",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/users/me/applications",
-                "targetLine": 416,
-                "methodLine": 417
+                "targetLine": 543,
+                "methodLine": 544
               }
             ]
           },
@@ -3114,42 +3114,42 @@ window.SCENARIO_AUDIT = {
                 "method": "getLogs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/capacity/logs",
-                "targetLine": 197,
-                "methodLine": 198
+                "targetLine": 229,
+                "methodLine": 230
               }
             ]
           },
           {
             "id": "F03-12:4",
-            "label": "GET /api/v1/events/my/history — 지난 주최 이벤트",
+            "label": "GET /api/v1/events/me/history — 지난 주최 이벤트",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "listMyEventHistory",
+                "method": "searchMyEventHistory",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/events/my/history",
-                "targetLine": 209,
-                "methodLine": 210
+                "httpPath": "/api/v1/events/me/history",
+                "targetLine": 245,
+                "methodLine": 246
               }
             ]
           },
           {
             "id": "F03-12:5",
-            "label": "GET /api/v1/events/my/attended — 참석한 종료 이벤트",
+            "label": "GET /api/v1/events/me/attended — 참석한 종료 이벤트",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventController.java",
                 "controller": "EventController",
-                "method": "listMyAttendedHistory",
+                "method": "searchMyAttendedHistory",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/events/my/attended",
-                "targetLine": 218,
-                "methodLine": 219
+                "httpPath": "/api/v1/events/me/attended",
+                "targetLine": 259,
+                "methodLine": 260
               }
             ]
           }
@@ -3207,8 +3207,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBankInstructions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/bank-instructions",
-                "targetLine": 61,
-                "methodLine": 64
+                "targetLine": 67,
+                "methodLine": 70
               }
             ]
           },
@@ -3224,8 +3224,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyPayment",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/me",
-                "targetLine": 72,
-                "methodLine": 75
+                "targetLine": 82,
+                "methodLine": 85
               }
             ]
           },
@@ -3241,8 +3241,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyPayments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/me/payments",
-                "targetLine": 87,
-                "methodLine": 90
+                "targetLine": 97,
+                "methodLine": 100
               }
             ]
           },
@@ -3258,8 +3258,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPendingBankQueue",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/bank/pending",
-                "targetLine": 98,
-                "methodLine": 101
+                "targetLine": 112,
+                "methodLine": 115
               }
             ]
           },
@@ -3275,8 +3275,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBankPayments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/payments",
-                "targetLine": 112,
-                "methodLine": 115
+                "targetLine": 128,
+                "methodLine": 131
               }
             ]
           },
@@ -3292,8 +3292,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payByWallet",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/wallet",
-                "targetLine": 128,
-                "methodLine": 130
+                "targetLine": 148,
+                "methodLine": 150
               }
             ]
           },
@@ -3309,8 +3309,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bankDeclare",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/bank-declare",
-                "targetLine": 146,
-                "methodLine": 147
+                "targetLine": 171,
+                "methodLine": 172
               }
             ]
           },
@@ -3326,8 +3326,8 @@ window.SCENARIO_AUDIT = {
                 "method": "convertPrepaymentToPoint",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/point-conversion",
-                "targetLine": 161,
-                "methodLine": 164
+                "targetLine": 185,
+                "methodLine": 188
               }
             ]
           },
@@ -3343,8 +3343,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bankConfirm",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/bank-confirm",
-                "targetLine": 175,
-                "methodLine": 178
+                "targetLine": 203,
+                "methodLine": 206
               }
             ]
           },
@@ -3360,8 +3360,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bankReject",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/bank-reject",
-                "targetLine": 196,
-                "methodLine": 199
+                "targetLine": 241,
+                "methodLine": 244
               }
             ]
           },
@@ -3377,8 +3377,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmRefundReceipt",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/refund-receipt",
-                "targetLine": 220,
-                "methodLine": 223
+                "targetLine": 263,
+                "methodLine": 266
               }
             ]
           },
@@ -3394,8 +3394,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeNotReceived",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/payments/{paymentId}/close-not-received",
-                "targetLine": 235,
-                "methodLine": 238
+                "targetLine": 360,
+                "methodLine": 363
               }
             ]
           },
@@ -3411,8 +3411,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refundBankConfirm",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/refund-bank-confirm",
-                "targetLine": 253,
-                "methodLine": 256
+                "targetLine": 380,
+                "methodLine": 383
               }
             ]
           }
@@ -3421,14 +3421,15 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 2,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 2,
         "scenarioReferenceCount": 2,
         "files": [
           "community_app/test/core/router/event_payment_queue_route_gate_test.dart",
           "community_app/test/widget/event/event_bank_declare_refusal_test.dart"
         ],
         "markerCandidateFiles": [
-          "community_app/test/presentation/event/event_payment_policy_guidance_card_test.dart"
+          "community_app/test/presentation/event/event_payment_policy_guidance_card_test.dart",
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart"
         ]
       },
       "journey": {
@@ -3475,8 +3476,8 @@ window.SCENARIO_AUDIT = {
                 "method": "overview",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/transport/coordination",
-                "targetLine": 30,
-                "methodLine": 31
+                "targetLine": 37,
+                "methodLine": 38
               }
             ]
           },
@@ -3492,8 +3493,8 @@ window.SCENARIO_AUDIT = {
                 "method": "policy",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/events/{eventId}/transport/coordination/policy",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 62,
+                "methodLine": 63
               }
             ]
           },
@@ -3509,8 +3510,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getConfig",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/transport",
-                "targetLine": 28,
-                "methodLine": 29
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           },
@@ -3523,11 +3524,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/transport/controller/EventTransportController.java",
                 "controller": "EventTransportController",
-                "method": "updateConfig",
+                "method": "modifyConfig",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/events/{eventId}/transport/config",
-                "targetLine": 34,
-                "methodLine": 35
+                "targetLine": 43,
+                "methodLine": 44
               }
             ]
           }
@@ -3544,13 +3545,11 @@ window.SCENARIO_AUDIT = {
         "markerCandidateFiles": []
       },
       "journey": {
-        "directlyLinked": true,
-        "count": 1,
+        "directlyLinked": false,
+        "count": 0,
         "featureMarkerCount": 0,
-        "scenarioReferenceCount": 1,
-        "files": [
-          "community_app/scripts/e2e/README.md"
-        ],
+        "scenarioReferenceCount": 0,
+        "files": [],
         "markerCandidateFiles": []
       },
       "evidenceStage": 3,
@@ -3586,11 +3585,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/transport/controller/VehicleOfferController.java",
                 "controller": "VehicleOfferController",
-                "method": "list",
+                "method": "get",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/transport/offers",
-                "targetLine": 24,
-                "methodLine": 25
+                "targetLine": 35,
+                "methodLine": 36
               }
             ]
           },
@@ -3603,11 +3602,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/transport/controller/VehicleOfferController.java",
                 "controller": "VehicleOfferController",
-                "method": "create",
+                "method": "add",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/offers",
-                "targetLine": 30,
-                "methodLine": 31
+                "targetLine": 47,
+                "methodLine": 48
               }
             ]
           },
@@ -3620,11 +3619,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/transport/controller/VehicleOfferController.java",
                 "controller": "VehicleOfferController",
-                "method": "update",
+                "method": "modify",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/events/{eventId}/transport/offers/{offerId}",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 59,
+                "methodLine": 60
               }
             ]
           },
@@ -3640,8 +3639,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdraw",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/offers/{offerId}/withdraw",
-                "targetLine": 42,
-                "methodLine": 44
+                "targetLine": 71,
+                "methodLine": 73
               }
             ]
           },
@@ -3657,8 +3656,8 @@ window.SCENARIO_AUDIT = {
                 "method": "decide",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/offers/{offerId}/decision",
-                "targetLine": 49,
-                "methodLine": 50
+                "targetLine": 84,
+                "methodLine": 85
               }
             ]
           },
@@ -3674,8 +3673,8 @@ window.SCENARIO_AUDIT = {
                 "method": "intent",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/events/{eventId}/transport/coordination/my-intent",
-                "targetLine": 42,
-                "methodLine": 43
+                "targetLine": 74,
+                "methodLine": 75
               }
             ]
           },
@@ -3691,8 +3690,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancel",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/vehicles/{vehicleId}/cancel",
-                "targetLine": 21,
-                "methodLine": 23
+                "targetLine": 30,
+                "methodLine": 32
               }
             ]
           },
@@ -3708,8 +3707,8 @@ window.SCENARIO_AUDIT = {
                 "method": "leave",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/leave",
-                "targetLine": 28,
-                "methodLine": 30
+                "targetLine": 43,
+                "methodLine": 45
               }
             ]
           },
@@ -3725,8 +3724,8 @@ window.SCENARIO_AUDIT = {
                 "method": "replace",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/coordination/vehicles/{vehicleId}/replacement",
-                "targetLine": 66,
-                "methodLine": 67
+                "targetLine": 123,
+                "methodLine": 124
               }
             ]
           },
@@ -3742,8 +3741,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reportVehicle",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/vehicles/{vehicleId}/report",
-                "targetLine": 50,
-                "methodLine": 51
+                "targetLine": 58,
+                "methodLine": 59
               }
             ]
           }
@@ -3801,8 +3800,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addBus",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/coordination/buses",
-                "targetLine": 48,
-                "methodLine": 49
+                "targetLine": 87,
+                "methodLine": 88
               }
             ]
           },
@@ -3818,8 +3817,8 @@ window.SCENARIO_AUDIT = {
                 "method": "adjust",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/coordination/assignments",
-                "targetLine": 54,
-                "methodLine": 55
+                "targetLine": 99,
+                "methodLine": 100
               }
             ]
           },
@@ -3835,8 +3834,8 @@ window.SCENARIO_AUDIT = {
                 "method": "moveSelf",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/coordination/my-assignment",
-                "targetLine": 60,
-                "methodLine": 61
+                "targetLine": 111,
+                "methodLine": 112
               }
             ]
           },
@@ -3852,8 +3851,8 @@ window.SCENARIO_AUDIT = {
                 "method": "change",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/transport/coordination/vehicles/{vehicleId}/layout",
-                "targetLine": 21,
-                "methodLine": 22
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -3869,8 +3868,8 @@ window.SCENARIO_AUDIT = {
                 "method": "history",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/transport/coordination/vehicles/{vehicleId}/layout-changes",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 44,
+                "methodLine": 45
               }
             ]
           },
@@ -3886,8 +3885,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reportSeat",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/vehicles/{vehicleId}/seats/{seatNo}/report",
-                "targetLine": 38,
-                "methodLine": 39
+                "targetLine": 41,
+                "methodLine": 42
               }
             ]
           }
@@ -3944,17 +3943,17 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/admin-app/src/main/java/com/endside/community/event/controller/ManageVehicleLayoutController.java",
                 "controller": "ManageVehicleLayoutController",
-                "method": "list",
+                "method": "get",
                 "httpMethod": "GET",
                 "httpPath": "/admin/v1/manage/vehicle-layouts",
-                "targetLine": 39,
-                "methodLine": 40
+                "targetLine": 42,
+                "methodLine": 43
               }
             ]
           },
           {
             "id": "F03-17:2",
-            "label": "GET /admin/v1/manage/vehicle-layouts/{id} — 관리 상세",
+            "label": "GET /admin/v1/manage/vehicle-layouts/{vehicleLayoutId} — 관리 상세",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -3963,9 +3962,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ManageVehicleLayoutController",
                 "method": "detail",
                 "httpMethod": "GET",
-                "httpPath": "/admin/v1/manage/vehicle-layouts/{id}",
-                "targetLine": 47,
-                "methodLine": 48
+                "httpPath": "/admin/v1/manage/vehicle-layouts/{vehicleLayoutId}",
+                "targetLine": 52,
+                "methodLine": 53
               }
             ]
           },
@@ -3978,34 +3977,34 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/admin-app/src/main/java/com/endside/community/event/controller/ManageVehicleLayoutController.java",
                 "controller": "ManageVehicleLayoutController",
-                "method": "create",
+                "method": "add",
                 "httpMethod": "POST",
                 "httpPath": "/admin/v1/manage/vehicle-layouts",
-                "targetLine": 56,
-                "methodLine": 57
+                "targetLine": 64,
+                "methodLine": 65
               }
             ]
           },
           {
             "id": "F03-17:4",
-            "label": "PUT /admin/v1/manage/vehicle-layouts/{id} — 이름·설명 수정",
+            "label": "PUT /admin/v1/manage/vehicle-layouts/{vehicleLayoutId} — 이름·설명 수정",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/admin-app/src/main/java/com/endside/community/event/controller/ManageVehicleLayoutController.java",
                 "controller": "ManageVehicleLayoutController",
-                "method": "update",
+                "method": "modify",
                 "httpMethod": "PUT",
-                "httpPath": "/admin/v1/manage/vehicle-layouts/{id}",
-                "targetLine": 66,
-                "methodLine": 67
+                "httpPath": "/admin/v1/manage/vehicle-layouts/{vehicleLayoutId}",
+                "targetLine": 77,
+                "methodLine": 78
               }
             ]
           },
           {
             "id": "F03-17:5",
-            "label": "POST /admin/v1/manage/vehicle-layouts/{id}/clone — 원본·좌석 복제",
+            "label": "POST /admin/v1/manage/vehicle-layouts/{vehicleLayoutId}/clone — 원본·좌석 복제",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4014,15 +4013,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ManageVehicleLayoutController",
                 "method": "cloneLayout",
                 "httpMethod": "POST",
-                "httpPath": "/admin/v1/manage/vehicle-layouts/{id}/clone",
-                "targetLine": 76,
-                "methodLine": 77
+                "httpPath": "/admin/v1/manage/vehicle-layouts/{vehicleLayoutId}/clone",
+                "targetLine": 90,
+                "methodLine": 91
               }
             ]
           },
           {
             "id": "F03-17:6",
-            "label": "DELETE /admin/v1/manage/vehicle-layouts/{id} — 미사용 비활성 삭제",
+            "label": "DELETE /admin/v1/manage/vehicle-layouts/{vehicleLayoutId} — 미사용 비활성 삭제",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4031,15 +4030,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ManageVehicleLayoutController",
                 "method": "delete",
                 "httpMethod": "DELETE",
-                "httpPath": "/admin/v1/manage/vehicle-layouts/{id}",
-                "targetLine": 87,
-                "methodLine": 88
+                "httpPath": "/admin/v1/manage/vehicle-layouts/{vehicleLayoutId}",
+                "targetLine": 104,
+                "methodLine": 105
               }
             ]
           },
           {
             "id": "F03-17:7",
-            "label": "POST /admin/v1/manage/vehicle-layouts/{id}/seats — 좌석표 저장",
+            "label": "POST /admin/v1/manage/vehicle-layouts/{vehicleLayoutId}/seats — 좌석표 저장",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4048,15 +4047,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ManageVehicleLayoutController",
                 "method": "registerSeatMap",
                 "httpMethod": "POST",
-                "httpPath": "/admin/v1/manage/vehicle-layouts/{id}/seats",
-                "targetLine": 97,
-                "methodLine": 98
+                "httpPath": "/admin/v1/manage/vehicle-layouts/{vehicleLayoutId}/seats",
+                "targetLine": 118,
+                "methodLine": 119
               }
             ]
           },
           {
             "id": "F03-17:8",
-            "label": "POST /admin/v1/manage/vehicle-layouts/{id}/verify — 실물 확인 기록",
+            "label": "POST /admin/v1/manage/vehicle-layouts/{vehicleLayoutId}/verify — 실물 확인 기록",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4065,15 +4064,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ManageVehicleLayoutController",
                 "method": "verify",
                 "httpMethod": "POST",
-                "httpPath": "/admin/v1/manage/vehicle-layouts/{id}/verify",
-                "targetLine": 107,
-                "methodLine": 108
+                "httpPath": "/admin/v1/manage/vehicle-layouts/{vehicleLayoutId}/verify",
+                "targetLine": 131,
+                "methodLine": 132
               }
             ]
           },
           {
             "id": "F03-17:9",
-            "label": "PATCH /admin/v1/manage/vehicle-layouts/{id}/active — 사용 시작·중지",
+            "label": "PATCH /admin/v1/manage/vehicle-layouts/{vehicleLayoutId}/active — 사용 시작·중지",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4082,9 +4081,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ManageVehicleLayoutController",
                 "method": "setActive",
                 "httpMethod": "PATCH",
-                "httpPath": "/admin/v1/manage/vehicle-layouts/{id}/active",
-                "targetLine": 117,
-                "methodLine": 118
+                "httpPath": "/admin/v1/manage/vehicle-layouts/{vehicleLayoutId}/active",
+                "targetLine": 144,
+                "methodLine": 145
               }
             ]
           },
@@ -4100,14 +4099,14 @@ window.SCENARIO_AUDIT = {
                 "method": "verified",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/vehicle-layouts/verified",
-                "targetLine": 31,
-                "methodLine": 32
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           },
           {
             "id": "F03-17:11",
-            "label": "GET /api/v1/vehicle-layouts/{id}/seats — 좌석표 읽기",
+            "label": "GET /api/v1/vehicle-layouts/{vehicleLayoutId}/seats — 좌석표 읽기",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4116,9 +4115,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "VehicleLayoutController",
                 "method": "seats",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/vehicle-layouts/{id}/seats",
-                "targetLine": 36,
-                "methodLine": 37
+                "httpPath": "/api/v1/vehicle-layouts/{vehicleLayoutId}/seats",
+                "targetLine": 44,
+                "methodLine": 45
               }
             ]
           }
@@ -4133,7 +4132,7 @@ window.SCENARIO_AUDIT = {
           "community_admin_front/e2e/vehicle-layouts.spec.ts"
         ],
         "markerCandidateFiles": [
-          "community_api/api-app/src/test/java/com/endside/community/event/transport/service/TransportCoordinationDataJpaTest.java",
+          "community_api/api-app/src/test/java/com/endside/community/event/transport/service/TransportCoordinationCommitTest.java",
           "community_app/test/presentation/event/reschedule_proposal_guidance_card_test.dart"
         ]
       },
@@ -4183,8 +4182,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEventDemographics",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/demographics",
-                "targetLine": 173,
-                "methodLine": 174
+                "targetLine": 188,
+                "methodLine": 189
               }
             ]
           }
@@ -4242,11 +4241,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/reschedule/controller/RescheduleProposalController.java",
                 "controller": "RescheduleProposalController",
-                "method": "createProposal",
+                "method": "addProposal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/reschedule-proposals",
-                "targetLine": 59,
-                "methodLine": 60
+                "targetLine": 65,
+                "methodLine": 66
               }
             ]
           },
@@ -4262,8 +4261,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBatch",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/reschedule-proposals/{batchId}",
-                "targetLine": 76,
-                "methodLine": 77
+                "targetLine": 87,
+                "methodLine": 88
               }
             ]
           },
@@ -4279,8 +4278,8 @@ window.SCENARIO_AUDIT = {
                 "method": "applyBatch",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/reschedule-proposals/{batchId}/apply",
-                "targetLine": 90,
-                "methodLine": 91
+                "targetLine": 101,
+                "methodLine": 102
               }
             ]
           },
@@ -4296,8 +4295,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdrawBatch",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/reschedule-proposals/{batchId}",
-                "targetLine": 118,
-                "methodLine": 119
+                "targetLine": 131,
+                "methodLine": 132
               }
             ]
           },
@@ -4313,8 +4312,8 @@ window.SCENARIO_AUDIT = {
                 "method": "respond",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/reschedule-proposals/{proposalId}/response",
-                "targetLine": 133,
-                "methodLine": 134
+                "targetLine": 146,
+                "methodLine": 147
               }
             ]
           },
@@ -4330,8 +4329,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProposal",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/reschedule-proposals/{proposalId}",
-                "targetLine": 150,
-                "methodLine": 151
+                "targetLine": 164,
+                "methodLine": 165
               }
             ]
           },
@@ -4347,8 +4346,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProposals",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/reschedule-proposals",
-                "targetLine": 162,
-                "methodLine": 163
+                "targetLine": 178,
+                "methodLine": 179
               }
             ]
           }
@@ -4408,8 +4407,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirm",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/no-shows",
-                "targetLine": 48,
-                "methodLine": 49
+                "targetLine": 51,
+                "methodLine": 52
               }
             ]
           },
@@ -4425,8 +4424,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmBatch",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/no-shows/batch",
-                "targetLine": 59,
-                "methodLine": 60
+                "targetLine": 66,
+                "methodLine": 67
               }
             ]
           },
@@ -4439,11 +4438,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/capacity/controller/EventNoShowController.java",
                 "controller": "EventNoShowController",
-                "method": "list",
+                "method": "get",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/no-shows",
-                "targetLine": 70,
-                "methodLine": 71
+                "targetLine": 80,
+                "methodLine": 81
               }
             ]
           },
@@ -4459,8 +4458,8 @@ window.SCENARIO_AUDIT = {
                 "method": "appeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/no-shows/{noShowId}/appeal",
-                "targetLine": 82,
-                "methodLine": 83
+                "targetLine": 94,
+                "methodLine": 95
               }
             ]
           },
@@ -4476,8 +4475,8 @@ window.SCENARIO_AUDIT = {
                 "method": "appealEvidenceDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/no-shows/{noShowId}/appeal-evidence/{fileId}/download-url",
-                "targetLine": 100,
-                "methodLine": 101
+                "targetLine": 112,
+                "methodLine": 113
               }
             ]
           },
@@ -4493,8 +4492,8 @@ window.SCENARIO_AUDIT = {
                 "method": "overturn",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/no-shows/{noShowId}/overturn",
-                "targetLine": 116,
-                "methodLine": 117
+                "targetLine": 129,
+                "methodLine": 130
               }
             ]
           },
@@ -4510,8 +4509,8 @@ window.SCENARIO_AUDIT = {
                 "method": "rejectAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/no-shows/{noShowId}/appeal/reject",
-                "targetLine": 136,
-                "methodLine": 137
+                "targetLine": 148,
+                "methodLine": 149
               }
             ]
           },
@@ -4524,11 +4523,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/refundpolicy/controller/RefundPolicyController.java",
                 "controller": "RefundPolicyController",
-                "method": "createNoShowRefund",
+                "method": "addNoShowRefund",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/no-show-refund",
-                "targetLine": 68,
-                "methodLine": 69
+                "targetLine": 77,
+                "methodLine": 78
               }
             ]
           },
@@ -4544,8 +4543,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getNoShowRefund",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/no-show-refund",
-                "targetLine": 84,
-                "methodLine": 85
+                "targetLine": 99,
+                "methodLine": 100
               }
             ]
           },
@@ -4561,8 +4560,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyNoShowAdjustment",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/no-show-refund/me",
-                "targetLine": 100,
-                "methodLine": 101
+                "targetLine": 113,
+                "methodLine": 114
               }
             ]
           },
@@ -4578,8 +4577,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyNoShowAdjustmentEvidenceDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/no-show-refund/me/evidence/{fileId}/download-url",
-                "targetLine": 111,
-                "methodLine": 112
+                "targetLine": 125,
+                "methodLine": 126
               }
             ]
           },
@@ -4595,8 +4594,8 @@ window.SCENARIO_AUDIT = {
                 "method": "preview",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/refund-preview",
-                "targetLine": 49,
-                "methodLine": 50
+                "targetLine": 59,
+                "methodLine": 60
               }
             ]
           }
@@ -4659,8 +4658,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs",
-                "targetLine": 89,
-                "methodLine": 90
+                "targetLine": 94,
+                "methodLine": 95
               }
             ]
           }
@@ -4716,7 +4715,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F04-02:1",
-            "label": "GET /api/v1/clubs/{id} — 클럽 상세와 가입·탈퇴",
+            "label": "GET /api/v1/clubs/{clubId} — 클럽 상세와 가입·탈퇴",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4725,15 +4724,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getClub",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}",
-                "targetLine": 100,
-                "methodLine": 101
+                "httpPath": "/api/v1/clubs/{clubId}",
+                "targetLine": 107,
+                "methodLine": 108
               }
             ]
           },
           {
             "id": "F04-02:2",
-            "label": "POST /api/v1/clubs/{id}/join — 클럽 상세와 가입·탈퇴",
+            "label": "POST /api/v1/clubs/{clubId}/join — 클럽 상세와 가입·탈퇴",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4742,15 +4741,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "joinClub",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/join",
-                "targetLine": 155,
-                "methodLine": 156
+                "httpPath": "/api/v1/clubs/{clubId}/join",
+                "targetLine": 176,
+                "methodLine": 177
               }
             ]
           },
           {
             "id": "F04-02:3",
-            "label": "DELETE /api/v1/clubs/{id}/leave — 클럽 상세와 가입·탈퇴",
+            "label": "DELETE /api/v1/clubs/{clubId}/leave — 클럽 상세와 가입·탈퇴",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4759,9 +4758,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "leaveClub",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/clubs/{id}/leave",
-                "targetLine": 175,
-                "methodLine": 176
+                "httpPath": "/api/v1/clubs/{clubId}/leave",
+                "targetLine": 195,
+                "methodLine": 196
               }
             ]
           },
@@ -4777,8 +4776,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFitPreview",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/fit-preview",
-                "targetLine": 31,
-                "methodLine": 32
+                "targetLine": 37,
+                "methodLine": 38
               }
             ]
           },
@@ -4794,8 +4793,8 @@ window.SCENARIO_AUDIT = {
                 "method": "events",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/previews/events",
-                "targetLine": 21,
-                "methodLine": 22
+                "targetLine": 37,
+                "methodLine": 38
               }
             ]
           },
@@ -4811,8 +4810,8 @@ window.SCENARIO_AUDIT = {
                 "method": "members",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/previews/members",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 70,
+                "methodLine": 71
               }
             ]
           }
@@ -4876,34 +4875,34 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubController.java",
                 "controller": "ClubController",
-                "method": "createClub",
+                "method": "addClub",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs",
-                "targetLine": 77,
-                "methodLine": 78
+                "targetLine": 81,
+                "methodLine": 82
               }
             ]
           },
           {
             "id": "F04-03:2",
-            "label": "PATCH /api/v1/clubs/{id} — 수정",
+            "label": "PATCH /api/v1/clubs/{clubId} — 수정",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubController.java",
                 "controller": "ClubController",
-                "method": "updateClub",
+                "method": "modifyClub",
                 "httpMethod": "PATCH",
-                "httpPath": "/api/v1/clubs/{id}",
-                "targetLine": 117,
-                "methodLine": 118
+                "httpPath": "/api/v1/clubs/{clubId}",
+                "targetLine": 134,
+                "methodLine": 135
               }
             ]
           },
           {
             "id": "F04-03:3",
-            "label": "DELETE /api/v1/clubs/{id} — 폐쇄",
+            "label": "DELETE /api/v1/clubs/{clubId} — 폐쇄",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4912,15 +4911,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "deleteClub",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/clubs/{id}",
-                "targetLine": 130,
-                "methodLine": 131
+                "httpPath": "/api/v1/clubs/{clubId}",
+                "targetLine": 148,
+                "methodLine": 149
               }
             ]
           },
           {
             "id": "F04-03:4",
-            "label": "POST /api/v1/clubs/{id}/transfer-ownership — 소유권 이전",
+            "label": "POST /api/v1/clubs/{clubId}/transfer-ownership — 소유권 이전",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -4929,9 +4928,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "transferOwnership",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/transfer-ownership",
-                "targetLine": 252,
-                "methodLine": 253
+                "httpPath": "/api/v1/clubs/{clubId}/transfer-ownership",
+                "targetLine": 279,
+                "methodLine": 280
               }
             ]
           },
@@ -4947,8 +4946,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyOwnershipTransfers",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/ownership-transfers/me",
-                "targetLine": 261,
-                "methodLine": 262
+                "targetLine": 293,
+                "methodLine": 294
               }
             ]
           },
@@ -4964,8 +4963,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getOwnershipTransfer",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/ownership-transfers/{transferId}",
-                "targetLine": 268,
-                "methodLine": 269
+                "targetLine": 307,
+                "methodLine": 308
               }
             ]
           },
@@ -4981,8 +4980,8 @@ window.SCENARIO_AUDIT = {
                 "method": "acceptOwnershipTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/ownership-transfers/{transferId}/accept",
-                "targetLine": 275,
-                "methodLine": 276
+                "targetLine": 322,
+                "methodLine": 323
               }
             ]
           },
@@ -4998,8 +4997,8 @@ window.SCENARIO_AUDIT = {
                 "method": "declineOwnershipTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/ownership-transfers/{transferId}/decline",
-                "targetLine": 284,
-                "methodLine": 285
+                "targetLine": 336,
+                "methodLine": 337
               }
             ]
           },
@@ -5015,14 +5014,14 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelOwnershipTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/ownership-transfers/{transferId}/cancel",
-                "targetLine": 293,
-                "methodLine": 294
+                "targetLine": 350,
+                "methodLine": 351
               }
             ]
           },
           {
             "id": "F04-03:10",
-            "label": "GET /api/v1/clubs/{id}/fund/debt — 클럽 폐쇄·소유권 이전",
+            "label": "GET /api/v1/clubs/{clubId}/fund/debt — 클럽 폐쇄·소유권 이전",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5031,9 +5030,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getFundDebt",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/fund/debt",
-                "targetLine": 598,
-                "methodLine": 599
+                "httpPath": "/api/v1/clubs/{clubId}/fund/debt",
+                "targetLine": 767,
+                "methodLine": 768
               }
             ]
           }
@@ -5089,7 +5088,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F04-04:1",
-            "label": "GET /api/v1/clubs/{id}/members — 멤버 목록",
+            "label": "GET /api/v1/clubs/{clubId}/members — 멤버 목록",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5098,15 +5097,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getMembers",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/members",
-                "targetLine": 194,
-                "methodLine": 195
+                "httpPath": "/api/v1/clubs/{clubId}/members",
+                "targetLine": 215,
+                "methodLine": 216
               }
             ]
           },
           {
             "id": "F04-04:2",
-            "label": "POST /api/v1/clubs/{id}/members/{userId}/role — 역할 변경",
+            "label": "POST /api/v1/clubs/{clubId}/members/{userId}/role — 역할 변경",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5115,15 +5114,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "changeRole",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/members/{userId}/role",
-                "targetLine": 213,
-                "methodLine": 214
+                "httpPath": "/api/v1/clubs/{clubId}/members/{userId}/role",
+                "targetLine": 241,
+                "methodLine": 242
               }
             ]
           },
           {
             "id": "F04-04:3",
-            "label": "POST /api/v1/clubs/{id}/members/{userId}/kick",
+            "label": "POST /api/v1/clubs/{clubId}/members/{userId}/kick",
             "status": "verified",
             "note": "옛 DELETE 강퇴는 제거됐다. 현재 POST 명령과 요청 고유키를 사용한다.",
             "endpoints": [
@@ -5132,9 +5131,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "kickMember",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/members/{userId}/kick",
-                "targetLine": 234,
-                "methodLine": 235
+                "httpPath": "/api/v1/clubs/{clubId}/members/{userId}/kick",
+                "targetLine": 256,
+                "methodLine": 257
               }
             ]
           },
@@ -5145,13 +5144,13 @@ window.SCENARIO_AUDIT = {
             "note": "",
             "endpoints": [
               {
-                "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubMemberPermissionController.java",
-                "controller": "ClubMemberPermissionController",
-                "method": "listAdmins",
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubAdminMemberPermissionController.java",
+                "controller": "ClubAdminMemberPermissionController",
+                "method": "getAdmins",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/members/permissions/admins",
-                "targetLine": 50,
-                "methodLine": 53
+                "targetLine": 46,
+                "methodLine": 47
               }
             ]
           },
@@ -5162,13 +5161,13 @@ window.SCENARIO_AUDIT = {
             "note": "",
             "endpoints": [
               {
-                "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubMemberPermissionController.java",
-                "controller": "ClubMemberPermissionController",
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubAdminMemberPermissionController.java",
+                "controller": "ClubAdminMemberPermissionController",
                 "method": "getPermissionFlags",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/members/permissions/{memberUserId}",
-                "targetLine": 64,
-                "methodLine": 66
+                "targetLine": 60,
+                "methodLine": 61
               }
             ]
           },
@@ -5179,13 +5178,13 @@ window.SCENARIO_AUDIT = {
             "note": "",
             "endpoints": [
               {
-                "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubMemberPermissionController.java",
-                "controller": "ClubMemberPermissionController",
-                "method": "updatePermissionFlags",
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubAdminMemberPermissionController.java",
+                "controller": "ClubAdminMemberPermissionController",
+                "method": "modifyPermissionFlags",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/members/permissions/{memberUserId}",
-                "targetLine": 78,
-                "methodLine": 80
+                "targetLine": 75,
+                "methodLine": 76
               }
             ]
           }
@@ -5249,7 +5248,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F04-05:1",
-            "label": "GET /api/v1/clubs/{id}/waitlist",
+            "label": "GET /api/v1/clubs/{clubId}/waitlist",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5258,15 +5257,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getWaitlist",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/waitlist",
-                "targetLine": 324,
-                "methodLine": 325
+                "httpPath": "/api/v1/clubs/{clubId}/waitlist",
+                "targetLine": 416,
+                "methodLine": 417
               }
             ]
           },
           {
             "id": "F04-05:2",
-            "label": "POST /api/v1/clubs/{id}/waitlist/{waitId}/approve",
+            "label": "POST /api/v1/clubs/{clubId}/waitlist/{waitId}/approve",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5275,15 +5274,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "approveApplication",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/waitlist/{waitId}/approve",
-                "targetLine": 332,
-                "methodLine": 333
+                "httpPath": "/api/v1/clubs/{clubId}/waitlist/{waitId}/approve",
+                "targetLine": 432,
+                "methodLine": 433
               }
             ]
           },
           {
             "id": "F04-05:3",
-            "label": "POST /api/v1/clubs/{id}/waitlist/{waitId}/reject",
+            "label": "POST /api/v1/clubs/{clubId}/waitlist/{waitId}/reject",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5292,15 +5291,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "rejectApplication",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/waitlist/{waitId}/reject",
-                "targetLine": 341,
-                "methodLine": 342
+                "httpPath": "/api/v1/clubs/{clubId}/waitlist/{waitId}/reject",
+                "targetLine": 446,
+                "methodLine": 447
               }
             ]
           },
           {
             "id": "F04-05:4",
-            "label": "POST /api/v1/clubs/{id}/invitations",
+            "label": "POST /api/v1/clubs/{clubId}/invitations",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5309,15 +5308,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "inviteMember",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/invitations",
-                "targetLine": 352,
-                "methodLine": 353
+                "httpPath": "/api/v1/clubs/{clubId}/invitations",
+                "targetLine": 462,
+                "methodLine": 463
               }
             ]
           },
           {
             "id": "F04-05:5",
-            "label": "POST /api/v1/clubs/{id}/invitations/{invitationId}/accept",
+            "label": "POST /api/v1/clubs/{clubId}/invitations/{invitationId}/accept",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5326,15 +5325,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "acceptInvite",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/invitations/{invitationId}/accept",
-                "targetLine": 361,
-                "methodLine": 362
+                "httpPath": "/api/v1/clubs/{clubId}/invitations/{invitationId}/accept",
+                "targetLine": 476,
+                "methodLine": 477
               }
             ]
           },
           {
             "id": "F04-05:6",
-            "label": "POST /api/v1/clubs/{id}/invitations/{invitationId}/decline",
+            "label": "POST /api/v1/clubs/{clubId}/invitations/{invitationId}/decline",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5343,15 +5342,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "declineInvite",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/invitations/{invitationId}/decline",
-                "targetLine": 372,
-                "methodLine": 373
+                "httpPath": "/api/v1/clubs/{clubId}/invitations/{invitationId}/decline",
+                "targetLine": 492,
+                "methodLine": 493
               }
             ]
           },
           {
             "id": "F04-05:7",
-            "label": "GET /api/v1/clubs/{id}/invite-candidates — 초대 후보/수신/취소",
+            "label": "GET /api/v1/clubs/{clubId}/invite-candidates — 초대 후보/수신/취소",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5360,9 +5359,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getInviteCandidates",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/invite-candidates",
-                "targetLine": 205,
-                "methodLine": 206
+                "httpPath": "/api/v1/clubs/{clubId}/invite-candidates",
+                "targetLine": 228,
+                "methodLine": 229
               }
             ]
           },
@@ -5378,8 +5377,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyInvitations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/invitations/me",
-                "targetLine": 305,
-                "methodLine": 306
+                "targetLine": 392,
+                "methodLine": 393
               }
             ]
           },
@@ -5395,14 +5394,14 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyInvitation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/invitations/{invitationId}",
-                "targetLine": 313,
-                "methodLine": 314
+                "targetLine": 404,
+                "methodLine": 405
               }
             ]
           },
           {
             "id": "F04-05:10",
-            "label": "POST /api/v1/clubs/{id}/invitations/{invitationId}/cancel — 초대 후보/수신/취소",
+            "label": "POST /api/v1/clubs/{clubId}/invitations/{invitationId}/cancel — 초대 후보/수신/취소",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5411,9 +5410,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "cancelInvitation",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/invitations/{invitationId}/cancel",
-                "targetLine": 385,
-                "methodLine": 386
+                "httpPath": "/api/v1/clubs/{clubId}/invitations/{invitationId}/cancel",
+                "targetLine": 506,
+                "methodLine": 507
               }
             ]
           }
@@ -5475,7 +5474,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F04-06:1",
-            "label": "POST /api/v1/clubs/{id}/members/{userId}/ban — 차단",
+            "label": "POST /api/v1/clubs/{clubId}/members/{userId}/ban — 차단",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5484,15 +5483,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "banMember",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/members/{userId}/ban",
-                "targetLine": 404,
-                "methodLine": 405
+                "httpPath": "/api/v1/clubs/{clubId}/members/{userId}/ban",
+                "targetLine": 519,
+                "methodLine": 520
               }
             ]
           },
           {
             "id": "F04-06:2",
-            "label": "DELETE /api/v1/clubs/{id}/members/{userId}/ban — 차단 해제 (멤버 경로)",
+            "label": "DELETE /api/v1/clubs/{clubId}/members/{userId}/ban — 차단 해제 (멤버 경로)",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5501,15 +5500,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "unbanMember",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/clubs/{id}/members/{userId}/ban",
-                "targetLine": 422,
-                "methodLine": 423
+                "httpPath": "/api/v1/clubs/{clubId}/members/{userId}/ban",
+                "targetLine": 542,
+                "methodLine": 543
               }
             ]
           },
           {
             "id": "F04-06:3",
-            "label": "GET /api/v1/clubs/{id}/bans — 차단 목록",
+            "label": "GET /api/v1/clubs/{clubId}/bans — 차단 목록",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5518,15 +5517,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getBanList",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/bans",
-                "targetLine": 437,
-                "methodLine": 438
+                "httpPath": "/api/v1/clubs/{clubId}/bans",
+                "targetLine": 558,
+                "methodLine": 559
               }
             ]
           },
           {
             "id": "F04-06:4",
-            "label": "DELETE /api/v1/clubs/{id}/bans/{userId} — 차단 해제 (전용 경로)",
+            "label": "DELETE /api/v1/clubs/{clubId}/bans/{userId} — 차단 해제 (전용 경로)",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5535,9 +5534,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "unbanMemberByBanPath",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/clubs/{id}/bans/{userId}",
-                "targetLine": 450,
-                "methodLine": 451
+                "httpPath": "/api/v1/clubs/{clubId}/bans/{userId}",
+                "targetLine": 572,
+                "methodLine": 573
               }
             ]
           }
@@ -5596,7 +5595,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F04-07:1",
-            "label": "GET /api/v1/clubs/my — 내 클럽 목록",
+            "label": "GET /api/v1/clubs/me — 내 클럽 목록",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5605,15 +5604,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getMyClubs",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/my",
-                "targetLine": 139,
-                "methodLine": 140
+                "httpPath": "/api/v1/clubs/me",
+                "targetLine": 162,
+                "methodLine": 163
               }
             ]
           },
           {
             "id": "F04-07:2",
-            "label": "GET /api/v1/clubs/{id}/members/stats — 멤버 통계",
+            "label": "GET /api/v1/clubs/{clubId}/members/stats — 멤버 통계",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -5622,9 +5621,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getMemberStats",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/members/stats",
-                "targetLine": 461,
-                "methodLine": 462
+                "httpPath": "/api/v1/clubs/{clubId}/members/stats",
+                "targetLine": 588,
+                "methodLine": 589
               }
             ]
           }
@@ -5694,8 +5693,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBoards",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/boards",
-                "targetLine": 31,
-                "methodLine": 32
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -5708,11 +5707,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubBoardController.java",
                 "controller": "ClubBoardController",
-                "method": "createBoard",
+                "method": "addBoard",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/boards",
-                "targetLine": 38,
-                "methodLine": 39
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
@@ -5725,11 +5724,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubBoardController.java",
                 "controller": "ClubBoardController",
-                "method": "updateBoard",
+                "method": "modifyBoard",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 59,
+                "methodLine": 60
               }
             ]
           },
@@ -5745,8 +5744,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteBoard",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}",
-                "targetLine": 57,
-                "methodLine": 58
+                "targetLine": 75,
+                "methodLine": 76
               }
             ]
           },
@@ -5762,8 +5761,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPosts",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}/posts",
-                "targetLine": 38,
-                "methodLine": 39
+                "targetLine": 42,
+                "methodLine": 43
               }
             ]
           },
@@ -5779,8 +5778,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPost",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}/posts/{postId}",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 56,
+                "methodLine": 57
               }
             ]
           },
@@ -5793,11 +5792,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPostController.java",
                 "controller": "ClubPostController",
-                "method": "createPost",
+                "method": "addPost",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}/posts",
-                "targetLine": 56,
-                "methodLine": 57
+                "targetLine": 71,
+                "methodLine": 72
               }
             ]
           },
@@ -5810,11 +5809,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPostController.java",
                 "controller": "ClubPostController",
-                "method": "updatePost",
+                "method": "modifyPost",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}/posts/{postId}",
-                "targetLine": 78,
-                "methodLine": 79
+                "targetLine": 98,
+                "methodLine": 99
               }
             ]
           },
@@ -5830,8 +5829,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deletePost",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}/posts/{postId}",
-                "targetLine": 89,
-                "methodLine": 90
+                "targetLine": 114,
+                "methodLine": 115
               }
             ]
           },
@@ -5847,8 +5846,8 @@ window.SCENARIO_AUDIT = {
                 "method": "togglePin",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}/posts/{postId}/pin",
-                "targetLine": 99,
-                "methodLine": 100
+                "targetLine": 129,
+                "methodLine": 130
               }
             ]
           },
@@ -5864,8 +5863,8 @@ window.SCENARIO_AUDIT = {
                 "method": "likePost",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}/posts/{postId}/like",
-                "targetLine": 109,
-                "methodLine": 110
+                "targetLine": 144,
+                "methodLine": 145
               }
             ]
           },
@@ -5881,8 +5880,8 @@ window.SCENARIO_AUDIT = {
                 "method": "unlikePost",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/boards/{boardId}/posts/{postId}/like",
-                "targetLine": 119,
-                "methodLine": 120
+                "targetLine": 159,
+                "methodLine": 160
               }
             ]
           },
@@ -5898,8 +5897,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUserClubPosts",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/{targetUserId}/club-posts",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           }
@@ -5957,27 +5956,10 @@ window.SCENARIO_AUDIT = {
       },
       "trace": {
         "backendPath": "business_logic/units/04_club/F04-09_post-comments/backend.md",
-        "total": 6,
-        "verified": 6,
+        "total": 5,
+        "verified": 5,
         "retired": 0,
         "entries": [
-          {
-            "id": "F04-09:1",
-            "label": "GET /api/v1/clubs/{clubId}/posts/{postId}/comments — 기존 전체 댓글 목록",
-            "status": "verified",
-            "note": "",
-            "endpoints": [
-              {
-                "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPostCommentController.java",
-                "controller": "ClubPostCommentController",
-                "method": "getComments",
-                "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{clubId}/posts/{postId}/comments",
-                "targetLine": 33,
-                "methodLine": 34
-              }
-            ]
-          },
           {
             "id": "F04-09:2",
             "label": "GET /api/v1/clubs/{clubId}/posts/{postId}/comments/page — 댓글 페이지",
@@ -5990,8 +5972,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCommentPage",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/posts/{postId}/comments/page",
-                "targetLine": 51,
-                "methodLine": 52
+                "targetLine": 36,
+                "methodLine": 37
               }
             ]
           },
@@ -6004,11 +5986,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPostCommentController.java",
                 "controller": "ClubPostCommentController",
-                "method": "createComment",
+                "method": "addComment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/posts/{postId}/comments",
-                "targetLine": 60,
-                "methodLine": 61
+                "targetLine": 50,
+                "methodLine": 51
               }
             ]
           },
@@ -6021,11 +6003,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPostCommentController.java",
                 "controller": "ClubPostCommentController",
-                "method": "createReply",
+                "method": "addReply",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/posts/{postId}/comments/{commentId}/replies",
-                "targetLine": 70,
-                "methodLine": 71
+                "targetLine": 65,
+                "methodLine": 66
               }
             ]
           },
@@ -6038,7 +6020,7 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPostCommentController.java",
                 "controller": "ClubPostCommentController",
-                "method": "updateComment",
+                "method": "modifyComment",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/clubs/{clubId}/comments/{commentId}",
                 "targetLine": 81,
@@ -6058,8 +6040,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteComment",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/comments/{commentId}",
-                "targetLine": 95,
-                "methodLine": 96
+                "targetLine": 96,
+                "methodLine": 97
               }
             ]
           }
@@ -6115,24 +6097,24 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F04-10:1",
-            "label": "POST /api/v1/clubs/{id}/announcements — 공지 작성",
+            "label": "POST /api/v1/clubs/{clubId}/announcements — 공지 작성",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubController.java",
                 "controller": "ClubController",
-                "method": "createAnnouncement",
+                "method": "addAnnouncement",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/announcements",
-                "targetLine": 471,
-                "methodLine": 472
+                "httpPath": "/api/v1/clubs/{clubId}/announcements",
+                "targetLine": 603,
+                "methodLine": 604
               }
             ]
           },
           {
             "id": "F04-10:2",
-            "label": "GET /api/v1/clubs/{id}/announcements — 공지 목록",
+            "label": "GET /api/v1/clubs/{clubId}/announcements — 공지 목록",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -6141,15 +6123,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getAnnouncements",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/announcements",
-                "targetLine": 480,
-                "methodLine": 481
+                "httpPath": "/api/v1/clubs/{clubId}/announcements",
+                "targetLine": 617,
+                "methodLine": 618
               }
             ]
           },
           {
             "id": "F04-10:3",
-            "label": "DELETE /api/v1/clubs/{id}/announcements/{announcementId} — 삭제",
+            "label": "DELETE /api/v1/clubs/{clubId}/announcements/{announcementId} — 삭제",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -6158,26 +6140,26 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "deleteAnnouncement",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/clubs/{id}/announcements/{announcementId}",
-                "targetLine": 499,
-                "methodLine": 500
+                "httpPath": "/api/v1/clubs/{clubId}/announcements/{announcementId}",
+                "targetLine": 646,
+                "methodLine": 647
               }
             ]
           },
           {
             "id": "F04-10:4",
-            "label": "PUT /api/v1/clubs/{id}/announcements/{announcementId} — 공지 수정",
+            "label": "PUT /api/v1/clubs/{clubId}/announcements/{announcementId} — 공지 수정",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubController.java",
                 "controller": "ClubController",
-                "method": "updateAnnouncement",
+                "method": "modifyAnnouncement",
                 "httpMethod": "PUT",
-                "httpPath": "/api/v1/clubs/{id}/announcements/{announcementId}",
-                "targetLine": 488,
-                "methodLine": 489
+                "httpPath": "/api/v1/clubs/{clubId}/announcements/{announcementId}",
+                "targetLine": 630,
+                "methodLine": 631
               }
             ]
           }
@@ -6246,8 +6228,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAlbums",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums",
-                "targetLine": 35,
-                "methodLine": 36
+                "targetLine": 40,
+                "methodLine": 41
               }
             ]
           },
@@ -6260,11 +6242,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPhotoAlbumController.java",
                 "controller": "ClubPhotoAlbumController",
-                "method": "createAlbum",
+                "method": "addAlbum",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums",
-                "targetLine": 51,
-                "methodLine": 52
+                "targetLine": 66,
+                "methodLine": 67
               }
             ]
           },
@@ -6277,11 +6259,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPhotoAlbumController.java",
                 "controller": "ClubPhotoAlbumController",
-                "method": "updateAlbum",
+                "method": "modifyAlbum",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}",
-                "targetLine": 60,
-                "methodLine": 61
+                "targetLine": 80,
+                "methodLine": 81
               }
             ]
           },
@@ -6297,8 +6279,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteAlbum",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}",
-                "targetLine": 70,
-                "methodLine": 71
+                "targetLine": 95,
+                "methodLine": 96
               }
             ]
           },
@@ -6314,8 +6296,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPhotos",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}/photos",
-                "targetLine": 79,
-                "methodLine": 80
+                "targetLine": 109,
+                "methodLine": 110
               }
             ]
           },
@@ -6331,8 +6313,8 @@ window.SCENARIO_AUDIT = {
                 "method": "uploadPhoto",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}/photos",
-                "targetLine": 88,
-                "methodLine": 89
+                "targetLine": 124,
+                "methodLine": 125
               }
             ]
           },
@@ -6348,8 +6330,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deletePhoto",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}/photos/{photoId}",
-                "targetLine": 107,
-                "methodLine": 108
+                "targetLine": 145,
+                "methodLine": 146
               }
             ]
           },
@@ -6365,8 +6347,8 @@ window.SCENARIO_AUDIT = {
                 "method": "batchDeletePhotos",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}/photos/batch-delete",
-                "targetLine": 117,
-                "methodLine": 118
+                "targetLine": 160,
+                "methodLine": 161
               }
             ]
           },
@@ -6382,8 +6364,8 @@ window.SCENARIO_AUDIT = {
                 "method": "batchDeletePhotos",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}/photos/batch-delete",
-                "targetLine": 117,
-                "methodLine": 118
+                "targetLine": 160,
+                "methodLine": 161
               }
             ]
           },
@@ -6399,8 +6381,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAlbum",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}",
-                "targetLine": 43,
-                "methodLine": 44
+                "targetLine": 53,
+                "methodLine": 54
               }
             ]
           },
@@ -6416,8 +6398,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getComments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}/comments",
-                "targetLine": 50,
-                "methodLine": 51
+                "targetLine": 47,
+                "methodLine": 48
               }
             ]
           },
@@ -6430,11 +6412,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPhotoAlbumCommentController.java",
                 "controller": "ClubPhotoAlbumCommentController",
-                "method": "createComment",
+                "method": "addComment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}/comments",
-                "targetLine": 60,
-                "methodLine": 61
+                "targetLine": 62,
+                "methodLine": 63
               }
             ]
           },
@@ -6447,11 +6429,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubPhotoAlbumCommentController.java",
                 "controller": "ClubPhotoAlbumCommentController",
-                "method": "updateComment",
+                "method": "modifyComment",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}/comments/{commentId}",
-                "targetLine": 70,
-                "methodLine": 71
+                "targetLine": 77,
+                "methodLine": 78
               }
             ]
           },
@@ -6467,8 +6449,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteComment",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/photo-albums/{albumId}/comments/{commentId}",
-                "targetLine": 81,
-                "methodLine": 82
+                "targetLine": 93,
+                "methodLine": 94
               }
             ]
           }
@@ -6535,11 +6517,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubEventController.java",
                 "controller": "ClubEventController",
-                "method": "createClubEvent",
+                "method": "addClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events",
-                "targetLine": 62,
-                "methodLine": 63
+                "targetLine": 68,
+                "methodLine": 69
               }
             ]
           },
@@ -6555,8 +6537,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/publish",
-                "targetLine": 156,
-                "methodLine": 157
+                "targetLine": 174,
+                "methodLine": 175
               }
             ]
           },
@@ -6572,8 +6554,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/publish",
-                "targetLine": 156,
-                "methodLine": 157
+                "targetLine": 174,
+                "methodLine": 175
               }
             ]
           },
@@ -6589,8 +6571,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/cancel",
-                "targetLine": 183,
-                "methodLine": 184
+                "targetLine": 199,
+                "methodLine": 200
               }
             ]
           },
@@ -6606,8 +6588,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/cancel",
-                "targetLine": 183,
-                "methodLine": 184
+                "targetLine": 199,
+                "methodLine": 200
               }
             ]
           },
@@ -6620,11 +6602,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubEventController.java",
                 "controller": "ClubEventController",
-                "method": "updateClubEvent",
+                "method": "modifyClubEvent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 120,
-                "methodLine": 121
+                "targetLine": 133,
+                "methodLine": 134
               }
             ]
           },
@@ -6637,11 +6619,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubEventController.java",
                 "controller": "ClubEventController",
-                "method": "updateClubEvent",
+                "method": "modifyClubEvent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 120,
-                "methodLine": 121
+                "targetLine": 133,
+                "methodLine": 134
               }
             ]
           },
@@ -6657,8 +6639,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteClubEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 134,
-                "methodLine": 135
+                "targetLine": 157,
+                "methodLine": 158
               }
             ]
           },
@@ -6674,8 +6656,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteClubEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 134,
-                "methodLine": 135
+                "targetLine": 157,
+                "methodLine": 158
               }
             ]
           },
@@ -6691,8 +6673,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events",
-                "targetLine": 80,
-                "methodLine": 81
+                "targetLine": 87,
+                "methodLine": 88
               }
             ]
           },
@@ -6708,8 +6690,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events",
-                "targetLine": 80,
-                "methodLine": 81
+                "targetLine": 87,
+                "methodLine": 88
               }
             ]
           },
@@ -6725,8 +6707,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUpcomingClubEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/upcoming",
-                "targetLine": 94,
-                "methodLine": 95
+                "targetLine": 102,
+                "methodLine": 103
               }
             ]
           },
@@ -6742,8 +6724,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUpcomingClubEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/upcoming",
-                "targetLine": 94,
-                "methodLine": 95
+                "targetLine": 102,
+                "methodLine": 103
               }
             ]
           },
@@ -6759,8 +6741,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 107,
-                "methodLine": 108
+                "targetLine": 117,
+                "methodLine": 118
               }
             ]
           },
@@ -6776,8 +6758,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 107,
-                "methodLine": 108
+                "targetLine": 117,
+                "methodLine": 118
               }
             ]
           },
@@ -6793,8 +6775,8 @@ window.SCENARIO_AUDIT = {
                 "method": "joinClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees",
-                "targetLine": 207,
-                "methodLine": 208
+                "targetLine": 226,
+                "methodLine": 227
               }
             ]
           },
@@ -6810,8 +6792,8 @@ window.SCENARIO_AUDIT = {
                 "method": "joinClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees",
-                "targetLine": 207,
-                "methodLine": 208
+                "targetLine": 226,
+                "methodLine": 227
               }
             ]
           },
@@ -6827,8 +6809,8 @@ window.SCENARIO_AUDIT = {
                 "method": "leaveClubEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees/me",
-                "targetLine": 238,
-                "methodLine": 239
+                "targetLine": 253,
+                "methodLine": 254
               }
             ]
           },
@@ -6844,8 +6826,8 @@ window.SCENARIO_AUDIT = {
                 "method": "leaveClubEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees/me",
-                "targetLine": 238,
-                "methodLine": 239
+                "targetLine": 253,
+                "methodLine": 254
               }
             ]
           },
@@ -6861,8 +6843,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventAttendees",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees",
-                "targetLine": 262,
-                "methodLine": 263
+                "targetLine": 286,
+                "methodLine": 287
               }
             ]
           },
@@ -6878,8 +6860,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventAttendees",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees",
-                "targetLine": 262,
-                "methodLine": 263
+                "targetLine": 286,
+                "methodLine": 287
               }
             ]
           },
@@ -6895,8 +6877,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventCalendar",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/calendar",
-                "targetLine": 278,
-                "methodLine": 279
+                "targetLine": 304,
+                "methodLine": 305
               }
             ]
           },
@@ -6912,8 +6894,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventCalendar",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/calendar",
-                "targetLine": 278,
-                "methodLine": 279
+                "targetLine": 304,
+                "methodLine": 305
               }
             ]
           },
@@ -6929,8 +6911,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventStatistics",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/statistics",
-                "targetLine": 293,
-                "methodLine": 294
+                "targetLine": 320,
+                "methodLine": 321
               }
             ]
           },
@@ -6946,8 +6928,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventStatistics",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/statistics",
-                "targetLine": 293,
-                "methodLine": 294
+                "targetLine": 320,
+                "methodLine": 321
               }
             ]
           },
@@ -6960,11 +6942,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubEventController.java",
                 "controller": "ClubEventController",
-                "method": "createRecurringEvent",
+                "method": "addRecurringEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/recurring",
-                "targetLine": 311,
-                "methodLine": 312
+                "targetLine": 337,
+                "methodLine": 338
               }
             ]
           },
@@ -6977,11 +6959,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/club/controller/ClubEventController.java",
                 "controller": "ClubEventController",
-                "method": "createRecurringEvent",
+                "method": "addRecurringEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/recurring",
-                "targetLine": 311,
-                "methodLine": 312
+                "targetLine": 337,
+                "methodLine": 338
               }
             ]
           },
@@ -6997,8 +6979,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecurringEventTemplates",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/recurring",
-                "targetLine": 329,
-                "methodLine": 330
+                "targetLine": 356,
+                "methodLine": 357
               }
             ]
           },
@@ -7014,8 +6996,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecurringEventTemplates",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/recurring",
-                "targetLine": 329,
-                "methodLine": 330
+                "targetLine": 356,
+                "methodLine": 357
               }
             ]
           }
@@ -7073,7 +7055,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F04-13:1",
-            "label": "GET /api/v1/clubs/{id}/fund — 기금 요약",
+            "label": "GET /api/v1/clubs/{clubId}/fund — 기금 요약",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -7082,15 +7064,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getFund",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/fund",
-                "targetLine": 565,
-                "methodLine": 566
+                "httpPath": "/api/v1/clubs/{clubId}/fund",
+                "targetLine": 726,
+                "methodLine": 727
               }
             ]
           },
           {
             "id": "F04-13:2",
-            "label": "GET /api/v1/clubs/{id}/fund/monthly-summary",
+            "label": "GET /api/v1/clubs/{clubId}/fund/monthly-summary",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -7099,15 +7081,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getFundMonthlySummary",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/fund/monthly-summary",
-                "targetLine": 577,
-                "methodLine": 578
+                "httpPath": "/api/v1/clubs/{clubId}/fund/monthly-summary",
+                "targetLine": 738,
+                "methodLine": 739
               }
             ]
           },
           {
             "id": "F04-13:3",
-            "label": "GET /api/v1/clubs/{id}/fund/transactions",
+            "label": "GET /api/v1/clubs/{clubId}/fund/transactions",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -7116,15 +7098,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getFundTransactions",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/fund/transactions",
-                "targetLine": 589,
-                "methodLine": 590
+                "httpPath": "/api/v1/clubs/{clubId}/fund/transactions",
+                "targetLine": 751,
+                "methodLine": 752
               }
             ]
           },
           {
             "id": "F04-13:4",
-            "label": "GET /api/v1/clubs/{id}/fund/debt",
+            "label": "GET /api/v1/clubs/{clubId}/fund/debt",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -7133,15 +7115,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getFundDebt",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/fund/debt",
-                "targetLine": 598,
-                "methodLine": 599
+                "httpPath": "/api/v1/clubs/{clubId}/fund/debt",
+                "targetLine": 767,
+                "methodLine": 768
               }
             ]
           },
           {
             "id": "F04-13:5",
-            "label": "POST /api/v1/clubs/{id}/fund/debt-repayment",
+            "label": "POST /api/v1/clubs/{clubId}/fund/debt-repayment",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -7150,9 +7132,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "repayFundDebt",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/fund/debt-repayment",
-                "targetLine": 612,
-                "methodLine": 613
+                "httpPath": "/api/v1/clubs/{clubId}/fund/debt-repayment",
+                "targetLine": 779,
+                "methodLine": 780
               }
             ]
           }
@@ -7161,14 +7143,15 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 1,
-        "featureMarkerCount": 2,
+        "featureMarkerCount": 3,
         "scenarioReferenceCount": 1,
         "files": [
           "community_app/integration_test/seed_club_finance_route_test.dart"
         ],
         "markerCandidateFiles": [
           "community_app/integration_test/seed_club_mutation_test.dart",
-          "community_app/test/presentation/club/club_fund_guidance_card_test.dart"
+          "community_app/test/presentation/club/club_fund_guidance_card_test.dart",
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart"
         ]
       },
       "journey": {
@@ -7218,9 +7201,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "donate",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/donations",
-                "targetLine": 515,
-                "methodLine": 516
+                "httpPath": "/api/v1/clubs/{clubId}/donations",
+                "targetLine": 662,
+                "methodLine": 663
               }
             ]
           },
@@ -7235,9 +7218,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getDonations",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/donations",
-                "targetLine": 535,
-                "methodLine": 536
+                "httpPath": "/api/v1/clubs/{clubId}/donations",
+                "targetLine": 692,
+                "methodLine": 693
               }
             ]
           },
@@ -7252,9 +7235,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getDonationSummary",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/donations/summary",
-                "targetLine": 528,
-                "methodLine": 529
+                "httpPath": "/api/v1/clubs/{clubId}/donations/summary",
+                "targetLine": 680,
+                "methodLine": 681
               }
             ]
           },
@@ -7269,9 +7252,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "cancelDonation",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/donations/{donationId}/cancel",
-                "targetLine": 549,
-                "methodLine": 550
+                "httpPath": "/api/v1/clubs/{clubId}/donations/{donationId}/cancel",
+                "targetLine": 705,
+                "methodLine": 706
               }
             ]
           }
@@ -7280,7 +7263,7 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 2,
-        "featureMarkerCount": 2,
+        "featureMarkerCount": 3,
         "scenarioReferenceCount": 2,
         "files": [
           "community_app/integration_test/seed_club_finance_route_test.dart",
@@ -7288,7 +7271,8 @@ window.SCENARIO_AUDIT = {
         ],
         "markerCandidateFiles": [
           "community_app/integration_test/seed_club_mutation_test.dart",
-          "community_app/test/presentation/club/donation_guidance_card_test.dart"
+          "community_app/test/presentation/club/donation_guidance_card_test.dart",
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart"
         ]
       },
       "journey": {
@@ -7339,9 +7323,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "requestWithdrawal",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/fund/withdraw",
-                "targetLine": 627,
-                "methodLine": 628
+                "httpPath": "/api/v1/clubs/{clubId}/fund/withdraw",
+                "targetLine": 799,
+                "methodLine": 800
               }
             ]
           },
@@ -7356,9 +7340,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getWithdrawalHistory",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/fund/withdrawals",
-                "targetLine": 636,
-                "methodLine": 637
+                "httpPath": "/api/v1/clubs/{clubId}/fund/withdrawals",
+                "targetLine": 826,
+                "methodLine": 827
               }
             ]
           }
@@ -7366,16 +7350,16 @@ window.SCENARIO_AUDIT = {
       },
       "automated": {
         "directlyLinked": true,
-        "count": 2,
-        "featureMarkerCount": 2,
-        "scenarioReferenceCount": 2,
+        "count": 1,
+        "featureMarkerCount": 3,
+        "scenarioReferenceCount": 1,
         "files": [
-          "community_app/integration_test/seed_club_finance_route_test.dart",
-          "community_app/test/data/models/club/finance/withdrawal_fee_test.dart"
+          "community_app/integration_test/seed_club_finance_route_test.dart"
         ],
         "markerCandidateFiles": [
           "community_app/integration_test/seed_club_mutation_test.dart",
-          "community_app/test/presentation/club/withdrawal_guidance_card_test.dart"
+          "community_app/test/presentation/club/withdrawal_guidance_card_test.dart",
+          "community_app/test/presentation/payment/money_copy_terms_test.dart"
         ]
       },
       "journey": {
@@ -7425,9 +7409,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getSubscriptionPlans",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/subscription/plans",
-                "targetLine": 646,
-                "methodLine": 647
+                "httpPath": "/api/v1/clubs/{clubId}/subscription/plans",
+                "targetLine": 870,
+                "methodLine": 871
               }
             ]
           },
@@ -7442,9 +7426,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "subscribe",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/subscription",
-                "targetLine": 660,
-                "methodLine": 661
+                "httpPath": "/api/v1/clubs/{clubId}/subscription",
+                "targetLine": 898,
+                "methodLine": 899
               }
             ]
           },
@@ -7459,9 +7443,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getSubscription",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/subscription",
-                "targetLine": 674,
-                "methodLine": 675
+                "httpPath": "/api/v1/clubs/{clubId}/subscription",
+                "targetLine": 917,
+                "methodLine": 918
               }
             ]
           },
@@ -7476,9 +7460,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "cancelSubscription",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/clubs/{id}/subscription",
-                "targetLine": 682,
-                "methodLine": 683
+                "httpPath": "/api/v1/clubs/{clubId}/subscription",
+                "targetLine": 930,
+                "methodLine": 931
               }
             ]
           },
@@ -7493,9 +7477,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "reactivateSubscription",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/clubs/{id}/subscription/reactivate",
-                "targetLine": 695,
-                "methodLine": 696
+                "httpPath": "/api/v1/clubs/{clubId}/subscription/reactivate",
+                "targetLine": 944,
+                "methodLine": 945
               }
             ]
           }
@@ -7504,14 +7488,15 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 1,
-        "featureMarkerCount": 2,
+        "featureMarkerCount": 3,
         "scenarioReferenceCount": 1,
         "files": [
           "community_app/integration_test/seed_club_subscription_donation_test.dart"
         ],
         "markerCandidateFiles": [
           "community_app/integration_test/seed_club_mutation_test.dart",
-          "community_app/test/presentation/club/subscription_guidance_card_test.dart"
+          "community_app/test/presentation/club/subscription_guidance_card_test.dart",
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart"
         ]
       },
       "journey": {
@@ -7552,7 +7537,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F04-17:1",
-            "label": "GET /api/v1/clubs/{id}/demographics — 구성 통계",
+            "label": "GET /api/v1/clubs/{clubId}/demographics — 구성 통계",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -7561,9 +7546,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ClubController",
                 "method": "getClubDemographics",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/clubs/{id}/demographics",
-                "targetLine": 109,
-                "methodLine": 110
+                "httpPath": "/api/v1/clubs/{clubId}/demographics",
+                "targetLine": 121,
+                "methodLine": 122
               }
             ]
           }
@@ -7621,8 +7606,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyReputation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/reputation/me",
-                "targetLine": 39,
-                "methodLine": 41
+                "targetLine": 37,
+                "methodLine": 38
               }
             ]
           },
@@ -7638,8 +7623,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMemberReputation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/reputation/members/{memberId}",
-                "targetLine": 49,
-                "methodLine": 53
+                "targetLine": 50,
+                "methodLine": 51
               }
             ]
           }
@@ -7699,8 +7684,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/search",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 53,
+                "methodLine": 54
               }
             ]
           },
@@ -7716,8 +7701,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchClubs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/search/clubs",
-                "targetLine": 56,
-                "methodLine": 57
+                "targetLine": 67,
+                "methodLine": 68
               }
             ]
           },
@@ -7733,8 +7718,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchPlans",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/search/plans",
-                "targetLine": 63,
-                "methodLine": 64
+                "targetLine": 81,
+                "methodLine": 84
               }
             ]
           },
@@ -7750,8 +7735,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchPeople",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/search/people",
-                "targetLine": 72,
-                "methodLine": 73
+                "targetLine": 98,
+                "methodLine": 99
               }
             ]
           }
@@ -7816,8 +7801,8 @@ window.SCENARIO_AUDIT = {
                 "method": "suggest",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/search/suggest",
-                "targetLine": 92,
-                "methodLine": 93
+                "targetLine": 128,
+                "methodLine": 129
               }
             ]
           },
@@ -7833,8 +7818,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getTrending",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/search/trending",
-                "targetLine": 25,
-                "methodLine": 26
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           }
@@ -7900,8 +7885,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/search",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 53,
+                "methodLine": 54
               }
             ]
           },
@@ -7917,8 +7902,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFilterHints",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/search/filter-hints",
-                "targetLine": 86,
-                "methodLine": 87
+                "targetLine": 117,
+                "methodLine": 118
               }
             ]
           }
@@ -8022,8 +8007,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSavedSearches",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/search/saved",
-                "targetLine": 31,
-                "methodLine": 32
+                "targetLine": 35,
+                "methodLine": 36
               }
             ]
           },
@@ -8036,34 +8021,34 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/search/controller/SavedSearchController.java",
                 "controller": "SavedSearchController",
-                "method": "createSavedSearch",
+                "method": "addSavedSearch",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/search/saved",
-                "targetLine": 41,
-                "methodLine": 42
+                "targetLine": 50,
+                "methodLine": 51
               }
             ]
           },
           {
             "id": "F05-05:3",
-            "label": "PUT /api/v1/search/saved/{id} — 수정",
+            "label": "PUT /api/v1/search/saved/{savedSearchId} — 수정",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/search/controller/SavedSearchController.java",
                 "controller": "SavedSearchController",
-                "method": "updateSavedSearch",
+                "method": "modifySavedSearch",
                 "httpMethod": "PUT",
-                "httpPath": "/api/v1/search/saved/{id}",
-                "targetLine": 53,
-                "methodLine": 54
+                "httpPath": "/api/v1/search/saved/{savedSearchId}",
+                "targetLine": 67,
+                "methodLine": 68
               }
             ]
           },
           {
             "id": "F05-05:4",
-            "label": "DELETE /api/v1/search/saved/{id} — 삭제",
+            "label": "DELETE /api/v1/search/saved/{savedSearchId} — 삭제",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -8072,15 +8057,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "SavedSearchController",
                 "method": "deleteSavedSearch",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/search/saved/{id}",
-                "targetLine": 65,
-                "methodLine": 66
+                "httpPath": "/api/v1/search/saved/{savedSearchId}",
+                "targetLine": 84,
+                "methodLine": 85
               }
             ]
           },
           {
             "id": "F05-05:5",
-            "label": "POST /api/v1/search/saved/{id}/execute — 실행",
+            "label": "POST /api/v1/search/saved/{savedSearchId}/execute — 실행",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -8089,9 +8074,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "SavedSearchController",
                 "method": "executeSavedSearch",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/search/saved/{id}/execute",
-                "targetLine": 77,
-                "methodLine": 78
+                "httpPath": "/api/v1/search/saved/{savedSearchId}/execute",
+                "targetLine": 101,
+                "methodLine": 102
               }
             ]
           }
@@ -8149,8 +8134,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getWallet",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet",
-                "targetLine": 71,
-                "methodLine": 72
+                "targetLine": 76,
+                "methodLine": 77
               }
             ]
           },
@@ -8166,8 +8151,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getTransactions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/transactions",
-                "targetLine": 195,
-                "methodLine": 196
+                "targetLine": 198,
+                "methodLine": 199
               }
             ]
           }
@@ -8176,10 +8161,11 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": false,
         "count": 0,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 2,
         "scenarioReferenceCount": 0,
         "files": [],
         "markerCandidateFiles": [
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart",
           "community_app/test/presentation/payment/wallet_balance_guidance_card_test.dart"
         ]
       },
@@ -8227,8 +8213,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getChargePresets",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/charge/presets",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -8244,8 +8230,8 @@ window.SCENARIO_AUDIT = {
                 "method": "charge",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/wallet/charge",
-                "targetLine": 145,
-                "methodLine": 146
+                "targetLine": 146,
+                "methodLine": 147
               }
             ]
           },
@@ -8261,8 +8247,8 @@ window.SCENARIO_AUDIT = {
                 "method": "clientConfirmCharge",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/wallet/charge/client-confirm",
-                "targetLine": 171,
-                "methodLine": 172
+                "targetLine": 172,
+                "methodLine": 173
               }
             ]
           },
@@ -8278,8 +8264,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmCharge",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/wallet/charge/confirm",
-                "targetLine": 157,
-                "methodLine": 158
+                "targetLine": 159,
+                "methodLine": 160
               }
             ]
           },
@@ -8295,8 +8281,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelCharge",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/wallet/charge/cancel",
-                "targetLine": 183,
-                "methodLine": 184
+                "targetLine": 185,
+                "methodLine": 186
               }
             ]
           }
@@ -8305,12 +8291,13 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 1,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 2,
         "scenarioReferenceCount": 1,
         "files": [
           "community_app/test/widget/payment/charge_screen_confirm_pending_test.dart"
         ],
         "markerCandidateFiles": [
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart",
           "community_app/test/presentation/payment/point_charge_guidance_card_test.dart"
         ]
       },
@@ -8358,14 +8345,14 @@ window.SCENARIO_AUDIT = {
                 "method": "getTransactions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/transactions",
-                "targetLine": 195,
-                "methodLine": 196
+                "targetLine": 198,
+                "methodLine": 199
               }
             ]
           },
           {
             "id": "F06-03:2",
-            "label": "GET /api/v1/wallet/transactions/{id} — 거래 상세",
+            "label": "GET /api/v1/wallet/transactions/{transactionId} — 거래 상세",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -8374,9 +8361,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "WalletController",
                 "method": "getTransaction",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/wallet/transactions/{id}",
-                "targetLine": 207,
-                "methodLine": 208
+                "httpPath": "/api/v1/wallet/transactions/{transactionId}",
+                "targetLine": 211,
+                "methodLine": 212
               }
             ]
           },
@@ -8392,8 +8379,8 @@ window.SCENARIO_AUDIT = {
                 "method": "exportTransactions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/transactions/export",
-                "targetLine": 28,
-                "methodLine": 29
+                "targetLine": 35,
+                "methodLine": 36
               }
             ]
           },
@@ -8409,8 +8396,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelCharge",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/wallet/charge/cancel",
-                "targetLine": 183,
-                "methodLine": 184
+                "targetLine": 185,
+                "methodLine": 186
               }
             ]
           }
@@ -8472,8 +8459,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPaymentMethods",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/payment-methods",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           },
@@ -8486,17 +8473,17 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/controller/PaymentMethodController.java",
                 "controller": "PaymentMethodController",
-                "method": "createPaymentMethod",
+                "method": "addPaymentMethod",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/wallet/payment-methods",
-                "targetLine": 42,
-                "methodLine": 43
+                "targetLine": 54,
+                "methodLine": 55
               }
             ]
           },
           {
             "id": "F06-04:3",
-            "label": "DELETE /api/v1/wallet/payment-methods/{id} — 삭제",
+            "label": "DELETE /api/v1/wallet/payment-methods/{paymentMethodId} — 삭제",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -8505,15 +8492,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "PaymentMethodController",
                 "method": "deletePaymentMethod",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/wallet/payment-methods/{id}",
-                "targetLine": 50,
-                "methodLine": 51
+                "httpPath": "/api/v1/wallet/payment-methods/{paymentMethodId}",
+                "targetLine": 67,
+                "methodLine": 68
               }
             ]
           },
           {
             "id": "F06-04:4",
-            "label": "PATCH /api/v1/wallet/payment-methods/{id}/default — 기본 전환",
+            "label": "PATCH /api/v1/wallet/payment-methods/{paymentMethodId}/default — 기본 전환",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -8522,9 +8509,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "PaymentMethodController",
                 "method": "setDefault",
                 "httpMethod": "PATCH",
-                "httpPath": "/api/v1/wallet/payment-methods/{id}/default",
-                "targetLine": 58,
-                "methodLine": 59
+                "httpPath": "/api/v1/wallet/payment-methods/{paymentMethodId}/default",
+                "targetLine": 80,
+                "methodLine": 81
               }
             ]
           },
@@ -8537,11 +8524,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/controller/PaymentMethodController.java",
                 "controller": "PaymentMethodController",
-                "method": "createBillingSession",
+                "method": "addBillingSession",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/wallet/payment-methods/billing-session",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 43,
+                "methodLine": 44
               }
             ]
           }
@@ -8601,8 +8588,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAutoChargeConfig",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/auto-charge",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 44,
+                "methodLine": 45
               }
             ]
           },
@@ -8615,11 +8602,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/controller/AutoChargeController.java",
                 "controller": "AutoChargeController",
-                "method": "updateAutoChargeConfig",
+                "method": "modifyAutoChargeConfig",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/wallet/auto-charge",
-                "targetLine": 39,
-                "methodLine": 40
+                "targetLine": 56,
+                "methodLine": 57
               }
             ]
           },
@@ -8635,8 +8622,8 @@ window.SCENARIO_AUDIT = {
                 "method": "disableAutoCharge",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/wallet/auto-charge",
-                "targetLine": 46,
-                "methodLine": 47
+                "targetLine": 69,
+                "methodLine": 70
               }
             ]
           }
@@ -8645,12 +8632,13 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 1,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 2,
         "scenarioReferenceCount": 1,
         "files": [
           "community_app/test/domain/providers/payment/auto_charge_provider_test.dart"
         ],
         "markerCandidateFiles": [
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart",
           "community_app/test/presentation/payment/auto_charge_guidance_card_test.dart"
         ]
       },
@@ -8698,8 +8686,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payByWallet",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/wallet",
-                "targetLine": 128,
-                "methodLine": 130
+                "targetLine": 148,
+                "methodLine": 150
               }
             ]
           },
@@ -8715,8 +8703,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelApplication",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/apply",
-                "targetLine": 394,
-                "methodLine": 395
+                "targetLine": 509,
+                "methodLine": 510
               }
             ]
           },
@@ -8732,8 +8720,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRefundPolicy",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/refund/policy",
-                "targetLine": 219,
-                "methodLine": 220
+                "targetLine": 223,
+                "methodLine": 224
               }
             ]
           },
@@ -8746,11 +8734,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/refundpolicy/controller/RefundPolicyController.java",
                 "controller": "RefundPolicyController",
-                "method": "listTemplates",
+                "method": "getTemplates",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/refund-policy-templates",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 49,
+                "methodLine": 50
               }
             ]
           },
@@ -8766,8 +8754,8 @@ window.SCENARIO_AUDIT = {
                 "method": "preview",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/refund-preview",
-                "targetLine": 49,
-                "methodLine": 50
+                "targetLine": 59,
+                "methodLine": 60
               }
             ]
           }
@@ -8776,12 +8764,13 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 1,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 2,
         "scenarioReferenceCount": 1,
         "files": [
           "community_app/test/widget/event/refund_policy_form_test.dart"
         ],
         "markerCandidateFiles": [
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart",
           "community_app/test/presentation/payment/transaction_history_guidance_card_test.dart"
         ]
       },
@@ -8829,8 +8818,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAvailableTickets",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/hosting-tickets",
-                "targetLine": 32,
-                "methodLine": 33
+                "targetLine": 36,
+                "methodLine": 37
               }
             ]
           },
@@ -8846,8 +8835,8 @@ window.SCENARIO_AUDIT = {
                 "method": "purchaseTicket",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/hosting-tickets/purchase",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 51,
+                "methodLine": 52
               }
             ]
           },
@@ -8863,7 +8852,7 @@ window.SCENARIO_AUDIT = {
                 "method": "refundByOperator",
                 "httpMethod": "POST",
                 "httpPath": "/api/internal/hosting-tickets/{ticketId}/operator-refund",
-                "targetLine": 38,
+                "targetLine": 39,
                 "methodLine": 40
               }
             ]
@@ -8873,13 +8862,16 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 1,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 4,
         "scenarioReferenceCount": 1,
         "files": [
           "community_app/test/unit/withdrawal_and_ticket_request_key_test.dart"
         ],
         "markerCandidateFiles": [
-          "community_app/test/presentation/payment/hosting_ticket_guidance_card_test.dart"
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart",
+          "community_app/test/presentation/payment/hosting_ticket_guidance_card_test.dart",
+          "community_app/test/presentation/payment/money_copy_terms_test.dart",
+          "community_app/test/tool/copy_words_guard_test.dart"
         ]
       },
       "journey": {
@@ -8926,8 +8918,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPlans",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/subscriptions/plans",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 38,
+                "methodLine": 39
               }
             ]
           },
@@ -8943,8 +8935,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMySubscription",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/subscriptions/me",
-                "targetLine": 49,
-                "methodLine": 52
+                "targetLine": 58,
+                "methodLine": 61
               }
             ]
           },
@@ -8960,8 +8952,8 @@ window.SCENARIO_AUDIT = {
                 "method": "subscribe",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/subscriptions/subscribe",
-                "targetLine": 57,
-                "methodLine": 58
+                "targetLine": 71,
+                "methodLine": 72
               }
             ]
           },
@@ -8977,8 +8969,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelAutoRenew",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/subscriptions/cancel",
-                "targetLine": 65,
-                "methodLine": 68
+                "targetLine": 84,
+                "methodLine": 87
               }
             ]
           },
@@ -8994,8 +8986,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reactivate",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/subscriptions/reactivate",
-                "targetLine": 73,
-                "methodLine": 74
+                "targetLine": 97,
+                "methodLine": 98
               }
             ]
           },
@@ -9011,8 +9003,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBenefits",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/subscriptions/benefits",
-                "targetLine": 42,
-                "methodLine": 43
+                "targetLine": 47,
+                "methodLine": 48
               }
             ]
           }
@@ -9021,14 +9013,15 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 2,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 2,
         "scenarioReferenceCount": 2,
         "files": [
           "community_app/test/payment/personal_subscription_provider_test.dart",
           "community_app/test/payment/personal_subscription_server_judgement_test.dart"
         ],
         "markerCandidateFiles": [
-          "community_app/integration_test/seed_subscription_mutation_test.dart"
+          "community_app/integration_test/seed_subscription_mutation_test.dart",
+          "community_app/test/presentation/payment/money_copy_terms_test.dart"
         ]
       },
       "journey": {
@@ -9077,8 +9070,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEarningsDashboard",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/earnings/dashboard",
-                "targetLine": 228,
-                "methodLine": 229
+                "targetLine": 233,
+                "methodLine": 234
               }
             ]
           }
@@ -9087,13 +9080,14 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 2,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 2,
         "scenarioReferenceCount": 2,
         "files": [
           "community_app/test/presentation/payment/earnings_event_list_widget_test.dart",
           "community_app/test/widget_test.dart"
         ],
         "markerCandidateFiles": [
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart",
           "community_app/test/presentation/payment/earnings_guidance_card_test.dart"
         ]
       },
@@ -9141,8 +9135,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMySettlements",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/settlements",
-                "targetLine": 239,
-                "methodLine": 240
+                "targetLine": 245,
+                "methodLine": 246
               }
             ]
           },
@@ -9158,14 +9152,14 @@ window.SCENARIO_AUDIT = {
                 "method": "getMySettlementSummary",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/settlements/summary",
-                "targetLine": 253,
-                "methodLine": 254
+                "targetLine": 258,
+                "methodLine": 259
               }
             ]
           },
           {
             "id": "F06-10:3",
-            "label": "GET /api/v1/wallet/settlements/{id} — 단건 상세",
+            "label": "GET /api/v1/wallet/settlements/{settlementId} — 단건 상세",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -9174,9 +9168,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "WalletController",
                 "method": "getSettlementDetail",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/wallet/settlements/{id}",
-                "targetLine": 263,
-                "methodLine": 264
+                "httpPath": "/api/v1/wallet/settlements/{settlementId}",
+                "targetLine": 269,
+                "methodLine": 270
               }
             ]
           },
@@ -9189,11 +9183,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/controller/SettlementAppealController.java",
                 "controller": "SettlementAppealController",
-                "method": "createAppeal",
+                "method": "addAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/wallet/settlements/{settlementId}/appeal",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -9209,8 +9203,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAppeal",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/settlements/{settlementId}/appeal",
-                "targetLine": 48,
-                "methodLine": 49
+                "targetLine": 57,
+                "methodLine": 58
               }
             ]
           }
@@ -9270,11 +9264,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/meeting/controller/MeetingSettlementController.java",
                 "controller": "MeetingSettlementController",
-                "method": "createSettlement",
+                "method": "addSettlement",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement",
-                "targetLine": 86,
-                "methodLine": 87
+                "targetLine": 110,
+                "methodLine": 111
               }
             ]
           },
@@ -9290,8 +9284,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cloneSettlement",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/clone",
-                "targetLine": 105,
-                "methodLine": 106
+                "targetLine": 141,
+                "methodLine": 142
               }
             ]
           },
@@ -9307,25 +9301,25 @@ window.SCENARIO_AUDIT = {
                 "method": "getParticipantSuggestions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/participant-suggestions",
-                "targetLine": 169,
-                "methodLine": 170
+                "targetLine": 226,
+                "methodLine": 227
               }
             ]
           },
           {
             "id": "F07-01:4",
-            "label": "POST /api/v1/events/{eventId}/settlement/import-calculation — 계산 결과를 초안으로 가져오기",
+            "label": "POST /api/v1/events/{eventId}/settlement/draft/import-calculation — 계산 결과를 초안으로 가져오기",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/meeting/controller/MeetingSettlementController.java",
                 "controller": "MeetingSettlementController",
-                "method": "importCalculation",
+                "method": "importDraftCalculation",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/events/{eventId}/settlement/import-calculation",
-                "targetLine": 114,
-                "methodLine": 115
+                "httpPath": "/api/v1/events/{eventId}/settlement/draft/import-calculation",
+                "targetLine": 292,
+                "methodLine": 293
               }
             ]
           }
@@ -9378,18 +9372,18 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F07-02:1",
-            "label": "POST /api/v1/events/{eventId}/settlement/items — 항목 추가",
+            "label": "POST /api/v1/events/{eventId}/settlement/draft/items — 항목 추가",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/meeting/controller/MeetingSettlementController.java",
                 "controller": "MeetingSettlementController",
-                "method": "addItem",
+                "method": "addDraftItem",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/events/{eventId}/settlement/items",
-                "targetLine": 195,
-                "methodLine": 196
+                "httpPath": "/api/v1/events/{eventId}/settlement/draft/items",
+                "targetLine": 269,
+                "methodLine": 270
               }
             ]
           },
@@ -9402,11 +9396,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/meeting/controller/MeetingSettlementController.java",
                 "controller": "MeetingSettlementController",
-                "method": "updateItem",
+                "method": "modifyItem",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/events/{eventId}/settlement/items/{itemId}",
-                "targetLine": 232,
-                "methodLine": 233
+                "targetLine": 345,
+                "methodLine": 346
               }
             ]
           },
@@ -9422,8 +9416,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteItem",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/settlement/items/{itemId}",
-                "targetLine": 242,
-                "methodLine": 243
+                "targetLine": 360,
+                "methodLine": 361
               }
             ]
           },
@@ -9439,8 +9433,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecentSettlementItems",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/settlement-items/recent",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 44,
+                "methodLine": 45
               }
             ]
           },
@@ -9456,8 +9450,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getItems",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/items",
-                "targetLine": 206,
-                "methodLine": 207
+                "targetLine": 315,
+                "methodLine": 316
               }
             ]
           },
@@ -9473,8 +9467,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getItemAllocation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/items/{itemId}/allocation",
-                "targetLine": 224,
-                "methodLine": 225
+                "targetLine": 332,
+                "methodLine": 333
               }
             ]
           },
@@ -9490,8 +9484,8 @@ window.SCENARIO_AUDIT = {
                 "method": "preview",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/meeting-settlement/calculator/preview",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 31,
+                "methodLine": 32
               }
             ]
           },
@@ -9507,8 +9501,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReceiptDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/receipts/{fileId}/download-url",
-                "targetLine": 96,
-                "methodLine": 97
+                "targetLine": 126,
+                "methodLine": 127
               }
             ]
           }
@@ -9571,8 +9565,8 @@ window.SCENARIO_AUDIT = {
                 "method": "activateSettlement",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/{settlementId}/activate",
-                "targetLine": 131,
-                "methodLine": 132
+                "targetLine": 182,
+                "methodLine": 183
               }
             ]
           },
@@ -9588,8 +9582,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelSettlement",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/{settlementId}/cancel",
-                "targetLine": 148,
-                "methodLine": 149
+                "targetLine": 200,
+                "methodLine": 201
               }
             ]
           }
@@ -9650,8 +9644,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSettlement",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement",
-                "targetLine": 123,
-                "methodLine": 124
+                "targetLine": 156,
+                "methodLine": 157
               }
             ]
           },
@@ -9667,8 +9661,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSettlementSummary",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/summary",
-                "targetLine": 184,
-                "methodLine": 185
+                "targetLine": 254,
+                "methodLine": 255
               }
             ]
           },
@@ -9684,8 +9678,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReceiptDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/receipts/{fileId}/download-url",
-                "targetLine": 96,
-                "methodLine": 97
+                "targetLine": 126,
+                "methodLine": 127
               }
             ]
           }
@@ -9747,8 +9741,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyShares",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/my-shares",
-                "targetLine": 177,
-                "methodLine": 178
+                "targetLine": 240,
+                "methodLine": 241
               }
             ]
           },
@@ -9764,8 +9758,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyTransfers",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/me",
-                "targetLine": 364,
-                "methodLine": 365
+                "targetLine": 553,
+                "methodLine": 554
               }
             ]
           },
@@ -9781,8 +9775,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payShare",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/pay",
-                "targetLine": 258,
-                "methodLine": 259
+                "targetLine": 395,
+                "methodLine": 396
               }
             ]
           },
@@ -9798,8 +9792,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmBankTransfer",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/confirm",
-                "targetLine": 275,
-                "methodLine": 276
+                "targetLine": 417,
+                "methodLine": 418
               }
             ]
           },
@@ -9815,8 +9809,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payTransferByPoint",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/pay",
-                "targetLine": 388,
-                "methodLine": 389
+                "targetLine": 584,
+                "methodLine": 585
               }
             ]
           },
@@ -9832,8 +9826,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payTransferMixed",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/pay-mixed",
-                "targetLine": 487,
-                "methodLine": 488
+                "targetLine": 733,
+                "methodLine": 734
               }
             ]
           },
@@ -9849,8 +9843,8 @@ window.SCENARIO_AUDIT = {
                 "method": "selfRefundTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/self-refund",
-                "targetLine": 522,
-                "methodLine": 523
+                "targetLine": 771,
+                "methodLine": 772
               }
             ]
           },
@@ -9866,8 +9860,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmTransferBankPortion",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/confirm-bank-portion",
-                "targetLine": 509,
-                "methodLine": 510
+                "targetLine": 756,
+                "methodLine": 757
               }
             ]
           },
@@ -9883,8 +9877,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getShareRecipientAccount",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/recipient-account",
-                "targetLine": 296,
-                "methodLine": 297
+                "targetLine": 446,
+                "methodLine": 447
               }
             ]
           },
@@ -9900,8 +9894,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getTransferRecipientAccount",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/recipient-account",
-                "targetLine": 303,
-                "methodLine": 304
+                "targetLine": 457,
+                "methodLine": 458
               }
             ]
           },
@@ -9917,8 +9911,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reportShareBankSent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/bank-sent",
-                "targetLine": 310,
-                "methodLine": 311
+                "targetLine": 468,
+                "methodLine": 469
               }
             ]
           },
@@ -9934,8 +9928,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdrawShareBankSent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/bank-sent",
-                "targetLine": 318,
-                "methodLine": 319
+                "targetLine": 480,
+                "methodLine": 481
               }
             ]
           },
@@ -9951,8 +9945,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reportTransferBankSent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/bank-sent",
-                "targetLine": 326,
-                "methodLine": 327
+                "targetLine": 492,
+                "methodLine": 493
               }
             ]
           },
@@ -9968,8 +9962,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdrawTransferBankSent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/bank-sent",
-                "targetLine": 334,
-                "methodLine": 335
+                "targetLine": 504,
+                "methodLine": 505
               }
             ]
           }
@@ -10031,8 +10025,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getTransfers",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers",
-                "targetLine": 353,
-                "methodLine": 354
+                "targetLine": 533,
+                "methodLine": 534
               }
             ]
           },
@@ -10048,8 +10042,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmBankTransfer",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/confirm",
-                "targetLine": 275,
-                "methodLine": 276
+                "targetLine": 417,
+                "methodLine": 418
               }
             ]
           },
@@ -10065,8 +10059,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmTransferBankTransfer",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/confirm",
-                "targetLine": 405,
-                "methodLine": 406
+                "targetLine": 606,
+                "methodLine": 607
               }
             ]
           },
@@ -10082,8 +10076,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bulkConfirmTransfers",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/bulk-confirm",
-                "targetLine": 425,
-                "methodLine": 426
+                "targetLine": 637,
+                "methodLine": 638
               }
             ]
           },
@@ -10099,8 +10093,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reissueTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/reissue",
-                "targetLine": 414,
-                "methodLine": 415
+                "targetLine": 621,
+                "methodLine": 622
               }
             ]
           },
@@ -10116,8 +10110,8 @@ window.SCENARIO_AUDIT = {
                 "method": "writeoffTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/writeoff",
-                "targetLine": 539,
-                "methodLine": 540
+                "targetLine": 793,
+                "methodLine": 794
               }
             ]
           },
@@ -10133,8 +10127,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmTransferBankPortion",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/confirm-bank-portion",
-                "targetLine": 509,
-                "methodLine": 510
+                "targetLine": 756,
+                "methodLine": 757
               }
             ]
           }
@@ -10198,8 +10192,8 @@ window.SCENARIO_AUDIT = {
                 "method": "remindUnpaid",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/remind",
-                "targetLine": 551,
-                "methodLine": 552
+                "targetLine": 810,
+                "methodLine": 811
               }
             ]
           },
@@ -10215,8 +10209,8 @@ window.SCENARIO_AUDIT = {
                 "method": "extendDeadline",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/extend-deadline",
-                "targetLine": 560,
-                "methodLine": 561
+                "targetLine": 824,
+                "methodLine": 825
               }
             ]
           },
@@ -10232,8 +10226,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRemindHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/remind-history",
-                "targetLine": 568,
-                "methodLine": 569
+                "targetLine": 837,
+                "methodLine": 838
               }
             ]
           }
@@ -10290,11 +10284,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/meeting/controller/MeetingSettlementController.java",
                 "controller": "MeetingSettlementController",
-                "method": "createAppeal",
+                "method": "addAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/appeals",
-                "targetLine": 439,
-                "methodLine": 440
+                "targetLine": 653,
+                "methodLine": 654
               }
             ]
           },
@@ -10310,8 +10304,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAppeals",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/appeals",
-                "targetLine": 454,
-                "methodLine": 455
+                "targetLine": 675,
+                "methodLine": 676
               }
             ]
           },
@@ -10327,8 +10321,8 @@ window.SCENARIO_AUDIT = {
                 "method": "resolveAppeal",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/appeals/{appealId}/resolve",
-                "targetLine": 465,
-                "methodLine": 466
+                "targetLine": 691,
+                "methodLine": 692
               }
             ]
           },
@@ -10344,8 +10338,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAuditLog",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/audit-log",
-                "targetLine": 474,
-                "methodLine": 475
+                "targetLine": 718,
+                "methodLine": 719
               }
             ]
           }
@@ -10403,8 +10397,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPrepayments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayments",
-                "targetLine": 49,
-                "methodLine": 50
+                "targetLine": 43,
+                "methodLine": 44
               }
             ]
           },
@@ -10420,14 +10414,14 @@ window.SCENARIO_AUDIT = {
                 "method": "payPrepayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/pay",
-                "targetLine": 69,
-                "methodLine": 70
+                "targetLine": 57,
+                "methodLine": 58
               }
             ]
           },
           {
             "id": "F07-09:3",
-            "label": "PATCH /api/v1/events/{eventId}/prepayments/{id}/confirm — BANK 수동 확인 (호스트)",
+            "label": "PATCH /api/v1/events/{eventId}/prepayments/{prepaymentId}/confirm — BANK 수동 확인 (호스트)",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10436,15 +10430,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "MeetingPrepaymentController",
                 "method": "confirmBankPrepayment",
                 "httpMethod": "PATCH",
-                "httpPath": "/api/v1/events/{eventId}/prepayments/{id}/confirm",
-                "targetLine": 83,
-                "methodLine": 84
+                "httpPath": "/api/v1/events/{eventId}/prepayments/{prepaymentId}/confirm",
+                "targetLine": 79,
+                "methodLine": 80
               }
             ]
           },
           {
             "id": "F07-09:4",
-            "label": "POST /api/v1/events/{eventId}/prepayments/{id}/refund — 환불 (참가자 본인)",
+            "label": "POST /api/v1/events/{eventId}/prepayments/{prepaymentId}/refund — 환불 (참가자 본인)",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10453,9 +10447,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "MeetingPrepaymentController",
                 "method": "refundPrepayment",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/events/{eventId}/prepayments/{id}/refund",
-                "targetLine": 97,
-                "methodLine": 98
+                "httpPath": "/api/v1/events/{eventId}/prepayments/{prepaymentId}/refund",
+                "targetLine": 93,
+                "methodLine": 94
               }
             ]
           },
@@ -10471,8 +10465,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRefundRules",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/refund-rules",
-                "targetLine": 138,
-                "methodLine": 139
+                "targetLine": 140,
+                "methodLine": 141
               }
             ]
           },
@@ -10488,14 +10482,14 @@ window.SCENARIO_AUDIT = {
                 "method": "saveRefundRules",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/refund-rules",
-                "targetLine": 146,
-                "methodLine": 147
+                "targetLine": 153,
+                "methodLine": 154
               }
             ]
           },
           {
             "id": "F07-09:8",
-            "label": "PATCH /api/v1/events/{eventId}/prepayments/{id}/bank-refund/returned — 출시 제한 중인 은행 반환 처리",
+            "label": "PATCH /api/v1/events/{eventId}/prepayments/{prepaymentId}/bank-refund/returned — 출시 제한 중인 은행 반환 처리",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10504,15 +10498,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "MeetingPrepaymentController",
                 "method": "markBankRefundReturned",
                 "httpMethod": "PATCH",
-                "httpPath": "/api/v1/events/{eventId}/prepayments/{id}/bank-refund/returned",
-                "targetLine": 114,
-                "methodLine": 115
+                "httpPath": "/api/v1/events/{eventId}/prepayments/{prepaymentId}/bank-refund/returned",
+                "targetLine": 112,
+                "methodLine": 113
               }
             ]
           },
           {
             "id": "F07-09:9",
-            "label": "PATCH /api/v1/events/{eventId}/prepayments/{id}/bank-refund/not-received — 출시 제한 중인 은행 반환 처리",
+            "label": "PATCH /api/v1/events/{eventId}/prepayments/{prepaymentId}/bank-refund/not-received — 출시 제한 중인 은행 반환 처리",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10521,9 +10515,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "MeetingPrepaymentController",
                 "method": "closeBankRefundNotReceived",
                 "httpMethod": "PATCH",
-                "httpPath": "/api/v1/events/{eventId}/prepayments/{id}/bank-refund/not-received",
-                "targetLine": 125,
-                "methodLine": 126
+                "httpPath": "/api/v1/events/{eventId}/prepayments/{prepaymentId}/bank-refund/not-received",
+                "targetLine": 127,
+                "methodLine": 128
               }
             ]
           }
@@ -10532,11 +10526,12 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": false,
         "count": 0,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 2,
         "scenarioReferenceCount": 0,
         "files": [],
         "markerCandidateFiles": [
-          "community_app/test/presentation/meeting_settlement/refund_rules_guidance_card_test.dart"
+          "community_app/test/presentation/meeting_settlement/refund_rules_guidance_card_test.dart",
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart"
         ]
       },
       "journey": {
@@ -10583,8 +10578,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAccounts",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/bank-accounts",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 37,
+                "methodLine": 38
               }
             ]
           },
@@ -10597,34 +10592,34 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/meeting/controller/SettlementBankAccountController.java",
                 "controller": "SettlementBankAccountController",
-                "method": "createAccount",
+                "method": "addAccount",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/bank-accounts",
-                "targetLine": 45,
-                "methodLine": 46
+                "targetLine": 49,
+                "methodLine": 50
               }
             ]
           },
           {
             "id": "F07-10:3",
-            "label": "PUT /api/v1/users/me/bank-accounts/{id} — 계좌 수정",
+            "label": "PUT /api/v1/users/me/bank-accounts/{bankAccountId} — 계좌 수정",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/payment/meeting/controller/SettlementBankAccountController.java",
                 "controller": "SettlementBankAccountController",
-                "method": "updateAccount",
+                "method": "modifyAccount",
                 "httpMethod": "PUT",
-                "httpPath": "/api/v1/users/me/bank-accounts/{id}",
-                "targetLine": 60,
-                "methodLine": 61
+                "httpPath": "/api/v1/users/me/bank-accounts/{bankAccountId}",
+                "targetLine": 70,
+                "methodLine": 71
               }
             ]
           },
           {
             "id": "F07-10:4",
-            "label": "DELETE /api/v1/users/me/bank-accounts/{id} — 계좌 삭제",
+            "label": "DELETE /api/v1/users/me/bank-accounts/{bankAccountId} — 계좌 삭제",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10633,15 +10628,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "SettlementBankAccountController",
                 "method": "deleteAccount",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/users/me/bank-accounts/{id}",
-                "targetLine": 68,
-                "methodLine": 69
+                "httpPath": "/api/v1/users/me/bank-accounts/{bankAccountId}",
+                "targetLine": 83,
+                "methodLine": 84
               }
             ]
           },
           {
             "id": "F07-10:5",
-            "label": "PATCH /api/v1/users/me/bank-accounts/{id}/default — 기본 계좌 지정",
+            "label": "PATCH /api/v1/users/me/bank-accounts/{bankAccountId}/default — 기본 계좌 지정",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10650,15 +10645,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "SettlementBankAccountController",
                 "method": "setDefault",
                 "httpMethod": "PATCH",
-                "httpPath": "/api/v1/users/me/bank-accounts/{id}/default",
-                "targetLine": 76,
-                "methodLine": 77
+                "httpPath": "/api/v1/users/me/bank-accounts/{bankAccountId}/default",
+                "targetLine": 96,
+                "methodLine": 97
               }
             ]
           },
           {
             "id": "F07-10:6",
-            "label": "POST /api/v1/users/me/bank-accounts/{id}/verification — 소액 확인 시작",
+            "label": "POST /api/v1/users/me/bank-accounts/{bankAccountId}/verification — 소액 확인 시작",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10667,15 +10662,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "SettlementBankAccountController",
                 "method": "startVerification",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/users/me/bank-accounts/{id}/verification",
-                "targetLine": 88,
-                "methodLine": 89
+                "httpPath": "/api/v1/users/me/bank-accounts/{bankAccountId}/verification",
+                "targetLine": 108,
+                "methodLine": 109
               }
             ]
           },
           {
             "id": "F07-10:7",
-            "label": "POST /api/v1/users/me/bank-accounts/{id}/verification/confirm — 소액 확인 코드 제출",
+            "label": "POST /api/v1/users/me/bank-accounts/{bankAccountId}/verification/confirm — 소액 확인 코드 제출",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10684,9 +10679,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "SettlementBankAccountController",
                 "method": "confirmVerification",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/users/me/bank-accounts/{id}/verification/confirm",
-                "targetLine": 100,
-                "methodLine": 101
+                "httpPath": "/api/v1/users/me/bank-accounts/{bankAccountId}/verification/confirm",
+                "targetLine": 120,
+                "methodLine": 121
               }
             ]
           },
@@ -10702,8 +10697,8 @@ window.SCENARIO_AUDIT = {
                 "method": "entries",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/meeting-settlements/entries",
-                "targetLine": 21,
-                "methodLine": 22
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           },
@@ -10719,8 +10714,8 @@ window.SCENARIO_AUDIT = {
                 "method": "summary",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/meeting-settlements/entries/summary",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 43,
+                "methodLine": 44
               }
             ]
           },
@@ -10736,8 +10731,8 @@ window.SCENARIO_AUDIT = {
                 "method": "detail",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/meeting-settlements/entries/{sourceType}/{sourceId}",
-                "targetLine": 32,
-                "methodLine": 33
+                "targetLine": 54,
+                "methodLine": 55
               }
             ]
           },
@@ -10753,8 +10748,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/meeting-settlements",
-                "targetLine": 28,
-                "methodLine": 29
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           },
@@ -10770,8 +10765,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMonthlySummary",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/meeting-settlements/monthly-summary",
-                "targetLine": 34,
-                "methodLine": 35
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
@@ -10787,8 +10782,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReputation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/{userId}/meeting-settlement-reputation",
-                "targetLine": 25,
-                "methodLine": 26
+                "targetLine": 31,
+                "methodLine": 32
               }
             ]
           },
@@ -10804,8 +10799,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyMeetingSettlements",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/meeting-settlements",
-                "targetLine": 275,
-                "methodLine": 276
+                "targetLine": 282,
+                "methodLine": 283
               }
             ]
           }
@@ -10857,7 +10852,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F08-01:1",
-            "label": "GET /api/v1/plans/my/created — 내가 만든 플랜 페이지",
+            "label": "GET /api/v1/plans/me/created — 내가 만든 플랜 페이지",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10866,15 +10861,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "PlanController",
                 "method": "getMyCreatedPlans",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/plans/my/created",
-                "targetLine": 180,
-                "methodLine": 181
+                "httpPath": "/api/v1/plans/me/created",
+                "targetLine": 303,
+                "methodLine": 304
               }
             ]
           },
           {
             "id": "F08-01:2",
-            "label": "GET /api/v1/plans/my/purchased — 구매한 플랜 페이지",
+            "label": "GET /api/v1/plans/me/purchased — 구매한 플랜 페이지",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -10883,9 +10878,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "PlanController",
                 "method": "getMyPurchasedPlans",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/plans/my/purchased",
-                "targetLine": 172,
-                "methodLine": 173
+                "httpPath": "/api/v1/plans/me/purchased",
+                "targetLine": 290,
+                "methodLine": 291
               }
             ]
           },
@@ -10898,11 +10893,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/PlanController.java",
                 "controller": "PlanController",
-                "method": "createPlan",
+                "method": "addPlan",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/plans",
-                "targetLine": 46,
-                "methodLine": 47
+                "targetLine": 56,
+                "methodLine": 57
               }
             ]
           }
@@ -10965,8 +10960,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPlan",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/plans/{planId}",
-                "targetLine": 62,
-                "methodLine": 63
+                "targetLine": 86,
+                "methodLine": 87
               }
             ]
           },
@@ -10982,8 +10977,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPreview",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/plans/{planId}/preview",
-                "targetLine": 73,
-                "methodLine": 74
+                "targetLine": 104,
+                "methodLine": 105
               }
             ]
           },
@@ -10996,11 +10991,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/PlanController.java",
                 "controller": "PlanController",
-                "method": "updatePlan",
+                "method": "modifyPlan",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/plans/{planId}",
-                "targetLine": 82,
-                "methodLine": 83
+                "targetLine": 119,
+                "methodLine": 120
               }
             ]
           },
@@ -11016,8 +11011,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deletePlan",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/plans/{planId}",
-                "targetLine": 91,
-                "methodLine": 92
+                "targetLine": 154,
+                "methodLine": 155
               }
             ]
           },
@@ -11033,8 +11028,8 @@ window.SCENARIO_AUDIT = {
                 "method": "copyPlan",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/plans/{planId}/copy",
-                "targetLine": 101,
-                "methodLine": 102
+                "targetLine": 169,
+                "methodLine": 170
               }
             ]
           },
@@ -11050,8 +11045,8 @@ window.SCENARIO_AUDIT = {
                 "method": "hidePlan",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/plans/{planId}/hide",
-                "targetLine": 127,
-                "methodLine": 128
+                "targetLine": 233,
+                "methodLine": 234
               }
             ]
           },
@@ -11067,8 +11062,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBlockTree",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/plans/{planId}/blocks",
-                "targetLine": 41,
-                "methodLine": 42
+                "targetLine": 52,
+                "methodLine": 53
               }
             ]
           }
@@ -11130,8 +11125,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBlockTree",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/plans/{planId}/blocks",
-                "targetLine": 41,
-                "methodLine": 42
+                "targetLine": 52,
+                "methodLine": 53
               }
             ]
           },
@@ -11147,8 +11142,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addBlock",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/plans/{planId}/blocks",
-                "targetLine": 54,
-                "methodLine": 55
+                "targetLine": 72,
+                "methodLine": 73
               }
             ]
           },
@@ -11161,11 +11156,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/PlanBlockController.java",
                 "controller": "PlanBlockController",
-                "method": "updateBlock",
+                "method": "modifyBlock",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/plans/{planId}/blocks/{blockId}",
-                "targetLine": 79,
-                "methodLine": 80
+                "targetLine": 107,
+                "methodLine": 108
               }
             ]
           },
@@ -11181,8 +11176,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteBlock",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/plans/{planId}/blocks/{blockId}",
-                "targetLine": 91,
-                "methodLine": 92
+                "targetLine": 126,
+                "methodLine": 127
               }
             ]
           },
@@ -11198,8 +11193,8 @@ window.SCENARIO_AUDIT = {
                 "method": "restoreBlock",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/plans/{planId}/blocks/{blockId}/restore",
-                "targetLine": 103,
-                "methodLine": 104
+                "targetLine": 158,
+                "methodLine": 159
               }
             ]
           },
@@ -11215,8 +11210,8 @@ window.SCENARIO_AUDIT = {
                 "method": "pasteBlocks",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/plans/{planId}/blocks/paste",
-                "targetLine": 65,
-                "methodLine": 66
+                "targetLine": 88,
+                "methodLine": 89
               }
             ]
           }
@@ -11276,8 +11271,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reorderBlocks",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/plans/{planId}/blocks/reorder",
-                "targetLine": 115,
-                "methodLine": 116
+                "targetLine": 176,
+                "methodLine": 177
               }
             ]
           },
@@ -11293,8 +11288,8 @@ window.SCENARIO_AUDIT = {
                 "method": "moveBlock",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/plans/{planId}/blocks/{blockId}/move",
-                "targetLine": 126,
-                "methodLine": 127
+                "targetLine": 192,
+                "methodLine": 193
               }
             ]
           }
@@ -11354,8 +11349,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPublishReadiness",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/plans/{planId}/publish-readiness",
-                "targetLine": 111,
-                "methodLine": 112
+                "targetLine": 185,
+                "methodLine": 186
               }
             ]
           },
@@ -11371,8 +11366,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishPlan",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/plans/{planId}/publish",
-                "targetLine": 119,
-                "methodLine": 120
+                "targetLine": 202,
+                "methodLine": 205
               }
             ]
           },
@@ -11385,11 +11380,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/PlanController.java",
                 "controller": "PlanController",
-                "method": "updatePlan",
+                "method": "modifyPlan",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/plans/{planId}",
-                "targetLine": 82,
-                "methodLine": 83
+                "targetLine": 119,
+                "methodLine": 120
               }
             ]
           },
@@ -11405,8 +11400,8 @@ window.SCENARIO_AUDIT = {
                 "method": "schedule",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/authoring/schedules",
-                "targetLine": 37,
-                "methodLine": 38
+                "targetLine": 44,
+                "methodLine": 45
               }
             ]
           },
@@ -11419,11 +11414,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/authoring/controller/ScheduledPublishController.java",
                 "controller": "ScheduledPublishController",
-                "method": "list",
+                "method": "search",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/authoring/schedules",
-                "targetLine": 45,
-                "methodLine": 46
+                "targetLine": 58,
+                "methodLine": 59
               }
             ]
           },
@@ -11439,8 +11434,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancel",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/authoring/schedules/{scheduleId}",
-                "targetLine": 52,
-                "methodLine": 53
+                "targetLine": 83,
+                "methodLine": 84
               }
             ]
           }
@@ -11498,11 +11493,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/MarketItemController.java",
                 "controller": "MarketItemController",
-                "method": "createItem",
+                "method": "addItem",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/market/items",
-                "targetLine": 64,
-                "methodLine": 65
+                "targetLine": 93,
+                "methodLine": 94
               }
             ]
           },
@@ -11515,11 +11510,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/MarketItemController.java",
                 "controller": "MarketItemController",
-                "method": "updateItem",
+                "method": "modifyItem",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/market/items/{itemId}",
-                "targetLine": 72,
-                "methodLine": 73
+                "targetLine": 109,
+                "methodLine": 110
               }
             ]
           },
@@ -11535,8 +11530,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishItem",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/market/items/{itemId}/publish",
-                "targetLine": 80,
-                "methodLine": 81
+                "targetLine": 123,
+                "methodLine": 124
               }
             ]
           },
@@ -11552,8 +11547,8 @@ window.SCENARIO_AUDIT = {
                 "method": "stopSelling",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/market/items/{itemId}/stop",
-                "targetLine": 94,
-                "methodLine": 95
+                "targetLine": 148,
+                "methodLine": 149
               }
             ]
           },
@@ -11566,17 +11561,17 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/MarketItemController.java",
                 "controller": "MarketItemController",
-                "method": "removeItem",
+                "method": "deleteItem",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/market/items/{itemId}",
-                "targetLine": 114,
-                "methodLine": 115
+                "targetLine": 173,
+                "methodLine": 174
               }
             ]
           },
           {
             "id": "F08-06:6",
-            "label": "GET /api/v1/market/items/my — 내 아이템 페이지",
+            "label": "GET /api/v1/market/items/me — 내 아이템 페이지",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -11585,9 +11580,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "MarketItemController",
                 "method": "getMyItems",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/market/items/my",
-                "targetLine": 57,
-                "methodLine": 58
+                "httpPath": "/api/v1/market/items/me",
+                "targetLine": 81,
+                "methodLine": 82
               }
             ]
           },
@@ -11603,8 +11598,8 @@ window.SCENARIO_AUDIT = {
                 "method": "activateSale",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/market/items/{itemId}/on-sale",
-                "targetLine": 87,
-                "methodLine": 88
+                "targetLine": 135,
+                "methodLine": 136
               }
             ]
           },
@@ -11620,8 +11615,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReviewHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/items/{itemId}/review-history",
-                "targetLine": 107,
-                "methodLine": 108
+                "targetLine": 161,
+                "methodLine": 162
               }
             ]
           },
@@ -11637,8 +11632,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitForReview",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/market/items/{itemId}/submit",
-                "targetLine": 43,
-                "methodLine": 44
+                "targetLine": 48,
+                "methodLine": 49
               }
             ]
           }
@@ -11698,8 +11693,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCreatorProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/creators/{creatorId}",
-                "targetLine": 26,
-                "methodLine": 27
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           },
@@ -11715,8 +11710,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyStats",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/creators/me/stats",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           }
@@ -11779,8 +11774,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCategories",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/categories",
-                "targetLine": 25,
-                "methodLine": 26
+                "targetLine": 30,
+                "methodLine": 31
               }
             ]
           },
@@ -11796,8 +11791,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPopularItems",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/items/popular",
-                "targetLine": 32,
-                "methodLine": 33
+                "targetLine": 40,
+                "methodLine": 41
               }
             ]
           },
@@ -11813,8 +11808,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMarketItems",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/items",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 38,
+                "methodLine": 39
               }
             ]
           },
@@ -11830,8 +11825,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchItems",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/search",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 30,
+                "methodLine": 31
               }
             ]
           }
@@ -11892,8 +11887,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchItems",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/search",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 30,
+                "methodLine": 31
               }
             ]
           }
@@ -11956,8 +11951,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMarketItem",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/items/{itemId}",
-                "targetLine": 39,
-                "methodLine": 40
+                "targetLine": 49,
+                "methodLine": 50
               }
             ]
           },
@@ -11970,11 +11965,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/BundleController.java",
                 "controller": "BundleController",
-                "method": "listBundlesForItem",
+                "method": "getBundlesForItem",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/items/{itemId}/bundles",
-                "targetLine": 48,
-                "methodLine": 49
+                "targetLine": 68,
+                "methodLine": 69
               }
             ]
           },
@@ -11990,8 +11985,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReviews",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/items/{itemId}/reviews",
-                "targetLine": 38,
-                "methodLine": 39
+                "targetLine": 47,
+                "methodLine": 48
               }
             ]
           }
@@ -12052,8 +12047,8 @@ window.SCENARIO_AUDIT = {
                 "method": "purchaseItem",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/market/items/{itemId}/purchase",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 38,
+                "methodLine": 39
               }
             ]
           },
@@ -12069,8 +12064,8 @@ window.SCENARIO_AUDIT = {
                 "method": "purchaseBundle",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/market/bundles/{bundleId}/purchase",
-                "targetLine": 48,
-                "methodLine": 49
+                "targetLine": 61,
+                "methodLine": 62
               }
             ]
           },
@@ -12086,8 +12081,8 @@ window.SCENARIO_AUDIT = {
                 "method": "purchasePlan",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/plans/{planId}/purchase",
-                "targetLine": 137,
-                "methodLine": 140
+                "targetLine": 250,
+                "methodLine": 253
               }
             ]
           }
@@ -12149,14 +12144,14 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyCollection",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/collection",
-                "targetLine": 28,
-                "methodLine": 29
+                "targetLine": 31,
+                "methodLine": 32
               }
             ]
           },
           {
             "id": "F08-12:2",
-            "label": "POST /api/v1/market/collection/{id}/activate — 아이템 활성화",
+            "label": "POST /api/v1/market/collection/{collectionId}/activate — 아이템 활성화",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -12165,9 +12160,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "CollectionController",
                 "method": "activateItem",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/market/collection/{id}/activate",
-                "targetLine": 38,
-                "methodLine": 39
+                "httpPath": "/api/v1/market/collection/{collectionId}/activate",
+                "targetLine": 46,
+                "methodLine": 47
               }
             ]
           },
@@ -12183,14 +12178,14 @@ window.SCENARIO_AUDIT = {
                 "method": "getExpiringItems",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/market/collection/expiring",
-                "targetLine": 46,
-                "methodLine": 47
+                "targetLine": 59,
+                "methodLine": 60
               }
             ]
           },
           {
             "id": "F08-12:4",
-            "label": "POST /api/v1/market/collection/{id}/deliver — 구매 상품 전달",
+            "label": "POST /api/v1/market/collection/{collectionId}/deliver — 구매 상품 전달",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -12199,9 +12194,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "CollectionController",
                 "method": "deliver",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/market/collection/{id}/deliver",
-                "targetLine": 62,
-                "methodLine": 63
+                "httpPath": "/api/v1/market/collection/{collectionId}/deliver",
+                "targetLine": 83,
+                "methodLine": 84
               }
             ]
           }
@@ -12210,10 +12205,11 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": false,
         "count": 0,
-        "featureMarkerCount": 2,
+        "featureMarkerCount": 3,
         "scenarioReferenceCount": 0,
         "files": [],
         "markerCandidateFiles": [
+          "community_app/test/presentation/money_wallet_unit_sites_test.dart",
           "community_app/test/presentation/plan/plan_publish_guidance_cards_test.dart",
           "community_app/test/presentation/support/guide_help_button_test.dart"
         ]
@@ -12259,11 +12255,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/PlanController.java",
                 "controller": "PlanController",
-                "method": "createEventFromPlan",
+                "method": "addEventFromPlan",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/plans/{planId}/create-event",
-                "targetLine": 156,
-                "methodLine": 157
+                "targetLine": 269,
+                "methodLine": 270
               }
             ]
           },
@@ -12276,11 +12272,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/MarketItemReviewController.java",
                 "controller": "MarketItemReviewController",
-                "method": "createReview",
+                "method": "addReview",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/market/items/{itemId}/reviews",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -12293,11 +12289,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/plan/controller/MarketItemReviewController.java",
                 "controller": "MarketItemReviewController",
-                "method": "updateReview",
+                "method": "modifyReview",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/market/items/{itemId}/reviews/{reviewId}",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 61,
+                "methodLine": 62
               }
             ]
           },
@@ -12313,8 +12309,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteReview",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/market/items/{itemId}/reviews/{reviewId}",
-                "targetLine": 56,
-                "methodLine": 57
+                "targetLine": 75,
+                "methodLine": 76
               }
             ]
           }
@@ -12463,8 +12459,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestVerification",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/verification/request",
-                "targetLine": 38,
-                "methodLine": 39
+                "targetLine": 39,
+                "methodLine": 40
               }
             ]
           },
@@ -12480,8 +12476,8 @@ window.SCENARIO_AUDIT = {
                 "method": "verify",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/verification/verify",
-                "targetLine": 98,
-                "methodLine": 99
+                "targetLine": 100,
+                "methodLine": 101
               }
             ]
           },
@@ -12497,8 +12493,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getStatus",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/verification/status",
-                "targetLine": 109,
-                "methodLine": 110
+                "targetLine": 113,
+                "methodLine": 114
               }
             ]
           },
@@ -12514,8 +12510,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitManualReview",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/verification/manual-review",
-                "targetLine": 58,
-                "methodLine": 60
+                "targetLine": 53,
+                "methodLine": 55
               }
             ]
           },
@@ -12531,8 +12527,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdrawManualReview",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/date/verification/manual-review",
-                "targetLine": 74,
-                "methodLine": 76
+                "targetLine": 66,
+                "methodLine": 68
               }
             ]
           },
@@ -12548,8 +12544,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getManualReview",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/verification/manual-review",
-                "targetLine": 82,
-                "methodLine": 84
+                "targetLine": 78,
+                "methodLine": 80
               }
             ]
           },
@@ -12565,8 +12561,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getProviders",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/verification/providers",
-                "targetLine": 89,
-                "methodLine": 90
+                "targetLine": 90,
+                "methodLine": 91
               }
             ]
           },
@@ -12582,8 +12578,8 @@ window.SCENARIO_AUDIT = {
                 "method": "niceReturn",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/verification/nice/return",
-                "targetLine": 121,
-                "methodLine": 122
+                "targetLine": 125,
+                "methodLine": 126
               }
             ]
           }
@@ -12640,11 +12636,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/privatedate/controller/DateProfileController.java",
                 "controller": "DateProfileController",
-                "method": "createProfile",
+                "method": "addProfile",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/profile",
-                "targetLine": 39,
-                "methodLine": 40
+                "targetLine": 42,
+                "methodLine": 43
               }
             ]
           },
@@ -12660,8 +12656,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/profile",
-                "targetLine": 47,
-                "methodLine": 49
+                "targetLine": 55,
+                "methodLine": 57
               }
             ]
           },
@@ -12674,11 +12670,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/privatedate/controller/DateProfileController.java",
                 "controller": "DateProfileController",
-                "method": "updateProfile",
+                "method": "modifyProfile",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/date/profile",
-                "targetLine": 55,
-                "methodLine": 57
+                "targetLine": 69,
+                "methodLine": 71
               }
             ]
           },
@@ -12694,8 +12690,8 @@ window.SCENARIO_AUDIT = {
                 "method": "toggleActive",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/date/profile/active",
-                "targetLine": 64,
-                "methodLine": 66
+                "targetLine": 83,
+                "methodLine": 85
               }
             ]
           },
@@ -12711,8 +12707,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addPhoto",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/profile/photos",
-                "targetLine": 73,
-                "methodLine": 75
+                "targetLine": 97,
+                "methodLine": 99
               }
             ]
           },
@@ -12728,8 +12724,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deletePhoto",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/date/profile/photos/{photoId}",
-                "targetLine": 82,
-                "methodLine": 84
+                "targetLine": 111,
+                "methodLine": 113
               }
             ]
           }
@@ -12787,8 +12783,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCandidates",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/profile/candidates",
-                "targetLine": 99,
-                "methodLine": 100
+                "targetLine": 138,
+                "methodLine": 139
               }
             ]
           },
@@ -12804,8 +12800,8 @@ window.SCENARIO_AUDIT = {
                 "method": "performAction",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/matches/action",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           }
@@ -12863,8 +12859,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMatches",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/matches",
-                "targetLine": 37,
-                "methodLine": 38
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
@@ -12880,8 +12876,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMatch",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/matches/{matchId}",
-                "targetLine": 45,
-                "methodLine": 46
+                "targetLine": 72,
+                "methodLine": 73
               }
             ]
           }
@@ -12939,8 +12935,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getChatRooms",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/chats",
-                "targetLine": 35,
-                "methodLine": 36
+                "targetLine": 40,
+                "methodLine": 41
               }
             ]
           },
@@ -12956,8 +12952,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMessages",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/chats/{roomId}/messages",
-                "targetLine": 42,
-                "methodLine": 43
+                "targetLine": 52,
+                "methodLine": 53
               }
             ]
           },
@@ -12973,8 +12969,8 @@ window.SCENARIO_AUDIT = {
                 "method": "sendMessage",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/chats/{roomId}/messages",
-                "targetLine": 69,
-                "methodLine": 70
+                "targetLine": 91,
+                "methodLine": 92
               }
             ]
           },
@@ -12990,8 +12986,8 @@ window.SCENARIO_AUDIT = {
                 "method": "markAsRead",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/date/chats/{roomId}/read",
-                "targetLine": 78,
-                "methodLine": 79
+                "targetLine": 105,
+                "methodLine": 106
               }
             ]
           },
@@ -13007,8 +13003,8 @@ window.SCENARIO_AUDIT = {
                 "method": "access",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/chats/{roomId}/access",
-                "targetLine": 52,
-                "methodLine": 53
+                "targetLine": 66,
+                "methodLine": 67
               }
             ]
           },
@@ -13024,8 +13020,8 @@ window.SCENARIO_AUDIT = {
                 "method": "messagesSince",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/chats/{roomId}/messages/since",
-                "targetLine": 60,
-                "methodLine": 61
+                "targetLine": 78,
+                "methodLine": 79
               }
             ]
           }
@@ -13083,8 +13079,8 @@ window.SCENARIO_AUDIT = {
                 "method": "proposeMeeting",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/meetings",
-                "targetLine": 30,
-                "methodLine": 31
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           },
@@ -13097,11 +13093,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/privatedate/controller/DateMeetingController.java",
                 "controller": "DateMeetingController",
-                "method": "updateMeetingStatus",
+                "method": "modifyMeetingStatus",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/date/meetings/{meetingId}",
-                "targetLine": 38,
-                "methodLine": 39
+                "targetLine": 48,
+                "methodLine": 49
               }
             ]
           },
@@ -13117,8 +13113,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMeetings",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/meetings/match/{matchId}",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 62,
+                "methodLine": 63
               }
             ]
           },
@@ -13134,8 +13130,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitFeedback",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/meetings/{meetingId}/feedback",
-                "targetLine": 30,
-                "methodLine": 31
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -13151,8 +13147,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyFeedbackStatus",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/meetings/{meetingId}/feedback/me",
-                "targetLine": 40,
-                "methodLine": 41
+                "targetLine": 47,
+                "methodLine": 48
               }
             ]
           }
@@ -13213,11 +13209,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/privatedate/controller/DateBlockController.java",
                 "controller": "DateBlockController",
-                "method": "listBlocks",
+                "method": "getBlocks",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/blocks",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           },
@@ -13233,8 +13229,8 @@ window.SCENARIO_AUDIT = {
                 "method": "blockUser",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/date/blocks/{targetUserId}",
-                "targetLine": 50,
-                "methodLine": 51
+                "targetLine": 43,
+                "methodLine": 44
               }
             ]
           },
@@ -13250,8 +13246,8 @@ window.SCENARIO_AUDIT = {
                 "method": "unblockUser",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/date/blocks/{targetUserId}",
-                "targetLine": 69,
-                "methodLine": 70
+                "targetLine": 61,
+                "methodLine": 62
               }
             ]
           }
@@ -13309,8 +13305,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getProfileViews",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/date/profile/views",
-                "targetLine": 91,
-                "methodLine": 92
+                "targetLine": 125,
+                "methodLine": 126
               }
             ]
           }
@@ -13368,8 +13364,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMonthlyCalendar",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/calendar/monthly",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 42,
+                "methodLine": 43
               }
             ]
           },
@@ -13385,8 +13381,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getDailyCalendar",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/calendar/daily",
-                "targetLine": 42,
-                "methodLine": 43
+                "targetLine": 55,
+                "methodLine": 56
               }
             ]
           },
@@ -13402,8 +13398,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRangeCalendar",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/calendar/range",
-                "targetLine": 50,
-                "methodLine": 51
+                "targetLine": 68,
+                "methodLine": 69
               }
             ]
           }
@@ -13503,11 +13499,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/calendar/controller/AvailabilityController.java",
                 "controller": "AvailabilityController",
-                "method": "createAvailability",
+                "method": "addAvailability",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/availability",
-                "targetLine": 42,
-                "methodLine": 43
+                "targetLine": 47,
+                "methodLine": 48
               }
             ]
           },
@@ -13523,14 +13519,14 @@ window.SCENARIO_AUDIT = {
                 "method": "getAvailabilities",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/availability",
-                "targetLine": 54,
-                "methodLine": 55
+                "targetLine": 64,
+                "methodLine": 65
               }
             ]
           },
           {
             "id": "F10-03:3",
-            "label": "GET /api/v1/availability/{id} — 단건 조회",
+            "label": "GET /api/v1/availability/{availabilityId} — 단건 조회",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -13539,32 +13535,32 @@ window.SCENARIO_AUDIT = {
                 "controller": "AvailabilityController",
                 "method": "getAvailability",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/availability/{id}",
-                "targetLine": 75,
-                "methodLine": 76
+                "httpPath": "/api/v1/availability/{availabilityId}",
+                "targetLine": 79,
+                "methodLine": 80
               }
             ]
           },
           {
             "id": "F10-03:4",
-            "label": "PATCH /api/v1/availability/{id} — 단건 수정",
+            "label": "PATCH /api/v1/availability/{availabilityId} — 단건 수정",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/calendar/controller/AvailabilityController.java",
                 "controller": "AvailabilityController",
-                "method": "updateAvailability",
+                "method": "modifyAvailability",
                 "httpMethod": "PATCH",
-                "httpPath": "/api/v1/availability/{id}",
-                "targetLine": 94,
-                "methodLine": 95
+                "httpPath": "/api/v1/availability/{availabilityId}",
+                "targetLine": 109,
+                "methodLine": 110
               }
             ]
           },
           {
             "id": "F10-03:5",
-            "label": "DELETE /api/v1/availability/{id}?force= — 단건 삭제",
+            "label": "DELETE /api/v1/availability/{availabilityId}?force= — 단건 삭제",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -13573,9 +13569,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "AvailabilityController",
                 "method": "deleteAvailability",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/availability/{id}",
-                "targetLine": 103,
-                "methodLine": 104
+                "httpPath": "/api/v1/availability/{availabilityId}",
+                "targetLine": 123,
+                "methodLine": 124
               }
             ]
           }
@@ -13642,11 +13638,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/calendar/controller/AvailabilityController.java",
                 "controller": "AvailabilityController",
-                "method": "createRecurringAvailability",
+                "method": "addRecurringAvailability",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/availability/recurring",
-                "targetLine": 112,
-                "methodLine": 113
+                "targetLine": 137,
+                "methodLine": 138
               }
             ]
           },
@@ -13662,8 +13658,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecurrenceRule",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/availability/recurring/{ruleId}",
-                "targetLine": 127,
-                "methodLine": 128
+                "targetLine": 162,
+                "methodLine": 163
               }
             ]
           },
@@ -13676,11 +13672,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/calendar/controller/AvailabilityController.java",
                 "controller": "AvailabilityController",
-                "method": "updateRecurrenceRule",
+                "method": "modifyRecurrenceRule",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/availability/recurring/{ruleId}",
-                "targetLine": 135,
-                "methodLine": 136
+                "targetLine": 175,
+                "methodLine": 176
               }
             ]
           },
@@ -13696,8 +13692,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteRecurrenceRule",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/availability/recurring/{ruleId}",
-                "targetLine": 144,
-                "methodLine": 145
+                "targetLine": 189,
+                "methodLine": 190
               }
             ]
           },
@@ -13713,8 +13709,8 @@ window.SCENARIO_AUDIT = {
                 "method": "expandRecurrence",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/availability/expand",
-                "targetLine": 155,
-                "methodLine": 156
+                "targetLine": 205,
+                "methodLine": 206
               }
             ]
           }
@@ -13883,8 +13879,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReviewsByEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/reviews",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 56,
+                "methodLine": 57
               }
             ]
           },
@@ -13900,8 +13896,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReviewsByUser",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/{userId}/reviews",
-                "targetLine": 52,
-                "methodLine": 53
+                "targetLine": 70,
+                "methodLine": 71
               }
             ]
           }
@@ -13949,18 +13945,18 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F11-03:1",
-            "label": "PATCH /api/v1/reviews/{id} — 리뷰 수정",
+            "label": "PATCH /api/v1/reviews/{reviewId} — 리뷰 수정",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/ReviewController.java",
                 "controller": "ReviewController",
-                "method": "updateReview",
+                "method": "modifyReview",
                 "httpMethod": "PATCH",
-                "httpPath": "/api/v1/reviews/{id}",
-                "targetLine": 60,
-                "methodLine": 61
+                "httpPath": "/api/v1/reviews/{reviewId}",
+                "targetLine": 97,
+                "methodLine": 98
               }
             ]
           },
@@ -13976,8 +13972,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteReview",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/reviews/{reviewId}",
-                "targetLine": 69,
-                "methodLine": 70
+                "targetLine": 111,
+                "methodLine": 112
               }
             ]
           }
@@ -14042,17 +14038,17 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/ReportController.java",
                 "controller": "ReportController",
-                "method": "createReport",
+                "method": "addReport",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/reports",
-                "targetLine": 38,
-                "methodLine": 39
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           },
           {
             "id": "F11-04:2",
-            "label": "GET /api/v1/reports/my — 내가 접수한 신고 목록",
+            "label": "GET /api/v1/reports/me — 내가 접수한 신고 목록",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -14061,15 +14057,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "ReportController",
                 "method": "getMyReports",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/reports/my",
-                "targetLine": 46,
-                "methodLine": 47
+                "httpPath": "/api/v1/reports/me",
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
           {
             "id": "F11-04:3",
-            "label": "GET /api/v1/reports/my/{reportId} — 내가 접수한 신고 상세",
+            "label": "GET /api/v1/reports/me/{reportId} — 내가 접수한 신고 상세",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -14078,9 +14074,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "ReportController",
                 "method": "getMyReport",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/reports/my/{reportId}",
-                "targetLine": 53,
-                "methodLine": 54
+                "httpPath": "/api/v1/reports/me/{reportId}",
+                "targetLine": 57,
+                "methodLine": 58
               }
             ]
           }
@@ -14281,8 +14277,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getNotifications",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/notifications",
-                "targetLine": 37,
-                "methodLine": 38
+                "targetLine": 42,
+                "methodLine": 43
               },
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/notification/controller/NotificationController.java",
@@ -14290,8 +14286,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getNotificationsAfter",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/notifications/cursor",
-                "targetLine": 51,
-                "methodLine": 52
+                "targetLine": 55,
+                "methodLine": 56
               }
             ]
           },
@@ -14307,8 +14303,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUnreadCount",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/notifications/unread-count",
-                "targetLine": 72,
-                "methodLine": 73
+                "targetLine": 81,
+                "methodLine": 82
               }
             ]
           },
@@ -14324,8 +14320,8 @@ window.SCENARIO_AUDIT = {
                 "method": "markAsRead",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/notifications/{notificationId}/read",
-                "targetLine": 78,
-                "methodLine": 79
+                "targetLine": 104,
+                "methodLine": 105
               }
             ]
           },
@@ -14341,8 +14337,8 @@ window.SCENARIO_AUDIT = {
                 "method": "markAllAsRead",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/notifications/read-all",
-                "targetLine": 86,
-                "methodLine": 87
+                "targetLine": 117,
+                "methodLine": 118
               }
             ]
           },
@@ -14358,8 +14354,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteNotification",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/notifications/{notificationId}",
-                "targetLine": 93,
-                "methodLine": 94
+                "targetLine": 129,
+                "methodLine": 130
               }
             ]
           }
@@ -14422,8 +14418,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getGroupedNotificationsAfter",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/notifications/grouped/cursor",
-                "targetLine": 64,
-                "methodLine": 65
+                "targetLine": 68,
+                "methodLine": 69
               }
             ]
           },
@@ -14439,8 +14435,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUnreadCount",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/notifications/unread-count",
-                "targetLine": 72,
-                "methodLine": 73
+                "targetLine": 81,
+                "methodLine": 82
               }
             ]
           }
@@ -14505,8 +14501,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSettings",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/notifications/settings",
-                "targetLine": 101,
-                "methodLine": 102
+                "targetLine": 142,
+                "methodLine": 143
               }
             ]
           },
@@ -14519,11 +14515,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/notification/controller/NotificationController.java",
                 "controller": "NotificationController",
-                "method": "updateSettings",
+                "method": "modifySettings",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/notifications/settings",
-                "targetLine": 119,
-                "methodLine": 120
+                "targetLine": 166,
+                "methodLine": 167
               }
             ]
           },
@@ -14536,11 +14532,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/notification/controller/NotificationController.java",
                 "controller": "NotificationController",
-                "method": "updateSettingsBulk",
+                "method": "modifySettingsBulk",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/notifications/settings/bulk",
-                "targetLine": 112,
-                "methodLine": 113
+                "targetLine": 154,
+                "methodLine": 155
               }
             ]
           }
@@ -14602,8 +14598,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getQuietHours",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/notifications/settings/quiet-hours",
-                "targetLine": 127,
-                "methodLine": 128
+                "targetLine": 179,
+                "methodLine": 180
               }
             ]
           },
@@ -14616,11 +14612,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/notification/controller/NotificationController.java",
                 "controller": "NotificationController",
-                "method": "updateQuietHours",
+                "method": "modifyQuietHours",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/notifications/settings/quiet-hours",
-                "targetLine": 133,
-                "methodLine": 134
+                "targetLine": 190,
+                "methodLine": 191
               }
             ]
           }
@@ -14682,8 +14678,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyDevices",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/device-tokens",
-                "targetLine": 31,
-                "methodLine": 32
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           },
@@ -14699,8 +14695,8 @@ window.SCENARIO_AUDIT = {
                 "method": "registerToken",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/device-tokens",
-                "targetLine": 37,
-                "methodLine": 38
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
@@ -14716,8 +14712,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refreshToken",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/device-tokens/token",
-                "targetLine": 45,
-                "methodLine": 46
+                "targetLine": 58,
+                "methodLine": 59
               }
             ]
           },
@@ -14730,11 +14726,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/notification/controller/DeviceTokenController.java",
                 "controller": "DeviceTokenController",
-                "method": "removeDevice",
+                "method": "deleteDevice",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/device-tokens/{deviceId}",
-                "targetLine": 53,
-                "methodLine": 54
+                "targetLine": 71,
+                "methodLine": 72
               }
             ]
           },
@@ -14747,11 +14743,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/notification/controller/DeviceTokenController.java",
                 "controller": "DeviceTokenController",
-                "method": "removeToken",
+                "method": "deleteToken",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/device-tokens",
-                "targetLine": 61,
-                "methodLine": 62
+                "targetLine": 84,
+                "methodLine": 85
               }
             ]
           }
@@ -14868,8 +14864,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 53,
+                "methodLine": 54
               }
             ]
           },
@@ -14885,8 +14881,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMetPeople",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/met-people",
-                "targetLine": 31,
-                "methodLine": 32
+                "targetLine": 36,
+                "methodLine": 37
               }
             ]
           },
@@ -14902,8 +14898,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getQuestions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/traits/questions",
-                "targetLine": 40,
-                "methodLine": 41
+                "targetLine": 43,
+                "methodLine": 44
               }
             ]
           },
@@ -14919,8 +14915,8 @@ window.SCENARIO_AUDIT = {
                 "method": "startSession",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/traits/sessions",
-                "targetLine": 45,
-                "methodLine": 46
+                "targetLine": 53,
+                "methodLine": 54
               }
             ]
           },
@@ -14936,8 +14932,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submit",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/traits/sessions/{sessionId}/submit",
-                "targetLine": 50,
-                "methodLine": 51
+                "targetLine": 63,
+                "methodLine": 64
               }
             ]
           },
@@ -14953,8 +14949,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyScores",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/traits/me",
-                "targetLine": 59,
-                "methodLine": 60
+                "targetLine": 77,
+                "methodLine": 78
               }
             ]
           },
@@ -14970,8 +14966,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUserProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/{userId}/profile",
-                "targetLine": 61,
-                "methodLine": 62
+                "targetLine": 77,
+                "methodLine": 78
               }
             ]
           },
@@ -14987,8 +14983,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUserClubPosts",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/{targetUserId}/club-posts",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           },
@@ -15004,8 +15000,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReviewsByUser",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/{userId}/reviews",
-                "targetLine": 52,
-                "methodLine": 53
+                "targetLine": 70,
+                "methodLine": 71
               }
             ]
           }
@@ -15060,11 +15056,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/account/controller/UserController.java",
                 "controller": "UserController",
-                "method": "updateMyProfile",
+                "method": "modifyMyProfile",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 69,
-                "methodLine": 70
+                "targetLine": 90,
+                "methodLine": 91
               }
             ]
           },
@@ -15080,8 +15076,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 53,
+                "methodLine": 54
               }
             ]
           }
@@ -15145,8 +15141,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAddresses",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/addresses",
-                "targetLine": 30,
-                "methodLine": 31
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -15162,8 +15158,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAddress",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/addresses/{addressId}",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 44,
+                "methodLine": 45
               }
             ]
           },
@@ -15176,11 +15172,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/account/controller/UserAddressController.java",
                 "controller": "UserAddressController",
-                "method": "createAddress",
+                "method": "addAddress",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/addresses",
-                "targetLine": 43,
-                "methodLine": 44
+                "targetLine": 56,
+                "methodLine": 57
               }
             ]
           },
@@ -15193,11 +15189,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/account/controller/UserAddressController.java",
                 "controller": "UserAddressController",
-                "method": "updateAddress",
+                "method": "modifyAddress",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/users/me/addresses/{addressId}",
-                "targetLine": 51,
-                "methodLine": 52
+                "targetLine": 69,
+                "methodLine": 70
               }
             ]
           },
@@ -15213,8 +15209,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteAddress",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/users/me/addresses/{addressId}",
-                "targetLine": 59,
-                "methodLine": 60
+                "targetLine": 82,
+                "methodLine": 83
               }
             ]
           },
@@ -15230,8 +15226,8 @@ window.SCENARIO_AUDIT = {
                 "method": "geocode",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/location/geocode",
-                "targetLine": 39,
-                "methodLine": 40
+                "targetLine": 52,
+                "methodLine": 53
               }
             ]
           }
@@ -15289,8 +15285,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyTags",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/preference-tags",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -15306,8 +15302,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addTag",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/preference-tags",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
@@ -15320,11 +15316,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/account/controller/UserPreferenceTagController.java",
                 "controller": "UserPreferenceTagController",
-                "method": "updateTag",
+                "method": "modifyTag",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/users/me/preference-tags/{tagId}",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 58,
+                "methodLine": 59
               }
             ]
           },
@@ -15340,8 +15336,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteTag",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/users/me/preference-tags/{tagId}",
-                "targetLine": 53,
-                "methodLine": 54
+                "targetLine": 72,
+                "methodLine": 73
               }
             ]
           },
@@ -15357,8 +15353,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCatalog",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/interests/catalog",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           }
@@ -15416,8 +15412,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestExport",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/data-export",
-                "targetLine": 32,
-                "methodLine": 33
+                "targetLine": 35,
+                "methodLine": 36
               }
             ]
           },
@@ -15433,8 +15429,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getExportStatus",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/data-export/status",
-                "targetLine": 39,
-                "methodLine": 40
+                "targetLine": 47,
+                "methodLine": 48
               }
             ]
           }
@@ -15492,8 +15488,8 @@ window.SCENARIO_AUDIT = {
                 "method": "checkDeactivation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/deactivation-check",
-                "targetLine": 77,
-                "methodLine": 78
+                "targetLine": 103,
+                "methodLine": 104
               }
             ]
           },
@@ -15509,8 +15505,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestDeletion",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/data-deletion",
-                "targetLine": 45,
-                "methodLine": 46
+                "targetLine": 58,
+                "methodLine": 59
               }
             ]
           },
@@ -15526,8 +15522,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getDeletionStatus",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/data-deletion/status",
-                "targetLine": 53,
-                "methodLine": 54
+                "targetLine": 72,
+                "methodLine": 73
               }
             ]
           },
@@ -15543,8 +15539,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelDeletion",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/users/me/data-deletion",
-                "targetLine": 59,
-                "methodLine": 60
+                "targetLine": 83,
+                "methodLine": 84
               }
             ]
           }
@@ -15553,10 +15549,12 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": false,
         "count": 0,
-        "featureMarkerCount": 1,
+        "featureMarkerCount": 3,
         "scenarioReferenceCount": 0,
         "files": [],
         "markerCandidateFiles": [
+          "community_app/test/core/router/account_lock_server_mirror_test.dart",
+          "community_app/test/core/router/reconsent_router_gate_test.dart",
           "community_app/test/presentation/profile/data_privacy_guidance_card_test.dart"
         ]
       },
@@ -15604,8 +15602,8 @@ window.SCENARIO_AUDIT = {
                 "method": "checkDeactivation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/deactivation-check",
-                "targetLine": 77,
-                "methodLine": 78
+                "targetLine": 103,
+                "methodLine": 104
               }
             ]
           },
@@ -15621,8 +15619,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteMyAccount",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 83,
-                "methodLine": 84
+                "targetLine": 114,
+                "methodLine": 115
               }
             ]
           }
@@ -15680,8 +15678,8 @@ window.SCENARIO_AUDIT = {
                 "method": "optIn",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/location/opt-in",
-                "targetLine": 31,
-                "methodLine": 32
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           },
@@ -15694,11 +15692,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/location/controller/LocationController.java",
                 "controller": "LocationController",
-                "method": "updateLocation",
+                "method": "modifyLocation",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/location/update",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 60,
+                "methodLine": 61
               }
             ]
           },
@@ -15714,8 +15712,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEventLocations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/location",
-                "targetLine": 56,
-                "methodLine": 57
+                "targetLine": 74,
+                "methodLine": 75
               }
             ]
           }
@@ -15785,8 +15783,8 @@ window.SCENARIO_AUDIT = {
                 "method": "optOut",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/location/opt-out",
-                "targetLine": 39,
-                "methodLine": 40
+                "targetLine": 47,
+                "methodLine": 48
               }
             ]
           }
@@ -15849,8 +15847,8 @@ window.SCENARIO_AUDIT = {
                 "method": "extendShare",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/location/extend",
-                "targetLine": 75,
-                "methodLine": 76
+                "targetLine": 99,
+                "methodLine": 100
               }
             ]
           }
@@ -15915,8 +15913,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPrivacyDashboard",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/location/privacy",
-                "targetLine": 64,
-                "methodLine": 65
+                "targetLine": 87,
+                "methodLine": 88
               }
             ]
           }
@@ -15983,8 +15981,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getDirections",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/directions",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -16000,8 +15998,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAttendeeDistances",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/attendees/distances",
-                "targetLine": 37,
-                "methodLine": 38
+                "targetLine": 46,
+                "methodLine": 47
               }
             ]
           }
@@ -16059,8 +16057,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reverseGeocode",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/location/reverse-geocode",
-                "targetLine": 32,
-                "methodLine": 33
+                "targetLine": 40,
+                "methodLine": 41
               }
             ]
           },
@@ -16076,8 +16074,8 @@ window.SCENARIO_AUDIT = {
                 "method": "geocode",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/location/geocode",
-                "targetLine": 39,
-                "methodLine": 40
+                "targetLine": 52,
+                "methodLine": 53
               }
             ]
           },
@@ -16093,8 +16091,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchPlaces",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/location/places",
-                "targetLine": 46,
-                "methodLine": 47
+                "targetLine": 63,
+                "methodLine": 64
               }
             ]
           }
@@ -16152,7 +16150,7 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyMain",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/warnings/me",
-                "targetLine": 59,
+                "targetLine": 60,
                 "methodLine": 61
               }
             ]
@@ -16169,8 +16167,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyLedger",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/warnings/me/ledger",
-                "targetLine": 68,
-                "methodLine": 70
+                "targetLine": 74,
+                "methodLine": 75
               }
             ]
           }
@@ -16230,8 +16228,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitReport",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/warnings/reports",
-                "targetLine": 80,
-                "methodLine": 82
+                "targetLine": 92,
+                "methodLine": 93
               }
             ]
           },
@@ -16247,8 +16245,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyReports",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/warnings/me/reports",
-                "targetLine": 91,
-                "methodLine": 93
+                "targetLine": 108,
+                "methodLine": 109
               }
             ]
           },
@@ -16264,8 +16262,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdrawReport",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/warnings/reports/{reportId}/withdraw",
-                "targetLine": 102,
-                "methodLine": 104
+                "targetLine": 124,
+                "methodLine": 125
               }
             ]
           },
@@ -16281,8 +16279,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitAttendanceReport",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/warning-reports",
-                "targetLine": 41,
-                "methodLine": 43
+                "targetLine": 49,
+                "methodLine": 50
               }
             ]
           },
@@ -16298,8 +16296,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyAttendanceReports",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/warning-reports",
-                "targetLine": 53,
-                "methodLine": 55
+                "targetLine": 69,
+                "methodLine": 70
               }
             ]
           }
@@ -16357,8 +16355,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/warnings/appeals",
-                "targetLine": 112,
-                "methodLine": 114
+                "targetLine": 159,
+                "methodLine": 160
               }
             ]
           },
@@ -16374,8 +16372,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyAppeals",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/warnings/me/appeals",
-                "targetLine": 128,
-                "methodLine": 130
+                "targetLine": 174,
+                "methodLine": 175
               }
             ]
           },
@@ -16391,8 +16389,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdrawAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/warnings/appeals/{appealId}/withdraw",
-                "targetLine": 138,
-                "methodLine": 140
+                "targetLine": 190,
+                "methodLine": 191
               }
             ]
           }
@@ -16451,7 +16449,7 @@ window.SCENARIO_AUDIT = {
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/config",
                 "targetLine": 53,
-                "methodLine": 55
+                "methodLine": 54
               }
             ]
           },
@@ -16464,11 +16462,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/warning/controller/WarningAdminPolicyController.java",
                 "controller": "WarningAdminPolicyController",
-                "method": "updateConfig",
+                "method": "modifyConfig",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/config",
-                "targetLine": 61,
-                "methodLine": 63
+                "targetLine": 65,
+                "methodLine": 66
               }
             ]
           },
@@ -16484,8 +16482,8 @@ window.SCENARIO_AUDIT = {
                 "method": "previewConfig",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/config/preview",
-                "targetLine": 73,
-                "methodLine": 75
+                "targetLine": 81,
+                "methodLine": 82
               }
             ]
           },
@@ -16501,8 +16499,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPenaltyTypes",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/penalty-types",
-                "targetLine": 82,
-                "methodLine": 84
+                "targetLine": 94,
+                "methodLine": 95
               }
             ]
           },
@@ -16515,11 +16513,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/warning/controller/WarningAdminPolicyController.java",
                 "controller": "WarningAdminPolicyController",
-                "method": "updatePenaltyType",
+                "method": "modifyPenaltyType",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/penalty-types",
-                "targetLine": 91,
-                "methodLine": 93
+                "targetLine": 107,
+                "methodLine": 108
               }
             ]
           },
@@ -16535,8 +16533,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPenaltyTypeCatalog",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/penalty-type-catalog",
-                "targetLine": 103,
-                "methodLine": 105
+                "targetLine": 122,
+                "methodLine": 123
               }
             ]
           }
@@ -16594,8 +16592,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchReports",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/reports",
-                "targetLine": 84,
-                "methodLine": 86
+                "targetLine": 87,
+                "methodLine": 88
               }
             ]
           },
@@ -16611,8 +16609,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReport",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/reports/{reportId}",
-                "targetLine": 97,
-                "methodLine": 99
+                "targetLine": 100,
+                "methodLine": 101
               }
             ]
           },
@@ -16628,7 +16626,7 @@ window.SCENARIO_AUDIT = {
                 "method": "getReportAttachmentDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/reports/{reportId}/attachments/{fileId}/download-url",
-                "targetLine": 112,
+                "targetLine": 113,
                 "methodLine": 114
               }
             ]
@@ -16645,8 +16643,8 @@ window.SCENARIO_AUDIT = {
                 "method": "approveReport",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/reports/{reportId}/approve",
-                "targetLine": 123,
-                "methodLine": 125
+                "targetLine": 128,
+                "methodLine": 129
               }
             ]
           },
@@ -16662,8 +16660,8 @@ window.SCENARIO_AUDIT = {
                 "method": "rejectReport",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/reports/{reportId}/reject",
-                "targetLine": 136,
-                "methodLine": 138
+                "targetLine": 144,
+                "methodLine": 145
               }
             ]
           },
@@ -16679,8 +16677,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestMoreInfo",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/reports/{reportId}/request-more-info",
-                "targetLine": 149,
-                "methodLine": 151
+                "targetLine": 160,
+                "methodLine": 161
               }
             ]
           }
@@ -16738,8 +16736,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getGrantablePenaltyTypes",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/grantable-penalty-types",
-                "targetLine": 169,
-                "methodLine": 171
+                "targetLine": 180,
+                "methodLine": 181
               }
             ]
           },
@@ -16755,8 +16753,8 @@ window.SCENARIO_AUDIT = {
                 "method": "grant",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/grants",
-                "targetLine": 178,
-                "methodLine": 180
+                "targetLine": 193,
+                "methodLine": 194
               }
             ]
           },
@@ -16772,8 +16770,8 @@ window.SCENARIO_AUDIT = {
                 "method": "mitigate",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/ledger/{ledgerId}/mitigate",
-                "targetLine": 196,
-                "methodLine": 198
+                "targetLine": 213,
+                "methodLine": 214
               }
             ]
           },
@@ -16789,8 +16787,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reverse",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/ledger/{ledgerId}/reverse",
-                "targetLine": 207,
-                "methodLine": 209
+                "targetLine": 228,
+                "methodLine": 229
               }
             ]
           },
@@ -16806,8 +16804,8 @@ window.SCENARIO_AUDIT = {
                 "method": "expire",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/ledger/{ledgerId}/expire",
-                "targetLine": 218,
-                "methodLine": 220
+                "targetLine": 243,
+                "methodLine": 244
               }
             ]
           },
@@ -16823,8 +16821,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bulkExpire",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/ledger/bulk-expire",
-                "targetLine": 229,
-                "methodLine": 231
+                "targetLine": 258,
+                "methodLine": 259
               }
             ]
           }
@@ -16882,8 +16880,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchAppeals",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/appeals",
-                "targetLine": 249,
-                "methodLine": 251
+                "targetLine": 276,
+                "methodLine": 277
               }
             ]
           },
@@ -16899,8 +16897,8 @@ window.SCENARIO_AUDIT = {
                 "method": "resolveAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/appeals/{appealId}/resolve",
-                "targetLine": 258,
-                "methodLine": 260
+                "targetLine": 289,
+                "methodLine": 290
               }
             ]
           },
@@ -16916,8 +16914,8 @@ window.SCENARIO_AUDIT = {
                 "method": "allowResubmit",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/appeals/{appealId}/allow-resubmit",
-                "targetLine": 270,
-                "methodLine": 272
+                "targetLine": 305,
+                "methodLine": 306
               }
             ]
           }
@@ -16975,8 +16973,8 @@ window.SCENARIO_AUDIT = {
                 "method": "applyNotice",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/sanctions/notice",
-                "targetLine": 289,
-                "methodLine": 291
+                "targetLine": 328,
+                "methodLine": 329
               }
             ]
           },
@@ -16992,8 +16990,8 @@ window.SCENARIO_AUDIT = {
                 "method": "applyEventRestrict",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/sanctions/event-apply-restrict",
-                "targetLine": 301,
-                "methodLine": 303
+                "targetLine": 345,
+                "methodLine": 346
               }
             ]
           },
@@ -17009,8 +17007,8 @@ window.SCENARIO_AUDIT = {
                 "method": "applyRoleRestrict",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/sanctions/role-restrict",
-                "targetLine": 313,
-                "methodLine": 315
+                "targetLine": 362,
+                "methodLine": 363
               }
             ]
           },
@@ -17026,8 +17024,8 @@ window.SCENARIO_AUDIT = {
                 "method": "applyForcedRemove",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/sanctions/forced-remove",
-                "targetLine": 326,
-                "methodLine": 328
+                "targetLine": 379,
+                "methodLine": 380
               }
             ]
           },
@@ -17043,8 +17041,8 @@ window.SCENARIO_AUDIT = {
                 "method": "retryForcedRemove",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/sanctions/{sanctionId}/forced-remove/retry",
-                "targetLine": 343,
-                "methodLine": 345
+                "targetLine": 396,
+                "methodLine": 397
               }
             ]
           },
@@ -17060,8 +17058,8 @@ window.SCENARIO_AUDIT = {
                 "method": "revokeSanction",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/sanctions/{sanctionId}/revoke",
-                "targetLine": 359,
-                "methodLine": 361
+                "targetLine": 417,
+                "methodLine": 418
               }
             ]
           },
@@ -17077,8 +17075,8 @@ window.SCENARIO_AUDIT = {
                 "method": "manualLock",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/members/{memberId}/manual-lock",
-                "targetLine": 371,
-                "methodLine": 373
+                "targetLine": 433,
+                "methodLine": 434
               }
             ]
           },
@@ -17094,8 +17092,8 @@ window.SCENARIO_AUDIT = {
                 "method": "manualUnlock",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/members/{memberId}/manual-unlock",
-                "targetLine": 385,
-                "methodLine": 387
+                "targetLine": 452,
+                "methodLine": 453
               }
             ]
           },
@@ -17111,7 +17109,7 @@ window.SCENARIO_AUDIT = {
                 "method": "getMySanctions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/sanctions",
-                "targetLine": 42,
+                "targetLine": 43,
                 "methodLine": 44
               }
             ]
@@ -17170,8 +17168,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchQueue",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/queue",
-                "targetLine": 57,
-                "methodLine": 59
+                "targetLine": 59,
+                "methodLine": 60
               }
             ]
           },
@@ -17187,8 +17185,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getQueueItem",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/queue/{queueId}",
-                "targetLine": 66,
-                "methodLine": 68
+                "targetLine": 73,
+                "methodLine": 74
               }
             ]
           },
@@ -17204,8 +17202,8 @@ window.SCENARIO_AUDIT = {
                 "method": "processQueueItem",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/queue/{queueId}/process",
-                "targetLine": 75,
-                "methodLine": 77
+                "targetLine": 89,
+                "methodLine": 90
               }
             ]
           },
@@ -17221,8 +17219,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getDashboard",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/dashboard",
-                "targetLine": 87,
-                "methodLine": 89
+                "targetLine": 107,
+                "methodLine": 108
               }
             ]
           },
@@ -17238,8 +17236,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAdminMemberDetail",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/members/{memberId}",
-                "targetLine": 98,
-                "methodLine": 100
+                "targetLine": 124,
+                "methodLine": 125
               }
             ]
           },
@@ -17255,8 +17253,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReviewTargets",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/review-targets",
-                "targetLine": 107,
-                "methodLine": 109
+                "targetLine": 139,
+                "methodLine": 140
               }
             ]
           },
@@ -17272,8 +17270,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchAuditLogs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/audit-logs",
-                "targetLine": 116,
-                "methodLine": 118
+                "targetLine": 155,
+                "methodLine": 156
               }
             ]
           },
@@ -17289,8 +17287,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getStatistics",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/warnings/statistics",
-                "targetLine": 125,
-                "methodLine": 127
+                "targetLine": 170,
+                "methodLine": 171
               }
             ]
           }
@@ -17348,8 +17346,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyMileage",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/me",
-                "targetLine": 59,
-                "methodLine": 61
+                "targetLine": 51,
+                "methodLine": 52
               }
             ]
           },
@@ -17365,8 +17363,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyLedger",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/me/ledger",
-                "targetLine": 81,
-                "methodLine": 83
+                "targetLine": 77,
+                "methodLine": 78
               }
             ]
           },
@@ -17382,8 +17380,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyMonthlyReceipt",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/me/receipts/{year}/{month}",
-                "targetLine": 69,
-                "methodLine": 71
+                "targetLine": 63,
+                "methodLine": 64
               }
             ]
           }
@@ -17441,7 +17439,7 @@ window.SCENARIO_AUDIT = {
                 "method": "getGrades",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/grades",
-                "targetLine": 126,
+                "targetLine": 127,
                 "methodLine": 128
               }
             ]
@@ -17458,8 +17456,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBadgeDefinitions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/badges",
-                "targetLine": 155,
-                "methodLine": 157
+                "targetLine": 149,
+                "methodLine": 150
               }
             ]
           },
@@ -17475,8 +17473,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyGradeHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/me/grade-history",
-                "targetLine": 95,
-                "methodLine": 97
+                "targetLine": 89,
+                "methodLine": 90
               }
             ]
           },
@@ -17492,8 +17490,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRanking",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/ranking",
-                "targetLine": 106,
-                "methodLine": 108
+                "targetLine": 102,
+                "methodLine": 103
               }
             ]
           },
@@ -17509,8 +17507,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMemberProfileCard",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/members/{memberId}/profile-card",
-                "targetLine": 116,
-                "methodLine": 118
+                "targetLine": 115,
+                "methodLine": 116
               }
             ]
           }
@@ -17565,11 +17563,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageSeasonController.java",
                 "controller": "MileageSeasonController",
-                "method": "listSeasons",
+                "method": "searchSeasons",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/seasons",
-                "targetLine": 59,
-                "methodLine": 61
+                "targetLine": 55,
+                "methodLine": 56
               }
             ]
           },
@@ -17585,8 +17583,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSeasonRanking",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/seasons/{seasonId}/ranking",
-                "targetLine": 73,
-                "methodLine": 75
+                "targetLine": 68,
+                "methodLine": 69
               }
             ]
           },
@@ -17602,8 +17600,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMySeasonSnapshot",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/seasons/{seasonId}/me",
-                "targetLine": 88,
-                "methodLine": 90
+                "targetLine": 82,
+                "methodLine": 83
               }
             ]
           },
@@ -17619,8 +17617,8 @@ window.SCENARIO_AUDIT = {
                 "method": "retryClose",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/mileage/seasons/{seasonId}/close-retry",
-                "targetLine": 100,
-                "methodLine": 103
+                "targetLine": 98,
+                "methodLine": 100
               }
             ]
           }
@@ -17678,8 +17676,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getConfig",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/config",
-                "targetLine": 97,
-                "methodLine": 99
+                "targetLine": 100,
+                "methodLine": 101
               }
             ]
           },
@@ -17692,11 +17690,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "updateConfig",
+                "method": "modifyConfig",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/config",
-                "targetLine": 113,
-                "methodLine": 118
+                "targetLine": 112,
+                "methodLine": 113
               }
             ]
           },
@@ -17712,8 +17710,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getConfigPreview",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/config/preview",
-                "targetLine": 131,
-                "methodLine": 133
+                "targetLine": 126,
+                "methodLine": 127
               }
             ]
           }
@@ -17768,11 +17766,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "listEarningRules",
+                "method": "getEarningRules",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/earning-rules",
-                "targetLine": 143,
-                "methodLine": 145
+                "targetLine": 150,
+                "methodLine": 151
               }
             ]
           },
@@ -17785,11 +17783,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "createEarningRule",
+                "method": "addEarningRule",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/earning-rules",
-                "targetLine": 151,
-                "methodLine": 153
+                "targetLine": 162,
+                "methodLine": 163
               }
             ]
           },
@@ -17802,11 +17800,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "updateEarningRule",
+                "method": "modifyEarningRule",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/earning-rules/{ruleId}",
-                "targetLine": 162,
-                "methodLine": 164
+                "targetLine": 177,
+                "methodLine": 178
               }
             ]
           },
@@ -17819,11 +17817,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "listGrades",
+                "method": "getGrades",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/grades",
-                "targetLine": 175,
-                "methodLine": 177
+                "targetLine": 193,
+                "methodLine": 194
               }
             ]
           },
@@ -17836,11 +17834,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "createGrade",
+                "method": "addGrade",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/grades",
-                "targetLine": 183,
-                "methodLine": 185
+                "targetLine": 205,
+                "methodLine": 206
               }
             ]
           },
@@ -17853,11 +17851,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "updateGrade",
+                "method": "modifyGrade",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/grades/{gradeId}",
-                "targetLine": 194,
-                "methodLine": 196
+                "targetLine": 220,
+                "methodLine": 221
               }
             ]
           },
@@ -17873,8 +17871,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteGrade",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/grades/{gradeId}",
-                "targetLine": 229,
-                "methodLine": 231
+                "targetLine": 251,
+                "methodLine": 252
               }
             ]
           },
@@ -17890,8 +17888,8 @@ window.SCENARIO_AUDIT = {
                 "method": "recalculateGrades",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/grades/recalculate",
-                "targetLine": 215,
-                "methodLine": 219
+                "targetLine": 235,
+                "methodLine": 236
               }
             ]
           },
@@ -17904,11 +17902,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "listBadgeDefinitions",
+                "method": "getBadgeDefinitions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/badges",
-                "targetLine": 248,
-                "methodLine": 250
+                "targetLine": 273,
+                "methodLine": 274
               }
             ]
           },
@@ -17921,11 +17919,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "createBadgeDefinition",
+                "method": "addBadgeDefinition",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/badges",
-                "targetLine": 256,
-                "methodLine": 259
+                "targetLine": 286,
+                "methodLine": 287
               }
             ]
           },
@@ -17938,11 +17936,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "updateBadgeDefinition",
+                "method": "modifyBadgeDefinition",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/badges/{badgeDefId}",
-                "targetLine": 273,
-                "methodLine": 275
+                "targetLine": 306,
+                "methodLine": 307
               }
             ]
           },
@@ -17955,11 +17953,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "listRedemptionPresets",
+                "method": "getRedemptionPresets",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/redemption-presets",
-                "targetLine": 287,
-                "methodLine": 289
+                "targetLine": 323,
+                "methodLine": 324
               }
             ]
           },
@@ -17972,11 +17970,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "listActiveRedemptionPresets",
+                "method": "getActiveRedemptionPresets",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/redemption-presets/active",
-                "targetLine": 303,
-                "methodLine": 305
+                "targetLine": 335,
+                "methodLine": 336
               }
             ]
           },
@@ -17989,11 +17987,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "createRedemptionPreset",
+                "method": "addRedemptionPreset",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/redemption-presets",
-                "targetLine": 311,
-                "methodLine": 314
+                "targetLine": 348,
+                "methodLine": 349
               }
             ]
           },
@@ -18006,11 +18004,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "updateRedemptionPreset",
+                "method": "modifyRedemptionPreset",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/redemption-presets/{presetId}",
-                "targetLine": 328,
-                "methodLine": 330
+                "targetLine": 368,
+                "methodLine": 369
               }
             ]
           },
@@ -18026,8 +18024,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deactivateRedemptionPreset",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/redemption-presets/{presetId}",
-                "targetLine": 340,
-                "methodLine": 342
+                "targetLine": 383,
+                "methodLine": 384
               }
             ]
           },
@@ -18040,11 +18038,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "listSeasons",
+                "method": "getSeasons",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/seasons",
-                "targetLine": 355,
-                "methodLine": 358
+                "targetLine": 401,
+                "methodLine": 403
               }
             ]
           },
@@ -18057,11 +18055,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "createSeason",
+                "method": "addSeason",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/seasons",
-                "targetLine": 364,
-                "methodLine": 368
+                "targetLine": 415,
+                "methodLine": 417
               }
             ]
           },
@@ -18074,11 +18072,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminPolicyController.java",
                 "controller": "MileageAdminPolicyController",
-                "method": "updateSeason",
+                "method": "modifySeason",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/seasons/{seasonId}",
-                "targetLine": 378,
-                "methodLine": 381
+                "targetLine": 432,
+                "methodLine": 434
               }
             ]
           },
@@ -18094,8 +18092,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeSeason",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/seasons/{seasonId}/close",
-                "targetLine": 391,
-                "methodLine": 394
+                "targetLine": 450,
+                "methodLine": 452
               }
             ]
           }
@@ -18153,8 +18151,8 @@ window.SCENARIO_AUDIT = {
                 "method": "grant",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/grants",
-                "targetLine": 69,
-                "methodLine": 71
+                "targetLine": 71,
+                "methodLine": 72
               }
             ]
           },
@@ -18170,8 +18168,8 @@ window.SCENARIO_AUDIT = {
                 "method": "grantBulk",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/grants/bulk",
-                "targetLine": 88,
-                "methodLine": 90
+                "targetLine": 90,
+                "methodLine": 91
               }
             ]
           },
@@ -18187,8 +18185,8 @@ window.SCENARIO_AUDIT = {
                 "method": "redeem",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/redemptions",
-                "targetLine": 109,
-                "methodLine": 111
+                "targetLine": 111,
+                "methodLine": 112
               }
             ]
           },
@@ -18204,7 +18202,7 @@ window.SCENARIO_AUDIT = {
                 "method": "redeemBulk",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/redemptions/bulk",
-                "targetLine": 128,
+                "targetLine": 129,
                 "methodLine": 130
               }
             ]
@@ -18221,8 +18219,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reverseLedger",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/ledger/{ledgerId}/reverse",
-                "targetLine": 156,
-                "methodLine": 158
+                "targetLine": 149,
+                "methodLine": 150
               }
             ]
           },
@@ -18238,8 +18236,8 @@ window.SCENARIO_AUDIT = {
                 "method": "awardBadge",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/badges/{badgeDefId}/awards",
-                "targetLine": 178,
-                "methodLine": 180
+                "targetLine": 169,
+                "methodLine": 170
               }
             ]
           },
@@ -18255,8 +18253,8 @@ window.SCENARIO_AUDIT = {
                 "method": "revokeBadge",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/badge-awards/{awardId}",
-                "targetLine": 192,
-                "methodLine": 194
+                "targetLine": 187,
+                "methodLine": 188
               }
             ]
           },
@@ -18272,8 +18270,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBatchResult",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/batches/{batchId}",
-                "targetLine": 209,
-                "methodLine": 211
+                "targetLine": 205,
+                "methodLine": 206
               }
             ]
           }
@@ -18328,11 +18326,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminQueueController.java",
                 "controller": "MileageAdminQueueController",
-                "method": "listHostProposals",
+                "method": "searchHostProposals",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/host-proposals",
-                "targetLine": 213,
-                "methodLine": 215
+                "targetLine": 202,
+                "methodLine": 203
               }
             ]
           },
@@ -18348,8 +18346,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getHostProposal",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/host-proposals/{proposalId}",
-                "targetLine": 229,
-                "methodLine": 231
+                "targetLine": 214,
+                "methodLine": 215
               }
             ]
           },
@@ -18365,8 +18363,8 @@ window.SCENARIO_AUDIT = {
                 "method": "approveHostProposal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/host-proposals/{proposalId}/approve",
-                "targetLine": 242,
-                "methodLine": 244
+                "targetLine": 231,
+                "methodLine": 232
               }
             ]
           },
@@ -18382,8 +18380,8 @@ window.SCENARIO_AUDIT = {
                 "method": "rejectHostProposal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/host-proposals/{proposalId}/reject",
-                "targetLine": 254,
-                "methodLine": 256
+                "targetLine": 247,
+                "methodLine": 248
               }
             ]
           },
@@ -18399,8 +18397,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitProposal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/mileage-proposals",
-                "targetLine": 40,
-                "methodLine": 42
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
@@ -18416,8 +18414,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProposals",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/mileage-proposals",
-                "targetLine": 52,
-                "methodLine": 54
+                "targetLine": 60,
+                "methodLine": 61
               }
             ]
           }
@@ -18475,8 +18473,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyConsolePermissions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/my-permissions",
-                "targetLine": 100,
-                "methodLine": 102
+                "targetLine": 83,
+                "methodLine": 84
               }
             ]
           },
@@ -18489,11 +18487,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminQueueController.java",
                 "controller": "MileageAdminQueueController",
-                "method": "listQueue",
+                "method": "searchQueue",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/queue",
-                "targetLine": 110,
-                "methodLine": 112
+                "targetLine": 97,
+                "methodLine": 98
               }
             ]
           },
@@ -18509,8 +18507,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getQueueItem",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/queue/{queueId}",
-                "targetLine": 119,
-                "methodLine": 121
+                "targetLine": 109,
+                "methodLine": 110
               }
             ]
           },
@@ -18526,8 +18524,8 @@ window.SCENARIO_AUDIT = {
                 "method": "processQueue",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/queue/{queueId}/process",
-                "targetLine": 136,
-                "methodLine": 138
+                "targetLine": 122,
+                "methodLine": 123
               }
             ]
           },
@@ -18543,8 +18541,8 @@ window.SCENARIO_AUDIT = {
                 "method": "decideRepeatedManual",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/queue/{queueId}/repeated-manual-decision",
-                "targetLine": 154,
-                "methodLine": 157
+                "targetLine": 145,
+                "methodLine": 147
               }
             ]
           },
@@ -18560,8 +18558,8 @@ window.SCENARIO_AUDIT = {
                 "method": "retryAutoRevert",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/queue/{queueId}/auto-revert/retry",
-                "targetLine": 178,
-                "methodLine": 180
+                "targetLine": 167,
+                "methodLine": 168
               }
             ]
           },
@@ -18577,8 +18575,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeAutoRevert",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/queue/{queueId}/auto-revert/close",
-                "targetLine": 195,
-                "methodLine": 197
+                "targetLine": 185,
+                "methodLine": 186
               }
             ]
           },
@@ -18594,8 +18592,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getDashboard",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/dashboard",
-                "targetLine": 294,
-                "methodLine": 296
+                "targetLine": 287,
+                "methodLine": 288
               }
             ]
           },
@@ -18611,8 +18609,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMemberDetail",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/members/{memberId}",
-                "targetLine": 305,
-                "methodLine": 307
+                "targetLine": 298,
+                "methodLine": 299
               }
             ]
           },
@@ -18628,8 +18626,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMemberGradeHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/members/{memberId}/grade-history",
-                "targetLine": 317,
-                "methodLine": 319
+                "targetLine": 310,
+                "methodLine": 311
               }
             ]
           },
@@ -18642,11 +18640,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/mileage/controller/MileageAdminQueueController.java",
                 "controller": "MileageAdminQueueController",
-                "method": "listAuditLogs",
+                "method": "searchAuditLogs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/audit-logs",
-                "targetLine": 329,
-                "methodLine": 331
+                "targetLine": 327,
+                "methodLine": 328
               }
             ]
           }
@@ -18704,14 +18702,14 @@ window.SCENARIO_AUDIT = {
                 "method": "search",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings",
-                "targetLine": 146,
-                "methodLine": 147
+                "targetLine": 158,
+                "methodLine": 159
               }
             ]
           },
           {
             "id": "F17-01:2",
-            "label": "GET /api/v1/regular-meetings/my",
+            "label": "GET /api/v1/regular-meetings/me",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -18720,15 +18718,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "myMeetings",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/my",
-                "targetLine": 160,
-                "methodLine": 161
+                "httpPath": "/api/v1/regular-meetings/me",
+                "targetLine": 182,
+                "methodLine": 183
               }
             ]
           },
           {
             "id": "F17-01:3",
-            "label": "GET /api/v1/regular-meetings/my/enrolled",
+            "label": "GET /api/v1/regular-meetings/me/enrolled",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -18737,9 +18735,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "myEnrolledMeetings",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/my/enrolled",
-                "targetLine": 168,
-                "methodLine": 169
+                "httpPath": "/api/v1/regular-meetings/me/enrolled",
+                "targetLine": 194,
+                "methodLine": 195
               }
             ]
           }
@@ -18787,7 +18785,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F17-02:1",
-            "label": "GET /api/v1/regular-meetings/{id}",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -18796,15 +18794,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "get",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}",
-                "targetLine": 138,
-                "methodLine": 139
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}",
+                "targetLine": 145,
+                "methodLine": 146
               }
             ]
           },
           {
             "id": "F17-02:2",
-            "label": "GET /api/v1/regular-meetings/{id}/events",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/events",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -18813,15 +18811,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "sessions",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/events",
-                "targetLine": 329,
-                "methodLine": 330
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events",
+                "targetLine": 395,
+                "methodLine": 396
               }
             ]
           },
           {
             "id": "F17-02:3",
-            "label": "GET /api/v1/regular-meetings/{id}/members/me",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/members/me",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -18830,15 +18828,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "myMembership",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/members/me",
-                "targetLine": 416,
-                "methodLine": 417
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/me",
+                "targetLine": 499,
+                "methodLine": 500
               }
             ]
           },
           {
             "id": "F17-02:4",
-            "label": "GET /api/v1/regular-meetings/{id}/host-card",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/host-card",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -18847,15 +18845,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "hostCard",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/host-card",
-                "targetLine": 153,
-                "methodLine": 154
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/host-card",
+                "targetLine": 170,
+                "methodLine": 171
               }
             ]
           },
           {
             "id": "F17-02:5",
-            "label": "GET /api/v1/regular-meetings/{id}/content",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/content",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -18864,15 +18862,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingContentController",
                 "method": "content",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/content",
-                "targetLine": 20,
-                "methodLine": 21
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/content",
+                "targetLine": 31,
+                "methodLine": 32
               }
             ]
           },
           {
             "id": "F17-02:6",
-            "label": "GET /api/v1/regular-meetings/{id}/events/{eventId}/preparation",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/preparation",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -18881,15 +18879,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingContentController",
                 "method": "preparation",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/events/{eventId}/preparation",
-                "targetLine": 37,
-                "methodLine": 38
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/preparation",
+                "targetLine": 69,
+                "methodLine": 70
               }
             ]
           },
           {
             "id": "F17-02:7",
-            "label": "GET /api/v1/regular-meetings/{id}/reviews",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/reviews",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -18898,9 +18896,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingReviewController",
                 "method": "reviews",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/reviews",
-                "targetLine": 21,
-                "methodLine": 22
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/reviews",
+                "targetLine": 31,
+                "methodLine": 32
               }
             ]
           }
@@ -18955,11 +18953,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/regularmeeting/controller/RegularMeetingController.java",
                 "controller": "RegularMeetingController",
-                "method": "create",
+                "method": "add",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings",
-                "targetLine": 104,
-                "methodLine": 105
+                "targetLine": 107,
+                "methodLine": 108
               }
             ]
           },
@@ -18972,28 +18970,28 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/regularmeeting/controller/RegularMeetingController.java",
                 "controller": "RegularMeetingController",
-                "method": "createFromEvent",
+                "method": "addFromEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/from-event/{eventId}",
-                "targetLine": 124,
-                "methodLine": 125
+                "targetLine": 126,
+                "methodLine": 127
               }
             ]
           },
           {
             "id": "F17-03:3",
-            "label": "PATCH /api/v1/regular-meetings/{id}",
+            "label": "PATCH /api/v1/regular-meetings/{regularMeetingId}",
             "status": "verified",
             "note": "",
             "endpoints": [
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/regularmeeting/controller/RegularMeetingController.java",
                 "controller": "RegularMeetingController",
-                "method": "update",
+                "method": "modify",
                 "httpMethod": "PATCH",
-                "httpPath": "/api/v1/regular-meetings/{id}",
-                "targetLine": 175,
-                "methodLine": 176
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}",
+                "targetLine": 206,
+                "methodLine": 207
               }
             ]
           }
@@ -19041,7 +19039,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F17-04:1",
-            "label": "POST /api/v1/regular-meetings/{id}/publish",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/publish",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19050,15 +19048,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "publish",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/publish",
-                "targetLine": 199,
-                "methodLine": 200
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/publish",
+                "targetLine": 236,
+                "methodLine": 237
               }
             ]
           },
           {
             "id": "F17-04:2",
-            "label": "POST /api/v1/regular-meetings/{id}/close",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/close",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19067,15 +19065,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "close",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/close",
-                "targetLine": 210,
-                "methodLine": 211
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/close",
+                "targetLine": 251,
+                "methodLine": 252
               }
             ]
           },
           {
             "id": "F17-04:3",
-            "label": "POST /api/v1/regular-meetings/{id}/cancel",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/cancel",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19084,15 +19082,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "cancel",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/cancel",
-                "targetLine": 255,
-                "methodLine": 256
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/cancel",
+                "targetLine": 297,
+                "methodLine": 298
               }
             ]
           },
           {
             "id": "F17-04:4",
-            "label": "POST /api/v1/regular-meetings/{id}/reopen",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/reopen",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19101,15 +19099,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "reopen",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/reopen",
-                "targetLine": 273,
-                "methodLine": 274
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/reopen",
+                "targetLine": 338,
+                "methodLine": 339
               }
             ]
           },
           {
             "id": "F17-04:5",
-            "label": "PUT /api/v1/regular-meetings/{id}/place",
+            "label": "PUT /api/v1/regular-meetings/{regularMeetingId}/place",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19118,9 +19116,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "changePlace",
                 "httpMethod": "PUT",
-                "httpPath": "/api/v1/regular-meetings/{id}/place",
-                "targetLine": 187,
-                "methodLine": 188
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/place",
+                "targetLine": 219,
+                "methodLine": 220
               }
             ]
           }
@@ -19168,7 +19166,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F17-05:1",
-            "label": "POST /api/v1/regular-meetings/{id}/events",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/events",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19177,15 +19175,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "addSession",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/events",
-                "targetLine": 293,
-                "methodLine": 294
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events",
+                "targetLine": 355,
+                "methodLine": 356
               }
             ]
           },
           {
             "id": "F17-05:2",
-            "label": "POST /api/v1/regular-meetings/{id}/events/generate",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/events/generate",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19194,15 +19192,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "generateSessions",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/events/generate",
-                "targetLine": 314,
-                "methodLine": 315
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/generate",
+                "targetLine": 375,
+                "methodLine": 376
               }
             ]
           },
           {
             "id": "F17-05:3",
-            "label": "DELETE /api/v1/regular-meetings/{id}/events/{eventId}",
+            "label": "DELETE /api/v1/regular-meetings/{regularMeetingId}/events/{eventId}",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19211,15 +19209,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "cancelSession",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/regular-meetings/{id}/events/{eventId}",
-                "targetLine": 339,
-                "methodLine": 340
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}",
+                "targetLine": 413,
+                "methodLine": 414
               }
             ]
           },
           {
             "id": "F17-05:4",
-            "label": "POST /api/v1/regular-meetings/{id}/events/{eventId}/replace",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/replace",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19228,15 +19226,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "replaceSession",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/events/{eventId}/replace",
-                "targetLine": 354,
-                "methodLine": 355
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/replace",
+                "targetLine": 429,
+                "methodLine": 430
               }
             ]
           },
           {
             "id": "F17-05:5",
-            "label": "GET /api/v1/regular-meetings/{id}/events",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/events",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19245,9 +19243,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "sessions",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/events",
-                "targetLine": 329,
-                "methodLine": 330
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events",
+                "targetLine": 395,
+                "methodLine": 396
               }
             ]
           }
@@ -19295,7 +19293,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F17-06:1",
-            "label": "POST /api/v1/regular-meetings/{id}/enroll",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/enroll",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19304,15 +19302,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "enroll",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/enroll",
-                "targetLine": 372,
-                "methodLine": 373
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/enroll",
+                "targetLine": 452,
+                "methodLine": 453
               }
             ]
           },
           {
             "id": "F17-06:2",
-            "label": "DELETE /api/v1/regular-meetings/{id}/enroll",
+            "label": "DELETE /api/v1/regular-meetings/{regularMeetingId}/enroll",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19321,15 +19319,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "cancelEnrollment",
                 "httpMethod": "DELETE",
-                "httpPath": "/api/v1/regular-meetings/{id}/enroll",
-                "targetLine": 388,
-                "methodLine": 389
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/enroll",
+                "targetLine": 466,
+                "methodLine": 467
               }
             ]
           },
           {
             "id": "F17-06:3",
-            "label": "GET /api/v1/regular-meetings/{id}/members",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/members",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19338,15 +19336,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "members",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/members",
-                "targetLine": 407,
-                "methodLine": 408
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members",
+                "targetLine": 485,
+                "methodLine": 486
               }
             ]
           },
           {
             "id": "F17-06:4",
-            "label": "GET /api/v1/regular-meetings/{id}/members/me",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/members/me",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19355,15 +19353,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "myMembership",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/members/me",
-                "targetLine": 416,
-                "methodLine": 417
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/me",
+                "targetLine": 499,
+                "methodLine": 500
               }
             ]
           },
           {
             "id": "F17-06:5",
-            "label": "POST /api/v1/regular-meetings/{id}/members/{memberId}/approve",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/members/{memberId}/approve",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19372,15 +19370,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "approveEnrollment",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/members/{memberId}/approve",
-                "targetLine": 423,
-                "methodLine": 424
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/{memberId}/approve",
+                "targetLine": 511,
+                "methodLine": 512
               }
             ]
           },
           {
             "id": "F17-06:6",
-            "label": "POST /api/v1/regular-meetings/{id}/members/{memberId}/reject",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/members/{memberId}/reject",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19389,15 +19387,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "rejectEnrollment",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/members/{memberId}/reject",
-                "targetLine": 432,
-                "methodLine": 433
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/{memberId}/reject",
+                "targetLine": 525,
+                "methodLine": 526
               }
             ]
           },
           {
             "id": "F17-06:7",
-            "label": "POST /api/v1/regular-meetings/{id}/members/{memberId}/remove-withdrawn",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/members/{memberId}/remove-withdrawn",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19406,9 +19404,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "removeWithdrawnMember",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/members/{memberId}/remove-withdrawn",
-                "targetLine": 442,
-                "methodLine": 443
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/{memberId}/remove-withdrawn",
+                "targetLine": 539,
+                "methodLine": 540
               }
             ]
           }
@@ -19456,7 +19454,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F17-07:1",
-            "label": "POST /api/v1/regular-meetings/{id}/payment/pay",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/payment/pay",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19465,15 +19463,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "pay",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/pay",
-                "targetLine": 463,
-                "methodLine": 465
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/pay",
+                "targetLine": 555,
+                "methodLine": 557
               }
             ]
           },
           {
             "id": "F17-07:2",
-            "label": "GET /api/v1/regular-meetings/{id}/payment/bank-instructions",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/payment/bank-instructions",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19482,15 +19480,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "bankInstructions",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/bank-instructions",
-                "targetLine": 486,
-                "methodLine": 489
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/bank-instructions",
+                "targetLine": 575,
+                "methodLine": 578
               }
             ]
           },
           {
             "id": "F17-07:3",
-            "label": "POST /api/v1/regular-meetings/{id}/payment/bind-account",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/payment/bind-account",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19499,15 +19497,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "bindHostBankAccount",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/bind-account",
-                "targetLine": 510,
-                "methodLine": 513
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/bind-account",
+                "targetLine": 590,
+                "methodLine": 593
               }
             ]
           },
           {
             "id": "F17-07:4",
-            "label": "GET /api/v1/regular-meetings/{id}/payment/queue",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/payment/queue",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19516,15 +19514,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "paymentQueue",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/queue",
-                "targetLine": 520,
-                "methodLine": 523
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/queue",
+                "targetLine": 604,
+                "methodLine": 607
               }
             ]
           },
           {
             "id": "F17-07:5",
-            "label": "GET /api/v1/regular-meetings/{id}/payment/me",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/payment/me",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19533,15 +19531,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "myPayment",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/me",
-                "targetLine": 535,
-                "methodLine": 538
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/me",
+                "targetLine": 632,
+                "methodLine": 635
               }
             ]
           },
           {
             "id": "F17-07:6",
-            "label": "GET /api/v1/regular-meetings/{id}/payment/{paymentId}",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19550,15 +19548,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "payment",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/{paymentId}",
-                "targetLine": 563,
-                "methodLine": 566
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}",
+                "targetLine": 661,
+                "methodLine": 664
               }
             ]
           },
           {
             "id": "F17-07:7",
-            "label": "POST /api/v1/regular-meetings/{id}/payment/{paymentId}/confirm",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/confirm",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19567,15 +19565,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "confirmPayment",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/{paymentId}/confirm",
-                "targetLine": 589,
-                "methodLine": 592
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/confirm",
+                "targetLine": 693,
+                "methodLine": 696
               }
             ]
           },
           {
             "id": "F17-07:8",
-            "label": "POST /api/v1/regular-meetings/{id}/payment/{paymentId}/reject",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/reject",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19584,9 +19582,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "rejectPayment",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/{paymentId}/reject",
-                "targetLine": 599,
-                "methodLine": 602
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/reject",
+                "targetLine": 722,
+                "methodLine": 725
               }
             ]
           }
@@ -19634,7 +19632,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F17-08:1",
-            "label": "POST /api/v1/regular-meetings/{id}/payment/{paymentId}/refund-confirm",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/refund-confirm",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19643,15 +19641,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "confirmRefund",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/{paymentId}/refund-confirm",
-                "targetLine": 610,
-                "methodLine": 613
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/refund-confirm",
+                "targetLine": 738,
+                "methodLine": 741
               }
             ]
           },
           {
             "id": "F17-08:2",
-            "label": "GET /api/v1/regular-meetings/{id}/payment/refunds",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/payment/refunds",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19660,15 +19658,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "refundedPayments",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/refunds",
-                "targetLine": 550,
-                "methodLine": 553
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/refunds",
+                "targetLine": 646,
+                "methodLine": 649
               }
             ]
           },
           {
             "id": "F17-08:3",
-            "label": "GET /api/v1/regular-meetings/{id}/payment/{paymentId}/refund-evidence/{fileId}/download-url",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/refund-evidence/{fileId}/download-url",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19677,9 +19675,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "refundEvidenceDownloadUrl",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/payment/{paymentId}/refund-evidence/{fileId}/download-url",
-                "targetLine": 577,
-                "methodLine": 580
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/refund-evidence/{fileId}/download-url",
+                "targetLine": 676,
+                "methodLine": 679
               }
             ]
           }
@@ -19727,7 +19725,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F17-09:1",
-            "label": "POST /api/v1/regular-meetings/{id}/events/{eventId}/finalize",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19736,15 +19734,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "finalizeSession",
                 "httpMethod": "POST",
-                "httpPath": "/api/v1/regular-meetings/{id}/events/{eventId}/finalize",
-                "targetLine": 628,
-                "methodLine": 629
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize",
+                "targetLine": 833,
+                "methodLine": 834
               }
             ]
           },
           {
             "id": "F17-09:2",
-            "label": "GET /api/v1/regular-meetings/{id}/events/{eventId}/finalize-preview",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize-preview",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19753,9 +19751,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "finalizePreview",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/events/{eventId}/finalize-preview",
-                "targetLine": 673,
-                "methodLine": 674
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize-preview",
+                "targetLine": 863,
+                "methodLine": 864
               }
             ]
           }
@@ -19803,7 +19801,7 @@ window.SCENARIO_AUDIT = {
         "entries": [
           {
             "id": "F17-10:1",
-            "label": "GET /api/v1/regular-meetings/{id}/settlement",
+            "label": "GET /api/v1/regular-meetings/{regularMeetingId}/settlement",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -19812,9 +19810,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "RegularMeetingController",
                 "method": "settlement",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/regular-meetings/{id}/settlement",
-                "targetLine": 684,
-                "methodLine": 685
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/settlement",
+                "targetLine": 905,
+                "methodLine": 906
               }
             ]
           }
@@ -19872,8 +19870,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyCases",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/dispute-cases",
-                "targetLine": 53,
-                "methodLine": 54
+                "targetLine": 58,
+                "methodLine": 59
               }
             ]
           },
@@ -19889,8 +19887,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getHostCases",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/host/dispute-cases",
-                "targetLine": 82,
-                "methodLine": 83
+                "targetLine": 95,
+                "methodLine": 96
               }
             ]
           },
@@ -19906,8 +19904,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyCaseDetail",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}",
-                "targetLine": 75,
-                "methodLine": 76
+                "targetLine": 83,
+                "methodLine": 84
               }
             ]
           },
@@ -19923,8 +19921,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getHostCaseDetail",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/host/dispute-cases/{caseId}",
-                "targetLine": 89,
-                "methodLine": 90
+                "targetLine": 107,
+                "methodLine": 108
               }
             ]
           },
@@ -19940,8 +19938,8 @@ window.SCENARIO_AUDIT = {
                 "method": "consentToClose",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/consent-close",
-                "targetLine": 61,
-                "methodLine": 62
+                "targetLine": 57,
+                "methodLine": 58
               }
             ]
           },
@@ -19957,8 +19955,8 @@ window.SCENARIO_AUDIT = {
                 "method": "acknowledgeOutcome",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/acknowledge",
-                "targetLine": 72,
-                "methodLine": 73
+                "targetLine": 70,
+                "methodLine": 71
               }
             ]
           },
@@ -19988,11 +19986,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/host/dispute/controller/DisputeCasePartyController.java",
                 "controller": "DisputeCasePartyController",
-                "method": "listMessages",
+                "method": "getMessages",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/messages",
-                "targetLine": 95,
-                "methodLine": 96
+                "targetLine": 110,
+                "methodLine": 111
               }
             ]
           },
@@ -20005,11 +20003,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/host/dispute/controller/DisputeCasePartyController.java",
                 "controller": "DisputeCasePartyController",
-                "method": "createMessage",
+                "method": "addMessage",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/messages",
-                "targetLine": 107,
-                "methodLine": 108
+                "targetLine": 137,
+                "methodLine": 138
               }
             ]
           }
@@ -20064,11 +20062,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/host/dispute/controller/DisputeCaseController.java",
                 "controller": "DisputeCaseController",
-                "method": "createMyDispute",
+                "method": "addMyDispute",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases",
-                "targetLine": 67,
-                "methodLine": 68
+                "targetLine": 70,
+                "methodLine": 71
               }
             ]
           }
@@ -20126,8 +20124,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyAppeals",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/appeals",
-                "targetLine": 129,
-                "methodLine": 130
+                "targetLine": 147,
+                "methodLine": 148
               }
             ]
           },
@@ -20140,11 +20138,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/host/dispute/controller/DisputeCaseController.java",
                 "controller": "DisputeCaseController",
-                "method": "createAppeal",
+                "method": "addAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/appeals",
-                "targetLine": 144,
-                "methodLine": 145
+                "targetLine": 160,
+                "methodLine": 161
               }
             ]
           },
@@ -20160,8 +20158,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdrawAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/appeals/{appealId}/withdraw",
-                "targetLine": 159,
-                "methodLine": 160
+                "targetLine": 174,
+                "methodLine": 175
               }
             ]
           }
@@ -20219,8 +20217,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyCaseEvidenceDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/evidence/{fileId}/download-url",
-                "targetLine": 103,
-                "methodLine": 104
+                "targetLine": 119,
+                "methodLine": 120
               }
             ]
           },
@@ -20236,8 +20234,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getHostCaseEvidenceDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/host/dispute-cases/{caseId}/evidence/{fileId}/download-url",
-                "targetLine": 113,
-                "methodLine": 114
+                "targetLine": 133,
+                "methodLine": 134
               }
             ]
           },
@@ -20253,8 +20251,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMessageAttachmentDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/messages/{messageId}/attachments/{fileId}/download-url",
-                "targetLine": 126,
-                "methodLine": 127
+                "targetLine": 152,
+                "methodLine": 153
               }
             ]
           }
@@ -20312,8 +20310,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getInbox",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/host/inbox",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           },
@@ -20329,8 +20327,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getStats",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/host/inbox/stats",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 46,
+                "methodLine": 47
               }
             ]
           }
@@ -20388,8 +20386,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addFavorite",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/favorites",
-                "targetLine": 30,
-                "methodLine": 31
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           },
@@ -20405,8 +20403,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFavorites",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/favorites",
-                "targetLine": 38,
-                "methodLine": 39
+                "targetLine": 46,
+                "methodLine": 47
               }
             ]
           },
@@ -20419,11 +20417,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/favorite/controller/FavoriteController.java",
                 "controller": "FavoriteController",
-                "method": "removeFavorite",
+                "method": "deleteFavorite",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/favorites/{targetUserId}",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 57,
+                "methodLine": 58
               }
             ]
           },
@@ -20439,8 +20437,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getLimit",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/favorites/limit",
-                "targetLine": 52,
-                "methodLine": 53
+                "targetLine": 69,
+                "methodLine": 70
               }
             ]
           },
@@ -20456,8 +20454,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchUsers",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/search",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 40,
+                "methodLine": 41
               }
             ]
           }
@@ -20518,8 +20516,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFavoritesMonthly",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/calendar/favorites/monthly",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           },
@@ -20535,8 +20533,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFavoritePersonMonthly",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/calendar/favorites/{targetUserId}/monthly",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           }
@@ -20594,8 +20592,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyPrivacy",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/privacy",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           },
@@ -20608,11 +20606,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/favorite/controller/PrivacySettingController.java",
                 "controller": "PrivacySettingController",
-                "method": "updateCalendarPrivacy",
+                "method": "modifyCalendarPrivacy",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/users/me/privacy/calendar",
-                "targetLine": 35,
-                "methodLine": 36
+                "targetLine": 43,
+                "methodLine": 44
               }
             ]
           },
@@ -20625,11 +20623,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/favorite/controller/PrivacySettingController.java",
                 "controller": "PrivacySettingController",
-                "method": "updateClubPrivacy",
+                "method": "modifyClubPrivacy",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/users/me/privacy/clubs",
-                "targetLine": 43,
-                "methodLine": 44
+                "targetLine": 56,
+                "methodLine": 57
               }
             ]
           },
@@ -20642,11 +20640,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/favorite/controller/PrivacySettingController.java",
                 "controller": "PrivacySettingController",
-                "method": "updateHideFromStrangers",
+                "method": "modifyHideFromStrangers",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/users/me/privacy/strangers",
-                "targetLine": 51,
-                "methodLine": 52
+                "targetLine": 69,
+                "methodLine": 70
               }
             ]
           },
@@ -20659,11 +20657,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/favorite/controller/PrivacySettingController.java",
                 "controller": "PrivacySettingController",
-                "method": "updateHideFromSearch",
+                "method": "modifyHideFromSearch",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/users/me/privacy/search-visibility",
-                "targetLine": 59,
-                "methodLine": 60
+                "targetLine": 82,
+                "methodLine": 83
               }
             ]
           },
@@ -20679,8 +20677,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUserClubs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/{targetUserId}/clubs",
-                "targetLine": 27,
-                "methodLine": 28
+                "targetLine": 33,
+                "methodLine": 34
               }
             ]
           }
@@ -20735,34 +20733,17 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/inquiry/controller/InquiryController.java",
                 "controller": "InquiryController",
-                "method": "createInquiry",
+                "method": "addInquiry",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/inquiries",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 36,
+                "methodLine": 37
               }
             ]
           },
           {
             "id": "F20-01:2",
-            "label": "GET /api/v1/inquiries/my",
-            "status": "verified",
-            "note": "",
-            "endpoints": [
-              {
-                "targetPath": "community_api/api-app/src/main/java/com/endside/community/inquiry/controller/InquiryController.java",
-                "controller": "InquiryController",
-                "method": "getMyInquiries",
-                "httpMethod": "GET",
-                "httpPath": "/api/v1/inquiries/my",
-                "targetLine": 41,
-                "methodLine": 42
-              }
-            ]
-          },
-          {
-            "id": "F20-01:3",
-            "label": "GET /api/v1/inquiries/my/page",
+            "label": "GET /api/v1/inquiries/me/page",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -20771,15 +20752,32 @@ window.SCENARIO_AUDIT = {
                 "controller": "InquiryController",
                 "method": "getMyInquiryPage",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/inquiries/my/page",
-                "targetLine": 52,
-                "methodLine": 53
+                "httpPath": "/api/v1/inquiries/me/page",
+                "targetLine": 50,
+                "methodLine": 51
+              }
+            ]
+          },
+          {
+            "id": "F20-01:3",
+            "label": "GET /api/v1/inquiries/me/page",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/inquiry/controller/InquiryController.java",
+                "controller": "InquiryController",
+                "method": "getMyInquiryPage",
+                "httpMethod": "GET",
+                "httpPath": "/api/v1/inquiries/me/page",
+                "targetLine": 50,
+                "methodLine": 51
               }
             ]
           },
           {
             "id": "F20-01:4",
-            "label": "GET /api/v1/inquiries/{inquiryId}",
+            "label": "GET /api/v1/inquiries/{inquiryId:[0-9]+}",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -20788,9 +20786,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "InquiryController",
                 "method": "getInquiry",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/inquiries/{inquiryId}",
-                "targetLine": 59,
-                "methodLine": 60
+                "httpPath": "/api/v1/inquiries/{inquiryId:[0-9]+}",
+                "targetLine": 62,
+                "methodLine": 63
               }
             ]
           },
@@ -20806,8 +20804,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addMessage",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/inquiries/{inquiryId}/messages",
-                "targetLine": 66,
-                "methodLine": 67
+                "targetLine": 74,
+                "methodLine": 75
               }
             ]
           },
@@ -20823,8 +20821,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getInquiry",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/host/inquiries/{inquiryId}",
-                "targetLine": 45,
-                "methodLine": 47
+                "targetLine": 48,
+                "methodLine": 49
               }
             ]
           },
@@ -20840,8 +20838,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reply",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/host/inquiries/{inquiryId}/messages",
-                "targetLine": 53,
-                "methodLine": 55
+                "targetLine": 60,
+                "methodLine": 61
               }
             ]
           },
@@ -20857,8 +20855,8 @@ window.SCENARIO_AUDIT = {
                 "method": "escalate",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/host/inquiries/{inquiryId}/escalate",
-                "targetLine": 68,
-                "methodLine": 70
+                "targetLine": 80,
+                "methodLine": 81
               }
             ]
           },
@@ -20874,8 +20872,8 @@ window.SCENARIO_AUDIT = {
                 "method": "transferToClub",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/host/inquiries/{inquiryId}/transfer-to-club",
-                "targetLine": 82,
-                "methodLine": 84
+                "targetLine": 93,
+                "methodLine": 94
               }
             ]
           },
@@ -20891,8 +20889,8 @@ window.SCENARIO_AUDIT = {
                 "method": "close",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/host/inquiries/{inquiryId}/close",
-                "targetLine": 96,
-                "methodLine": 98
+                "targetLine": 106,
+                "methodLine": 107
               }
             ]
           }
@@ -20947,17 +20945,17 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/support/controller/OperationalIssueController.java",
                 "controller": "OperationalIssueController",
-                "method": "createIssue",
+                "method": "addIssue",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/support/issues",
-                "targetLine": 29,
-                "methodLine": 30
+                "targetLine": 52,
+                "methodLine": 53
               }
             ]
           },
           {
             "id": "F20-02:2",
-            "label": "GET /api/v1/support/issues/my",
+            "label": "GET /api/v1/support/issues/me",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -20966,15 +20964,15 @@ window.SCENARIO_AUDIT = {
                 "controller": "OperationalIssueController",
                 "method": "getMyIssues",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/support/issues/my",
-                "targetLine": 37,
-                "methodLine": 38
+                "httpPath": "/api/v1/support/issues/me",
+                "targetLine": 65,
+                "methodLine": 66
               }
             ]
           },
           {
             "id": "F20-02:3",
-            "label": "GET /api/v1/support/issues/my/by-source",
+            "label": "GET /api/v1/support/issues/me/by-source",
             "status": "verified",
             "note": "",
             "endpoints": [
@@ -20983,9 +20981,9 @@ window.SCENARIO_AUDIT = {
                 "controller": "OperationalIssueController",
                 "method": "getMyIssuesBySource",
                 "httpMethod": "GET",
-                "httpPath": "/api/v1/support/issues/my/by-source",
-                "targetLine": 45,
-                "methodLine": 46
+                "httpPath": "/api/v1/support/issues/me/by-source",
+                "targetLine": 78,
+                "methodLine": 79
               }
             ]
           },
@@ -21001,8 +20999,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyIssue",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/support/issues/{issueId}",
-                "targetLine": 55,
-                "methodLine": 56
+                "targetLine": 92,
+                "methodLine": 93
               }
             ]
           },
@@ -21018,8 +21016,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addMessage",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/support/issues/{issueId}/messages",
-                "targetLine": 63,
-                "methodLine": 64
+                "targetLine": 105,
+                "methodLine": 106
               }
             ]
           }
@@ -21077,8 +21075,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSuggestions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/support/faq/suggestions",
-                "targetLine": 25,
-                "methodLine": 26
+                "targetLine": 32,
+                "methodLine": 33
               }
             ]
           }
@@ -21133,11 +21131,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/curated/controller/ServiceAssignmentController.java",
                 "controller": "ServiceAssignmentController",
-                "method": "create",
+                "method": "add",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments",
-                "targetLine": 74,
-                "methodLine": 75
+                "targetLine": 86,
+                "methodLine": 87
               }
             ]
           },
@@ -21150,11 +21148,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/curated/controller/ServiceAssignmentController.java",
                 "controller": "ServiceAssignmentController",
-                "method": "listByEvent",
+                "method": "getByEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments",
-                "targetLine": 160,
-                "methodLine": 161
+                "targetLine": 172,
+                "methodLine": 173
               }
             ]
           },
@@ -21170,8 +21168,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myAssignments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/assignments",
-                "targetLine": 583,
-                "methodLine": 586
+                "targetLine": 618,
+                "methodLine": 621
               }
             ]
           },
@@ -21187,8 +21185,8 @@ window.SCENARIO_AUDIT = {
                 "method": "accept",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/assignments/{assignmentId}/accept",
-                "targetLine": 590,
-                "methodLine": 593
+                "targetLine": 630,
+                "methodLine": 633
               }
             ]
           },
@@ -21204,8 +21202,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reject",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/assignments/{assignmentId}/reject",
-                "targetLine": 598,
-                "methodLine": 601
+                "targetLine": 643,
+                "methodLine": 646
               }
             ]
           },
@@ -21221,8 +21219,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirm",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/confirm",
-                "targetLine": 194,
-                "methodLine": 195
+                "targetLine": 215,
+                "methodLine": 216
               }
             ]
           },
@@ -21238,8 +21236,8 @@ window.SCENARIO_AUDIT = {
                 "method": "proposeTerms",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/terms",
-                "targetLine": 203,
-                "methodLine": 204
+                "targetLine": 228,
+                "methodLine": 229
               }
             ]
           },
@@ -21255,8 +21253,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitQuote",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/terms/quote",
-                "targetLine": 214,
-                "methodLine": 215
+                "targetLine": 243,
+                "methodLine": 244
               }
             ]
           },
@@ -21272,8 +21270,8 @@ window.SCENARIO_AUDIT = {
                 "method": "acceptTerms",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/terms/accept",
-                "targetLine": 231,
-                "methodLine": 232
+                "targetLine": 258,
+                "methodLine": 259
               }
             ]
           },
@@ -21289,8 +21287,8 @@ window.SCENARIO_AUDIT = {
                 "method": "currentTerms",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/terms/current",
-                "targetLine": 244,
-                "methodLine": 245
+                "targetLine": 275,
+                "methodLine": 276
               }
             ]
           },
@@ -21306,8 +21304,8 @@ window.SCENARIO_AUDIT = {
                 "method": "recordFulfillment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/fulfillment",
-                "targetLine": 255,
-                "methodLine": 256
+                "targetLine": 290,
+                "methodLine": 291
               }
             ]
           },
@@ -21320,11 +21318,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/provider/controller/CatalogAssignmentController.java",
                 "controller": "CatalogAssignmentController",
-                "method": "createFromCatalog",
+                "method": "addFromCatalog",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/from-catalog",
-                "targetLine": 34,
-                "methodLine": 35
+                "targetLine": 41,
+                "methodLine": 42
               }
             ]
           },
@@ -21340,8 +21338,8 @@ window.SCENARIO_AUDIT = {
                 "method": "register",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/providers/me",
-                "targetLine": 47,
-                "methodLine": 48
+                "targetLine": 54,
+                "methodLine": 55
               }
             ]
           },
@@ -21357,8 +21355,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/providers/me",
-                "targetLine": 59,
-                "methodLine": 60
+                "targetLine": 71,
+                "methodLine": 72
               }
             ]
           },
@@ -21371,11 +21369,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/provider/controller/ProviderProfileController.java",
                 "controller": "ProviderProfileController",
-                "method": "update",
+                "method": "modify",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/providers/me",
-                "targetLine": 65,
-                "methodLine": 66
+                "targetLine": 83,
+                "methodLine": 84
               }
             ]
           },
@@ -21391,8 +21389,8 @@ window.SCENARIO_AUDIT = {
                 "method": "setVisibility",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/providers/me/visibility",
-                "targetLine": 72,
-                "methodLine": 73
+                "targetLine": 95,
+                "methodLine": 96
               }
             ]
           },
@@ -21408,8 +21406,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitDocuments",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/providers/me/documents",
-                "targetLine": 83,
-                "methodLine": 84
+                "targetLine": 111,
+                "methodLine": 112
               }
             ]
           },
@@ -21425,8 +21423,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyDocuments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/providers/me/documents",
-                "targetLine": 94,
-                "methodLine": 95
+                "targetLine": 138,
+                "methodLine": 139
               }
             ]
           },
@@ -21442,8 +21440,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getVerificationHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/providers/me/verification-history",
-                "targetLine": 104,
-                "methodLine": 105
+                "targetLine": 153,
+                "methodLine": 154
               }
             ]
           },
@@ -21459,8 +21457,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPublicProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/providers/{userId}",
-                "targetLine": 110,
-                "methodLine": 111
+                "targetLine": 164,
+                "methodLine": 165
               }
             ]
           },
@@ -21473,11 +21471,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/provider/controller/OfferingController.java",
                 "controller": "OfferingController",
-                "method": "createOffering",
+                "method": "addOffering",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/providers/me/offerings",
-                "targetLine": 34,
-                "methodLine": 35
+                "targetLine": 41,
+                "methodLine": 42
               }
             ]
           },
@@ -21493,8 +21491,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyOfferings",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/providers/me/offerings",
-                "targetLine": 42,
-                "methodLine": 43
+                "targetLine": 54,
+                "methodLine": 55
               }
             ]
           },
@@ -21510,8 +21508,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyOffering",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/providers/me/offerings/{offeringId}",
-                "targetLine": 50,
-                "methodLine": 51
+                "targetLine": 66,
+                "methodLine": 67
               }
             ]
           },
@@ -21524,11 +21522,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/provider/controller/OfferingController.java",
                 "controller": "OfferingController",
-                "method": "updateOffering",
+                "method": "modifyOffering",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/providers/me/offerings/{offeringId}",
-                "targetLine": 57,
-                "methodLine": 58
+                "targetLine": 78,
+                "methodLine": 79
               }
             ]
           },
@@ -21544,8 +21542,8 @@ window.SCENARIO_AUDIT = {
                 "method": "changeStatus",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/providers/me/offerings/{offeringId}/status",
-                "targetLine": 65,
-                "methodLine": 66
+                "targetLine": 91,
+                "methodLine": 92
               }
             ]
           },
@@ -21561,8 +21559,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addPhoto",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/providers/me/offerings/{offeringId}/photos",
-                "targetLine": 73,
-                "methodLine": 74
+                "targetLine": 104,
+                "methodLine": 105
               }
             ]
           },
@@ -21578,8 +21576,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deletePhoto",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/providers/me/offerings/{offeringId}/photos/{photoId}",
-                "targetLine": 81,
-                "methodLine": 82
+                "targetLine": 117,
+                "methodLine": 118
               }
             ]
           },
@@ -21595,8 +21593,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reorderPhotos",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/providers/me/offerings/{offeringId}/photos/order",
-                "targetLine": 89,
-                "methodLine": 90
+                "targetLine": 130,
+                "methodLine": 131
               }
             ]
           },
@@ -21612,8 +21610,8 @@ window.SCENARIO_AUDIT = {
                 "method": "search",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/providers/offerings",
-                "targetLine": 34,
-                "methodLine": 35
+                "targetLine": 39,
+                "methodLine": 40
               }
             ]
           },
@@ -21629,8 +21627,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getOffering",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/providers/offerings/{offeringId}",
-                "targetLine": 41,
-                "methodLine": 42
+                "targetLine": 51,
+                "methodLine": 52
               }
             ]
           }
@@ -21688,8 +21686,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myChargeStatus",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments/my-charge-status",
-                "targetLine": 174,
-                "methodLine": 175
+                "targetLine": 186,
+                "methodLine": 187
               }
             ]
           },
@@ -21705,8 +21703,8 @@ window.SCENARIO_AUDIT = {
                 "method": "charge",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/charge",
-                "targetLine": 285,
-                "methodLine": 286
+                "targetLine": 322,
+                "methodLine": 323
               }
             ]
           },
@@ -21722,8 +21720,8 @@ window.SCENARIO_AUDIT = {
                 "method": "topup",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/charge/topup",
-                "targetLine": 308,
-                "methodLine": 309
+                "targetLine": 345,
+                "methodLine": 346
               }
             ]
           },
@@ -21739,8 +21737,8 @@ window.SCENARIO_AUDIT = {
                 "method": "chargeMyShare",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/charge/my-share",
-                "targetLine": 334,
-                "methodLine": 335
+                "targetLine": 370,
+                "methodLine": 371
               }
             ]
           },
@@ -21756,8 +21754,8 @@ window.SCENARIO_AUDIT = {
                 "method": "setServiceFee",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/service-fee",
-                "targetLine": 266,
-                "methodLine": 267
+                "targetLine": 305,
+                "methodLine": 306
               }
             ]
           }
@@ -21815,8 +21813,8 @@ window.SCENARIO_AUDIT = {
                 "method": "settlementReadiness",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/settlement-readiness",
-                "targetLine": 518,
-                "methodLine": 521
+                "targetLine": 556,
+                "methodLine": 559
               }
             ]
           },
@@ -21832,8 +21830,8 @@ window.SCENARIO_AUDIT = {
                 "method": "settle",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/settle",
-                "targetLine": 536,
-                "methodLine": 539
+                "targetLine": 571,
+                "methodLine": 574
               }
             ]
           }
@@ -21891,8 +21889,8 @@ window.SCENARIO_AUDIT = {
                 "method": "freeExclude",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/free-exclude",
-                "targetLine": 352,
-                "methodLine": 353
+                "targetLine": 391,
+                "methodLine": 392
               }
             ]
           },
@@ -21908,8 +21906,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelFreeExclude",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/free-exclude/cancel",
-                "targetLine": 370,
-                "methodLine": 371
+                "targetLine": 407,
+                "methodLine": 408
               }
             ]
           },
@@ -21925,8 +21923,8 @@ window.SCENARIO_AUDIT = {
                 "method": "subsidize",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/subsidize",
-                "targetLine": 397,
-                "methodLine": 398
+                "targetLine": 433,
+                "methodLine": 434
               }
             ]
           },
@@ -21939,11 +21937,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/curated/controller/ServiceAssignmentController.java",
                 "controller": "ServiceAssignmentController",
-                "method": "listCoverages",
+                "method": "getCoverages",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/coverages",
-                "targetLine": 184,
-                "methodLine": 185
+                "targetLine": 200,
+                "methodLine": 201
               }
             ]
           }
@@ -22001,8 +21999,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refund",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/refund",
-                "targetLine": 423,
-                "methodLine": 426
+                "targetLine": 457,
+                "methodLine": 460
               }
             ]
           },
@@ -22018,8 +22016,8 @@ window.SCENARIO_AUDIT = {
                 "method": "partialRefund",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/partial-refund",
-                "targetLine": 475,
-                "methodLine": 478
+                "targetLine": 511,
+                "methodLine": 514
               }
             ]
           },
@@ -22035,8 +22033,8 @@ window.SCENARIO_AUDIT = {
                 "method": "clawback",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/clawback",
-                "targetLine": 497,
-                "methodLine": 500
+                "targetLine": 535,
+                "methodLine": 538
               }
             ]
           },
@@ -22052,8 +22050,8 @@ window.SCENARIO_AUDIT = {
                 "method": "noShowForfeit",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/noshow-forfeit",
-                "targetLine": 448,
-                "methodLine": 451
+                "targetLine": 482,
+                "methodLine": 485
               }
             ]
           },
@@ -22069,8 +22067,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancel",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/cancel",
-                "targetLine": 564,
-                "methodLine": 567
+                "targetLine": 594,
+                "methodLine": 597
               }
             ]
           }
@@ -22128,8 +22126,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payPrepaymentByWallet",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/prepayment/wallet",
-                "targetLine": 130,
-                "methodLine": 131
+                "targetLine": 134,
+                "methodLine": 135
               }
             ]
           },
@@ -22145,8 +22143,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelPrepayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/prepayment/{prepaymentId}/cancel",
-                "targetLine": 147,
-                "methodLine": 148
+                "targetLine": 155,
+                "methodLine": 156
               }
             ]
           },
@@ -22159,11 +22157,11 @@ window.SCENARIO_AUDIT = {
               {
                 "targetPath": "community_api/api-app/src/main/java/com/endside/community/curated/controller/ServiceAssignmentController.java",
                 "controller": "ServiceAssignmentController",
-                "method": "listByEvent",
+                "method": "getByEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments",
-                "targetLine": 160,
-                "methodLine": 161
+                "targetLine": 172,
+                "methodLine": 173
               }
             ]
           }
@@ -22221,8 +22219,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bulkAssignToRegularMeeting",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{meetingId}/assignments",
-                "targetLine": 84,
-                "methodLine": 85
+                "targetLine": 100,
+                "methodLine": 101
               }
             ]
           },
@@ -22238,8 +22236,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bulkSettleRegularMeeting",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{meetingId}/settlements",
-                "targetLine": 109,
-                "methodLine": 110
+                "targetLine": 116,
+                "methodLine": 117
               }
             ]
           }

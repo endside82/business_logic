@@ -12,7 +12,7 @@
 서버: EventPrepaymentController·EventPrepaymentService, EventController·EventParticipationCancellationService, EventPaymentRefundService, RefundPolicyController·ApplicationRefundPreviewService·RefundPolicyService, EventRefundSettlementService, WalletController·WalletRefundPolicyService. 앱: event_detail_screen.dart, attendance_action_provider.dart, cancel_attendance_sheet.dart, refund_policy_providers.dart, refund_policy_api.dart·refund_preview_param.dart·refund_preview_vo.dart. 공통 요청 번호와 자동충전은 MemberCommandReceiptExecutor·AutoChargeCoordinator·member_money_command.dart를 따른다.
 
 <!-- source-references:start -->
-서버 창구: `EventPrepaymentController#payByWallet`, `EventController#cancelApplication`, `WalletController#getRefundPolicy`, `RefundPolicyController#listTemplates`, `RefundPolicyController#preview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventPrepaymentController#payByWallet`, `EventController#cancelApplication`, `WalletController#getRefundPolicy`, `RefundPolicyController#getTemplates`, `RefundPolicyController#preview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 - 2026-10-03 옛 지갑 결제·환불 API 제거 뒤의 연결 이관 기록이다. 현재 결제수단 사용 가능 여부는 공개 설정과 서버 수단 정책으로 판단하며 계좌이체 취소는 주최자 반환 대기와 구분한다.
 <!-- source-references:end -->
 

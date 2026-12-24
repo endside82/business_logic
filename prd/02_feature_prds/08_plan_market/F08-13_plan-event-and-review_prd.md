@@ -16,7 +16,7 @@
 앱은 `plan_event_create_screen.dart`, `plan_event_draft_storage.dart`, `plan_detail_provider.dart`, `plan_detail_screen.dart`, `plan_market_routes.dart`, 플랜 API·Repository를 대조했다. 후기 작성 대화상자·상품 상세·후기 공급자는 F08-10의 입구 근거를 재사용하고 변경·실패·목록 갱신을 추가 확인했다.
 
 <!-- source-references:start -->
-서버 창구: `PlanController#createEventFromPlan`, `MarketItemReviewController#createReview`, `MarketItemReviewController#updateReview`, `MarketItemReviewController#deleteReview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `PlanController#addEventFromPlan`, `MarketItemReviewController#addReview`, `MarketItemReviewController#modifyReview`, `MarketItemReviewController#deleteReview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 모임 초안의 입력과 초기값

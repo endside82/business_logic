@@ -12,7 +12,7 @@
 서버: WalletController#getMySettlements·getMySettlementSummary·getSettlementDetail, WalletQueryService, SettlementQueryRepository, SettlementSearchParam, SettlementDetailVo·SummaryVo, SettlementAppealController·Service·Resolution, SettlementPayoutEvidence, SettlementTransferSchedule·RetrySchedule. 앱: settlement_api.dart, settlement_repository.dart, settlement_list_provider.dart, settlement_detail_provider.dart, settlement_appeal_provider.dart, settlement_list_screen.dart, settlement_detail_screen.dart, settlement_appeal_dialog.dart.
 
 <!-- source-references:start -->
-서버 창구: `WalletController#getMySettlements`, `WalletController#getMySettlementSummary`, `WalletController#getSettlementDetail`, `SettlementAppealController#createAppeal`, `SettlementAppealController#getAppeal`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `WalletController#getMySettlements`, `WalletController#getMySettlementSummary`, `WalletController#getSettlementDetail`, `SettlementAppealController#addAppeal`, `SettlementAppealController#getAppeal`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 목록·요약·상세의 입구

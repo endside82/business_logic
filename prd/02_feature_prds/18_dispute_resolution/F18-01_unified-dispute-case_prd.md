@@ -101,7 +101,7 @@ SLA 스캐너는 매일 한국 시간 06:00에 7일이 지난 활성 원천을 �
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `DisputeCaseController#getMyCases`, `DisputeCaseController#getHostCases`, `DisputeCaseController#getMyCaseDetail`, `DisputeCaseController#getHostCaseDetail`, `DisputeCasePartyController#consentToClose`, `DisputeCasePartyController#acknowledgeOutcome`, `DisputeCasePartyController#escalate`, `DisputeCasePartyController#listMessages`, `DisputeCasePartyController#createMessage`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `DisputeCaseController#getMyCases`, `DisputeCaseController#getHostCases`, `DisputeCaseController#getMyCaseDetail`, `DisputeCaseController#getHostCaseDetail`, `DisputeCasePartyController#consentToClose`, `DisputeCasePartyController#acknowledgeOutcome`, `DisputeCasePartyController#escalate`, `DisputeCasePartyController#getMessages`, `DisputeCasePartyController#addMessage`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

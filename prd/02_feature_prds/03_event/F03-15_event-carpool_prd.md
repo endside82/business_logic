@@ -16,7 +16,7 @@
 앱: TransportCoordinationScreen, TransportVehicleOfferForm·TransportIntentForm·TransportConfirmationForm, TransportAssignmentForm의 교체 분기, TransportLiabilityNotice, transport_coordination_provider.dart·transport_coordination_api.dart·transport_coordination_param.dart. 공통 재시도와 개정 처리는 [이동수단 공통 설정의 충돌과 응답 유실 복구](F03-14_event-transport-mode_prd.md#충돌과-응답-유실-복구)를 따른다.
 
 <!-- source-references:start -->
-서버 창구: `VehicleOfferController#list`, `VehicleOfferController#create`, `VehicleOfferController#update`, `VehicleOfferController#withdraw`, `VehicleOfferController#decide`, `TransportCoordinationController#intent`, `TransportLifecycleController#cancel`, `TransportLifecycleController#leave`, `TransportCoordinationController#replace`, `EventVehicleReportController#reportVehicle`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `VehicleOfferController#get`, `VehicleOfferController#add`, `VehicleOfferController#modify`, `VehicleOfferController#withdraw`, `VehicleOfferController#decide`, `TransportCoordinationController#intent`, `TransportLifecycleController#cancel`, `TransportLifecycleController#leave`, `TransportCoordinationController#replace`, `EventVehicleReportController#reportVehicle`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 차량 지원과 현재 배정

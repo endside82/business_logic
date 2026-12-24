@@ -69,12 +69,12 @@
 - **AC-09 발견과 캘린더:** 전역 선택기·사람 검색·만난 사람·추천·관심인 캘린더와 발행 알림의 적용 범위를 각각 확인한다.
 - **AC-10 계정과 복귀:** 같은 계정의 관련 자료 갱신, 이전 계정의 늦은 응답 차단, 다른 기기에서 재조회할 때의 공개 판정을 구분한다.
 
-위 항목은 확인할 결과이며 새 실행 통과 수가 아니다. 단위 메모가 없는 기존 기능이므로 문서 수를 늘리기 위해 새 로컬 단위 폴더를 만들지 않는다. 검토 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 둔다.
+위 항목은 확인할 결과이며 새 실행 통과 수가 아니다. 단위 메모가 없는 기존 기능이므로 문서 수를 늘리기 위해 새 로컬 단위 폴더를 만들지 않는다.
 
 ## 코드 위치
 
 계약의 정본은 실제 Controller·요청·응답과 서비스, 앱 공급자·화면이다.
 
 <!-- source-references:start -->
-서버 창구: `PrivacySettingController#getMyPrivacy`, `PrivacySettingController#updateCalendarPrivacy`, `PrivacySettingController#updateClubPrivacy`, `PrivacySettingController#updateHideFromStrangers`, `PrivacySettingController#updateHideFromSearch`, `UserClubController#getUserClubs`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `PrivacySettingController#getMyPrivacy`, `PrivacySettingController#modifyCalendarPrivacy`, `PrivacySettingController#modifyClubPrivacy`, `PrivacySettingController#modifyHideFromStrangers`, `PrivacySettingController#modifyHideFromSearch`, `UserClubController#getUserClubs`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

@@ -57,7 +57,7 @@ MILEAGE 공개 범위를 적용한다.
 서버: MileageHostController, MileageAdminQueueController, MileageEarningService, MileageEarningGrantWorker, MileageHostProposalQueryRepository, HostProposalStatus. 앱: mileage_host_api.dart, mileage_host_providers.dart, mileage_host_proposal_screen.dart, mileage_action_screen.dart, mileage_admin_commands.dart, event_detail_screen.dart, club_branch_routes.dart, notification_router.dart.
 
 <!-- source-references:start -->
-서버 창구: `MileageAdminQueueController#listHostProposals`, `MileageAdminQueueController#getHostProposal`, `MileageAdminQueueController#approveHostProposal`, `MileageAdminQueueController#rejectHostProposal`, `MileageHostController#submitProposal`, `MileageHostController#getMyProposals`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `MileageAdminQueueController#searchHostProposals`, `MileageAdminQueueController#getHostProposal`, `MileageAdminQueueController#approveHostProposal`, `MileageAdminQueueController#rejectHostProposal`, `MileageHostController#submitProposal`, `MileageHostController#getMyProposals`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

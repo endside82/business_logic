@@ -12,7 +12,7 @@
 `AvailabilityController`, `AvailabilityService`, `AvailabilityQueryRepository`, `CalendarHostEventAdapter`와 `availability_screen.dart`, `availability_provider.dart`, `availability_time_rule.dart`, `availability_param.dart`를 대조했다.
 
 <!-- source-references:start -->
-서버 창구: `AvailabilityController#createAvailability`, `AvailabilityController#getAvailabilities`, `AvailabilityController#getAvailability`, `AvailabilityController#updateAvailability`, `AvailabilityController#deleteAvailability`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `AvailabilityController#addAvailability`, `AvailabilityController#getAvailabilities`, `AvailabilityController#getAvailability`, `AvailabilityController#modifyAvailability`, `AvailabilityController#deleteAvailability`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 서버 소유권과 저장

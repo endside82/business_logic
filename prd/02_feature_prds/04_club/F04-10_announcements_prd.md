@@ -16,7 +16,7 @@
 앱: club_community_screen.dart, announcement_list_screen.dart·announcement_create_screen.dart·announcement_edit_screen.dart, announcement_draft.dart·announcement_draft_notice.dart, announcement_provider.dart·club_announcement_api.dart, announcement.dart·announcement_add_param.dart·announcement_mod_param.dart, club_branch_routes.dart·notification_router.dart.
 
 <!-- source-references:start -->
-서버 창구: `ClubController#createAnnouncement`, `ClubController#getAnnouncements`, `ClubController#deleteAnnouncement`, `ClubController#updateAnnouncement`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `ClubController#addAnnouncement`, `ClubController#getAnnouncements`, `ClubController#deleteAnnouncement`, `ClubController#modifyAnnouncement`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 실제 입구·목록·읽기

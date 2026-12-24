@@ -58,7 +58,7 @@ POLICY_OWNER가 제도 상태·만료 일수·랭킹 기준·시즌 사용을 �
 서버: MileageAdminPolicyController, MileageProgramConfigCommandService, MileageProgramConfigService, MileageProgramStatus, MileageProgramConfigModParam, MileageEarningRuleService, MileageExpireLoop/Worker, MileageSeasonTransitionWorker. 앱: mileage_admin_policy_api.dart, mileage_config_preview_vo.dart, mileage_policy_screen.dart, mileage_config_preview_dialog.dart.
 
 <!-- source-references:start -->
-서버 창구: `MileageAdminPolicyController#getConfig`, `MileageAdminPolicyController#updateConfig`, `MileageAdminPolicyController#getConfigPreview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `MileageAdminPolicyController#getConfig`, `MileageAdminPolicyController#modifyConfig`, `MileageAdminPolicyController#getConfigPreview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

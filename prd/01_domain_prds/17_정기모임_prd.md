@@ -24,7 +24,7 @@ FIXED는 전체 과정에 등록하고 회비를 한 번 납부하는 형태다.
 | F17-09 | [정기모임 출석 확정·노쇼·등록 박탈](../02_feature_prds/17_regular_meeting/F17-09_regular-meeting-attendance_prd.md) | 현재 계약·입구·실패·복귀 소스 대조, 새 실행 아님 |
 | F17-10 | [정기모임 수익 정산·보류·조회](../02_feature_prds/17_regular_meeting/F17-10_regular-meeting-settlement_prd.md) | 현재 계약·입구·실패·복귀 소스 대조, 새 실행 아님 |
 
-표의 ‘소스 대조’는 출시 승인이나 새로운 기기 시험 통과가 아니다. 정확한 Controller 연결은 각 정본의 코드 위치 표와 `verification/source_reference_targets.json`, 검토 범위·해시는 `verification/document-refresh-2026-11-22.json`에 기록한다.
+표의 ‘소스 대조’는 출시 승인이나 새로운 기기 시험 통과가 아니다. 정확한 Controller 연결은 각 정본의 코드 위치 표와 `verification/source_reference_targets.json`에 기록한다.
 
 ## 탐색·상세·공개 경계
 

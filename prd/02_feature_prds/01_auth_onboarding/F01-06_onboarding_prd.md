@@ -65,8 +65,6 @@
 
 관심사 서버 시험과 인증 상태 전환 시험은 일부 경계의 확인 위치다. 파일 존재나 이전 가입 E2E의 홈 도달만으로 사진·주소·태그 상한·서버 완료 동기화를 모두 통과했다고 기록하지 않는다.
 
-검토 버전과 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
-
 <!-- source-references:start -->
-서버 창구: `UserController#getMyProfile`, `UserController#updateMyProfile`, `UserController#completeOnboarding`, `UserAddressController#createAddress`, `UserPreferenceTagController#addTag`, `InterestCatalogController#getCatalog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `UserController#getMyProfile`, `UserController#modifyMyProfile`, `UserController#completeOnboarding`, `UserAddressController#addAddress`, `UserPreferenceTagController#addTag`, `InterestCatalogController#getCatalog`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

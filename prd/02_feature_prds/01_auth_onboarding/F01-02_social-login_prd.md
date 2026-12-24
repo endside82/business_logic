@@ -62,8 +62,6 @@ Apple·카카오·네이버 관련 코드가 있다는 사실은 현재 신규 �
 
 `SocialLoginServiceTest`는 기존·신규 Google 분기와 연결 상태를, `EmailCodeAuthServiceTest`는 연결 번호/표를, `social_link_dismissal_test.dart`는 연결 중 닫기와 늦은 결과를 다룬다. 코드와 시험 목적의 대조이며 새 실행 통과 기록은 아니다.
 
-검토 버전과 지문은 [문서 갱신 검토 기록](../../../verification/document-refresh-2026-11-22.json)에 남긴다.
-
 <!-- source-references:start -->
 서버 창구: `AuthController#socialLogin`, `AuthController#requestSocialLinkCode`, `AuthController#linkSocialToExistingAccount`, `AuthController#getAuthProviderManifest`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

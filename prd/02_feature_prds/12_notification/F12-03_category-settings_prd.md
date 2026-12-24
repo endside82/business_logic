@@ -14,7 +14,7 @@
 서버: `NotificationController`, `NotificationSettingService`, `NotificationService`, `NotificationType`, `PolicyConsentService`. 앱: `NotificationSettingsScreen`, `NotificationSettingsNotifier`, `NotificationRepository`.
 
 <!-- source-references:start -->
-서버 창구: `NotificationController#getSettings`, `NotificationController#updateSettings`, `NotificationController#updateSettingsBulk`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `NotificationController#getSettings`, `NotificationController#modifySettings`, `NotificationController#modifySettingsBulk`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 3. 전체 동작 흐름
@@ -66,4 +66,4 @@
 
 ## 10. 검증 범위
 
-앱의 `notification_settings_taxonomy_test.dart`는 현재 알림 종류가 조정 가능한 묶음 또는 항상 전달하는 집합에 분류되는지 확인한다. 이번 갱신의 기준 소스와 처리 결과는 [전체 문서 대조 기록](../../../verification/document-refresh-2026-11-22.json)에 둔다. 시험 파일 존재를 새 실행 통과로 기록하지 않는다.
+앱의 `notification_settings_taxonomy_test.dart`는 현재 알림 종류가 조정 가능한 묶음 또는 항상 전달하는 집합에 분류되는지 확인한다. 시험 파일 존재를 새 실행 통과로 기록하지 않는다.

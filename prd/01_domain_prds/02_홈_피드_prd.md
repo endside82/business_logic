@@ -71,4 +71,3 @@
 - [키워드 검색](../02_feature_prds/05_search/F05-01_keyword-search_prd.md): 홈 상단에서 들어간 뒤 유형별 결과와 공개 조건.
 - [이벤트 상세](../02_feature_prds/03_event/F03-02_event-detail_prd.md): 참가·관리·현재 권한과 결과 복귀.
 - [위시리스트](../02_feature_prds/03_event/F03-11_wishlist_prd.md): 찜 변경과 실패·목록 반영의 별도 업무.
-- [문서 대조 기록](../../verification/document-refresh-2026-11-22.json): 현재 버전·검토 지문·문서 처리 상태. 전체 제품 출시 승인 기록이 아님.

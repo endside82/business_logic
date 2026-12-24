@@ -121,5 +121,5 @@
 - 앱 입구·행동: `post_detail_screen.dart`, `club_comment_thread.dart`, `comment_action_menu.dart`, `mention_field.dart`, `mention_text.dart`, `message_hide_dialog.dart`, `message_hide_form_provider.dart`, `notification_router.dart`.
 
 <!-- source-references:start -->
-서버 창구: `ClubPostCommentController#getComments`, `ClubPostCommentController#getCommentPage`, `ClubPostCommentController#createComment`, `ClubPostCommentController#createReply`, `ClubPostCommentController#updateComment`, `ClubPostCommentController#deleteComment`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `ClubPostCommentController#getCommentPage`, `ClubPostCommentController#addComment`, `ClubPostCommentController#addReply`, `ClubPostCommentController#modifyComment`, `ClubPostCommentController#deleteComment`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->

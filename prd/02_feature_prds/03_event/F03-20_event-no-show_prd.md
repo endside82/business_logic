@@ -16,7 +16,7 @@
 앱: attendee_list_screen.dart·no_show_manage_section.dart·no_show_appeal_sheet.dart, event_no_show_api.dart·event_no_show_provider.dart, no_show_refund_screen.dart·no_show_refund_form_provider.dart, no_show_adjustment_screen.dart·my_no_show_adjustment_provider.dart, event_participation_hub.dart, dispute_case_api.dart·dispute_routes.dart·notification_router.dart.
 
 <!-- source-references:start -->
-서버 창구: `EventNoShowController#confirm`, `EventNoShowController#confirmBatch`, `EventNoShowController#list`, `EventNoShowController#appeal`, `EventNoShowController#appealEvidenceDownloadUrl`, `EventNoShowController#overturn`, `EventNoShowController#rejectAppeal`, `RefundPolicyController#createNoShowRefund`, `RefundPolicyController#getNoShowRefund`, `RefundPolicyController#getMyNoShowAdjustment`, `RefundPolicyController#getMyNoShowAdjustmentEvidenceDownloadUrl`, `RefundPolicyController#preview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventNoShowController#confirm`, `EventNoShowController#confirmBatch`, `EventNoShowController#get`, `EventNoShowController#appeal`, `EventNoShowController#appealEvidenceDownloadUrl`, `EventNoShowController#overturn`, `EventNoShowController#rejectAppeal`, `RefundPolicyController#addNoShowRefund`, `RefundPolicyController#getNoShowRefund`, `RefundPolicyController#getMyNoShowAdjustment`, `RefundPolicyController#getMyNoShowAdjustmentEvidenceDownloadUrl`, `RefundPolicyController#preview`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 입구와 권한

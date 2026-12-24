@@ -12,7 +12,7 @@
 서버: AutoChargeController, AutoChargeService, AutoChargeParam·AutoChargeConfigVo, ChargeService#autoChargeIfShort, AutoChargeEligibility, AutoChargeCoordinator, AutoChargeIntentWriter, AutoChargeStage. 앱: wallet_api.dart, wallet_repository.dart, auto_charge_provider.dart, auto_charge_screen.dart, auto_charge_setting.dart·auto_charge_param.dart.
 
 <!-- source-references:start -->
-서버 창구: `AutoChargeController#getAutoChargeConfig`, `AutoChargeController#updateAutoChargeConfig`, `AutoChargeController#disableAutoCharge`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `AutoChargeController#getAutoChargeConfig`, `AutoChargeController#modifyAutoChargeConfig`, `AutoChargeController#disableAutoCharge`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 입구·설정 조회·켜기와 끄기
