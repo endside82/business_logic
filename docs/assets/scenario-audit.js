@@ -4,14 +4,14 @@ window.SCENARIO_AUDIT = {
   "sourceReferenceCheck": {
     "method": "exact-controller-method-and-http-route",
     "endpointIdentityChecked": true,
-    "sourceRevision": "3bb87ed8bca5f8a90a6b12a8f4e5717c177f8be5"
+    "sourceRevision": "b417adafb2d13478cd804b96fff810a733bfd64c"
   },
   "countingNote": "시나리오 1,276개는 상세 시나리오 문서 117개에서 식별한 제목 수이고, 상세 시나리오 문서가 없는 기능 58개는 0으로 센다. 어느 숫자도 테스트 통과율의 분모로 쓰지 않는다.",
   "totals": {
     "features": 175,
     "documentedScenarioItems": 1276,
     "definedFeatures": 117,
-    "automatedTestFilesScanned": 6072,
+    "automatedTestFilesScanned": 6082,
     "journeyFilesScanned": 429,
     "unitScenarioDocuments": 117,
     "directlyLinkedAutomatedTests": 75,
@@ -1553,8 +1553,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payByWallet",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/wallet",
-                "targetLine": 148,
-                "methodLine": 150
+                "targetLine": 166,
+                "methodLine": 168
               }
             ]
           }
@@ -3207,8 +3207,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBankInstructions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/bank-instructions",
-                "targetLine": 67,
-                "methodLine": 70
+                "targetLine": 68,
+                "methodLine": 71
               }
             ]
           },
@@ -3224,8 +3224,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyPayment",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/me",
-                "targetLine": 82,
-                "methodLine": 85
+                "targetLine": 83,
+                "methodLine": 86
               }
             ]
           },
@@ -3241,8 +3241,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyPayments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/me/payments",
-                "targetLine": 97,
-                "methodLine": 100
+                "targetLine": 98,
+                "methodLine": 101
               }
             ]
           },
@@ -3258,8 +3258,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPendingBankQueue",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/bank/pending",
-                "targetLine": 112,
-                "methodLine": 115
+                "targetLine": 130,
+                "methodLine": 133
               }
             ]
           },
@@ -3275,8 +3275,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBankPayments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/payments",
-                "targetLine": 128,
-                "methodLine": 131
+                "targetLine": 146,
+                "methodLine": 149
               }
             ]
           },
@@ -3292,8 +3292,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payByWallet",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/wallet",
-                "targetLine": 148,
-                "methodLine": 150
+                "targetLine": 166,
+                "methodLine": 168
               }
             ]
           },
@@ -3309,8 +3309,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bankDeclare",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/bank-declare",
-                "targetLine": 171,
-                "methodLine": 172
+                "targetLine": 189,
+                "methodLine": 190
               }
             ]
           },
@@ -3326,8 +3326,8 @@ window.SCENARIO_AUDIT = {
                 "method": "convertPrepaymentToPoint",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/point-conversion",
-                "targetLine": 185,
-                "methodLine": 188
+                "targetLine": 203,
+                "methodLine": 206
               }
             ]
           },
@@ -3343,8 +3343,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bankConfirm",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/bank-confirm",
-                "targetLine": 203,
-                "methodLine": 206
+                "targetLine": 221,
+                "methodLine": 224
               }
             ]
           },
@@ -3360,8 +3360,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bankReject",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/bank-reject",
-                "targetLine": 241,
-                "methodLine": 244
+                "targetLine": 259,
+                "methodLine": 262
               }
             ]
           },
@@ -3377,8 +3377,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmRefundReceipt",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/refund-receipt",
-                "targetLine": 263,
-                "methodLine": 266
+                "targetLine": 281,
+                "methodLine": 284
               }
             ]
           },
@@ -3394,8 +3394,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeNotReceived",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/payments/{paymentId}/close-not-received",
-                "targetLine": 360,
-                "methodLine": 363
+                "targetLine": 378,
+                "methodLine": 381
               }
             ]
           },
@@ -3411,8 +3411,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refundBankConfirm",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/refund-bank-confirm",
-                "targetLine": 380,
-                "methodLine": 383
+                "targetLine": 398,
+                "methodLine": 401
               }
             ]
           }
@@ -8686,8 +8686,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payByWallet",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/wallet",
-                "targetLine": 148,
-                "methodLine": 150
+                "targetLine": 166,
+                "methodLine": 168
               }
             ]
           },
