@@ -1649,7 +1649,7 @@
       "commit": "c196a01"
     }
   ],
-  "sourceDigest": "6444e0bd2bd89f5213cff2d45d76e31b656a56098576c2cde9c81417f31e34db",
+  "sourceDigest": "46d013ffe8f9d1dea57a25dc2fd1f6157886fe745d2f54b98ccc802edc57c38d",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1851,15 +1851,15 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-23T15:12:18+09:00",
+    "updatedAt": "2026-12-24T14:54:37+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "3579402d6fc1f86183b0b3368909b2b8effac798",
+    "sourceCommit": "630ecfb905020a4204940d743013980b4181f8d2",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "8e66a6a65febfefc570b6e7722adf390ebe100b23fad2da1551babbcf5ebfb87",
-    "worklistSha256": "0a7df9d84b54ff91390e3cac92a3899b770b7dbcc80cc885fd51efb5e938c4cf",
+    "sourceSha256": "ae160fc835f55694c375e8565000b297ff9fbe4a4d228efd26b8cf036681aee7",
+    "worklistSha256": "8becff2075724d41838793ff486d14d42cfe669e27478c02fdf7870d0b13df83",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "0a7df9d84b54ff91390e3cac92a3899b770b7dbcc80cc885fd51efb5e938c4cf",
-      "docs/plan/NEXT_WORK.md": "8e66a6a65febfefc570b6e7722adf390ebe100b23fad2da1551babbcf5ebfb87",
+      "docs/plan/WORKLIST.md": "8becff2075724d41838793ff486d14d42cfe669e27478c02fdf7870d0b13df83",
+      "docs/plan/NEXT_WORK.md": "ae160fc835f55694c375e8565000b297ff9fbe4a4d228efd26b8cf036681aee7",
       "docs/plan/LONG_LISTS_2026-11-21/PLAN.md": "39376703a9b98828f2c9442202454893743405f40e892becff36a3bf5a6ca711",
       "docs/release-gate/evidence/TEMPORARY-PAYMENT-REMATCH-20261215.json": "ae74f520b47604388cc8cf30dc66e4c9bff03d4270ff839f15cbc32f85927358",
       "docs/plan/LAYOUT_REFRESH_2026-12-12/BOARD.md": "aa4b8f9444329a5c401098fca5911243d133bf79c1654fa90d64821cdeb5b1e2",
@@ -1876,9 +1876,9 @@
       "docs/release-gate/evidence/PUBLIC-EXAMPLES-20261215.json": "605f6b5351668a0dd20112cf494ac2bb5669e1346bb1839a7c26b8d2584bc310",
       "docs/release-gate/evidence/PLAN-BLOCK-AND-FILE-20261215.json": "babb954154b548788037ba6f88a99c18c07689bd2399debe00d1e14da4e34a79",
       "docs/release-gate/evidence/ADMIN-WEB-VIEW-20261215.json": "16aecf11df1a5d5a5d1ca2f0afd8768504fd29acfc1a05f1ec5219bb37b13f0c",
-      "docs/plan/CLUB_COMMENT_UNIFY_2026-12-15/PLAN.md": "c2ee754062c6fbc8960ffdfd866869c6aecc6812fce604baa50a57d95cf8afe4",
+      "docs/plan/CLUB_COMMENT_UNIFY_2026-12-15/PLAN.md": "7aca84918a8474e61f054a62d0455f7de494d2d2a80071c1e8d52e8faa79e73b",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
-      "docs/plan/NAVIGATION_E2E_2026-11-27/BOARD.md": "537f20c2b7d705266f836171d7ec28f0fc5162dae92efde45a752a27ddec9113",
+      "docs/plan/NAVIGATION_E2E_2026-11-27/BOARD.md": "6291c233d2fe9477a3a09894762d738ff0bf3129a6ea7eb15f9d778a2ad7e662",
       "docs/plan/READY_WORK_2026-12-14/PLAN.md": "cb768fd6e027bf663282e183507e877d15d416586fcc10b005575e98875c5256",
       "docs/release-gate/evidence/VER-01/README.md": "e2299bd11248b05922b8adb21f9376f56179d19e175769c88eaaa8613753db7b",
       "docs/plan/mcp/CLUB_INVITATION_MAC_SIMULATOR.md": "d3e2be2285d00b3ea1aaf5b8bccacd56f6fd08bb6160634e52ebe8def78b0622",
@@ -1915,6 +1915,41 @@
   },
   "units": [
     {
+      "name": "플랜 블록 편집기 쓰기 개선",
+      "state": "원격 main 반영 끝, 운영 배포 전(2026-12-24, Windows).",
+      "remaining": ""
+    },
+    {
+      "name": "체크인 QR 유효시간",
+      "state": "기본 5분에 10분·30분·1시간·종료까지 선택을 추가했습니다.",
+      "remaining": ""
+    },
+    {
+      "name": "12월 미반영 작업 정리",
+      "state": "관련 시험 확인, 앱 배포 전(2026-12-23, Windows).",
+      "remaining": ""
+    },
+    {
+      "name": "숨긴 정기모임과 배정 취소 창",
+      "state": "원격 main 반영 끝, 운영 배포 전(2026-12-23, Windows).",
+      "remaining": ""
+    },
+    {
+      "name": "한쪽으로만 가고 막힌 흐름 35가지",
+      "state": "원격 main 반영 끝, 운영 배포 전(2026-12-23, Windows).",
+      "remaining": ""
+    },
+    {
+      "name": "앱을 써 보며 찾은 불편(키보드·작은 화면·큰 글자·쓰는 흐름)",
+      "state": "고치는 중(2026-12-24, Windows. 앱 가지 `w/app-ui9-*`, 서버 가지 `w/api-ui9`).",
+      "remaining": ""
+    },
+    {
+      "name": "앱 화면 다듬기(실제로 켜서 본 것)",
+      "state": "앱을 원격 main 에 올렸고 배포 전입니다(2026-12-23, 앱 `971fc453c`, Windows).",
+      "remaining": "그 앱 몫을 얹을 때 두 곳을 명세의 말로 맞추기, 앱 배포, 달라진 기준 그림 4장(송금 내역 2, 차량 배치 2)을 맥에서 다시 찍기"
+    },
+    {
       "name": "여섯 묶음 써 보기와 결정 열여덟",
       "state": "서버·관리자 웹·소개 웹 운영 반영, Android 32번 Play 내부 반영(2026-12-23), iOS 보류.",
       "remaining": ""
@@ -1932,7 +1967,27 @@
     {
       "name": "써 보기의 남은 다듬기와 접수 결함",
       "state": "서버·관리자 웹 운영 반영, Android 33번 Play 내부 반영(2026-12-23), iOS 보류.",
-      "remaining": "실기기 확인, 정할 것 열한 가지와 고치다가 본 것([#386](https://github.com/endside82/saisoop_docs/issues/386), [#387](https://github.com/endside82/saisoop_docs/issues/387))의 결정."
+      "remaining": "실기기 확인. 정할 것과 고치다가 본 것은 바로 아래 줄에서 이어 갑니다."
+    },
+    {
+      "name": "써 보기에서 정한 것과 목록 밖에서 본 것",
+      "state": "원격 main 반영, 배포 전(2026-12-24).",
+      "remaining": "운영 SQL 과 서버·관리자 웹·앱 배포, 실기기 확인, 보관금 포기 동의 글의 법률 검토."
+    },
+    {
+      "name": "세 번째 써 보기(채팅, 사진첩, 어두운 화면, 데이트)",
+      "state": "원격 main 반영, 배포 전(2026-12-24, 맥).",
+      "remaining": ""
+    },
+    {
+      "name": "참가 옵션(모임을 코스처럼 나누기)",
+      "state": "원격 main 반영, 배포 전(2026-12-24).",
+      "remaining": "운영 SQL 과 서버·관리자 웹·AI 도구·앱 배포, 실기기 확인, 기능을 열기 전에 iOS 새 판. 여정 테스트는 계획한 열여섯이 Android 에뮬레이터에서 모두 통과했고 원격 main 에 있습니다(앱 `6c85762ff`, 서버 `4c633233e`). 옵션을 없앨 때 먼저 스스로 취소한 회원에게도 나머지 참가비를 돌려주기로 했고(2026-12-24), 바로 아래 줄의 나머지 환불 2단계와 함께 만듭니다."
+    },
+    {
+      "name": "계좌이체 나머지 환불과 환불 다시 받기",
+      "state": "환불 다시 받기는 원격 main 에 올렸고 배포 전입니다(2026-12-24, 서버 `bbec2b153`). 나머지 환불 2단계는 참가 옵션이 들어온 코드에서 설계를 다시 확인하고 검토까지 마쳤고, 사용자가 확인하면 만들기 시작합니다.",
+      "remaining": "환불 다시 받기의 배포와 실기기 확인, 참가 옵션 작업이 들어온 뒤 2단계 설계를 다시 확인하고 사용자 확인을 받아 시작."
     },
     {
       "name": "이벤트 열기 심사",

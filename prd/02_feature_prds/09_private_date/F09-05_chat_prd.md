@@ -5,7 +5,7 @@
 
 ## 결론과 실제 입구
 
-채팅방 목록 `/dating/chat`과 개별 대화 `/dating/chat/{roomId}`는 모두 등록된 별개 경로다. 매칭 카드와 CHAT_MESSAGE 알림은 방 목록으로 이동한다. 목록에서 방을 고르면 roomId·선택 matchId·partnerName을 넘겨 개별 대화를 연다. 후보 선택 직후 매칭 성공 창은 받은 chatRoomId로 직접 대화를 연다. roomId 없이 목록으로 가는 것을 라우트 누락으로 판정하지 않는다.
+채팅방 목록 `/dating/chat`과 개별 대화 `/dating/chat/{roomId}`는 모두 등록된 별개 경로다. 매칭 카드와 데이트 대화 알림(새 메시지, 매칭)은 그 대화방을 바로 연다. 방을 알 수 없을 때는 방 목록으로 간다. 목록에서 방을 고르면 roomId·선택 matchId·partnerName을 넘겨 개별 대화를 연다. 후보 선택 직후 매칭 성공 창은 받은 chatRoomId로 직접 대화를 연다. roomId 없이 목록으로 가는 것을 라우트 누락으로 판정하지 않는다.
 
 대화방에는 MATCH와 PRIVATE_MEETING 유형이 있다. 전자는 매치의 두 회원, 후자는 해당 이벤트 호스트와 선택된 신청자가 참여한다. PRIVATE_MEETING의 matchId는 null일 수 있어 만남 제안을 모든 방의 공통 기능으로 보지 않는다. 대화 상단에는 안전 도움말·상대 사진이 있을 때 사진 신고·서버가 허용할 때 만남 제안이 있다. 현재 상단에는 사용자 차단 단추가 없다.
 
