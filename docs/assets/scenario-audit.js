@@ -4,14 +4,14 @@ window.SCENARIO_AUDIT = {
   "sourceReferenceCheck": {
     "method": "exact-controller-method-and-http-route",
     "endpointIdentityChecked": true,
-    "sourceRevision": "8d643ba389e7dc84170c265a162ab21e3c5d9bde"
+    "sourceRevision": "24ec0207dad05745ccf1afca0ca47411fbd5058d"
   },
   "countingNote": "시나리오 1,276개는 상세 시나리오 문서 117개에서 식별한 제목 수이고, 상세 시나리오 문서가 없는 기능 58개는 0으로 센다. 어느 숫자도 테스트 통과율의 분모로 쓰지 않는다.",
   "totals": {
     "features": 175,
     "documentedScenarioItems": 1276,
     "definedFeatures": 117,
-    "automatedTestFilesScanned": 6174,
+    "automatedTestFilesScanned": 6204,
     "journeyFilesScanned": 432,
     "unitScenarioDocuments": 117,
     "directlyLinkedAutomatedTests": 75,
@@ -27,8 +27,8 @@ window.SCENARIO_AUDIT = {
     "completeEvidenceChain": 44,
     "partialEvidenceChain": 56,
     "definitionOnlyEvidence": 75,
-    "traceMarkers": 848,
-    "verifiedTraceRecords": 846,
+    "traceMarkers": 857,
+    "verifiedTraceRecords": 855,
     "unresolvedTraceRecords": 0,
     "retiredTraceMarkers": 2
   },
@@ -859,8 +859,8 @@ window.SCENARIO_AUDIT = {
       },
       "trace": {
         "backendPath": "business_logic/units/02_home_feed/F02-01_home-feed-main/backend.md",
-        "total": 8,
-        "verified": 8,
+        "total": 9,
+        "verified": 9,
         "retired": 0,
         "entries": [
           {
@@ -996,6 +996,23 @@ window.SCENARIO_AUDIT = {
                 "httpPath": "/api/v1/events/{eventId}",
                 "targetLine": 153,
                 "methodLine": 154
+              }
+            ]
+          },
+          {
+            "id": "F02-01:9",
+            "label": "GET /api/v1/events/me/todos (지금 확인할 일)",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/controller/EventTodoController.java",
+                "controller": "EventTodoController",
+                "method": "getMyTodos",
+                "httpMethod": "GET",
+                "httpPath": "/api/v1/events/me/todos",
+                "targetLine": 31,
+                "methodLine": 32
               }
             ]
           }
@@ -1231,8 +1248,8 @@ window.SCENARIO_AUDIT = {
       },
       "trace": {
         "backendPath": "business_logic/units/02_home_feed/F02-04_recommend-events-more/backend.md",
-        "total": 1,
-        "verified": 1,
+        "total": 3,
+        "verified": 3,
         "retired": 0,
         "entries": [
           {
@@ -1249,6 +1266,40 @@ window.SCENARIO_AUDIT = {
                 "httpPath": "/api/v1/events/recommend",
                 "targetLine": 328,
                 "methodLine": 329
+              }
+            ]
+          },
+          {
+            "id": "F02-04:2",
+            "label": "PUT /api/v1/events/{eventId}/recommendation-dismissal (「관심 없어요」)",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/RecommendationDismissalController.java",
+                "controller": "RecommendationDismissalController",
+                "method": "dismissRecommendation",
+                "httpMethod": "PUT",
+                "httpPath": "/api/v1/events/{eventId}/recommendation-dismissal",
+                "targetLine": 35,
+                "methodLine": 36
+              }
+            ]
+          },
+          {
+            "id": "F02-04:3",
+            "label": "DELETE /api/v1/events/{eventId}/recommendation-dismissal (「관심 없어요」 되돌리기)",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/RecommendationDismissalController.java",
+                "controller": "RecommendationDismissalController",
+                "method": "deleteRecommendationDismissal",
+                "httpMethod": "DELETE",
+                "httpPath": "/api/v1/events/{eventId}/recommendation-dismissal",
+                "targetLine": 47,
+                "methodLine": 48
               }
             ]
           }
@@ -1435,8 +1486,8 @@ window.SCENARIO_AUDIT = {
       },
       "trace": {
         "backendPath": "business_logic/units/03_event/F03-02_event-detail/backend.md",
-        "total": 7,
-        "verified": 7,
+        "total": 8,
+        "verified": 8,
         "retired": 0,
         "entries": [
           {
@@ -1555,6 +1606,23 @@ window.SCENARIO_AUDIT = {
                 "httpPath": "/api/v1/events/{eventId}/prepayment/wallet",
                 "targetLine": 166,
                 "methodLine": 168
+              }
+            ]
+          },
+          {
+            "id": "F03-02:8",
+            "label": "POST /api/v1/taste/predictions/events/{eventId} (모임 분위기 예측)",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/TastePredictionController.java",
+                "controller": "TastePredictionController",
+                "method": "showEventVibe",
+                "httpMethod": "POST",
+                "httpPath": "/api/v1/taste/predictions/events/{eventId}",
+                "targetLine": 81,
+                "methodLine": 82
               }
             ]
           }
@@ -14196,7 +14264,7 @@ window.SCENARIO_AUDIT = {
     {
       "id": "F11-06",
       "domain": "리뷰 & 신고",
-      "name": "본인 취향 프로필과 선언 선호 관리",
+      "name": "나의 모임 성향과 선호 관리",
       "scenarioCount": 8,
       "scenarioSource": "상세 시나리오 문서",
       "scenarioPath": "business_logic/units/11_review_report/F11-06_taste-profile/scenarios.md",
@@ -14207,10 +14275,96 @@ window.SCENARIO_AUDIT = {
       },
       "trace": {
         "backendPath": "business_logic/units/11_review_report/F11-06_taste-profile/backend.md",
-        "total": 0,
-        "verified": 0,
+        "total": 5,
+        "verified": 5,
         "retired": 0,
-        "entries": []
+        "entries": [
+          {
+            "id": "F11-06:1",
+            "label": "GET /api/v1/taste/profile (나의 모임 성향)",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/TasteProfileController.java",
+                "controller": "TasteProfileController",
+                "method": "getMyProfile",
+                "httpMethod": "GET",
+                "httpPath": "/api/v1/taste/profile",
+                "targetLine": 30,
+                "methodLine": 31
+              }
+            ]
+          },
+          {
+            "id": "F11-06:2",
+            "label": "PUT /api/v1/taste/preferences (스스로 고른 선호 저장)",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/TasteProfileController.java",
+                "controller": "TasteProfileController",
+                "method": "modifyPreferences",
+                "httpMethod": "PUT",
+                "httpPath": "/api/v1/taste/preferences",
+                "targetLine": 42,
+                "methodLine": 43
+              }
+            ]
+          },
+          {
+            "id": "F11-06:3",
+            "label": "POST /api/v1/taste/predictions/next (지금 보여 줄 예측)",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/TastePredictionController.java",
+                "controller": "TastePredictionController",
+                "method": "showNextPrediction",
+                "httpMethod": "POST",
+                "httpPath": "/api/v1/taste/predictions/next",
+                "targetLine": 43,
+                "methodLine": 44
+              }
+            ]
+          },
+          {
+            "id": "F11-06:4",
+            "label": "PUT /api/v1/taste/predictions/{predictionId}/answer (예측에 답하기)",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/TastePredictionController.java",
+                "controller": "TastePredictionController",
+                "method": "answerPrediction",
+                "httpMethod": "PUT",
+                "httpPath": "/api/v1/taste/predictions/{predictionId}/answer",
+                "targetLine": 57,
+                "methodLine": 58
+              }
+            ]
+          },
+          {
+            "id": "F11-06:5",
+            "label": "PUT /api/v1/taste/predictions/settings (예측 받기 켜고 끄기)",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/review/controller/TastePredictionController.java",
+                "controller": "TastePredictionController",
+                "method": "modifyPredictionSettings",
+                "httpMethod": "PUT",
+                "httpPath": "/api/v1/taste/predictions/settings",
+                "targetLine": 69,
+                "methodLine": 70
+              }
+            ]
+          }
+        ]
       },
       "automated": {
         "directlyLinked": false,

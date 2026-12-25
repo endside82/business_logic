@@ -14,7 +14,7 @@
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `EventController#getEvent`, `EventController#deleteEvent`, `EventController#addNextOccurrence`, `EventController#exportCalendar`, `EventController#getSimilarEvents`, `EventFitPreviewController#getFitPreview`, `EventPrepaymentController#payByWallet`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventController#getEvent`, `EventController#deleteEvent`, `EventController#addNextOccurrence`, `EventController#exportCalendar`, `EventController#getSimilarEvents`, `EventFitPreviewController#getFitPreview`, `EventPrepaymentController#payByWallet`, `TastePredictionController#showEventVibe`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 - 열람·응답·역할: `EventDetailQueryService`, `EventViewerContextService`, `EventVoAssembler`, `EventActionPolicy`.
@@ -81,6 +81,7 @@
 - 성향 분포는 별도의 출석 근거 명단을 사용한다. 공개·공개 중/종료·숨기지 않은 모임이거나 명단 열람 자격이 있어야 하며, 축별 모수와 0이 아닌 구간마다 최소 5명을 요구한다. 점수 구간은 낮음 0~33, 보통 34~66, 높음 67~100이다.
 - 재방문 배지는 종료된 주최 모임 3개 이상, 출석 근거 회원 15명 이상, 그중 2회 이상 방문한 비율 30% 이상일 때 판정한다. 원인원·원비율을 카드에 표시하지 않는다.
 - 신호가 없거나 요청이 실패하면 핏 영역을 숨긴다. 영역이 없다는 사실만으로 아는 사람이 0명이라고 추정할 수 없다.
+- 핏 영역 위에는 이 모임이 어떤 분위기일지 한 문장이 보일 수 있다. 그 호스트가 최근 12개월에 열었고 함께한 사람 고르기의 기한(끝난 뒤 7일)도 지난 모임에서, 보는 사람과 그 모임의 호스트·공동호스트를 빼고 다섯 명 이상이 분위기를 골랐을 때만 나온다. 몇 명이 골랐는지는 적지 않는다. 호스트와 공동호스트, 비로그인 방문자, 예측을 끈 회원에게는 보이지 않는다. 취소되거나 끝난 모임에도 없다.
 
 ## 남은 차이와 위험
 
