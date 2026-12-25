@@ -1664,26 +1664,26 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "67834b487"
+      "commit": "c1b611db5"
     },
     {
       "name": "관리자 API",
-      "commit": "67834b487"
+      "commit": "c1b611db5"
     },
     {
       "name": "앱",
-      "commit": "b4a9141c5"
+      "commit": "31f89b711"
     },
     {
       "name": "관리자 웹",
-      "commit": "91bdd97"
+      "commit": "3674bd3"
     },
     {
       "name": "실시간",
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "3716482117994b29f90474304bbe074444aacb8399ca678809a45c674051c947",
+  "sourceDigest": "7e02176f2bad012c53014a4fbc379588493d0203481e34f1d95984c57f5398a4",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
@@ -1810,19 +1810,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-25T21:06:42+09:00",
-    "sourceBranch": "main",
-    "sourceCommit": "72b5d035b3a03e66fd465e9b663d70eefcc7ff9c",
+    "updatedAt": "2026-12-25T21:09:52+09:00",
+    "sourceBranch": "w/entry-rest",
+    "sourceCommit": "600683aad6159635e41a62ec770319100c3cac84",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "571be5f7180945ed451c3f2fe62fc67d0478cbee3d23600eec4e8ff0722cf759",
-    "worklistSha256": "f81868882e85bade407402f5098e45921899ac7336607274c7c75d33f32026ba",
+    "worklistSha256": "6214126c08c4b5b7bd7d1c844391bbb36e962b713f8ba1ffc09f67616ca9f16f",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "f81868882e85bade407402f5098e45921899ac7336607274c7c75d33f32026ba",
+      "docs/plan/WORKLIST.md": "6214126c08c4b5b7bd7d1c844391bbb36e962b713f8ba1ffc09f67616ca9f16f",
       "docs/plan/NEXT_WORK.md": "571be5f7180945ed451c3f2fe62fc67d0478cbee3d23600eec4e8ff0722cf759",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "58a898a5a963d3a486e8d3e8d2b38a68528aa23a87d2cf3429379c110cfce10c",
+      "docs/plan/NEXT_DEPLOY.md": "c3a9d99e15128606d86b4ed89bb5d49dc29f9c20931e7c29cabc6e1cd8fb32a7",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
@@ -1886,7 +1886,7 @@
     {
       "name": "참가 옵션(모임을 코스처럼 나누기)",
       "state": "운영에 있고 옵션으로 나누기와 유료 대기는 닫혀 있습니다(2026-12-24).",
-      "remaining": "[정한 것이 없는 경우](EVENT_ENTRY_TYPES_2026-12-22/CASE_REVIEW.md#2-정한-것이-없는-경우) 정하기, 같은 원인으로 찾은 셋(#475, #476, #477), 기능을 열기 전에 iOS 새 판."
+      "remaining": "서버 배포(SQL 1개, [차례와 조건](NEXT_DEPLOY.md)), 앱 새 판, 실기기, 기능을 열기 전에 iOS 새 판."
     },
     {
       "name": "정기모임이 일반 모임과 구분되게",

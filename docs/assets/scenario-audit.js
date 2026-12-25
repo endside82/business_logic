@@ -4,14 +4,14 @@ window.SCENARIO_AUDIT = {
   "sourceReferenceCheck": {
     "method": "exact-controller-method-and-http-route",
     "endpointIdentityChecked": true,
-    "sourceRevision": "82d23e3b54fc89279df8693e94d88675eb26734c"
+    "sourceRevision": "c1b611db59a87d49f9474056d0809360f6adb7d3"
   },
   "countingNote": "시나리오 1,276개는 상세 시나리오 문서 117개에서 식별한 제목 수이고, 상세 시나리오 문서가 없는 기능 58개는 0으로 센다. 어느 숫자도 테스트 통과율의 분모로 쓰지 않는다.",
   "totals": {
     "features": 175,
     "documentedScenarioItems": 1276,
     "definedFeatures": 117,
-    "automatedTestFilesScanned": 6118,
+    "automatedTestFilesScanned": 6113,
     "journeyFilesScanned": 432,
     "unitScenarioDocuments": 117,
     "directlyLinkedAutomatedTests": 75,
@@ -63,8 +63,8 @@ window.SCENARIO_AUDIT = {
                 "method": "signup",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/signup",
-                "targetLine": 78,
-                "methodLine": 79
+                "targetLine": 85,
+                "methodLine": 86
               }
             ]
           },
@@ -80,8 +80,8 @@ window.SCENARIO_AUDIT = {
                 "method": "login",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/login",
-                "targetLine": 89,
-                "methodLine": 90
+                "targetLine": 96,
+                "methodLine": 97
               }
             ]
           },
@@ -97,8 +97,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 53,
-                "methodLine": 54
+                "targetLine": 54,
+                "methodLine": 55
               }
             ]
           }
@@ -156,8 +156,8 @@ window.SCENARIO_AUDIT = {
                 "method": "socialLogin",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/social",
-                "targetLine": 124,
-                "methodLine": 125
+                "targetLine": 131,
+                "methodLine": 132
               }
             ]
           },
@@ -173,8 +173,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestSocialLinkCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/social/existing-account/email-code",
-                "targetLine": 135,
-                "methodLine": 136
+                "targetLine": 142,
+                "methodLine": 143
               }
             ]
           },
@@ -190,8 +190,8 @@ window.SCENARIO_AUDIT = {
                 "method": "linkSocialToExistingAccount",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/social/existing-account/link",
-                "targetLine": 145,
-                "methodLine": 146
+                "targetLine": 152,
+                "methodLine": 153
               }
             ]
           },
@@ -207,8 +207,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAuthProviderManifest",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/auth/providers",
-                "targetLine": 154,
-                "methodLine": 155
+                "targetLine": 161,
+                "methodLine": 162
               }
             ]
           }
@@ -266,8 +266,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestSignupCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/signup/email-code",
-                "targetLine": 58,
-                "methodLine": 59
+                "targetLine": 65,
+                "methodLine": 66
               }
             ]
           },
@@ -283,8 +283,8 @@ window.SCENARIO_AUDIT = {
                 "method": "verifySignupCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/signup/email-code/verify",
-                "targetLine": 68,
-                "methodLine": 69
+                "targetLine": 75,
+                "methodLine": 76
               }
             ]
           }
@@ -342,8 +342,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestPasswordReset",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/password-reset/request",
-                "targetLine": 202,
-                "methodLine": 203
+                "targetLine": 209,
+                "methodLine": 210
               }
             ]
           },
@@ -359,8 +359,8 @@ window.SCENARIO_AUDIT = {
                 "method": "verifyPasswordResetCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/password-reset/verify",
-                "targetLine": 213,
-                "methodLine": 214
+                "targetLine": 220,
+                "methodLine": 221
               }
             ]
           },
@@ -376,8 +376,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmPasswordReset",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/password-reset/confirm",
-                "targetLine": 223,
-                "methodLine": 224
+                "targetLine": 230,
+                "methodLine": 231
               }
             ]
           }
@@ -435,8 +435,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refreshToken",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/refresh",
-                "targetLine": 100,
-                "methodLine": 101
+                "targetLine": 107,
+                "methodLine": 108
               }
             ]
           },
@@ -452,8 +452,8 @@ window.SCENARIO_AUDIT = {
                 "method": "logout",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/auth/logout",
-                "targetLine": 111,
-                "methodLine": 112
+                "targetLine": 118,
+                "methodLine": 119
               }
             ]
           }
@@ -511,8 +511,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 53,
-                "methodLine": 54
+                "targetLine": 54,
+                "methodLine": 55
               }
             ]
           },
@@ -528,8 +528,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modifyMyProfile",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 90,
-                "methodLine": 91
+                "targetLine": 91,
+                "methodLine": 92
               }
             ]
           },
@@ -545,8 +545,8 @@ window.SCENARIO_AUDIT = {
                 "method": "completeOnboarding",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/users/me/onboarding/complete",
-                "targetLine": 65,
-                "methodLine": 66
+                "targetLine": 66,
+                "methodLine": 67
               }
             ]
           },
@@ -782,8 +782,8 @@ window.SCENARIO_AUDIT = {
                 "method": "unlinkSocial",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/auth/social/{providerType}",
-                "targetLine": 164,
-                "methodLine": 165
+                "targetLine": 171,
+                "methodLine": 172
               }
             ]
           },
@@ -799,8 +799,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSocialConnections",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/auth/social/connections",
-                "targetLine": 177,
-                "methodLine": 178
+                "targetLine": 184,
+                "methodLine": 185
               }
             ]
           },
@@ -816,8 +816,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAuthProviderManifest",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/auth/providers",
-                "targetLine": 154,
-                "methodLine": 155
+                "targetLine": 161,
+                "methodLine": 162
               }
             ]
           }
@@ -926,8 +926,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 325,
-                "methodLine": 326
+                "targetLine": 328,
+                "methodLine": 329
               }
             ]
           },
@@ -960,8 +960,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyApplications",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/users/me/applications",
-                "targetLine": 543,
-                "methodLine": 544
+                "targetLine": 548,
+                "methodLine": 549
               }
             ]
           },
@@ -994,8 +994,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 150,
-                "methodLine": 151
+                "targetLine": 153,
+                "methodLine": 154
               }
             ]
           }
@@ -1107,8 +1107,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 325,
-                "methodLine": 326
+                "targetLine": 328,
+                "methodLine": 329
               }
             ]
           }
@@ -1169,8 +1169,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 150,
-                "methodLine": 151
+                "targetLine": 153,
+                "methodLine": 154
               }
             ]
           },
@@ -1186,8 +1186,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 325,
-                "methodLine": 326
+                "targetLine": 328,
+                "methodLine": 329
               }
             ]
           }
@@ -1247,8 +1247,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 325,
-                "methodLine": 326
+                "targetLine": 328,
+                "methodLine": 329
               }
             ]
           }
@@ -1352,8 +1352,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchOpenEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events",
-                "targetLine": 204,
-                "methodLine": 205
+                "targetLine": 207,
+                "methodLine": 208
               }
             ]
           },
@@ -1369,8 +1369,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecommendations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/recommend",
-                "targetLine": 325,
-                "methodLine": 326
+                "targetLine": 328,
+                "methodLine": 329
               }
             ]
           },
@@ -1386,8 +1386,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSimilarEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/similar",
-                "targetLine": 655,
-                "methodLine": 656
+                "targetLine": 678,
+                "methodLine": 679
               }
             ]
           }
@@ -1451,8 +1451,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 150,
-                "methodLine": 151
+                "targetLine": 153,
+                "methodLine": 154
               }
             ]
           },
@@ -1468,8 +1468,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 375,
-                "methodLine": 376
+                "targetLine": 379,
+                "methodLine": 380
               }
             ]
           },
@@ -1485,8 +1485,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addNextOccurrence",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/next-occurrence",
-                "targetLine": 130,
-                "methodLine": 131
+                "targetLine": 133,
+                "methodLine": 134
               }
             ]
           },
@@ -1502,8 +1502,8 @@ window.SCENARIO_AUDIT = {
                 "method": "exportCalendar",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/calendar",
-                "targetLine": 637,
-                "methodLine": 638
+                "targetLine": 660,
+                "methodLine": 661
               }
             ]
           },
@@ -1519,8 +1519,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSimilarEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/similar",
-                "targetLine": 655,
-                "methodLine": 656
+                "targetLine": 678,
+                "methodLine": 679
               }
             ]
           },
@@ -1612,8 +1612,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events",
-                "targetLine": 111,
-                "methodLine": 112
+                "targetLine": 114,
+                "methodLine": 115
               }
             ]
           },
@@ -1629,8 +1629,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/publish",
-                "targetLine": 390,
-                "methodLine": 391
+                "targetLine": 394,
+                "methodLine": 395
               }
             ]
           },
@@ -1646,8 +1646,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addRecurringEvents",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/recurring",
-                "targetLine": 671,
-                "methodLine": 672
+                "targetLine": 694,
+                "methodLine": 695
               }
             ]
           },
@@ -1663,8 +1663,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecurringGroup",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/recurring",
-                "targetLine": 725,
-                "methodLine": 726
+                "targetLine": 748,
+                "methodLine": 749
               }
             ]
           },
@@ -1680,8 +1680,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addNextOccurrence",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/next-occurrence",
-                "targetLine": 130,
-                "methodLine": 131
+                "targetLine": 133,
+                "methodLine": 134
               }
             ]
           },
@@ -1761,8 +1761,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modifyEvent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 339,
-                "methodLine": 340
+                "targetLine": 343,
+                "methodLine": 344
               }
             ]
           },
@@ -1778,8 +1778,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}",
-                "targetLine": 375,
-                "methodLine": 376
+                "targetLine": 379,
+                "methodLine": 380
               }
             ]
           },
@@ -1795,8 +1795,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/publish",
-                "targetLine": 390,
-                "methodLine": 391
+                "targetLine": 394,
+                "methodLine": 395
               }
             ]
           },
@@ -1812,8 +1812,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/close",
-                "targetLine": 430,
-                "methodLine": 431
+                "targetLine": 434,
+                "methodLine": 435
               }
             ]
           },
@@ -1829,8 +1829,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/cancel",
-                "targetLine": 461,
-                "methodLine": 462
+                "targetLine": 465,
+                "methodLine": 466
               }
             ]
           },
@@ -1863,8 +1863,8 @@ window.SCENARIO_AUDIT = {
                 "method": "announceToAttendees",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/announce",
-                "targetLine": 776,
-                "methodLine": 777
+                "targetLine": 799,
+                "methodLine": 800
               }
             ]
           },
@@ -1880,8 +1880,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modifyFutureEvents",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/recurring",
-                "targetLine": 690,
-                "methodLine": 691
+                "targetLine": 713,
+                "methodLine": 714
               }
             ]
           },
@@ -1897,8 +1897,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelAllFutureEvents",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/recurring",
-                "targetLine": 710,
-                "methodLine": 711
+                "targetLine": 733,
+                "methodLine": 734
               }
             ]
           },
@@ -1914,8 +1914,8 @@ window.SCENARIO_AUDIT = {
                 "method": "changeLocationShare",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/location-share",
-                "targetLine": 362,
-                "methodLine": 363
+                "targetLine": 366,
+                "methodLine": 367
               }
             ]
           }
@@ -2027,8 +2027,8 @@ window.SCENARIO_AUDIT = {
                 "method": "applyToEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/apply",
-                "targetLine": 485,
-                "methodLine": 486
+                "targetLine": 489,
+                "methodLine": 490
               }
             ]
           },
@@ -2044,8 +2044,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelApplication",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/apply",
-                "targetLine": 509,
-                "methodLine": 510
+                "targetLine": 514,
+                "methodLine": 515
               }
             ]
           },
@@ -2061,8 +2061,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyApplications",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/users/me/applications",
-                "targetLine": 543,
-                "methodLine": 544
+                "targetLine": 548,
+                "methodLine": 549
               }
             ]
           }
@@ -2071,7 +2071,7 @@ window.SCENARIO_AUDIT = {
       "automated": {
         "directlyLinked": true,
         "count": 1,
-        "featureMarkerCount": 7,
+        "featureMarkerCount": 6,
         "scenarioReferenceCount": 1,
         "files": [
           "community_app/test/widget/event/event_apply_confirm_sheet_message_test.dart"
@@ -2082,7 +2082,7 @@ window.SCENARIO_AUDIT = {
           "community_app/test/core/router/user_guide_detail_public_route_test.dart",
           "community_app/test/presentation/event/event_attendance_guidance_cards_test.dart",
           "community_app/test/showcase/guide_rest_c_test.dart",
-          "community_app/test/widget/event/event_action_bar_payment_cta_test.dart"
+          "community_app/test/widget/event/event_apply_confirm_sheet_message_test.dart"
         ]
       },
       "journey": {
@@ -2129,8 +2129,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getApplications",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/applications",
-                "targetLine": 530,
-                "methodLine": 531
+                "targetLine": 535,
+                "methodLine": 536
               }
             ]
           },
@@ -2146,8 +2146,8 @@ window.SCENARIO_AUDIT = {
                 "method": "approveApplication",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/approve",
-                "targetLine": 556,
-                "methodLine": 557
+                "targetLine": 561,
+                "methodLine": 562
               }
             ]
           },
@@ -2163,8 +2163,8 @@ window.SCENARIO_AUDIT = {
                 "method": "rejectApplication",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/reject",
-                "targetLine": 576,
-                "methodLine": 577
+                "targetLine": 581,
+                "methodLine": 582
               }
             ]
           }
@@ -2423,8 +2423,8 @@ window.SCENARIO_AUDIT = {
                 "method": "generateQrToken",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/check-in/qr",
-                "targetLine": 51,
-                "methodLine": 52
+                "targetLine": 52,
+                "methodLine": 53
               }
             ]
           },
@@ -2440,8 +2440,8 @@ window.SCENARIO_AUDIT = {
                 "method": "checkIn",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/check-in",
-                "targetLine": 65,
-                "methodLine": 66
+                "targetLine": 66,
+                "methodLine": 67
               }
             ]
           },
@@ -2457,8 +2457,8 @@ window.SCENARIO_AUDIT = {
                 "method": "checkInByShortCode",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/check-in/short-code",
-                "targetLine": 82,
-                "methodLine": 83
+                "targetLine": 83,
+                "methodLine": 84
               }
             ]
           },
@@ -2474,8 +2474,8 @@ window.SCENARIO_AUDIT = {
                 "method": "batchManualCheckIn",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/check-in/batch",
-                "targetLine": 101,
-                "methodLine": 102
+                "targetLine": 102,
+                "methodLine": 103
               }
             ]
           },
@@ -2491,8 +2491,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCheckInStats",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/check-in/stats",
-                "targetLine": 117,
-                "methodLine": 118
+                "targetLine": 137,
+                "methodLine": 138
               }
             ]
           }
@@ -3080,8 +3080,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchMyEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/me",
-                "targetLine": 218,
-                "methodLine": 219
+                "targetLine": 221,
+                "methodLine": 222
               }
             ]
           },
@@ -3097,8 +3097,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyApplications",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/users/me/applications",
-                "targetLine": 543,
-                "methodLine": 544
+                "targetLine": 548,
+                "methodLine": 549
               }
             ]
           },
@@ -3131,8 +3131,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchMyEventHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/me/history",
-                "targetLine": 245,
-                "methodLine": 246
+                "targetLine": 248,
+                "methodLine": 249
               }
             ]
           },
@@ -3148,8 +3148,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchMyAttendedHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/me/attended",
-                "targetLine": 259,
-                "methodLine": 260
+                "targetLine": 262,
+                "methodLine": 263
               }
             ]
           }
@@ -4182,8 +4182,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getEventDemographics",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/demographics",
-                "targetLine": 188,
-                "methodLine": 189
+                "targetLine": 191,
+                "methodLine": 192
               }
             ]
           }
@@ -4658,8 +4658,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs",
-                "targetLine": 94,
-                "methodLine": 95
+                "targetLine": 96,
+                "methodLine": 97
               }
             ]
           }
@@ -4725,8 +4725,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClub",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}",
-                "targetLine": 107,
-                "methodLine": 108
+                "targetLine": 109,
+                "methodLine": 110
               }
             ]
           },
@@ -4742,8 +4742,8 @@ window.SCENARIO_AUDIT = {
                 "method": "joinClub",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/join",
-                "targetLine": 176,
-                "methodLine": 177
+                "targetLine": 187,
+                "methodLine": 188
               }
             ]
           },
@@ -4759,8 +4759,8 @@ window.SCENARIO_AUDIT = {
                 "method": "leaveClub",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/leave",
-                "targetLine": 195,
-                "methodLine": 196
+                "targetLine": 206,
+                "methodLine": 207
               }
             ]
           },
@@ -4878,8 +4878,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addClub",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs",
-                "targetLine": 81,
-                "methodLine": 82
+                "targetLine": 83,
+                "methodLine": 84
               }
             ]
           },
@@ -4895,8 +4895,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modifyClub",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/clubs/{clubId}",
-                "targetLine": 134,
-                "methodLine": 135
+                "targetLine": 136,
+                "methodLine": 137
               }
             ]
           },
@@ -4912,8 +4912,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteClub",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}",
-                "targetLine": 148,
-                "methodLine": 149
+                "targetLine": 150,
+                "methodLine": 151
               }
             ]
           },
@@ -4929,8 +4929,8 @@ window.SCENARIO_AUDIT = {
                 "method": "transferOwnership",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/transfer-ownership",
-                "targetLine": 279,
-                "methodLine": 280
+                "targetLine": 303,
+                "methodLine": 304
               }
             ]
           },
@@ -4946,8 +4946,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyOwnershipTransfers",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/ownership-transfers/me",
-                "targetLine": 293,
-                "methodLine": 294
+                "targetLine": 317,
+                "methodLine": 318
               }
             ]
           },
@@ -4963,8 +4963,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getOwnershipTransfer",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/ownership-transfers/{transferId}",
-                "targetLine": 307,
-                "methodLine": 308
+                "targetLine": 331,
+                "methodLine": 332
               }
             ]
           },
@@ -4980,8 +4980,8 @@ window.SCENARIO_AUDIT = {
                 "method": "acceptOwnershipTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/ownership-transfers/{transferId}/accept",
-                "targetLine": 322,
-                "methodLine": 323
+                "targetLine": 346,
+                "methodLine": 347
               }
             ]
           },
@@ -4997,8 +4997,8 @@ window.SCENARIO_AUDIT = {
                 "method": "declineOwnershipTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/ownership-transfers/{transferId}/decline",
-                "targetLine": 336,
-                "methodLine": 337
+                "targetLine": 360,
+                "methodLine": 361
               }
             ]
           },
@@ -5014,8 +5014,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelOwnershipTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/ownership-transfers/{transferId}/cancel",
-                "targetLine": 350,
-                "methodLine": 351
+                "targetLine": 374,
+                "methodLine": 375
               }
             ]
           },
@@ -5031,8 +5031,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFundDebt",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/fund/debt",
-                "targetLine": 767,
-                "methodLine": 768
+                "targetLine": 791,
+                "methodLine": 792
               }
             ]
           }
@@ -5098,8 +5098,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMembers",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/members",
-                "targetLine": 215,
-                "methodLine": 216
+                "targetLine": 226,
+                "methodLine": 227
               }
             ]
           },
@@ -5115,8 +5115,8 @@ window.SCENARIO_AUDIT = {
                 "method": "changeRole",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/members/{userId}/role",
-                "targetLine": 241,
-                "methodLine": 242
+                "targetLine": 252,
+                "methodLine": 253
               }
             ]
           },
@@ -5132,8 +5132,8 @@ window.SCENARIO_AUDIT = {
                 "method": "kickMember",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/members/{userId}/kick",
-                "targetLine": 256,
-                "methodLine": 257
+                "targetLine": 280,
+                "methodLine": 281
               }
             ]
           },
@@ -5258,8 +5258,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getWaitlist",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/waitlist",
-                "targetLine": 416,
-                "methodLine": 417
+                "targetLine": 440,
+                "methodLine": 441
               }
             ]
           },
@@ -5275,8 +5275,8 @@ window.SCENARIO_AUDIT = {
                 "method": "approveApplication",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/waitlist/{waitId}/approve",
-                "targetLine": 432,
-                "methodLine": 433
+                "targetLine": 456,
+                "methodLine": 457
               }
             ]
           },
@@ -5292,8 +5292,8 @@ window.SCENARIO_AUDIT = {
                 "method": "rejectApplication",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/waitlist/{waitId}/reject",
-                "targetLine": 446,
-                "methodLine": 447
+                "targetLine": 470,
+                "methodLine": 471
               }
             ]
           },
@@ -5309,8 +5309,8 @@ window.SCENARIO_AUDIT = {
                 "method": "inviteMember",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/invitations",
-                "targetLine": 462,
-                "methodLine": 463
+                "targetLine": 486,
+                "methodLine": 487
               }
             ]
           },
@@ -5326,8 +5326,8 @@ window.SCENARIO_AUDIT = {
                 "method": "acceptInvite",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/invitations/{invitationId}/accept",
-                "targetLine": 476,
-                "methodLine": 477
+                "targetLine": 500,
+                "methodLine": 501
               }
             ]
           },
@@ -5343,8 +5343,8 @@ window.SCENARIO_AUDIT = {
                 "method": "declineInvite",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/invitations/{invitationId}/decline",
-                "targetLine": 492,
-                "methodLine": 493
+                "targetLine": 516,
+                "methodLine": 517
               }
             ]
           },
@@ -5360,8 +5360,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getInviteCandidates",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/invite-candidates",
-                "targetLine": 228,
-                "methodLine": 229
+                "targetLine": 239,
+                "methodLine": 240
               }
             ]
           },
@@ -5377,8 +5377,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyInvitations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/invitations/me",
-                "targetLine": 392,
-                "methodLine": 393
+                "targetLine": 416,
+                "methodLine": 417
               }
             ]
           },
@@ -5394,8 +5394,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyInvitation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/invitations/{invitationId}",
-                "targetLine": 404,
-                "methodLine": 405
+                "targetLine": 428,
+                "methodLine": 429
               }
             ]
           },
@@ -5411,8 +5411,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelInvitation",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/invitations/{invitationId}/cancel",
-                "targetLine": 506,
-                "methodLine": 507
+                "targetLine": 530,
+                "methodLine": 531
               }
             ]
           }
@@ -5484,8 +5484,8 @@ window.SCENARIO_AUDIT = {
                 "method": "banMember",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/members/{userId}/ban",
-                "targetLine": 519,
-                "methodLine": 520
+                "targetLine": 543,
+                "methodLine": 544
               }
             ]
           },
@@ -5501,8 +5501,8 @@ window.SCENARIO_AUDIT = {
                 "method": "unbanMember",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/members/{userId}/ban",
-                "targetLine": 542,
-                "methodLine": 543
+                "targetLine": 566,
+                "methodLine": 567
               }
             ]
           },
@@ -5518,8 +5518,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getBanList",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/bans",
-                "targetLine": 558,
-                "methodLine": 559
+                "targetLine": 582,
+                "methodLine": 583
               }
             ]
           },
@@ -5535,8 +5535,8 @@ window.SCENARIO_AUDIT = {
                 "method": "unbanMemberByBanPath",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/bans/{userId}",
-                "targetLine": 572,
-                "methodLine": 573
+                "targetLine": 596,
+                "methodLine": 597
               }
             ]
           }
@@ -5605,8 +5605,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyClubs",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/me",
-                "targetLine": 162,
-                "methodLine": 163
+                "targetLine": 164,
+                "methodLine": 165
               }
             ]
           },
@@ -5622,8 +5622,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMemberStats",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/members/stats",
-                "targetLine": 588,
-                "methodLine": 589
+                "targetLine": 612,
+                "methodLine": 613
               }
             ]
           }
@@ -6107,8 +6107,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addAnnouncement",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/announcements",
-                "targetLine": 603,
-                "methodLine": 604
+                "targetLine": 627,
+                "methodLine": 628
               }
             ]
           },
@@ -6124,8 +6124,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAnnouncements",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/announcements",
-                "targetLine": 617,
-                "methodLine": 618
+                "targetLine": 641,
+                "methodLine": 642
               }
             ]
           },
@@ -6141,8 +6141,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteAnnouncement",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/announcements/{announcementId}",
-                "targetLine": 646,
-                "methodLine": 647
+                "targetLine": 670,
+                "methodLine": 671
               }
             ]
           },
@@ -6158,8 +6158,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modifyAnnouncement",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/clubs/{clubId}/announcements/{announcementId}",
-                "targetLine": 630,
-                "methodLine": 631
+                "targetLine": 654,
+                "methodLine": 655
               }
             ]
           }
@@ -7065,8 +7065,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFund",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/fund",
-                "targetLine": 726,
-                "methodLine": 727
+                "targetLine": 750,
+                "methodLine": 751
               }
             ]
           },
@@ -7082,8 +7082,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFundMonthlySummary",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/fund/monthly-summary",
-                "targetLine": 738,
-                "methodLine": 739
+                "targetLine": 762,
+                "methodLine": 763
               }
             ]
           },
@@ -7099,8 +7099,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFundTransactions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/fund/transactions",
-                "targetLine": 751,
-                "methodLine": 752
+                "targetLine": 775,
+                "methodLine": 776
               }
             ]
           },
@@ -7116,8 +7116,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getFundDebt",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/fund/debt",
-                "targetLine": 767,
-                "methodLine": 768
+                "targetLine": 791,
+                "methodLine": 792
               }
             ]
           },
@@ -7133,8 +7133,8 @@ window.SCENARIO_AUDIT = {
                 "method": "repayFundDebt",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/fund/debt-repayment",
-                "targetLine": 779,
-                "methodLine": 780
+                "targetLine": 803,
+                "methodLine": 804
               }
             ]
           }
@@ -7202,8 +7202,8 @@ window.SCENARIO_AUDIT = {
                 "method": "donate",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/donations",
-                "targetLine": 662,
-                "methodLine": 663
+                "targetLine": 686,
+                "methodLine": 687
               }
             ]
           },
@@ -7219,8 +7219,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getDonations",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/donations",
-                "targetLine": 692,
-                "methodLine": 693
+                "targetLine": 716,
+                "methodLine": 717
               }
             ]
           },
@@ -7236,8 +7236,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getDonationSummary",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/donations/summary",
-                "targetLine": 680,
-                "methodLine": 681
+                "targetLine": 704,
+                "methodLine": 705
               }
             ]
           },
@@ -7253,8 +7253,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelDonation",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/donations/{donationId}/cancel",
-                "targetLine": 705,
-                "methodLine": 706
+                "targetLine": 729,
+                "methodLine": 730
               }
             ]
           }
@@ -7324,8 +7324,8 @@ window.SCENARIO_AUDIT = {
                 "method": "requestWithdrawal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/fund/withdraw",
-                "targetLine": 799,
-                "methodLine": 800
+                "targetLine": 823,
+                "methodLine": 824
               }
             ]
           },
@@ -7341,8 +7341,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getWithdrawalHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/fund/withdrawals",
-                "targetLine": 826,
-                "methodLine": 827
+                "targetLine": 850,
+                "methodLine": 851
               }
             ]
           }
@@ -7410,8 +7410,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSubscriptionPlans",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/subscription/plans",
-                "targetLine": 870,
-                "methodLine": 871
+                "targetLine": 894,
+                "methodLine": 895
               }
             ]
           },
@@ -7427,8 +7427,8 @@ window.SCENARIO_AUDIT = {
                 "method": "subscribe",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/subscription",
-                "targetLine": 898,
-                "methodLine": 899
+                "targetLine": 922,
+                "methodLine": 923
               }
             ]
           },
@@ -7444,8 +7444,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSubscription",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/subscription",
-                "targetLine": 917,
-                "methodLine": 918
+                "targetLine": 941,
+                "methodLine": 942
               }
             ]
           },
@@ -7461,8 +7461,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelSubscription",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/subscription",
-                "targetLine": 930,
-                "methodLine": 931
+                "targetLine": 954,
+                "methodLine": 955
               }
             ]
           },
@@ -7478,8 +7478,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reactivateSubscription",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/subscription/reactivate",
-                "targetLine": 944,
-                "methodLine": 945
+                "targetLine": 968,
+                "methodLine": 969
               }
             ]
           }
@@ -7547,8 +7547,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubDemographics",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/demographics",
-                "targetLine": 121,
-                "methodLine": 122
+                "targetLine": 123,
+                "methodLine": 124
               }
             ]
           }
@@ -8703,8 +8703,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelApplication",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/apply",
-                "targetLine": 509,
-                "methodLine": 510
+                "targetLine": 514,
+                "methodLine": 515
               }
             ]
           },
@@ -9186,8 +9186,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/wallet/settlements/{settlementId}/appeal",
-                "targetLine": 33,
-                "methodLine": 34
+                "targetLine": 34,
+                "methodLine": 35
               }
             ]
           },
@@ -9203,8 +9203,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAppeal",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/wallet/settlements/{settlementId}/appeal",
-                "targetLine": 57,
-                "methodLine": 58
+                "targetLine": 72,
+                "methodLine": 73
               }
             ]
           }
@@ -9267,8 +9267,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addSettlement",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement",
-                "targetLine": 110,
-                "methodLine": 111
+                "targetLine": 115,
+                "methodLine": 116
               }
             ]
           },
@@ -9284,8 +9284,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cloneSettlement",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/clone",
-                "targetLine": 141,
-                "methodLine": 142
+                "targetLine": 146,
+                "methodLine": 147
               }
             ]
           },
@@ -9301,8 +9301,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getParticipantSuggestions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/participant-suggestions",
-                "targetLine": 226,
-                "methodLine": 227
+                "targetLine": 246,
+                "methodLine": 247
               }
             ]
           },
@@ -9318,8 +9318,8 @@ window.SCENARIO_AUDIT = {
                 "method": "importDraftCalculation",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/draft/import-calculation",
-                "targetLine": 292,
-                "methodLine": 293
+                "targetLine": 312,
+                "methodLine": 313
               }
             ]
           }
@@ -9382,8 +9382,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addDraftItem",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/draft/items",
-                "targetLine": 269,
-                "methodLine": 270
+                "targetLine": 289,
+                "methodLine": 290
               }
             ]
           },
@@ -9399,8 +9399,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modifyItem",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/events/{eventId}/settlement/items/{itemId}",
-                "targetLine": 345,
-                "methodLine": 346
+                "targetLine": 365,
+                "methodLine": 366
               }
             ]
           },
@@ -9416,8 +9416,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteItem",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/settlement/items/{itemId}",
-                "targetLine": 360,
-                "methodLine": 361
+                "targetLine": 380,
+                "methodLine": 381
               }
             ]
           },
@@ -9450,8 +9450,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getItems",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/items",
-                "targetLine": 315,
-                "methodLine": 316
+                "targetLine": 335,
+                "methodLine": 336
               }
             ]
           },
@@ -9467,8 +9467,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getItemAllocation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/items/{itemId}/allocation",
-                "targetLine": 332,
-                "methodLine": 333
+                "targetLine": 352,
+                "methodLine": 353
               }
             ]
           },
@@ -9501,8 +9501,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReceiptDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/receipts/{fileId}/download-url",
-                "targetLine": 126,
-                "methodLine": 127
+                "targetLine": 131,
+                "methodLine": 132
               }
             ]
           }
@@ -9565,8 +9565,8 @@ window.SCENARIO_AUDIT = {
                 "method": "activateSettlement",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/{settlementId}/activate",
-                "targetLine": 182,
-                "methodLine": 183
+                "targetLine": 187,
+                "methodLine": 188
               }
             ]
           },
@@ -9582,8 +9582,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelSettlement",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/{settlementId}/cancel",
-                "targetLine": 200,
-                "methodLine": 201
+                "targetLine": 220,
+                "methodLine": 221
               }
             ]
           }
@@ -9644,8 +9644,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSettlement",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement",
-                "targetLine": 156,
-                "methodLine": 157
+                "targetLine": 161,
+                "methodLine": 162
               }
             ]
           },
@@ -9661,8 +9661,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getSettlementSummary",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/summary",
-                "targetLine": 254,
-                "methodLine": 255
+                "targetLine": 274,
+                "methodLine": 275
               }
             ]
           },
@@ -9678,8 +9678,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getReceiptDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/receipts/{fileId}/download-url",
-                "targetLine": 126,
-                "methodLine": 127
+                "targetLine": 131,
+                "methodLine": 132
               }
             ]
           }
@@ -9741,8 +9741,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyShares",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/my-shares",
-                "targetLine": 240,
-                "methodLine": 241
+                "targetLine": 260,
+                "methodLine": 261
               }
             ]
           },
@@ -9758,8 +9758,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyTransfers",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/me",
-                "targetLine": 553,
-                "methodLine": 554
+                "targetLine": 605,
+                "methodLine": 606
               }
             ]
           },
@@ -9775,8 +9775,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payShare",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/pay",
-                "targetLine": 395,
-                "methodLine": 396
+                "targetLine": 415,
+                "methodLine": 416
               }
             ]
           },
@@ -9792,8 +9792,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmBankTransfer",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/confirm",
-                "targetLine": 417,
-                "methodLine": 418
+                "targetLine": 437,
+                "methodLine": 438
               }
             ]
           },
@@ -9809,8 +9809,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payTransferByPoint",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/pay",
-                "targetLine": 584,
-                "methodLine": 585
+                "targetLine": 636,
+                "methodLine": 637
               }
             ]
           },
@@ -9826,8 +9826,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payTransferMixed",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/pay-mixed",
-                "targetLine": 733,
-                "methodLine": 734
+                "targetLine": 786,
+                "methodLine": 787
               }
             ]
           },
@@ -9843,8 +9843,8 @@ window.SCENARIO_AUDIT = {
                 "method": "selfRefundTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/self-refund",
-                "targetLine": 771,
-                "methodLine": 772
+                "targetLine": 875,
+                "methodLine": 876
               }
             ]
           },
@@ -9860,8 +9860,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmTransferBankPortion",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/confirm-bank-portion",
-                "targetLine": 756,
-                "methodLine": 757
+                "targetLine": 844,
+                "methodLine": 845
               }
             ]
           },
@@ -9877,8 +9877,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getShareRecipientAccount",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/recipient-account",
-                "targetLine": 446,
-                "methodLine": 447
+                "targetLine": 481,
+                "methodLine": 482
               }
             ]
           },
@@ -9894,8 +9894,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getTransferRecipientAccount",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/recipient-account",
-                "targetLine": 457,
-                "methodLine": 458
+                "targetLine": 492,
+                "methodLine": 493
               }
             ]
           },
@@ -9911,8 +9911,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reportShareBankSent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/bank-sent",
-                "targetLine": 468,
-                "methodLine": 469
+                "targetLine": 503,
+                "methodLine": 504
               }
             ]
           },
@@ -9928,8 +9928,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdrawShareBankSent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/bank-sent",
-                "targetLine": 480,
-                "methodLine": 481
+                "targetLine": 515,
+                "methodLine": 516
               }
             ]
           },
@@ -9945,8 +9945,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reportTransferBankSent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/bank-sent",
-                "targetLine": 492,
-                "methodLine": 493
+                "targetLine": 528,
+                "methodLine": 529
               }
             ]
           },
@@ -9962,8 +9962,8 @@ window.SCENARIO_AUDIT = {
                 "method": "withdrawTransferBankSent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/bank-sent",
-                "targetLine": 504,
-                "methodLine": 505
+                "targetLine": 542,
+                "methodLine": 543
               }
             ]
           }
@@ -10025,8 +10025,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getTransfers",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers",
-                "targetLine": 533,
-                "methodLine": 534
+                "targetLine": 585,
+                "methodLine": 586
               }
             ]
           },
@@ -10042,8 +10042,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmBankTransfer",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/shares/{shareId}/confirm",
-                "targetLine": 417,
-                "methodLine": 418
+                "targetLine": 437,
+                "methodLine": 438
               }
             ]
           },
@@ -10059,8 +10059,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmTransferBankTransfer",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/confirm",
-                "targetLine": 606,
-                "methodLine": 607
+                "targetLine": 658,
+                "methodLine": 659
               }
             ]
           },
@@ -10076,8 +10076,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bulkConfirmTransfers",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/bulk-confirm",
-                "targetLine": 637,
-                "methodLine": 638
+                "targetLine": 689,
+                "methodLine": 690
               }
             ]
           },
@@ -10093,8 +10093,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reissueTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/reissue",
-                "targetLine": 621,
-                "methodLine": 622
+                "targetLine": 673,
+                "methodLine": 674
               }
             ]
           },
@@ -10110,8 +10110,8 @@ window.SCENARIO_AUDIT = {
                 "method": "writeoffTransfer",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/writeoff",
-                "targetLine": 793,
-                "methodLine": 794
+                "targetLine": 913,
+                "methodLine": 914
               }
             ]
           },
@@ -10127,8 +10127,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmTransferBankPortion",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/transfers/{transferId}/confirm-bank-portion",
-                "targetLine": 756,
-                "methodLine": 757
+                "targetLine": 844,
+                "methodLine": 845
               }
             ]
           }
@@ -10192,8 +10192,8 @@ window.SCENARIO_AUDIT = {
                 "method": "remindUnpaid",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/remind",
-                "targetLine": 810,
-                "methodLine": 811
+                "targetLine": 930,
+                "methodLine": 931
               }
             ]
           },
@@ -10209,8 +10209,8 @@ window.SCENARIO_AUDIT = {
                 "method": "extendDeadline",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/extend-deadline",
-                "targetLine": 824,
-                "methodLine": 825
+                "targetLine": 944,
+                "methodLine": 945
               }
             ]
           },
@@ -10226,8 +10226,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRemindHistory",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/remind-history",
-                "targetLine": 837,
-                "methodLine": 838
+                "targetLine": 957,
+                "methodLine": 958
               }
             ]
           }
@@ -10287,8 +10287,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addAppeal",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/settlement/appeals",
-                "targetLine": 653,
-                "methodLine": 654
+                "targetLine": 705,
+                "methodLine": 706
               }
             ]
           },
@@ -10304,8 +10304,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAppeals",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/appeals",
-                "targetLine": 675,
-                "methodLine": 676
+                "targetLine": 727,
+                "methodLine": 728
               }
             ]
           },
@@ -10321,8 +10321,8 @@ window.SCENARIO_AUDIT = {
                 "method": "resolveAppeal",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/settlement/appeals/{appealId}/resolve",
-                "targetLine": 691,
-                "methodLine": 692
+                "targetLine": 743,
+                "methodLine": 744
               }
             ]
           },
@@ -10338,8 +10338,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getAuditLog",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/settlement/audit-log",
-                "targetLine": 718,
-                "methodLine": 719
+                "targetLine": 770,
+                "methodLine": 771
               }
             ]
           }
@@ -10397,8 +10397,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getPrepayments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayments",
-                "targetLine": 43,
-                "methodLine": 44
+                "targetLine": 45,
+                "methodLine": 46
               }
             ]
           },
@@ -10414,8 +10414,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payPrepayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/pay",
-                "targetLine": 57,
-                "methodLine": 58
+                "targetLine": 59,
+                "methodLine": 60
               }
             ]
           },
@@ -10431,8 +10431,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmBankPrepayment",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/{prepaymentId}/confirm",
-                "targetLine": 79,
-                "methodLine": 80
+                "targetLine": 81,
+                "methodLine": 82
               }
             ]
           },
@@ -10448,8 +10448,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refundPrepayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/{prepaymentId}/refund",
-                "targetLine": 93,
-                "methodLine": 94
+                "targetLine": 95,
+                "methodLine": 96
               }
             ]
           },
@@ -10465,8 +10465,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRefundRules",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/refund-rules",
-                "targetLine": 140,
-                "methodLine": 141
+                "targetLine": 158,
+                "methodLine": 159
               }
             ]
           },
@@ -10482,8 +10482,8 @@ window.SCENARIO_AUDIT = {
                 "method": "saveRefundRules",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/refund-rules",
-                "targetLine": 153,
-                "methodLine": 154
+                "targetLine": 171,
+                "methodLine": 172
               }
             ]
           },
@@ -10499,8 +10499,8 @@ window.SCENARIO_AUDIT = {
                 "method": "markBankRefundReturned",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/{prepaymentId}/bank-refund/returned",
-                "targetLine": 112,
-                "methodLine": 113
+                "targetLine": 114,
+                "methodLine": 115
               }
             ]
           },
@@ -10516,8 +10516,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeBankRefundNotReceived",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/events/{eventId}/prepayments/{prepaymentId}/bank-refund/not-received",
-                "targetLine": 127,
-                "methodLine": 128
+                "targetLine": 129,
+                "methodLine": 130
               }
             ]
           }
@@ -11400,8 +11400,8 @@ window.SCENARIO_AUDIT = {
                 "method": "schedule",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/authoring/schedules",
-                "targetLine": 44,
-                "methodLine": 45
+                "targetLine": 46,
+                "methodLine": 47
               }
             ]
           },
@@ -11417,8 +11417,8 @@ window.SCENARIO_AUDIT = {
                 "method": "search",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/authoring/schedules",
-                "targetLine": 58,
-                "methodLine": 59
+                "targetLine": 61,
+                "methodLine": 62
               }
             ]
           },
@@ -11434,8 +11434,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancel",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/authoring/schedules/{scheduleId}",
-                "targetLine": 83,
-                "methodLine": 84
+                "targetLine": 86,
+                "methodLine": 87
               }
             ]
           }
@@ -14864,8 +14864,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 53,
-                "methodLine": 54
+                "targetLine": 54,
+                "methodLine": 55
               }
             ]
           },
@@ -14966,8 +14966,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUserProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/{userId}/profile",
-                "targetLine": 77,
-                "methodLine": 78
+                "targetLine": 78,
+                "methodLine": 79
               }
             ]
           },
@@ -15059,8 +15059,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modifyMyProfile",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 90,
-                "methodLine": 91
+                "targetLine": 91,
+                "methodLine": 92
               }
             ]
           },
@@ -15076,8 +15076,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyProfile",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 53,
-                "methodLine": 54
+                "targetLine": 54,
+                "methodLine": 55
               }
             ]
           }
@@ -15488,8 +15488,8 @@ window.SCENARIO_AUDIT = {
                 "method": "checkDeactivation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/deactivation-check",
-                "targetLine": 103,
-                "methodLine": 104
+                "targetLine": 104,
+                "methodLine": 105
               }
             ]
           },
@@ -15602,8 +15602,8 @@ window.SCENARIO_AUDIT = {
                 "method": "checkDeactivation",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/me/deactivation-check",
-                "targetLine": 103,
-                "methodLine": 104
+                "targetLine": 104,
+                "methodLine": 105
               }
             ]
           },
@@ -15619,8 +15619,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteMyAccount",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/users/me",
-                "targetLine": 114,
-                "methodLine": 115
+                "targetLine": 116,
+                "methodLine": 117
               }
             ]
           }
@@ -18092,8 +18092,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeSeason",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/admin/clubs/{clubId}/mileage/seasons/{seasonId}/close",
-                "targetLine": 450,
-                "methodLine": 452
+                "targetLine": 466,
+                "methodLine": 468
               }
             ]
           }
@@ -18702,8 +18702,8 @@ window.SCENARIO_AUDIT = {
                 "method": "search",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings",
-                "targetLine": 163,
-                "methodLine": 164
+                "targetLine": 165,
+                "methodLine": 166
               }
             ]
           },
@@ -18719,8 +18719,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myMeetings",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/me",
-                "targetLine": 187,
-                "methodLine": 188
+                "targetLine": 189,
+                "methodLine": 190
               }
             ]
           },
@@ -18736,8 +18736,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myEnrolledMeetings",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/me/enrolled",
-                "targetLine": 199,
-                "methodLine": 200
+                "targetLine": 201,
+                "methodLine": 202
               }
             ]
           }
@@ -18795,8 +18795,8 @@ window.SCENARIO_AUDIT = {
                 "method": "get",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}",
-                "targetLine": 150,
-                "methodLine": 151
+                "targetLine": 152,
+                "methodLine": 153
               }
             ]
           },
@@ -18812,8 +18812,8 @@ window.SCENARIO_AUDIT = {
                 "method": "sessions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events",
-                "targetLine": 415,
-                "methodLine": 416
+                "targetLine": 465,
+                "methodLine": 466
               }
             ]
           },
@@ -18829,8 +18829,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myMembership",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/me",
-                "targetLine": 520,
-                "methodLine": 521
+                "targetLine": 575,
+                "methodLine": 576
               }
             ]
           },
@@ -18846,8 +18846,8 @@ window.SCENARIO_AUDIT = {
                 "method": "hostCard",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/host-card",
-                "targetLine": 175,
-                "methodLine": 176
+                "targetLine": 177,
+                "methodLine": 178
               }
             ]
           },
@@ -18956,8 +18956,8 @@ window.SCENARIO_AUDIT = {
                 "method": "add",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings",
-                "targetLine": 111,
-                "methodLine": 112
+                "targetLine": 113,
+                "methodLine": 114
               }
             ]
           },
@@ -18973,8 +18973,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addFromEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/from-event/{eventId}",
-                "targetLine": 130,
-                "methodLine": 131
+                "targetLine": 132,
+                "methodLine": 133
               }
             ]
           },
@@ -18990,8 +18990,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modify",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}",
-                "targetLine": 212,
-                "methodLine": 213
+                "targetLine": 214,
+                "methodLine": 215
               }
             ]
           }
@@ -19049,8 +19049,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publish",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/publish",
-                "targetLine": 256,
-                "methodLine": 257
+                "targetLine": 271,
+                "methodLine": 272
               }
             ]
           },
@@ -19066,8 +19066,8 @@ window.SCENARIO_AUDIT = {
                 "method": "close",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/close",
-                "targetLine": 271,
-                "methodLine": 272
+                "targetLine": 286,
+                "methodLine": 287
               }
             ]
           },
@@ -19083,8 +19083,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancel",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/cancel",
-                "targetLine": 317,
-                "methodLine": 318
+                "targetLine": 333,
+                "methodLine": 334
               }
             ]
           },
@@ -19100,8 +19100,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reopen",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/reopen",
-                "targetLine": 358,
-                "methodLine": 359
+                "targetLine": 408,
+                "methodLine": 409
               }
             ]
           },
@@ -19117,8 +19117,8 @@ window.SCENARIO_AUDIT = {
                 "method": "changePlace",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/place",
-                "targetLine": 225,
-                "methodLine": 226
+                "targetLine": 227,
+                "methodLine": 228
               }
             ]
           },
@@ -19134,8 +19134,8 @@ window.SCENARIO_AUDIT = {
                 "method": "changeMidJoin",
                 "httpMethod": "PUT",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/mid-join",
-                "targetLine": 239,
-                "methodLine": 240
+                "targetLine": 254,
+                "methodLine": 255
               }
             ]
           }
@@ -19193,8 +19193,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addSession",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events",
-                "targetLine": 375,
-                "methodLine": 376
+                "targetLine": 425,
+                "methodLine": 426
               }
             ]
           },
@@ -19210,8 +19210,8 @@ window.SCENARIO_AUDIT = {
                 "method": "generateSessions",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/generate",
-                "targetLine": 395,
-                "methodLine": 396
+                "targetLine": 445,
+                "methodLine": 446
               }
             ]
           },
@@ -19227,8 +19227,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelSession",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}",
-                "targetLine": 433,
-                "methodLine": 434
+                "targetLine": 483,
+                "methodLine": 484
               }
             ]
           },
@@ -19244,8 +19244,8 @@ window.SCENARIO_AUDIT = {
                 "method": "replaceSession",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/replace",
-                "targetLine": 449,
-                "methodLine": 450
+                "targetLine": 499,
+                "methodLine": 500
               }
             ]
           },
@@ -19261,8 +19261,8 @@ window.SCENARIO_AUDIT = {
                 "method": "sessions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events",
-                "targetLine": 415,
-                "methodLine": 416
+                "targetLine": 465,
+                "methodLine": 466
               }
             ]
           }
@@ -19320,8 +19320,8 @@ window.SCENARIO_AUDIT = {
                 "method": "enroll",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/enroll",
-                "targetLine": 472,
-                "methodLine": 473
+                "targetLine": 522,
+                "methodLine": 523
               }
             ]
           },
@@ -19337,8 +19337,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelEnrollment",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/enroll",
-                "targetLine": 486,
-                "methodLine": 487
+                "targetLine": 537,
+                "methodLine": 538
               }
             ]
           },
@@ -19354,8 +19354,8 @@ window.SCENARIO_AUDIT = {
                 "method": "members",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members",
-                "targetLine": 505,
-                "methodLine": 506
+                "targetLine": 560,
+                "methodLine": 561
               }
             ]
           },
@@ -19371,8 +19371,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myMembership",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/me",
-                "targetLine": 520,
-                "methodLine": 521
+                "targetLine": 575,
+                "methodLine": 576
               }
             ]
           },
@@ -19388,8 +19388,8 @@ window.SCENARIO_AUDIT = {
                 "method": "approveEnrollment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/{memberId}/approve",
-                "targetLine": 532,
-                "methodLine": 533
+                "targetLine": 593,
+                "methodLine": 594
               }
             ]
           },
@@ -19405,8 +19405,8 @@ window.SCENARIO_AUDIT = {
                 "method": "rejectEnrollment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/{memberId}/reject",
-                "targetLine": 546,
-                "methodLine": 547
+                "targetLine": 607,
+                "methodLine": 608
               }
             ]
           },
@@ -19422,8 +19422,8 @@ window.SCENARIO_AUDIT = {
                 "method": "removeWithdrawnMember",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/members/{memberId}/remove-withdrawn",
-                "targetLine": 560,
-                "methodLine": 561
+                "targetLine": 621,
+                "methodLine": 622
               }
             ]
           }
@@ -19481,8 +19481,8 @@ window.SCENARIO_AUDIT = {
                 "method": "pay",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/pay",
-                "targetLine": 576,
-                "methodLine": 578
+                "targetLine": 665,
+                "methodLine": 667
               }
             ]
           },
@@ -19498,8 +19498,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bankInstructions",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/bank-instructions",
-                "targetLine": 597,
-                "methodLine": 600
+                "targetLine": 686,
+                "methodLine": 689
               }
             ]
           },
@@ -19515,8 +19515,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bindHostBankAccount",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/bind-account",
-                "targetLine": 612,
-                "methodLine": 615
+                "targetLine": 701,
+                "methodLine": 704
               }
             ]
           },
@@ -19532,8 +19532,8 @@ window.SCENARIO_AUDIT = {
                 "method": "paymentQueue",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/queue",
-                "targetLine": 626,
-                "methodLine": 629
+                "targetLine": 715,
+                "methodLine": 718
               }
             ]
           },
@@ -19549,8 +19549,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myPayment",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/me",
-                "targetLine": 655,
-                "methodLine": 658
+                "targetLine": 744,
+                "methodLine": 747
               }
             ]
           },
@@ -19566,8 +19566,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payment",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}",
-                "targetLine": 684,
-                "methodLine": 687
+                "targetLine": 773,
+                "methodLine": 776
               }
             ]
           },
@@ -19583,8 +19583,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmPayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/confirm",
-                "targetLine": 716,
-                "methodLine": 719
+                "targetLine": 805,
+                "methodLine": 808
               }
             ]
           },
@@ -19600,8 +19600,8 @@ window.SCENARIO_AUDIT = {
                 "method": "rejectPayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/reject",
-                "targetLine": 751,
-                "methodLine": 754
+                "targetLine": 840,
+                "methodLine": 843
               }
             ]
           },
@@ -19617,8 +19617,8 @@ window.SCENARIO_AUDIT = {
                 "method": "undoConfirmPayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/undo-confirm",
-                "targetLine": 734,
-                "methodLine": 736
+                "targetLine": 823,
+                "methodLine": 825
               }
             ]
           }
@@ -19676,8 +19676,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmRefund",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/refund-confirm",
-                "targetLine": 789,
-                "methodLine": 792
+                "targetLine": 878,
+                "methodLine": 881
               }
             ]
           },
@@ -19693,8 +19693,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refundedPayments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/refunds",
-                "targetLine": 669,
-                "methodLine": 672
+                "targetLine": 758,
+                "methodLine": 761
               }
             ]
           },
@@ -19710,8 +19710,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refundEvidenceDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/refund-evidence/{fileId}/download-url",
-                "targetLine": 699,
-                "methodLine": 702
+                "targetLine": 788,
+                "methodLine": 791
               }
             ]
           }
@@ -19769,8 +19769,8 @@ window.SCENARIO_AUDIT = {
                 "method": "finalizeSession",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize",
-                "targetLine": 884,
-                "methodLine": 885
+                "targetLine": 973,
+                "methodLine": 974
               }
             ]
           },
@@ -19786,8 +19786,8 @@ window.SCENARIO_AUDIT = {
                 "method": "finalizePreview",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize-preview",
-                "targetLine": 914,
-                "methodLine": 915
+                "targetLine": 1003,
+                "methodLine": 1004
               }
             ]
           }
@@ -19845,8 +19845,8 @@ window.SCENARIO_AUDIT = {
                 "method": "settlement",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/settlement",
-                "targetLine": 956,
-                "methodLine": 957
+                "targetLine": 1045,
+                "methodLine": 1046
               }
             ]
           }
@@ -19972,8 +19972,8 @@ window.SCENARIO_AUDIT = {
                 "method": "consentToClose",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/consent-close",
-                "targetLine": 57,
-                "methodLine": 58
+                "targetLine": 58,
+                "methodLine": 59
               }
             ]
           },
@@ -19989,8 +19989,8 @@ window.SCENARIO_AUDIT = {
                 "method": "acknowledgeOutcome",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/acknowledge",
-                "targetLine": 70,
-                "methodLine": 71
+                "targetLine": 71,
+                "methodLine": 72
               }
             ]
           },
@@ -20006,8 +20006,8 @@ window.SCENARIO_AUDIT = {
                 "method": "escalate",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/escalate",
-                "targetLine": 83,
-                "methodLine": 84
+                "targetLine": 84,
+                "methodLine": 85
               }
             ]
           },
@@ -20023,8 +20023,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMessages",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/messages",
-                "targetLine": 110,
-                "methodLine": 111
+                "targetLine": 114,
+                "methodLine": 115
               }
             ]
           },
@@ -20040,8 +20040,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addMessage",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/messages",
-                "targetLine": 137,
-                "methodLine": 138
+                "targetLine": 141,
+                "methodLine": 142
               }
             ]
           }
@@ -20285,8 +20285,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMessageAttachmentDownloadUrl",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/dispute-cases/{caseId}/messages/{messageId}/attachments/{fileId}/download-url",
-                "targetLine": 152,
-                "methodLine": 153
+                "targetLine": 156,
+                "methodLine": 157
               }
             ]
           }
@@ -20344,8 +20344,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getInbox",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/host/inbox",
-                "targetLine": 34,
-                "methodLine": 35
+                "targetLine": 39,
+                "methodLine": 40
               }
             ]
           },
@@ -20361,8 +20361,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getStats",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/host/inbox/stats",
-                "targetLine": 46,
-                "methodLine": 47
+                "targetLine": 51,
+                "methodLine": 52
               }
             ]
           }
@@ -20488,8 +20488,8 @@ window.SCENARIO_AUDIT = {
                 "method": "searchUsers",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/users/search",
-                "targetLine": 40,
-                "methodLine": 41
+                "targetLine": 41,
+                "methodLine": 42
               }
             ]
           }
@@ -20770,8 +20770,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addInquiry",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/inquiries",
-                "targetLine": 36,
-                "methodLine": 37
+                "targetLine": 37,
+                "methodLine": 38
               }
             ]
           },
@@ -20787,8 +20787,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyInquiryPage",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/inquiries/me/page",
-                "targetLine": 50,
-                "methodLine": 51
+                "targetLine": 51,
+                "methodLine": 52
               }
             ]
           },
@@ -20804,8 +20804,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getMyInquiryPage",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/inquiries/me/page",
-                "targetLine": 50,
-                "methodLine": 51
+                "targetLine": 51,
+                "methodLine": 52
               }
             ]
           },
@@ -20821,8 +20821,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getInquiry",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/inquiries/{inquiryId:[0-9]+}",
-                "targetLine": 62,
-                "methodLine": 63
+                "targetLine": 63,
+                "methodLine": 64
               }
             ]
           },
@@ -20838,8 +20838,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addMessage",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/inquiries/{inquiryId}/messages",
-                "targetLine": 74,
-                "methodLine": 75
+                "targetLine": 75,
+                "methodLine": 76
               }
             ]
           },
@@ -21168,8 +21168,8 @@ window.SCENARIO_AUDIT = {
                 "method": "add",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments",
-                "targetLine": 86,
-                "methodLine": 87
+                "targetLine": 87,
+                "methodLine": 88
               }
             ]
           },
@@ -21185,8 +21185,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getByEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments",
-                "targetLine": 172,
-                "methodLine": 173
+                "targetLine": 173,
+                "methodLine": 174
               }
             ]
           },
@@ -21202,8 +21202,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myAssignments",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/me/assignments",
-                "targetLine": 618,
-                "methodLine": 621
+                "targetLine": 636,
+                "methodLine": 639
               }
             ]
           },
@@ -21219,8 +21219,8 @@ window.SCENARIO_AUDIT = {
                 "method": "accept",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/assignments/{assignmentId}/accept",
-                "targetLine": 630,
-                "methodLine": 633
+                "targetLine": 648,
+                "methodLine": 651
               }
             ]
           },
@@ -21236,8 +21236,8 @@ window.SCENARIO_AUDIT = {
                 "method": "reject",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/me/assignments/{assignmentId}/reject",
-                "targetLine": 643,
-                "methodLine": 646
+                "targetLine": 661,
+                "methodLine": 664
               }
             ]
           },
@@ -21253,8 +21253,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirm",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/confirm",
-                "targetLine": 215,
-                "methodLine": 216
+                "targetLine": 216,
+                "methodLine": 217
               }
             ]
           },
@@ -21270,8 +21270,8 @@ window.SCENARIO_AUDIT = {
                 "method": "proposeTerms",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/terms",
-                "targetLine": 228,
-                "methodLine": 229
+                "targetLine": 229,
+                "methodLine": 230
               }
             ]
           },
@@ -21287,8 +21287,8 @@ window.SCENARIO_AUDIT = {
                 "method": "submitQuote",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/terms/quote",
-                "targetLine": 243,
-                "methodLine": 244
+                "targetLine": 244,
+                "methodLine": 245
               }
             ]
           },
@@ -21304,8 +21304,8 @@ window.SCENARIO_AUDIT = {
                 "method": "acceptTerms",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/terms/accept",
-                "targetLine": 258,
-                "methodLine": 259
+                "targetLine": 259,
+                "methodLine": 260
               }
             ]
           },
@@ -21321,8 +21321,8 @@ window.SCENARIO_AUDIT = {
                 "method": "currentTerms",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/terms/current",
-                "targetLine": 275,
-                "methodLine": 276
+                "targetLine": 276,
+                "methodLine": 277
               }
             ]
           },
@@ -21338,8 +21338,8 @@ window.SCENARIO_AUDIT = {
                 "method": "recordFulfillment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/fulfillment",
-                "targetLine": 290,
-                "methodLine": 291
+                "targetLine": 291,
+                "methodLine": 292
               }
             ]
           },
@@ -21720,8 +21720,8 @@ window.SCENARIO_AUDIT = {
                 "method": "myChargeStatus",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments/my-charge-status",
-                "targetLine": 186,
-                "methodLine": 187
+                "targetLine": 187,
+                "methodLine": 188
               }
             ]
           },
@@ -21737,8 +21737,8 @@ window.SCENARIO_AUDIT = {
                 "method": "charge",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/charge",
-                "targetLine": 322,
-                "methodLine": 323
+                "targetLine": 323,
+                "methodLine": 324
               }
             ]
           },
@@ -21754,8 +21754,8 @@ window.SCENARIO_AUDIT = {
                 "method": "topup",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/charge/topup",
-                "targetLine": 345,
-                "methodLine": 346
+                "targetLine": 346,
+                "methodLine": 347
               }
             ]
           },
@@ -21771,8 +21771,8 @@ window.SCENARIO_AUDIT = {
                 "method": "chargeMyShare",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/charge/my-share",
-                "targetLine": 370,
-                "methodLine": 371
+                "targetLine": 371,
+                "methodLine": 372
               }
             ]
           },
@@ -21788,8 +21788,8 @@ window.SCENARIO_AUDIT = {
                 "method": "setServiceFee",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/service-fee",
-                "targetLine": 305,
-                "methodLine": 306
+                "targetLine": 306,
+                "methodLine": 307
               }
             ]
           }
@@ -21847,8 +21847,8 @@ window.SCENARIO_AUDIT = {
                 "method": "settlementReadiness",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/settlement-readiness",
-                "targetLine": 556,
-                "methodLine": 559
+                "targetLine": 574,
+                "methodLine": 577
               }
             ]
           },
@@ -21864,8 +21864,8 @@ window.SCENARIO_AUDIT = {
                 "method": "settle",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/settle",
-                "targetLine": 571,
-                "methodLine": 574
+                "targetLine": 589,
+                "methodLine": 592
               }
             ]
           }
@@ -21923,8 +21923,8 @@ window.SCENARIO_AUDIT = {
                 "method": "freeExclude",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/free-exclude",
-                "targetLine": 391,
-                "methodLine": 392
+                "targetLine": 392,
+                "methodLine": 393
               }
             ]
           },
@@ -21940,8 +21940,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelFreeExclude",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/free-exclude/cancel",
-                "targetLine": 407,
-                "methodLine": 408
+                "targetLine": 408,
+                "methodLine": 409
               }
             ]
           },
@@ -21957,8 +21957,8 @@ window.SCENARIO_AUDIT = {
                 "method": "subsidize",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/subsidize",
-                "targetLine": 433,
-                "methodLine": 434
+                "targetLine": 434,
+                "methodLine": 435
               }
             ]
           },
@@ -21974,8 +21974,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getCoverages",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/coverages",
-                "targetLine": 200,
-                "methodLine": 201
+                "targetLine": 201,
+                "methodLine": 202
               }
             ]
           }
@@ -22033,8 +22033,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refund",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/refund",
-                "targetLine": 457,
-                "methodLine": 460
+                "targetLine": 458,
+                "methodLine": 461
               }
             ]
           },
@@ -22050,8 +22050,8 @@ window.SCENARIO_AUDIT = {
                 "method": "partialRefund",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/partial-refund",
-                "targetLine": 511,
-                "methodLine": 514
+                "targetLine": 512,
+                "methodLine": 515
               }
             ]
           },
@@ -22067,8 +22067,8 @@ window.SCENARIO_AUDIT = {
                 "method": "clawback",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/clawback",
-                "targetLine": 535,
-                "methodLine": 538
+                "targetLine": 536,
+                "methodLine": 539
               }
             ]
           },
@@ -22084,8 +22084,8 @@ window.SCENARIO_AUDIT = {
                 "method": "noShowForfeit",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/noshow-forfeit",
-                "targetLine": 482,
-                "methodLine": 485
+                "targetLine": 483,
+                "methodLine": 486
               }
             ]
           },
@@ -22101,8 +22101,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancel",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/cancel",
-                "targetLine": 594,
-                "methodLine": 597
+                "targetLine": 612,
+                "methodLine": 615
               }
             ]
           }
@@ -22160,8 +22160,8 @@ window.SCENARIO_AUDIT = {
                 "method": "payPrepaymentByWallet",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/prepayment/wallet",
-                "targetLine": 134,
-                "methodLine": 135
+                "targetLine": 135,
+                "methodLine": 136
               }
             ]
           },
@@ -22177,8 +22177,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelPrepayment",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/assignments/{assignmentId}/prepayment/{prepaymentId}/cancel",
-                "targetLine": 155,
-                "methodLine": 156
+                "targetLine": 156,
+                "methodLine": 157
               }
             ]
           },
@@ -22194,8 +22194,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getByEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/events/{eventId}/assignments",
-                "targetLine": 172,
-                "methodLine": 173
+                "targetLine": 173,
+                "methodLine": 174
               }
             ]
           }
@@ -22253,8 +22253,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bulkAssignToRegularMeeting",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{meetingId}/assignments",
-                "targetLine": 100,
-                "methodLine": 101
+                "targetLine": 101,
+                "methodLine": 102
               }
             ]
           },
@@ -22270,8 +22270,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bulkSettleRegularMeeting",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{meetingId}/settlements",
-                "targetLine": 116,
-                "methodLine": 117
+                "targetLine": 117,
+                "methodLine": 118
               }
             ]
           }
