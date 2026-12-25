@@ -1810,9 +1810,9 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-26T02:25:43+09:00",
-    "sourceBranch": "w/paused-due",
-    "sourceCommit": "5972fde11eeb8bf365725484df5f6def474c3dee",
+    "updatedAt": "2026-12-26T02:26:43+09:00",
+    "sourceBranch": "main",
+    "sourceCommit": "09493737d5c17a640ff1a31aee48606c434d39ae",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "1c39d89e0fc127fa13d657c93d6ae076d7bf30f77b87e0725d22dfb32d28043b",
     "worklistSha256": "4d65736cabf1eb2dec5eb98101ace2a3b735fdf17cfb6472de462094d3d896d8",
@@ -1822,7 +1822,7 @@
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "bf180f539203cce4907e1bc7c875a139f183b3c0987277acd13acb0dff1f8368",
+      "docs/plan/NEXT_DEPLOY.md": "fd5773680ff8c4a131315adf250a00b7e674719f8423d63093e3f687b7ff9d3a",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
