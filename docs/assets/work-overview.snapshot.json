@@ -307,7 +307,8 @@
         "H-600",
         "H-651",
         "H-697",
-        "H-698"
+        "H-698",
+        "H-704"
       ],
       "href": "WORKLIST.md#다음에-할-일",
       "link": "권장 개발 점검 순서"
@@ -546,6 +547,15 @@
         "H-698"
       ],
       "id": "11"
+    },
+    {
+      "title": "비공개 모임을 만드는 화면 더하기",
+      "flow": "만들 수 있는 회원과 보일 자리, 개설권의 값과 기한을 정한 뒤 앱에 만드는 화면을 더합니다.",
+      "note": "화면이 생길 때까지 모임 개설권은 팔지 않습니다.",
+      "ids": [
+        "H-704"
+      ],
+      "id": "12"
     }
   ],
   "tasks": [
@@ -1597,20 +1607,50 @@
           "href": "#현재-적용하는-결정"
         }
       ]
+    },
+    {
+      "id": "H-704",
+      "title": "비공개 모임을 만드는 화면",
+      "summary": "서버와 앱의 상세 화면은 비공개 모임의 모집, 선정, 완료와 정산을 다루지만 앱에 새로 만드는 자리가 없습니다. 화면 명세에는 종류를 고르는 단계가 있습니다. 개설권 한 장과 모집을 열 때 바로 내는 돈이 3,000P로 같고 개설권만 6개월 뒤 사라지므로, 값과 기한도 함께 정합니다.",
+      "owner": "개발",
+      "category": "",
+      "action": "",
+      "previous": [],
+      "description": "",
+      "condition": "누가 만들 수 있는지, 어디에 보일지, 개설권의 값과 기한을 정한 뒤 만듭니다. 만들 때까지 모임 개설권은 팔지 않습니다.",
+      "scope": "feature",
+      "kind": "후속 기능",
+      "section": "10. 첫 출시 뒤에 볼 것",
+      "stage": null,
+      "resources": [
+        "development"
+      ],
+      "source": "NEXT_WORK.md#10-첫-출시-뒤에-볼-것",
+      "evidence": "[모임 개설권 판매를 닫는 결정](SCENARIO_GAPS_2026-12-25/README.md#정한-것) · [프라이빗 모임 명세](../ui-ux/screens/13-event.md)",
+      "evidenceLinks": [
+        {
+          "label": "모임 개설권 판매를 닫는 결정",
+          "href": "SCENARIO_GAPS_2026-12-25/README.md#정한-것"
+        },
+        {
+          "label": "프라이빗 모임 명세",
+          "href": "../ui-ux/screens/13-event.md"
+        }
+      ]
     }
   ],
   "versions": [
     {
       "name": "공개 API",
-      "commit": "acd64d894"
+      "commit": "82d23e3b5"
     },
     {
       "name": "관리자 API",
-      "commit": "acd64d894"
+      "commit": "82d23e3b5"
     },
     {
       "name": "앱",
-      "commit": "67c8dd09f"
+      "commit": "17b65cd81"
     },
     {
       "name": "관리자 웹",
@@ -1621,10 +1661,10 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "5c4d83353a29e71fec87922366b95d9493d32c8036d2eb933c5ac787e29ac0bf",
+  "sourceDigest": "80a1070c8d95a0a2abbfb04ae93ac9ce4e6d6358a3d7003cbf22242321dfa536",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
-    "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
+    "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
     "updates": [
       "모임을 옵션으로 나눠 정원과 대기, 참가비를 따로 받는 기능을 만들었습니다. 옵션으로 나누기와 유료 대기는 아직 닫아 두었습니다.",
       "계좌이체로 낸 참가비를 신고부터 환불까지 잇고, 자동 환불이 실패하면 회원이 환불 내역에서 다시 받을 수 있게 했습니다. 이미 끝난 환불의 나머지도 돌려줍니다.",
@@ -1642,7 +1682,7 @@
       "7": 2,
       "8": 2,
       "9": 15,
-      "10": 21
+      "10": 22
     },
     "actions": [
       {
@@ -1748,19 +1788,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-25T14:44:06+09:00",
-    "sourceBranch": "main",
-    "sourceCommit": "2e2131f244c6143bf4b97f49c5167254e86b803b",
+    "updatedAt": "2026-12-25T16:30:07+09:00",
+    "sourceBranch": "w/gap-decisions",
+    "sourceCommit": "97debe4a7edd237ca54691a85ac0b820ce62f05f",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "0b85fc6865282c60fb67a78ba3edba4c41a5e56d1caff9f835dcdd6d9b17a735",
-    "worklistSha256": "76a32933f49c59441f489413c8befdb1cbbd5cabb9998c658cfed0a9bdd98720",
+    "sourceSha256": "79bab2ea1fd0f1ba8b2bcfb8fe19f4866fddb1377cfdfd8d3f196ad061748de9",
+    "worklistSha256": "f5855560a7015ad503c9d54477d2e4aa1ba0fa87c7473c2e1c8e4e0474f1625f",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "76a32933f49c59441f489413c8befdb1cbbd5cabb9998c658cfed0a9bdd98720",
-      "docs/plan/NEXT_WORK.md": "0b85fc6865282c60fb67a78ba3edba4c41a5e56d1caff9f835dcdd6d9b17a735",
+      "docs/plan/WORKLIST.md": "f5855560a7015ad503c9d54477d2e4aa1ba0fa87c7473c2e1c8e4e0474f1625f",
+      "docs/plan/NEXT_WORK.md": "79bab2ea1fd0f1ba8b2bcfb8fe19f4866fddb1377cfdfd8d3f196ad061748de9",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "4a99ca2d12ae7a7496c0befb70cf2fb09698a3da8ed4f40e4f04627b71f2caec",
+      "docs/plan/NEXT_DEPLOY.md": "926cb09e7321417d4f69252f886614ca9530e52a6e85b9e07caedf090d296c1b",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
@@ -1809,11 +1849,11 @@
     {
       "name": "아직 아무도 끝까지 보지 않은 시나리오",
       "state": "결함 열두 가지(#478~#489)의 고침이 원격 `main` 에 있고 운영에는 없습니다(2026-12-25. 서버 `acd64d894`, 앱 `67c8dd09f`, 관리자 웹 `69c53a7`).",
-      "remaining": "서버 배포(정기모임 과정 중간 신청과 한 번에, [차례와 조건](NEXT_DEPLOY.md)), 앱 새 판, 정할 것 여덟의 답, 나머지 빠진 시나리오를 써 보기, 운영의 공휴일 표가 비어 있어 관리자 화면에서 넣기."
+      "remaining": "서버 배포(정기모임 과정 중간 신청과 한 번에, [차례와 조건](NEXT_DEPLOY.md)), 앱 새 판, 2026-12-25 에 정한 여덟 가지([계획](SCENARIO_GAPS_2026-12-25/DECISION_PLAN.md))의 구현(허락 전), 나머지 빠진 시나리오를 써 보기, 운영의 공휴일 표가 비어 있어 관리자 화면에서 넣기."
     },
     {
       "name": "플랜 편집기에서 글쓰기가 끊기는 곳",
-      "state": "세 차례가 모두 나갔습니다(2026-12-25. 앱 `b274750fd` 는 Android 35번, `1002a0e58` 은 36번).",
+      "state": "세 차례가 모두 나갔습니다(2026-12-25. 앱 `b274750fd` 는 Android 35번, `1002a0e58` 은 36번). 써 보며 더 고친 것(`17b65cd81`)은 원격 `main` 에 있고 37번 다음 앱에 나갑니다([까닭](NEXT_DEPLOY.md#1-지금-운영과-나갈-것)).",
       "remaining": ""
     },
     {
