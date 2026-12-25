@@ -18,8 +18,11 @@
 | POST /api/v1/regular-meetings/{id}/reopen | Idempotency-Key 선택 | 200 RegularMeetingVo |
 | POST /api/v1/regular-meetings/{id}/cancel | Idempotency-Key 필수, force query 기본 false | 200 RegularMeetingVo |
 | PUT /api/v1/regular-meetings/{id}/place | RegularMeetingPlaceParam | 200 RegularMeetingVo |
+| PUT /api/v1/regular-meetings/{id}/mid-join | `allowed` 필수. 출시 범위로 닫혀 있음 | 200 RegularMeetingVo |
 
 비호스트는 REGULAR_MEETING_NOT_OWNER로 거절한다. 허용되지 않은 상태는 REGULAR_MEETING_INVALID_STATUS다. 공개/종료/재개에 키를 보내면 명령 기록을 재사용하며 재조회한 현재 상태가 해당 결과 OPEN/CLOSED와 다르면 MEMBER_COMMAND_RESULT_UNAVAILABLE을 반환한다. 취소는 force 값까지 요청 식별에 포함한다. 키 없이 호출하는 선택형 명령과 앱의 키 포함 호출을 구분한다.
+
+**모집 중에 과정 중간 신청의 허용을 바꾸는 명령은 REGULAR_MEETING_MID_JOIN 출시 범위로 닫혀 있다.** 닫혀 있는 동안 410 RELEASE_SCOPE_DISABLED로 거절한다. 열면 숨기지 않은 OPEN·FIXED 모임의 호스트만 바꿀 수 있고, 이미 그 값이면 변경 없이 200을 반환한다.
 
 ## 공개와 다시 열기
 
@@ -43,7 +46,7 @@ force=false에서 FIXED는 시작 시각이 지났지만 OPEN인 회차가 있�
 
 강제 취소(호스트가 force=true를 고르거나 운영자가 강제 취소)는 모임과 관련 회차를 잠근 뒤 회차를 나눈다(2026-12-12 사용자 결정 2-1). FIXED에서 출석 확정이 끝난 OPEN 회차는 제공한 회차로 보고 CLOSED로 닫는다. 이미 CLOSED인 회차도 제공한 회차다. 나머지 DRAFT/OPEN 회차만 취소 대상이다. 취소가 끝나면 모임의 모든 회차가 CLOSED 또는 CANCELED이며 그 뒤에는 바뀌지 않는다. VARIABLE에서는 끝 시각이 지난 OPEN 회차가 제공한 회차다. 끝 시각이 곧 제공의 증거이기 때문이다(2026-12-20 사용자 결정, #326). 그 회차는 CLOSED로 닫고 참가비를 돌려주지 않으며, 끝 시각이 없거나 지나지 않은 OPEN 회차와 DRAFT 회차만 취소·환불한다. VARIABLE의 정상 종료와 보통 취소도 같은 나눔을 써서, 끝내는 방법에 따라 같은 회차의 돈 방향이 바뀌지 않는다. 나눔의 기준 시각은 한 번만 읽고, 운영자 강제 취소는 잠근 뒤 다시 판정한 나눔을 실행에 그대로 넘긴다. DRAFT인데 출석 확정 표지가 붙은 비정상 옛 회차가 있으면 회차 취소를 준비하기 전에 거절하며 알림·돈 이동은 없다.
 
-닫은 회차는 회원 회비 환불에서 이미 제공한 회차로 센다. 그래서 회원 환불은 아직 열리지 않은 회차 몫만 비례로 돌려주고, 닫은 회차 몫은 코스 호스트 정산으로 간다. 8회 코스에 회비 80,000원을 유료 포인트로 낸 회원이 있고 3회를 확정한 뒤 강제 취소하면 환불은 50,000원(바뀌기 전에는 80,000원), 정산 총액은 30,000원(수수료·원천징수 전)이다. 계좌이체를 신고만 하고 아직 확인되지 않은 회원은 비례 환불이 아니라 낸 돈 전액의 반환 요청이다. 노쇼 박탈로 이미 몰수 환불을 받았거나 환불 요청 중인 회원은 코스 비례 환불을 다시 받지 않는다. VARIABLE에는 코스 회비가 없다. 닫은 회차의 참가비는 그 회차 이벤트의 결제라 일반 모임처럼 주간 정산으로 그 회차의 호스트에게 간다([정기모임 정산](F17-10_regular-meeting-settlement_prd.md)).
+닫은 회차는 회원 회비 환불에서 이미 제공한 회차로 센다. 회원마다 등록이 확정된 뒤에 시작한 회차만 센다. 그래서 회원 환불은 아직 열리지 않은 회차 몫만 비례로 돌려주고, 닫은 회차 몫은 코스 호스트 정산으로 간다. 과정이 시작하기 전에 등록해 8회 코스에 회비 80,000원을 유료 포인트로 낸 회원이 있고 3회를 확정한 뒤 강제 취소하면 환불은 50,000원(바뀌기 전에는 80,000원), 정산 총액은 30,000원(수수료·원천징수 전)이다. 계좌이체를 신고만 하고 아직 확인되지 않은 회원은 비례 환불이 아니라 낸 돈 전액의 반환 요청이다. 노쇼 박탈로 이미 몰수 환불을 받았거나 환불 요청 중인 회원은 코스 비례 환불을 다시 받지 않는다. VARIABLE에는 코스 회비가 없다. 닫은 회차의 참가비는 그 회차 이벤트의 결제라 일반 모임처럼 주간 정산으로 그 회차의 호스트에게 간다([정기모임 정산](F17-10_regular-meeting-settlement_prd.md)).
 
 닫은 회차에 따로 걸린 선입금은 정상 종료와 같은 규칙으로 그 회차의 호스트에게 지급한다. 탈퇴한 호스트의 몫은 보류하고, 호스트가 계좌이체로 이미 받은 선입금은 더 지급하지 않는다. 운영자 강제 취소에서 닫은 회차의 선입금 지급 기록에는 그 운영자가 남는다. 지급 규칙은 [회차 선입금 지급](F17-10_regular-meeting-settlement_prd.md#회차-선입금-지급)을 따른다.
 
@@ -69,7 +72,7 @@ force=false에서 FIXED는 시작 시각이 지났지만 OPEN인 회차가 있�
 
 ## 앱 확인·재시도·복귀
 
-상세에서 DRAFT 공개, OPEN 종료/취소/일정 추가, CLOSED VARIABLE 다시 열기를 제공한다. 각 명령 전 타입별 영향과 되돌릴 수 있는지를 설명한다. FIXED 종료 안내는 회차 종료·출석 확정을 먼저 요구한다. 코스 취소의 첫 확인창과 강제 취소 확인창은 출석을 확정한 일정은 제공한 일정으로 보고 그 몫은 환불하지 않는다고 안내하며, 강제 취소 확인은 출석을 확정하지 않은 미마감 회차의 환불 영향을 별도로 보여 준다. VARIABLE의 두 확인창은 끝난 일정은 제공한 일정으로 남고 그 몫은 돌려주지 않으며 끝나지 않은 일정만 취소·환불한다고 안내하고, 강제 확인창 제목은 ‘진행 중인 일정이 있습니다’다.
+상세에서 DRAFT 공개, OPEN 종료/취소/일정 추가, CLOSED VARIABLE 다시 열기를 제공한다. 각 명령 전 타입별 영향과 되돌릴 수 있는지를 설명한다. FIXED 종료 안내는 회차 종료·출석 확정을 먼저 요구한다. 코스 취소의 첫 확인창과 강제 취소 확인창은 회원마다 등록한 뒤에 제공한 일정의 몫만 빼고 돌려준다고 안내하며, 강제 취소 확인은 출석을 확정하지 않은 미마감 회차의 환불 영향을 별도로 보여 준다. VARIABLE의 두 확인창은 끝난 일정은 제공한 일정으로 남고 그 몫은 돌려주지 않으며 끝나지 않은 일정만 취소·환불한다고 안내하고, 강제 확인창 제목은 ‘진행 중인 일정이 있습니다’다.
 
 공개·종료·재개는 세션별 명령 키를 같은 대상에 유지하고 결과가 확정되면 정리한다. 전체 취소는 force를 포함하는 회원 금전 명령 보관 경로를 사용한다. 성공 또는 저장됐을 가능성이 있는 오류는 상세·목록·영향받은 회차를 재조회한다. 상세의 상태 표시와 실제 환불/정산 완료를 분리한다.
 
@@ -78,7 +81,7 @@ force=false에서 FIXED는 시작 시각이 지났지만 OPEN인 회차가 있�
 서버: RegularMeetingController, RegularMeetingPublishCommandService, RegularMeetingEndCommandService, RegularMeetingCourseCommandService, RegularMeetingCourseTransitions, RegularMeetingStatus, RegularMeeting, RegularMeetingVariableAutoCloseScheduler. 앱: regular_meeting_detail_screen.dart, regular_meeting_detail_provider.dart, regular_meeting_api.dart, idempotency_key_holder.dart.
 
 <!-- source-references:start -->
-서버 창구: `RegularMeetingController#publish`, `RegularMeetingController#close`, `RegularMeetingController#cancel`, `RegularMeetingController#reopen`, `RegularMeetingController#changePlace`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `RegularMeetingController#publish`, `RegularMeetingController#close`, `RegularMeetingController#cancel`, `RegularMeetingController#reopen`, `RegularMeetingController#changePlace`, `RegularMeetingController#changeMidJoin`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

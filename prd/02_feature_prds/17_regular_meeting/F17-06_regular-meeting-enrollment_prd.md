@@ -40,7 +40,9 @@ FIXED 전체 과정의 등록을 다룬다. VARIABLE은 [회차 관리](F17-05_r
 | REJECTED | 아니요 | 신청 거절 |
 | FORFEITED | 아니요 | 노쇼 정책에 따른 자격 박탈 |
 
-FIXED·OPEN만 등록할 수 있다. 본체 호스트는 HOST_CANNOT_ENROLL, 신청 제한 회원은 해당 제재 오류로 거절한다. 유료는 prepaymentRequired 또는 양수 가격으로 판정하고 현재 판매 가능한 결제 정책도 검사한다. FORFEITED는 일반 재등록을 거절한다. 다른 비종결 상태는 ALREADY_ENROLLED이며 CANCELED·REJECTED·PAYMENT_EXPIRED는 같은 회원 행을 재사용해 재등록할 수 있다.
+FIXED·OPEN만 등록할 수 있다. 본체 호스트는 HOST_CANNOT_ENROLL, 신청 제한 회원은 해당 제재 오류로 거절한다. 유료는 prepaymentRequired 또는 양수 가격으로 판정하고 현재 판매 가능한 결제 정책도 검사한다. FORFEITED는 일반 재등록을 거절한다. 다른 비종결 상태는 ALREADY_ENROLLED이며 CANCELED·REJECTED·PAYMENT_EXPIRED는 같은 회원 행을 재사용해 재등록할 수 있다. 과정의 회차가 모두 시작했으면 등록·재등록·승인·운영자 승격을 REGULAR_MEETING_NO_REMAINING_SESSION으로 거절하고 자동 승격은 미룬다. 남은 회차는 총 계획 회차에서 이미 시작했고 취소되지 않은 회차를 뺀 수라서, 시작한 회차를 취소하면 다시 는다. 모임 상세는 등록 명령과 같은 판정을 `enroll` 표지로 내려주고, 앱은 이 표지로 신청 버튼과 막힌 까닭을 보인다.
+
+남은 회차가 있으면 과정이 시작된 뒤에도 신청을 받고, 유료 과정은 전체 금액을 낸다. **남은 회차만큼만 받는 참가비와 호스트의 중간 신청 허용은 REGULAR_MEETING_REMAINING_FEE·REGULAR_MEETING_MID_JOIN 출시 범위로 닫혀 있다.** 열면 호스트가 허용하지 않은 과정은 첫 회차가 시작된 뒤의 신청과 재등록을 REGULAR_MEETING_MID_JOIN_CLOSED로 거절하고 자동 승격을 미룬다. 이미 받은 신청의 승인과 납부는 막지 않는다.
 
 기존 대기열을 먼저 승격한 뒤 신규 등록을 판정한다. 정원이 찼거나 남은 대기자가 있으면 WAITING이다. 자리가 있으면 승인제는 PENDING, 승인이 필요 없는 유료는 APPROVED_PENDING_PAYMENT, 무료는 ENROLLED다. 납부 대기 진입 때 현재로부터 72시간의 paymentDueAt과 본체에 연결된 hostBankAccountId를 회원에 저장한다. 기존 대기자가 있는데 새 신청자가 빈자리를 먼저 차지하는 규칙은 아니다.
 
@@ -52,7 +54,7 @@ FIXED·OPEN만 등록할 수 있다. 본체 호스트는 HOST_CANNOT_ENROLL, 신
 
 ## 취소·탈퇴 회원 제거·재확인
 
-본인은 CLOSED/CANCELED가 아닌 모임의 비종결 등록을 취소할 수 있다. ENROLLED의 향후 참석을 해제하고 [정기모임 환불](F17-08_regular-meeting-refund_prd.md)을 같은 명령 흐름에서 호출한다. 좌석 점유 회원이 빠지면 커밋 뒤 승격을 요청한다. 등록 취소 응답은 은행 송금까지 끝났다는 뜻이 아니다.
+본인은 CLOSED/CANCELED가 아닌 모임의 비종결 등록을 취소할 수 있다. ENROLLED의 향후 참석을 해제하고 [정기모임 환불](F17-08_regular-meeting-refund_prd.md)을 같은 명령 흐름에서 호출한다. 본인 등록 조회는 낸 돈이 있으면 지금 취소할 때 돌려받을 금액을 `refundPreview`로 내려주고, 앱의 확인창은 그 금액을 먼저 말한다. 좌석 점유 회원이 빠지면 커밋 뒤 승격을 요청한다. 등록 취소 응답은 은행 송금까지 끝났다는 뜻이 아니다.
 
 remove-withdrawn은 모임이 끝나지 않았고 대상 계정이 실제 탈퇴했으며 진행 중 결제가 없는 경우에만 동작한다. 임의 회원을 강퇴하는 API가 아니다. 앱은 영향을 확인한 뒤 이 명령을 전송한다.
 
@@ -79,7 +81,7 @@ remove-withdrawn은 모임이 끝나지 않았고 대상 계정이 실제 탈퇴
 
 ## 수용 기준과 검증 근거
 
-- **AC-01 등록 대상:** FIXED·OPEN, 호스트 자기 등록 금지, 신청 제한과 유료 공개 조건을 설명한다. 본인 등록 최초 조회 중 양식 비노출, 기존 등록 상태 카드·상세 이동, 재등록 후보 상태와 제출 잠금을 확인한다.
+- **AC-01 등록 대상:** FIXED·OPEN, 남은 회차, 호스트 자기 등록 금지, 신청 제한과 유료 공개 조건을 설명한다. 본인 등록 최초 조회 중 양식 비노출, 기존 등록 상태 카드·상세 이동, 재등록 후보 상태와 제출 잠금을 확인한다.
 - **AC-02 좌석 상태:** PENDING·APPROVED_PENDING_PAYMENT·ENROLLED만 좌석을 점유한다.
 - **AC-03 승인과 납부:** 승인 여부를 먼저 판정하고 무료·유료 등록 완료 시점을 구분한다.
 - **AC-04 대기 순서:** 기존 대기자를 우선하며 승격 결과도 승인·납부 규칙을 따른다.

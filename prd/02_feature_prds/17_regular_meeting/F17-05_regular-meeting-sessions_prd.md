@@ -23,7 +23,7 @@ FIXED는 본체 단위 등록·결제이며 회차 가격은 0이고 단독 신�
 
 단건·대체 입력은 title, description, startTime, endTime, baseCapacity, price, refundPolicyCode, refundDeadlineHours다. 반복은 시작/종료 대신 firstStartTime/firstEndTime, cadence, count를 받는다. 금액은 서버 BigDecimal, 앱 double?이며 원화 입력은 정수로 검증한다. 앱의 대체 요청은 전용 ReplaceParam을 사용한다.
 
-제목은 공백 아닌 최대 200자, 시작은 현재 이후, 종료는 시작보다 뒤여야 한다. 정원 override를 보냈다면 1 이상이어야 한다. FIXED는 override 자체를 거절하고 본체 정원을 사용한다. VARIABLE은 본체 정원이 0이므로 양수 회차 정원을 제공해야 한다. 생성·대체는 현재 모임 호스트, DRAFT/OPEN 상태, 호스팅 제재 없음이 필요하다.
+제목은 공백 아닌 최대 200자, 시작은 현재 이후, 종료는 시작보다 뒤여야 한다. 시작 시각은 모임 행을 잠근 뒤에 다시 본다. 앞선 요청을 기다리는 사이 시작 시각이 지났으면 INVALID_INPUT으로 거절하고, 반복 생성은 하나라도 지났으면 아무 회차도 만들지 않는다. 정원 override를 보냈다면 1 이상이어야 한다. FIXED는 override 자체를 거절하고 본체 정원을 사용한다. VARIABLE은 본체 정원이 0이므로 양수 회차 정원을 제공해야 한다. 생성·대체는 현재 모임 호스트, DRAFT/OPEN 상태, 호스팅 제재 없음이 필요하다.
 
 ## 반복 생성의 현재 범위
 
