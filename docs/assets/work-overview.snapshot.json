@@ -1683,7 +1683,7 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "a2a76935ed2d66045701d77a7fb268ae449021b3cabcafc80614c5be6e06c6d8",
+  "sourceDigest": "f47c33e4e4ed6e18789869c0b20bc8c66f48fa38a4d6a801afb38f2665ebdc37",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
@@ -1810,14 +1810,14 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-26T07:43:20+09:00",
+    "updatedAt": "2026-12-26T08:17:26+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "237f17ba64bf15b7463da7cc36c57ec58dfbd801",
+    "sourceCommit": "9eb5b2bbcadd3b1f638f15504db72165d85260bc",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "1c39d89e0fc127fa13d657c93d6ae076d7bf30f77b87e0725d22dfb32d28043b",
-    "worklistSha256": "36caf27ccc98799b90e87c512667e951e8aa2ee8638b79ef69de05cfe5d7cc57",
+    "worklistSha256": "5d02189a745bd2cb962c4a68bfd5c5ed52c50e2ae107e6e2201928f6a1a676f6",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "36caf27ccc98799b90e87c512667e951e8aa2ee8638b79ef69de05cfe5d7cc57",
+      "docs/plan/WORKLIST.md": "5d02189a745bd2cb962c4a68bfd5c5ed52c50e2ae107e6e2201928f6a1a676f6",
       "docs/plan/NEXT_WORK.md": "1c39d89e0fc127fa13d657c93d6ae076d7bf30f77b87e0725d22dfb32d28043b",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
@@ -1921,7 +1921,7 @@
     {
       "name": "성향·관계·피드백을 되돌려 보여 주기",
       "state": "네 단계를 모두 만들고 확인을 마쳤습니다(2026-12-26). 원격 `main` 과 운영에는 아직 없습니다.",
-      "remaining": "원격 `main` 에 원래 있던 앱 테스트 실패 하나를 풀 목록 한 줄(체크리스트 5-3)과 원격 `main` 에 올릴지의 사용자 결정, [배포](NEXT_DEPLOY.md#아직-원격-main-에-올리지-않은-것)(운영 SQL 하나), 앱, 실기기."
+      "remaining": "원격 `main` 에 올릴지의 사용자 결정, [배포](NEXT_DEPLOY.md#아직-원격-main-에-올리지-않은-것)(운영 SQL 하나), 앱, 실기기."
     },
     {
       "name": "모임 위반 제한",
