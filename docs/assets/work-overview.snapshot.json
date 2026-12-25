@@ -1664,26 +1664,26 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "c1b611db5"
+      "commit": "c777bdf54"
     },
     {
       "name": "관리자 API",
-      "commit": "c1b611db5"
+      "commit": "c777bdf54"
     },
     {
       "name": "앱",
-      "commit": "27f3f36ad"
+      "commit": "7158651ee"
     },
     {
       "name": "관리자 웹",
-      "commit": "3674bd3"
+      "commit": "907c705"
     },
     {
       "name": "실시간",
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "8d1cd1f93503c05b9beda7fe5b85886f50f242c1686c4dc070c20524710707b1",
+  "sourceDigest": "f34721a0e6ec9f0e9cc8b8bfd55a8f2ba038f3a84f26d916bf298da02f153d83",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
@@ -1810,19 +1810,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-25T23:04:22+09:00",
+    "updatedAt": "2026-12-25T23:08:32+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "3250c27fd53d88c69d90d214ad2ac33aef16b46f",
+    "sourceCommit": "cebc60abc1d2bb346254130ab5b4d7c4efc52744",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "1c39d89e0fc127fa13d657c93d6ae076d7bf30f77b87e0725d22dfb32d28043b",
-    "worklistSha256": "644ee0a8c66ba77b9e4a1df630465b36efc486c5504fa9b772aedfce9672b09b",
+    "worklistSha256": "52058f3deec4df4645bfd4e7ab7bf11007dd59dc93404d6351b46d6afd0214fb",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "644ee0a8c66ba77b9e4a1df630465b36efc486c5504fa9b772aedfce9672b09b",
+      "docs/plan/WORKLIST.md": "52058f3deec4df4645bfd4e7ab7bf11007dd59dc93404d6351b46d6afd0214fb",
       "docs/plan/NEXT_WORK.md": "1c39d89e0fc127fa13d657c93d6ae076d7bf30f77b87e0725d22dfb32d28043b",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "02749b8af0f02a3ec3a01f04619394507bf01e22d2ffdada3b85c66021c460ab",
+      "docs/plan/NEXT_DEPLOY.md": "b2e61df1507322361cf3c706c1cee6a3b0890c56ed076045342a0fbddaf58e5c",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
@@ -1876,7 +1876,7 @@
     {
       "name": "아직 아무도 끝까지 보지 않은 시나리오",
       "state": "결함 열두 가지(#478~#489)의 고침이 서버와 관리자 웹은 운영에 나갔습니다(2026-12-25 19시 23분. 서버 `acd64d894`, 관리자 웹 `69c53a7`). 앱(`67c8dd09f`)은 Android 37번으로 나갔습니다(21시 5분).",
-      "remaining": "2026-12-25 에 정한 여덟 가지([계획](SCENARIO_GAPS_2026-12-25/DECISION_PLAN.md))는 [모두 만들었고](SCENARIO_GAPS_2026-12-25/DECISION_PLAN.md#6-만든-결과)(#490~#497) 원격 `main` 에 올리는 허락을 기다립니다, 나머지 빠진 시나리오를 써 보기, 운영의 공휴일 표가 비어 있어 관리자 화면에서 넣기."
+      "remaining": "2026-12-25 에 정한 여덟 가지([계획](SCENARIO_GAPS_2026-12-25/DECISION_PLAN.md))는 [모두 만들었고](SCENARIO_GAPS_2026-12-25/DECISION_PLAN.md#6-만든-결과)(#490~#497) 원격 `main` 에 있습니다(서버 `c777bdf54`, 앱 `7158651ee`, 관리자 웹 `907c705`). [다음 배포](NEXT_DEPLOY.md)와 Android 38번, 에뮬레이터와 실기기에서 써 보기가 남았습니다. 그 밖에 남은 것: 나머지 빠진 시나리오를 써 보기, 운영의 공휴일 표가 비어 있어 관리자 화면에서 넣기."
     },
     {
       "name": "플랜 편집기에서 글쓰기가 끊기는 곳",

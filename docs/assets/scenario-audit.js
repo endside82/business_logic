@@ -4,14 +4,14 @@ window.SCENARIO_AUDIT = {
   "sourceReferenceCheck": {
     "method": "exact-controller-method-and-http-route",
     "endpointIdentityChecked": true,
-    "sourceRevision": "c1b611db59a87d49f9474056d0809360f6adb7d3"
+    "sourceRevision": "c777bdf5497b0879159bc8ec38964fa48910e9b5"
   },
   "countingNote": "시나리오 1,276개는 상세 시나리오 문서 117개에서 식별한 제목 수이고, 상세 시나리오 문서가 없는 기능 58개는 0으로 센다. 어느 숫자도 테스트 통과율의 분모로 쓰지 않는다.",
   "totals": {
     "features": 175,
     "documentedScenarioItems": 1276,
     "definedFeatures": 117,
-    "automatedTestFilesScanned": 6165,
+    "automatedTestFilesScanned": 6173,
     "journeyFilesScanned": 432,
     "unitScenarioDocuments": 117,
     "directlyLinkedAutomatedTests": 75,
@@ -6537,8 +6537,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/publish",
-                "targetLine": 174,
-                "methodLine": 175
+                "targetLine": 175,
+                "methodLine": 176
               }
             ]
           },
@@ -6554,8 +6554,8 @@ window.SCENARIO_AUDIT = {
                 "method": "publishClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/publish",
-                "targetLine": 174,
-                "methodLine": 175
+                "targetLine": 175,
+                "methodLine": 176
               }
             ]
           },
@@ -6571,8 +6571,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/cancel",
-                "targetLine": 199,
-                "methodLine": 200
+                "targetLine": 200,
+                "methodLine": 201
               }
             ]
           },
@@ -6588,8 +6588,8 @@ window.SCENARIO_AUDIT = {
                 "method": "cancelClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/cancel",
-                "targetLine": 199,
-                "methodLine": 200
+                "targetLine": 200,
+                "methodLine": 201
               }
             ]
           },
@@ -6605,8 +6605,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modifyClubEvent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 133,
-                "methodLine": 134
+                "targetLine": 134,
+                "methodLine": 135
               }
             ]
           },
@@ -6622,8 +6622,8 @@ window.SCENARIO_AUDIT = {
                 "method": "modifyClubEvent",
                 "httpMethod": "PATCH",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 133,
-                "methodLine": 134
+                "targetLine": 134,
+                "methodLine": 135
               }
             ]
           },
@@ -6639,8 +6639,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteClubEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 157,
-                "methodLine": 158
+                "targetLine": 158,
+                "methodLine": 159
               }
             ]
           },
@@ -6656,8 +6656,8 @@ window.SCENARIO_AUDIT = {
                 "method": "deleteClubEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 157,
-                "methodLine": 158
+                "targetLine": 158,
+                "methodLine": 159
               }
             ]
           },
@@ -6673,8 +6673,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events",
-                "targetLine": 87,
-                "methodLine": 88
+                "targetLine": 88,
+                "methodLine": 89
               }
             ]
           },
@@ -6690,8 +6690,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events",
-                "targetLine": 87,
-                "methodLine": 88
+                "targetLine": 88,
+                "methodLine": 89
               }
             ]
           },
@@ -6707,8 +6707,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUpcomingClubEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/upcoming",
-                "targetLine": 102,
-                "methodLine": 103
+                "targetLine": 103,
+                "methodLine": 104
               }
             ]
           },
@@ -6724,8 +6724,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getUpcomingClubEvents",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/upcoming",
-                "targetLine": 102,
-                "methodLine": 103
+                "targetLine": 103,
+                "methodLine": 104
               }
             ]
           },
@@ -6741,8 +6741,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 117,
-                "methodLine": 118
+                "targetLine": 118,
+                "methodLine": 119
               }
             ]
           },
@@ -6758,8 +6758,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEvent",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}",
-                "targetLine": 117,
-                "methodLine": 118
+                "targetLine": 118,
+                "methodLine": 119
               }
             ]
           },
@@ -6775,8 +6775,8 @@ window.SCENARIO_AUDIT = {
                 "method": "joinClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees",
-                "targetLine": 226,
-                "methodLine": 227
+                "targetLine": 227,
+                "methodLine": 228
               }
             ]
           },
@@ -6792,8 +6792,8 @@ window.SCENARIO_AUDIT = {
                 "method": "joinClubEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees",
-                "targetLine": 226,
-                "methodLine": 227
+                "targetLine": 227,
+                "methodLine": 228
               }
             ]
           },
@@ -6809,8 +6809,8 @@ window.SCENARIO_AUDIT = {
                 "method": "leaveClubEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees/me",
-                "targetLine": 253,
-                "methodLine": 254
+                "targetLine": 254,
+                "methodLine": 255
               }
             ]
           },
@@ -6826,8 +6826,8 @@ window.SCENARIO_AUDIT = {
                 "method": "leaveClubEvent",
                 "httpMethod": "DELETE",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees/me",
-                "targetLine": 253,
-                "methodLine": 254
+                "targetLine": 254,
+                "methodLine": 255
               }
             ]
           },
@@ -6843,8 +6843,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventAttendees",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees",
-                "targetLine": 286,
-                "methodLine": 287
+                "targetLine": 287,
+                "methodLine": 288
               }
             ]
           },
@@ -6860,8 +6860,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventAttendees",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/{eventId}/attendees",
-                "targetLine": 286,
-                "methodLine": 287
+                "targetLine": 287,
+                "methodLine": 288
               }
             ]
           },
@@ -6877,8 +6877,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventCalendar",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/calendar",
-                "targetLine": 304,
-                "methodLine": 305
+                "targetLine": 305,
+                "methodLine": 306
               }
             ]
           },
@@ -6894,8 +6894,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventCalendar",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/calendar",
-                "targetLine": 304,
-                "methodLine": 305
+                "targetLine": 305,
+                "methodLine": 306
               }
             ]
           },
@@ -6911,8 +6911,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventStatistics",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/statistics",
-                "targetLine": 320,
-                "methodLine": 321
+                "targetLine": 321,
+                "methodLine": 322
               }
             ]
           },
@@ -6928,8 +6928,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getClubEventStatistics",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/statistics",
-                "targetLine": 320,
-                "methodLine": 321
+                "targetLine": 321,
+                "methodLine": 322
               }
             ]
           },
@@ -6945,8 +6945,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addRecurringEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/recurring",
-                "targetLine": 337,
-                "methodLine": 338
+                "targetLine": 338,
+                "methodLine": 339
               }
             ]
           },
@@ -6962,8 +6962,8 @@ window.SCENARIO_AUDIT = {
                 "method": "addRecurringEvent",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/clubs/{clubId}/events/recurring",
-                "targetLine": 337,
-                "methodLine": 338
+                "targetLine": 338,
+                "methodLine": 339
               }
             ]
           },
@@ -6979,8 +6979,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecurringEventTemplates",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/recurring",
-                "targetLine": 356,
-                "methodLine": 357
+                "targetLine": 357,
+                "methodLine": 358
               }
             ]
           },
@@ -6996,8 +6996,8 @@ window.SCENARIO_AUDIT = {
                 "method": "getRecurringEventTemplates",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/clubs/{clubId}/events/recurring",
-                "targetLine": 356,
-                "methodLine": 357
+                "targetLine": 357,
+                "methodLine": 358
               }
             ]
           }
@@ -8835,8 +8835,8 @@ window.SCENARIO_AUDIT = {
                 "method": "purchaseTicket",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/hosting-tickets/purchase",
-                "targetLine": 51,
-                "methodLine": 52
+                "targetLine": 52,
+                "methodLine": 53
               }
             ]
           },

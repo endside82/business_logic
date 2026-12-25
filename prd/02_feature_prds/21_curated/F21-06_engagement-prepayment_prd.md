@@ -76,6 +76,8 @@ engagement가 있으면 PAID이고 아직 applicationType이 없는 계약금을
 
 배정 취소는 별도 업무다. 실제 배정 eventId·호스트 권한·열린 분쟁 없음·허용 상태 전이를 검사하고 CANCELED로 바꾼다. 금전 종료 범위를 잠근 뒤 PAID·미적용 계약금이 있으면 제공자 수익으로 적용·승인하고 applicationType=FORFEIT_TO_PROVIDER로 기록한다. 계약금을 납부자에게 반환하는 함수가 아니다. 이어 참가자 과금 종료 처리를 실행한다. 참가자 납부 반환과 제공자 계약금 귀속을 하나의 환불로 합치지 않는다.
 
+모임 취소로 배정이 끝날 때도 계약금은 같은 규칙으로 제공자에게 귀속한다. 취소 미리보기의 serviceDepositForfeitAmount가 그 합계다.
+
 ## 코드 위치
 
 <!-- source-references:start -->
