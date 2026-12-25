@@ -1683,7 +1683,7 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "68ec0e48d044cc69fac9fd44d38bdfaa6aa0b38ac7310da4f93bcc99d63d3aff",
+  "sourceDigest": "42a087d860a7e5d8bc38b750900b8af5a2e92eba294d295c5e03636241bf61bd",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
@@ -1810,14 +1810,14 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-26T02:21:11+09:00",
+    "updatedAt": "2026-12-26T02:22:55+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "938ff983bdee48d29c069a596192db873f3af42c",
+    "sourceCommit": "1cca40f4d50a9f58a6fbbfcdf57dde23be3dc4e1",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "1c39d89e0fc127fa13d657c93d6ae076d7bf30f77b87e0725d22dfb32d28043b",
-    "worklistSha256": "7354b19d8dfba7c253e98cb2cf87fcf8de1f4c623f58df52f823738e8d06234a",
+    "worklistSha256": "0285aadda0d487f4644cc52b24923a819f21261ed358ef737057f73e722a0027",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "7354b19d8dfba7c253e98cb2cf87fcf8de1f4c623f58df52f823738e8d06234a",
+      "docs/plan/WORKLIST.md": "0285aadda0d487f4644cc52b24923a819f21261ed358ef737057f73e722a0027",
       "docs/plan/NEXT_WORK.md": "1c39d89e0fc127fa13d657c93d6ae076d7bf30f77b87e0725d22dfb32d28043b",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
@@ -1911,7 +1911,7 @@
     {
       "name": "접수에 남아 있던 버그",
       "state": "원격 `main` 에 있고 운영에는 없습니다(2026-12-25. 서버 `fcba6cc64`, 앱 `b53864474`, AI 도구 `eb47601`. #377 은 2026-12-26 서버 `a8d86c980`, 앱 `c7cb5c565`, #402 는 같은 날 서버 `8d643ba38`, 앱 `62c413837`).",
-      "remaining": "서버 배포, 앱 새 판, 실제 휴대전화. 정할 것: 운영팀이 환불했을 때의 참석 취소 알림(#476), 읽기 DB 를 따로 둘 때의 판정(#399)."
+      "remaining": "서버 배포, 앱 새 판, 실제 휴대전화. 정할 것: 읽기 DB 를 따로 둘 때의 판정(#399)."
     },
     {
       "name": "관리자 명령이 두 번 반영되는 문제",
