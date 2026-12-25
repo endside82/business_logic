@@ -53,7 +53,7 @@
 
 발송 POST /api/v1/clubs/{id}/invitations는 InviteParam(userId, message)을 받고 201 ClubWaitlistVo다. 현재 Flutter API는 반환 본문을 사용하지 않고 void로 처리한다. 서버는 양수 대상 번호·본인 초대 금지·메시지 최대 500자, ACTIVE 클럽·유효 운영진·정원·BUSINESS 구독의 MEMBER_INVITE 허용을 검사한다.
 
-대상이 기존 회원이거나 존재하지 않거나 활동 불가이면 거절한다. 검색 숨김/낯선 사람 숨김 대상은 USER_NOT_FOUND, 개인 차단 관계는 CLUB_INVITATION_BLOCKED, 진행 중 유효 초대는 CLUB_ALREADY_INVITED, BAN 행은 CLUB_BANNED다. 구독 제한의 현재 오류는 CLUB_SUBSCRIPTION_FEATURE_BLOCKED이며 과거 CLUB_SUBSCRIPTION_EXPIRED로 대체해 적지 않는다.
+대상이 기존 회원이거나 존재하지 않거나 활동 불가이면 거절한다. 검색 숨김/낯선 사람 숨김 대상은 USER_NOT_FOUND, 개인 차단 관계는 CLUB_INVITATION_BLOCKED(앱 문구는 까닭을 밝히지 않는 ‘지금 초대할 수 없는 회원이에요.’), 진행 중 유효 초대는 CLUB_ALREADY_INVITED, BAN 행은 CLUB_BANNED다. 구독 제한의 현재 오류는 CLUB_SUBSCRIPTION_FEATURE_BLOCKED이며 과거 CLUB_SUBSCRIPTION_EXPIRED로 대체해 적지 않는다.
 
 만료된 기존 PENDING 초대는 EXPIRED로 보존한 뒤 새 초대를 만들고 새 기한은 현재+7일이다. 초대 생성 알림은 수신자에게 waitId와 클럽 번호를 담아 요청한다. 이 창구에는 가입·강퇴의 필수 Idempotency-Key 계약이 없으며, 기존 유효 초대 중복 거절을 같은 명령 영수증 재생이라고 설명하지 않는다.
 
@@ -69,9 +69,9 @@ POST /api/v1/clubs/{id}/invitations/{invitationId}/cancel은 200 ClubWaitlistVo�
 
 초대함은 50개씩 읽고 추가 페이지 실패에 재시도를 제공한다. 초대 상세는 클럽 소개·운영 규칙·메시지·가입비·기한·현재 상태를 표시한다. actionable이 참이고 자료가 로딩/오류 상태가 아닐 때만 수락·거절을 제공한다. status만으로 PENDING을 실행 가능하다고 단정하지 않는다.
 
-서버 actionCode는 종결 상태/결정 사유, 만료, 클럽 운영 불가, 계정 제한, BAN, 이미 회원, 개인 차단, 정원 순으로 현재 가능 여부를 설명한다. 정원 초과 CLUB_FULL은 지금 수락할 수 없다는 뜻이며 자동 CANCELLED가 아니다. 기한이 지났다면 조회 응답에 EXPIRED를 표현할 수 있으나 조회만으로 저장 행을 종결한 것은 아니다.
+서버 actionCode는 종결 상태/결정 사유, 만료, 클럽 운영 불가, 계정 제한, BAN, 이미 회원, 정원 순으로 현재 가능 여부를 설명한다. 정원 초과 CLUB_FULL은 지금 수락할 수 없다는 뜻이며 자동 CANCELLED가 아니다. 기한이 지났다면 조회 응답에 EXPIRED를 표현할 수 있으나 조회만으로 저장 행을 종결한 것은 아니다.
 
-수락 POST /api/v1/clubs/{id}/invitations/{invitationId}/accept는 선택 InvitationAcceptParam.expectedMemberFee를 받고 200 ClubInvitationVo다. 본인 수신 초대를 잠가 이미 끝났으면 해당 결과를 반환하고 만료면 EXPIRED로 종결한다. 비활성 클럽·BAN·초대자와 차단 관계·이미 회원이면 CANCELLED와 해당 사유로 닫는다. 계정 활동 가능·정원은 별도로 검사한다.
+수락 POST /api/v1/clubs/{id}/invitations/{invitationId}/accept는 선택 InvitationAcceptParam.expectedMemberFee를 받고 200 ClubInvitationVo다. 본인 수신 초대를 잠가 이미 끝났으면 해당 결과를 반환하고 만료면 EXPIRED로 종결한다. 비활성 클럽·BAN·이미 회원이면 CANCELLED와 해당 사유로 닫는다. 이미 받은 초대는 초대자와 차단한 사이여도 수락할 수 있다. 전에 차단을 사유로 취소된 초대는 까닭 없이 취소됨으로 보인다. 계정 활동 가능·정원은 별도로 검사한다.
 
 BUSINESS의 양수 가입비는 현재 금액과 expectedMemberFee가 정확히 같아야 한다. 누락/변경이면 CLUB_INVITATION_FEE_CONFIRMATION_REQUIRED다. 앱은 수락 전 금액 확인 창을 열고, 확인 뒤 계정·현재 화면·초대/클럽 번호·종류·금액·actionable을 다시 검사한다. 이전 확인으로 바뀐 금액을 보내지 않는다. 오류 뒤 상세를 다시 읽고 현재 금액으로 재확인한다.
 
@@ -108,7 +108,7 @@ BUSINESS의 양수 가입비는 현재 금액과 expectedMemberFee가 정확히 
 - **AC-10 새 초대:** 기존 만료 이력을 보존하고 새7일 기한·수신자 알림 요청을 처리한다.
 - **AC-11 운영 취소:** 현재 운영진이 확인 후 같은 초대 번호로 보내고 실제 최종 상태로 알린다.
 - **AC-12 받은 이력:** 본인 초대만 읽고 status와 actionCode/actionable을 구분한다.
-- **AC-13 수락 종결:** 만료/불가클럽/BAN/차단/이미회원과 정원 보류를 구분한다.
+- **AC-13 수락 종결:** 만료/불가클럽/BAN/이미회원과 정원 보류를 구분하고, 초대자와의 개인 차단으로는 닫지 않는다.
 - **AC-14 비용 재확인:** 양수 BUSINESS 가입비의 기대 금액을 검사하고 변경 뒤 새 확인을 요구한다.
 - **AC-15 수락 처리:** 회원·비용·ACCEPTED와 초대자 알림 요청을 처리하고 실제 수신 증거와 구분한다.
 - **AC-16 거절 결과:** DECLINED 이력·초대자 알림 요청을 남기며 기존 종결 결과를 그대로 처리한다.

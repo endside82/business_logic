@@ -1621,7 +1621,7 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "0467e6093151f9f9d8341ad4ae4b39771db28e511c5457be834153a6bb8fcc85",
+  "sourceDigest": "4a4deefb4c2e371354ae480dc6b589ef369ad05e81dcd704e1a467b03c56d70f",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1748,21 +1748,21 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-25T13:39:13+09:00",
-    "sourceBranch": "main",
-    "sourceCommit": "a48631b53b46124208cb882326696ad7933e4cf2",
+    "updatedAt": "2026-12-25T13:59:18+09:00",
+    "sourceBranch": "w/club-block",
+    "sourceCommit": "bb4ef09b1f9ad350cc998f34836f2b842b7cb7a7",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "0b85fc6865282c60fb67a78ba3edba4c41a5e56d1caff9f835dcdd6d9b17a735",
-    "worklistSha256": "cd4cadb144b2031ede6c96edb991d7cc4b504f5f244893b48f08cb4ae875c605",
+    "worklistSha256": "101740f3158fa2cce0a452091e488f6caba399a4ae4c95bc7eaa770d2eac3ec9",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "cd4cadb144b2031ede6c96edb991d7cc4b504f5f244893b48f08cb4ae875c605",
+      "docs/plan/WORKLIST.md": "101740f3158fa2cce0a452091e488f6caba399a4ae4c95bc7eaa770d2eac3ec9",
       "docs/plan/NEXT_WORK.md": "0b85fc6865282c60fb67a78ba3edba4c41a5e56d1caff9f835dcdd6d9b17a735",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "6e7bd19ddf9431a5db2fc2b3ac47646926bd9bdd47675311d464c0629f96191d",
+      "docs/plan/NEXT_DEPLOY.md": "4a99ca2d12ae7a7496c0befb70cf2fb09698a3da8ed4f40e4f04627b71f2caec",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
-      "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "579bb9f7613c5dd3bb95ba4dcc0b03f654736efd93dd22749cec0764cab678d1"
+      "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
     "method": "작업 목록에 기록한 변경과 운영 서버의 배포 묶음, 실제 배포·운영 근거 파일을 대조했습니다. 실기기로 확인할 항목은 별도로 표시했습니다.",
     "regenerate": "python3 verification/refresh_work_overview.py",
@@ -1833,8 +1833,8 @@
     },
     {
       "name": "클럽 안의 개인 차단",
-      "state": "시작 전(2026-12-25). 정할 것 여덟은 모두 정했습니다.",
-      "remaining": "서버, 앱, 확인, 원격 `main` 반영."
+      "state": "원격 `main` 에 있고 운영에는 없습니다(2026-12-25. 서버 `82d23e3b5`, 앱 `4d0e354de`, AI 도구 `2b1142b`).",
+      "remaining": "서버 배포, 그 뒤 앱 새 판, 실기기."
     },
     {
       "name": "성향·관계·피드백을 되돌려 보여 주기",

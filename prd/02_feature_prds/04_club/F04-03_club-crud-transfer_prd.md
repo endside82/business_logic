@@ -85,7 +85,7 @@ PATCH /api/v1/clubs/{id}는 ClubModParam을 받아 200 ClubVo를 반환한다. �
 
 ## 소유권 제안과 요청 목록
 
-POST /api/v1/clubs/{id}/transfer-ownership은 newOwnerId·선택 message·reauthentication을 받고 201 ClubOwnershipTransferVo를 반환한다. ACTIVE 클럽의 현재 소유자여야 하며 운영자 중지 조건도 검사한다. 대상은 다른 현재 회원·활성 계정이어야 하고 양쪽 차단 관계가 없어야 한다. 메시지 상한은 500자다.
+POST /api/v1/clubs/{id}/transfer-ownership은 newOwnerId·선택 message·reauthentication을 받고 201 ClubOwnershipTransferVo를 반환한다. ACTIVE 클럽의 현재 소유자여야 하며 운영자 중지 조건도 검사한다. 대상은 다른 현재 회원·활성 계정이어야 한다. 두 회원 사이의 개인 차단은 보지 않는다. 메시지 상한은 500자다.
 
 소유자를 재인증하고 책임 요약을 저장한 PROPOSED 요청을 만들며 유효기간은 7일이다. 같은 소유자가 같은 대상으로 아직 유효한 제안을 다시 하면 기존 요청을 반환하고, 다른 대상의 진행 중 요청은 거절한다. 만료된 요청은 닫은 뒤 새 제안을 만들 수 있다. 제안은 역할을 바꾸지 않는다.
 
@@ -99,7 +99,7 @@ GET /api/v1/clubs/ownership-transfers/me는 보낸 사람 또는 받는 사람�
 
 책임 화면은 구독·갱신 가격, 유료/무료 기금과 상계, 미수금, 진행 인출, 미정산, 신고·분쟁·제재·예정 이벤트 수와 개인정보 책임을 다룬다. 진행 인출·미정산·같은 통화 기금으로 상계한 뒤 남는 미수금은 수락을 막는다. 신고·분쟁·제재·예정 이벤트는 책임 요약 항목이며 그 수가 양수라는 사실만으로 같은 보류 조건이 되지는 않는다.
 
-서버는 현재 소유자·클럽 상태·대상 회원·활성 계정·차단·운영 중지·요청 버전과 만료를 다시 검사한다. 허용되면 기금으로 미수금을 상계하고 옛 OWNER를 ADMIN으로 바꾸며 위임 권한 비트를 지운다. 새 회원은 OWNER가 되고 클럽 ownerId가 바뀐다. 옛 소유자의 구독은 환불 없이 종료하고 자동 갱신을 끈다.
+서버는 현재 소유자·클럽 상태·대상 회원·활성 계정·운영 중지·요청 버전과 만료를 다시 검사한다. 허용되면 기금으로 미수금을 상계하고 옛 OWNER를 ADMIN으로 바꾸며 위임 권한 비트를 지운다. 새 회원은 OWNER가 되고 클럽 ownerId가 바뀐다. 옛 소유자의 구독은 환불 없이 종료하고 자동 갱신을 끈다.
 
 수동 갱신은 수락 중 새 청구 없이 넘겨받는다. 자동 갱신은 요금제 선택이 필요하며 기존 클럽 기간이 남아 있으면 그 만료를 이어 새 청구 없이 설정한다. 기간이 없으면 선택 요금제의 첫 구독 처리를 호출한다. 수락 내부의 ACCEPTED를 거쳐 같은 트랜잭션에서 EFFECTIVE를 저장하므로 일반 회원에게 별도 완료 버튼을 요구하지 않는다.
 
@@ -109,7 +109,7 @@ GET /api/v1/clubs/ownership-transfers/me는 보낸 사람 또는 받는 사람�
 
 받는 회원의 decline과 보낸 소유자의 cancel은 expectedVersion과 선택 메시지를 받아 처리한다. 이미 PROPOSED가 아닌 요청은 현재 결과를 돌려준다. 따라서 취소를 눌렀더라도 서버가 EFFECTIVE를 반환하면 실제 이전 완료로 표시해야 한다. 만료 시각을 넘긴 결정은 EXPIRED로 닫고, 만료 작업도 잠금 후 현재 상태·시각을 재확인해 양쪽에 안내한다.
 
-응답에는 status와 별개로 actionCode·canAccept·canDecline·canCancel·refreshRequired·cancelledBySystem이 있다. 아직 저장 상태가 PROPOSED여도 현재 클럽·소유자·대상·차단·만료 조건에 따라 행동할 수 없을 수 있다. EFFECTIVE의 refreshRequired에 따라 회원 권한·내 클럽·기금을 다시 읽고, 요청 목록·건수·메뉴 기록도 갱신한다. 수락 결과가 반영됐을 수 있는 오류에서도 관련 갱신을 요청한다.
+응답에는 status와 별개로 actionCode·canAccept·canDecline·canCancel·refreshRequired·cancelledBySystem이 있다. 아직 저장 상태가 PROPOSED여도 현재 클럽·소유자·대상·만료 조건에 따라 행동할 수 없을 수 있다. EFFECTIVE의 refreshRequired에 따라 회원 권한·내 클럽·기금을 다시 읽고, 요청 목록·건수·메뉴 기록도 갱신한다. 수락 결과가 반영됐을 수 있는 오류에서도 관련 갱신을 요청한다.
 
 운영자 비상 승계는 일반 회원의 제안·수락과 별도 명령이다. 운영 기록에 묶어 대상 자격과 보류 조건을 검사한 후 새 소유자 청구 없이 EFFECTIVE를 남기고 기존 제안을 닫는다. 운영자 화면·외부 재인증·실제 청구 실행을 이번 일반 앱 문서 대조에서 검증했다고 확대하지 않는다.
 
