@@ -11,7 +11,7 @@ window.SCENARIO_AUDIT = {
     "features": 175,
     "documentedScenarioItems": 1276,
     "definedFeatures": 117,
-    "automatedTestFilesScanned": 6113,
+    "automatedTestFilesScanned": 6165,
     "journeyFilesScanned": 432,
     "unitScenarioDocuments": 117,
     "directlyLinkedAutomatedTests": 75,

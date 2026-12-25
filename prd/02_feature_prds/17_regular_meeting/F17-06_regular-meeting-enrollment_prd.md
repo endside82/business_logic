@@ -42,7 +42,7 @@ FIXED 전체 과정의 등록을 다룬다. VARIABLE은 [회차 관리](F17-05_r
 
 FIXED·OPEN만 등록할 수 있다. 본체 호스트는 HOST_CANNOT_ENROLL, 신청 제한 회원은 해당 제재 오류로 거절한다. 유료는 prepaymentRequired 또는 양수 가격으로 판정하고 현재 판매 가능한 결제 정책도 검사한다. FORFEITED는 일반 재등록을 거절한다. 다른 비종결 상태는 ALREADY_ENROLLED이며 CANCELED·REJECTED·PAYMENT_EXPIRED는 같은 회원 행을 재사용해 재등록할 수 있다. 과정의 회차가 모두 시작했으면 등록·재등록·승인·운영자 승격을 REGULAR_MEETING_NO_REMAINING_SESSION으로 거절하고 자동 승격은 미룬다. 남은 회차는 총 계획 회차에서 이미 시작했고 취소되지 않은 회차를 뺀 수라서, 시작한 회차를 취소하면 다시 는다. 모임 상세는 등록 명령과 같은 판정을 `enroll` 표지로 내려주고, 앱은 이 표지로 신청 버튼과 막힌 까닭을 보인다.
 
-남은 회차가 있으면 과정이 시작된 뒤에도 신청을 받고, 유료 과정은 전체 금액을 낸다. **남은 회차만큼만 받는 참가비와 호스트의 중간 신청 허용은 REGULAR_MEETING_REMAINING_FEE·REGULAR_MEETING_MID_JOIN 출시 범위로 닫혀 있다.** 열면 호스트가 허용하지 않은 과정은 첫 회차가 시작된 뒤의 신청과 재등록을 REGULAR_MEETING_MID_JOIN_CLOSED로 거절하고 자동 승격을 미룬다. 이미 받은 신청의 승인과 납부는 막지 않는다.
+**과정이 시작된 뒤에는 호스트가 허용한 과정만 신청을 받고, 유료 과정은 남은 회차만큼만 낸다(2026-12-25부터, 출시 범위 REGULAR_MEETING_REMAINING_FEE·REGULAR_MEETING_MID_JOIN).** 호스트가 허용하지 않은 과정은 첫 회차가 시작된 뒤의 신청과 재등록을 REGULAR_MEETING_MID_JOIN_CLOSED로 거절하고 자동 승격을 미룬다. 이미 받은 신청의 승인과 납부는 막지 않는다.
 
 기존 대기열을 먼저 승격한 뒤 신규 등록을 판정한다. 정원이 찼거나 남은 대기자가 있으면 WAITING이다. 자리가 있으면 승인제는 PENDING, 승인이 필요 없는 유료는 APPROVED_PENDING_PAYMENT, 무료는 ENROLLED다. 납부 대기 진입 때 현재로부터 72시간의 paymentDueAt과 본체에 연결된 hostBankAccountId를 회원에 저장한다. 기존 대기자가 있는데 새 신청자가 빈자리를 먼저 차지하는 규칙은 아니다.
 

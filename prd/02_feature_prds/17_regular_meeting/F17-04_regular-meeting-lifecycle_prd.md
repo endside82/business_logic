@@ -22,7 +22,7 @@
 
 비호스트는 REGULAR_MEETING_NOT_OWNER로 거절한다. 허용되지 않은 상태는 REGULAR_MEETING_INVALID_STATUS다. 공개/종료/재개에 키를 보내면 명령 기록을 재사용하며 재조회한 현재 상태가 해당 결과 OPEN/CLOSED와 다르면 MEMBER_COMMAND_RESULT_UNAVAILABLE을 반환한다. 취소는 force 값까지 요청 식별에 포함한다. 키 없이 호출하는 선택형 명령과 앱의 키 포함 호출을 구분한다.
 
-**모집 중에 과정 중간 신청의 허용을 바꾸는 명령은 REGULAR_MEETING_MID_JOIN 출시 범위로 닫혀 있다.** 닫혀 있는 동안 410 RELEASE_SCOPE_DISABLED로 거절한다. 열면 숨기지 않은 OPEN·FIXED 모임의 호스트만 바꿀 수 있고, 이미 그 값이면 변경 없이 200을 반환한다.
+**모집 중에도 과정 중간 신청의 허용을 바꿀 수 있다(2026-12-25부터, 출시 범위 REGULAR_MEETING_MID_JOIN).** 숨기지 않은 OPEN·FIXED 모임의 호스트만 바꿀 수 있고, 이미 그 값이면 변경 없이 200을 반환한다. 범위를 닫으면 410 RELEASE_SCOPE_DISABLED로 거절한다.
 
 ## 공개와 다시 열기
 

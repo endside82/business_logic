@@ -1683,7 +1683,7 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "7e02176f2bad012c53014a4fbc379588493d0203481e34f1d95984c57f5398a4",
+  "sourceDigest": "e9fd42e8883d2983b432caac9189b1d92f2c19031a84e4edd78944054e877bf8",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
@@ -1810,19 +1810,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-25T21:09:52+09:00",
-    "sourceBranch": "w/entry-rest",
-    "sourceCommit": "600683aad6159635e41a62ec770319100c3cac84",
+    "updatedAt": "2026-12-25T21:44:51+09:00",
+    "sourceBranch": "main",
+    "sourceCommit": "eb0e21e4316ad5316b51be10261b8365fcd63833",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "571be5f7180945ed451c3f2fe62fc67d0478cbee3d23600eec4e8ff0722cf759",
-    "worklistSha256": "6214126c08c4b5b7bd7d1c844391bbb36e962b713f8ba1ffc09f67616ca9f16f",
+    "worklistSha256": "9a19d7ce885b67f35f84377270f1064ca24355c6d7a0b7a661ef5bcf62966bbd",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "6214126c08c4b5b7bd7d1c844391bbb36e962b713f8ba1ffc09f67616ca9f16f",
+      "docs/plan/WORKLIST.md": "9a19d7ce885b67f35f84377270f1064ca24355c6d7a0b7a661ef5bcf62966bbd",
       "docs/plan/NEXT_WORK.md": "571be5f7180945ed451c3f2fe62fc67d0478cbee3d23600eec4e8ff0722cf759",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "c3a9d99e15128606d86b4ed89bb5d49dc29f9c20931e7c29cabc6e1cd8fb32a7",
+      "docs/plan/NEXT_DEPLOY.md": "40f03cbc8c629c0b164f87bc4bbda2a958d431774abee1a6cb6e2bb0f93d9791",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
@@ -1856,7 +1856,7 @@
     {
       "name": "새로 찾은 막힌 흐름 39가지",
       "state": "원격 `main` 에 있고 운영에는 없습니다(2026-12-25. 서버 `03d6ab533`, 앱 `b43699b26`, 관리자 웹 `d9bbe3e`, 소개 웹 `7940148`).",
-      "remaining": "[다음 운영 배포](NEXT_DEPLOY.md)의 차례대로 운영 반영, 맥에서 기준 그림 여덟 장 다시 찍기."
+      "remaining": "[다음 운영 배포](NEXT_DEPLOY.md)의 차례대로 운영 반영, 맥에서 기준 그림 여덟 장 다시 찍기, 새 칸이 든 DB 에서 지금 운영 판의 서버를 띄워 보기(배포 차례의 1번)."
     },
     {
       "name": "다음 배포에 나갈 고침",
@@ -1876,7 +1876,7 @@
     {
       "name": "아직 아무도 끝까지 보지 않은 시나리오",
       "state": "결함 열두 가지(#478~#489)의 고침이 서버와 관리자 웹은 운영에 나갔습니다(2026-12-25 19시 23분. 서버 `acd64d894`, 관리자 웹 `69c53a7`). 앱(`67c8dd09f`)은 Android 37번으로 나갔습니다(21시 5분).",
-      "remaining": "2026-12-25 에 정한 여덟 가지([계획](SCENARIO_GAPS_2026-12-25/DECISION_PLAN.md))의 구현(허락 전. 「아」 전부와 「다」 의 대부분은 되돌리는 길 39가지가 [먼저 만들었습니다](SCENARIO_GAPS_2026-12-25/DECISION_PLAN.md#먼저-만들어진-것)), 나머지 빠진 시나리오를 써 보기, 운영의 공휴일 표가 비어 있어 관리자 화면에서 넣기."
+      "remaining": "2026-12-25 에 정한 여덟 가지([계획](SCENARIO_GAPS_2026-12-25/DECISION_PLAN.md)) 가운데 일곱 가지의 구현(허락 전이고 시작하지 않았습니다. 「아」 전부와 「다」 의 대부분, 「라」 의 일부는 [먼저 만들었습니다](SCENARIO_GAPS_2026-12-25/DECISION_PLAN.md#먼저-만들어진-것). 바·사·라·다를 먼저 하고, 가·나·마는 아래 「사람을 막는 장치」 가 원격 `main` 에 올라온 뒤에 합니다), 나머지 빠진 시나리오를 써 보기, 운영의 공휴일 표가 비어 있어 관리자 화면에서 넣기."
     },
     {
       "name": "플랜 편집기에서 글쓰기가 끊기는 곳",
@@ -1895,8 +1895,8 @@
     },
     {
       "name": "정기모임 과정 중간 신청",
-      "state": "서버, 관리자 웹, AI 도구는 닫힌 채 운영에 나갔고(2026-12-25 19시 23분), 앱(`761e811bb`)도 닫힌 채 Android 37번으로 나갔습니다(21시 5분).",
-      "remaining": "실기기, iPhone 새 판. 새 기능은 닫아 두고, 두 플랫폼의 새 앱과 최소 버전이 갖춰지면 엽니다."
+      "state": "운영에 나갔고 열려 있습니다(2026-12-25. 서버, 관리자 웹, AI 도구 19시 23분, Android 37번 21시 5분, 기능 열기 21시 37분).",
+      "remaining": "운영에서 신청, 결제, 취소를 한 번씩 하는 확인(시험용 계정이 하나 더 필요), 실기기, 앱 도움말(38번)과 소개 웹의 안내, iPhone 새 판."
     },
     {
       "name": "클럽 안의 개인 차단",
