@@ -1,10 +1,10 @@
 /* 이 파일은 verification/build_scenario_audit_data.mjs가 현재 저장소에서 생성한다. */
 window.SCENARIO_AUDIT = {
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "sourceReferenceCheck": {
     "method": "exact-controller-method-and-http-route",
     "endpointIdentityChecked": true,
-    "sourceRevision": "c777bdf5497b0879159bc8ec38964fa48910e9b5"
+    "sourceRevision": "a8d86c98026486cb279f09e78ec2d69ac9dfafe7"
   },
   "countingNote": "시나리오 1,276개는 상세 시나리오 문서 117개에서 식별한 제목 수이고, 상세 시나리오 문서가 없는 기능 58개는 0으로 센다. 어느 숫자도 테스트 통과율의 분모로 쓰지 않는다.",
   "totals": {
@@ -27,8 +27,8 @@ window.SCENARIO_AUDIT = {
     "completeEvidenceChain": 44,
     "partialEvidenceChain": 56,
     "definitionOnlyEvidence": 75,
-    "traceMarkers": 844,
-    "verifiedTraceRecords": 842,
+    "traceMarkers": 848,
+    "verifiedTraceRecords": 846,
     "unresolvedTraceRecords": 0,
     "retiredTraceMarkers": 2
   },
@@ -3191,8 +3191,8 @@ window.SCENARIO_AUDIT = {
       },
       "trace": {
         "backendPath": null,
-        "total": 13,
-        "verified": 13,
+        "total": 15,
+        "verified": 15,
         "retired": 0,
         "entries": [
           {
@@ -3394,8 +3394,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeNotReceived",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/payments/{paymentId}/close-not-received",
-                "targetLine": 390,
-                "methodLine": 393
+                "targetLine": 430,
+                "methodLine": 433
               }
             ]
           },
@@ -3411,8 +3411,42 @@ window.SCENARIO_AUDIT = {
                 "method": "refundBankConfirm",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/refund-bank-confirm",
-                "targetLine": 410,
-                "methodLine": 413
+                "targetLine": 450,
+                "methodLine": 453
+              }
+            ]
+          },
+          {
+            "id": "F03-13:14",
+            "label": "POST /api/v1/events/{eventId}/payments/{paymentId}/deposit-received — 환불 대기의 입금 확인",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/prepayment/controller/EventPrepaymentController.java",
+                "controller": "EventPrepaymentController",
+                "method": "confirmLateDeposit",
+                "httpMethod": "POST",
+                "httpPath": "/api/v1/events/{eventId}/payments/{paymentId}/deposit-received",
+                "targetLine": 374,
+                "methodLine": 377
+              }
+            ]
+          },
+          {
+            "id": "F03-13:15",
+            "label": "POST /api/v1/events/{eventId}/payments/{paymentId}/undo-deposit-received — 환불 대기의 입금 확인 되돌리기",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/event/prepayment/controller/EventPrepaymentController.java",
+                "controller": "EventPrepaymentController",
+                "method": "undoLateDeposit",
+                "httpMethod": "POST",
+                "httpPath": "/api/v1/events/{eventId}/payments/{paymentId}/undo-deposit-received",
+                "targetLine": 395,
+                "methodLine": 397
               }
             ]
           }
@@ -19465,8 +19499,8 @@ window.SCENARIO_AUDIT = {
       },
       "trace": {
         "backendPath": null,
-        "total": 9,
-        "verified": 9,
+        "total": 11,
+        "verified": 11,
         "retired": 0,
         "entries": [
           {
@@ -19621,6 +19655,40 @@ window.SCENARIO_AUDIT = {
                 "methodLine": 825
               }
             ]
+          },
+          {
+            "id": "F17-07:10",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/deposit-received",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/regularmeeting/controller/RegularMeetingController.java",
+                "controller": "RegularMeetingController",
+                "method": "confirmLateDeposit",
+                "httpMethod": "POST",
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/deposit-received",
+                "targetLine": 913,
+                "methodLine": 916
+              }
+            ]
+          },
+          {
+            "id": "F17-07:11",
+            "label": "POST /api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/undo-deposit-received",
+            "status": "verified",
+            "note": "",
+            "endpoints": [
+              {
+                "targetPath": "community_api/api-app/src/main/java/com/endside/community/regularmeeting/controller/RegularMeetingController.java",
+                "controller": "RegularMeetingController",
+                "method": "undoLateDeposit",
+                "httpMethod": "POST",
+                "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/payment/{paymentId}/undo-deposit-received",
+                "targetLine": 932,
+                "methodLine": 934
+              }
+            ]
           }
         ]
       },
@@ -19769,8 +19837,8 @@ window.SCENARIO_AUDIT = {
                 "method": "finalizeSession",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize",
-                "targetLine": 973,
-                "methodLine": 974
+                "targetLine": 994,
+                "methodLine": 995
               }
             ]
           },
@@ -19786,8 +19854,8 @@ window.SCENARIO_AUDIT = {
                 "method": "finalizePreview",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/events/{eventId}/finalize-preview",
-                "targetLine": 1003,
-                "methodLine": 1004
+                "targetLine": 1024,
+                "methodLine": 1025
               }
             ]
           }
@@ -19845,8 +19913,8 @@ window.SCENARIO_AUDIT = {
                 "method": "settlement",
                 "httpMethod": "GET",
                 "httpPath": "/api/v1/regular-meetings/{regularMeetingId}/settlement",
-                "targetLine": 1045,
-                "methodLine": 1046
+                "targetLine": 1066,
+                "methodLine": 1067
               }
             ]
           }

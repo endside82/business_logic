@@ -23,6 +23,8 @@ WALLET은 서버 moneyLiveGate, BANK_TRANSFER는 hostDirectCashReady 판정을 �
 | GET /{id}/payment/{paymentId} | 결제 본인 또는 현재 호스트 | RegularMeetingPaymentVo |
 | POST /{id}/payment/{paymentId}/confirm | 현재 호스트, Idempotency-Key 선택 | RegularMeetingPaymentVo |
 | POST /{id}/payment/{paymentId}/undo-confirm | 현재 호스트, Idempotency-Key 선택 | RegularMeetingPaymentVo |
+| POST /{id}/payment/{paymentId}/deposit-received | 현재 호스트, Idempotency-Key 선택 | RegularMeetingPaymentVo |
+| POST /{id}/payment/{paymentId}/undo-deposit-received | 현재 호스트, Idempotency-Key 필수 | RegularMeetingPaymentVo |
 | POST /{id}/payment/{paymentId}/reject | 현재 호스트, reason query, Idempotency-Key 선택 | RegularMeetingPaymentVo |
 
 등록을 취소한 뒤 다시 등록하면 한 정기모임에 내 납부가 여럿 생긴다. 앱의 정기모임 상세와 결제 화면은 지금 납부 아래에 「앞선 납부」를 보인다. 앞선 납부의 환불 증빙 열기, 환불을 받았다는 확인, 분쟁 열기는 그 결제에서 이어서 한다.
@@ -52,6 +54,8 @@ pay는 판매 조건을 적용하고 기존 결제 조회·확인·거절 등은
 
 호스트는 잘못 누른 입금 확인을 되돌릴 수 있다. 그 입금을 확인해 회원이 등록된 뒤 첫 회차가 시작하기 전까지다. 등록하기 전에 시작한 회차는 보지 않으므로 과정 중간에 등록한 회원의 확인도 되돌릴 수 있다. 확인 뒤에 시작하는 회차에 이미 체크인했거나 모임이 끝나거나 취소됐으면 거절한다. 되돌리면 결제는 PENDING, 회원은 APPROVED_PENDING_PAYMENT로 돌아가고 납부 기한과 확인 기한을 새로 받는다.
 
+환불을 기다리는 결제에서 잘못 누른 입금 확인도 호스트가 되돌릴 수 있다. 입금을 확인하기 전에 취소된 신고를 나중에 확인한 건과, 확인하는 순간 등록할 수 없어 바로 환불로 넘어간 건이 대상이다. 환불을 완료로 표시하기 전이고 그 결제에 분쟁이 없었을 때만 받는다. 회원이 스스로 거둔 분쟁은 세지 않는다. 등록이 확정됐던 결제의 환불은 대상이 아니다. 되돌리면 확인 시각만 비고 환불 대기와 돌려줄 금액은 그대로이며, 입금이 없었던 건으로 닫을 수 있다. 회원에게 알리고, 정말 보낸 회원은 분쟁을 열 수 있다.
+
 확인·거절·되돌리기에 Idempotency-Key를 실으면 같은 키의 재전송은 명령을 다시 하지 않고 그 결제의 지금 상태를 돌려준다. 늦게 도착한 앞선 되돌리기가 그 뒤에 다시 확인한 입금을 풀지 않게 하려는 것이다. 키가 없는 옛 앱의 요청은 종전과 같이 처리한다.
 
 거절은 PENDING 신고 또는 아직 confirmedAt이 없는 REFUND_REQUESTED만 허용한다. reason은 API 선언상 선택 query지만 서비스는 trim 뒤 1~200자를 요구한다. 거절은 결제를 CANCELED로 바꾼다. OPEN의 일반 신고 거절은 회원을 즉시 PAYMENT_EXPIRED로 바꾸지 않으며 재납부 가능 여부는 원래 납부 기한과 상태로 판단한다. CLOSED의 남은 납부 의무는 종결한다. 취소 모임에 갇힌 PENDING 신고·CANCELED 회원 조합은 별도 복구가 필요하다는 오류로 막는다.
@@ -73,7 +77,7 @@ pay는 판매 조건을 적용하고 기존 결제 조회·확인·거절 등은
 ## 코드 위치
 
 <!-- source-references:start -->
-서버 창구: `RegularMeetingController#pay`, `RegularMeetingController#bankInstructions`, `RegularMeetingController#bindHostBankAccount`, `RegularMeetingController#paymentQueue`, `RegularMeetingController#myPayment`, `RegularMeetingController#payment`, `RegularMeetingController#confirmPayment`, `RegularMeetingController#rejectPayment`, `RegularMeetingController#undoConfirmPayment`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `RegularMeetingController#pay`, `RegularMeetingController#bankInstructions`, `RegularMeetingController#bindHostBankAccount`, `RegularMeetingController#paymentQueue`, `RegularMeetingController#myPayment`, `RegularMeetingController#payment`, `RegularMeetingController#confirmPayment`, `RegularMeetingController#rejectPayment`, `RegularMeetingController#undoConfirmPayment`, `RegularMeetingController#confirmLateDeposit`, `RegularMeetingController#undoLateDeposit`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 현재 제한과 확인 범위

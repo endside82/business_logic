@@ -16,7 +16,7 @@
 앱: event_detail_screen.dart·event_host_routes.dart, event_bank_payment_screen.dart·event_bank_payment_queue_screen.dart·event_bank_payment_queue_card.dart, event_bank_payment_provider.dart·event_prepayment_gate.dart, event_edit_provider.dart·event_edit_screen.dart, notification_router.dart.
 
 <!-- source-references:start -->
-서버 창구: `EventPrepaymentController#getBankInstructions`, `EventPrepaymentController#getMyPayment`, `EventPrepaymentController#getMyPayments`, `EventPrepaymentController#getPendingBankQueue`, `EventPrepaymentController#getBankPayments`, `EventPrepaymentController#payByWallet`, `EventPrepaymentController#bankDeclare`, `EventPrepaymentController#convertPrepaymentToPoint`, `EventPrepaymentController#bankConfirm`, `EventPrepaymentController#bankReject`, `EventPrepaymentController#confirmRefundReceipt`, `EventPrepaymentController#closeNotReceived`, `EventPrepaymentController#refundBankConfirm`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
+서버 창구: `EventPrepaymentController#getBankInstructions`, `EventPrepaymentController#getMyPayment`, `EventPrepaymentController#getMyPayments`, `EventPrepaymentController#getPendingBankQueue`, `EventPrepaymentController#getBankPayments`, `EventPrepaymentController#payByWallet`, `EventPrepaymentController#bankDeclare`, `EventPrepaymentController#convertPrepaymentToPoint`, `EventPrepaymentController#bankConfirm`, `EventPrepaymentController#bankReject`, `EventPrepaymentController#confirmRefundReceipt`, `EventPrepaymentController#closeNotReceived`, `EventPrepaymentController#refundBankConfirm`, `EventPrepaymentController#confirmLateDeposit`, `EventPrepaymentController#undoLateDeposit`. 함수·주소 대조는 `verification/source_reference_targets.json` 이 한다.
 <!-- source-references:end -->
 
 ## 수단·정책·신청의 관계
@@ -72,7 +72,9 @@
 
 입금 확인·거절의 모임 상태 조건은 CANCELED가 아님이다. OPEN만 허용한다고 축약하지 않으며, 참석 확정의 나머지 조건은 연결 서비스에서 판정한다.
 
-공동호스트가 참가자로 낸 입금은 본인이 처리하지 못한다. 입금 확인, 입금되지 않음 거절, 확인 되돌리기, 취소된 건의 입금 확인을 EVENT_PAYMENT_SELF_CONFIRM(403)으로 거절하고 목록의 행동 표지도 내린다. 호스트나 다른 공동호스트가 처리한다. 본인의 입금은 확인할 건수와 재촉 대상에도 들지 않는다.
+공동호스트가 참가자로 낸 입금은 본인이 처리하지 못한다. 입금 확인, 입금되지 않음 거절, 확인 되돌리기, 취소된 건의 입금 확인과 그 되돌리기를 EVENT_PAYMENT_SELF_CONFIRM(403)으로 거절하고 목록의 행동 표지도 내린다. 호스트나 다른 공동호스트가 처리한다. 본인의 입금은 확인할 건수와 재촉 대상에도 들지 않는다.
+
+환불을 기다리는 결제에서 잘못 누른 입금 확인은 환불을 처리할 수 있는 사람이 되돌릴 수 있다. 입금을 확인하기 전에 취소된 신고를 나중에 확인한 건, 확인하는 순간 자리를 줄 수 없어 바로 환불로 넘어간 건, 입금은 받았지만 거절한 건이 대상이다. 환불을 완료로 표시하기 전이고 그 결제에 분쟁이 없었을 때만 받는다. 낸 사람이 스스로 거둔 분쟁은 세지 않는다. 참석이 확정됐던 결제, 일부라도 돌려준 결제, 더 돌려줄 몫은 대상이 아니다. 되돌리면 확인 시각만 비고 환불 대기와 돌려줄 금액은 그대로이며, 입금이 없었던 건으로 닫을 수 있다. 낸 사람에게 알리고, 정말 보낸 사람은 분쟁을 열 수 있다.
 
 호스트의 확인·거절·환불 완료 API는 선택 요청 키를 받지만 앱은 키를 사용한다. 키 재생 시 현재 권한과 모임·신청·저장된 결제 번호를 다시 확인해 현재 결제 결과를 돌려준다. 앱 키는 같은 계정 세션의 메모리 보관이며 재시작 영속 보관이라고 설명하지 않는다. 성공 또는 반영됐을 수 있는 오류에는 결제·신청 목록을 다시 읽고, 참석/환불 확정에는 관련 내 모임과 카드도 갱신한다.
 

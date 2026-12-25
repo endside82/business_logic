@@ -1664,15 +1664,15 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "7ec11844e"
+      "commit": "a8d86c980"
     },
     {
       "name": "관리자 API",
-      "commit": "7ec11844e"
+      "commit": "a8d86c980"
     },
     {
       "name": "앱",
-      "commit": "5821dda5d"
+      "commit": "c7cb5c565"
     },
     {
       "name": "관리자 웹",
@@ -1683,7 +1683,7 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "efd2eb13c582186c416a3da89227956f9cdb64d0511813951f03a2cea28123db",
+  "sourceDigest": "06ede42d408e9a50fdf952d7f7f19c732f563d18a28945aa5658c086504f9f30",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
@@ -1810,19 +1810,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-26T00:52:22+09:00",
+    "updatedAt": "2026-12-26T01:07:32+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "f67c6530024f63d6ab01feb1caa5d90a2bd6566c",
+    "sourceCommit": "88a59c80ea43e4211487ce09b26868e7beb5d868",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "1c39d89e0fc127fa13d657c93d6ae076d7bf30f77b87e0725d22dfb32d28043b",
-    "worklistSha256": "68acfb14a356276056e03a7f5ca2c833ec4ea20cc7e9fed0305ebdafa2ffbf5c",
+    "worklistSha256": "76e117571b0177c06abac5564fc44c4a8cdf83e19bf4784384d25ffce37b13d0",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "68acfb14a356276056e03a7f5ca2c833ec4ea20cc7e9fed0305ebdafa2ffbf5c",
+      "docs/plan/WORKLIST.md": "76e117571b0177c06abac5564fc44c4a8cdf83e19bf4784384d25ffce37b13d0",
       "docs/plan/NEXT_WORK.md": "1c39d89e0fc127fa13d657c93d6ae076d7bf30f77b87e0725d22dfb32d28043b",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "30aee2fc84f7fb3e129c4acccb761d0a667e9389b25b77fe1c92f4e38f777a5f",
+      "docs/plan/NEXT_DEPLOY.md": "75f259726100daf7558745640a67e611d5b2b6865926a1022f3b3f37d87d6431",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
@@ -1910,8 +1910,8 @@
     },
     {
       "name": "접수에 남아 있던 버그",
-      "state": "원격 `main` 에 있고 운영에는 없습니다(2026-12-25. 서버 `fcba6cc64`, 앱 `b53864474`, AI 도구 `eb47601`).",
-      "remaining": "서버 배포, 앱 새 판, 실제 휴대전화. 정할 것: 잘못 누른 「들어온 입금 확인」 되돌리기(#377), 결제 기한이 모임 시작을 넘는 것(#402), 운영팀이 환불했을 때의 참석 취소 알림(#476), 읽기 DB 를 따로 둘 때의 판정(#399)."
+      "state": "원격 `main` 에 있고 운영에는 없습니다(2026-12-25. 서버 `fcba6cc64`, 앱 `b53864474`, AI 도구 `eb47601`. #377 은 2026-12-26 서버 `a8d86c980`, 앱 `c7cb5c565`).",
+      "remaining": "서버 배포, 앱 새 판, 실제 휴대전화. 정할 것: 결제 기한이 모임 시작을 넘는 것(#402), 운영팀이 환불했을 때의 참석 취소 알림(#476), 읽기 DB 를 따로 둘 때의 판정(#399)."
     },
     {
       "name": "관리자 명령이 두 번 반영되는 문제",
