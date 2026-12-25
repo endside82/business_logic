@@ -28,7 +28,7 @@
 <section id="report-order"><h2>제보 목록과 검토 큐의 구분</h2><p>제보 검색은 WarningAdminActionController의 별도 /reports 경로다. 앱의 최신순·오래된순을 sortType으로 전달하고 서버가 정렬한다. 경고 제보 심사, 검토 큐 처리, 실제 원장 부여·제재 집행은 서로 다른 명령이다. 제보 심사의 상태·자기 대상 가림·입력 복구는 <a href="F15-05.html">클럽 경고 제보 심사</a>를 따른다.</p>
 <p>검토 큐·감사 로그는 생성 시각 내림차순 뒤 ID 내림차순으로 읽는다. 검토 대상은 effectiveScore 내림차순 뒤 회원 ID 내림차순이다. 동점 순서를 유지하는 서버 페이지 계약과 사용자가 선택하는 제보 정렬을 혼동하지 않는다.</p></section>
 <section id="current-3"><h2>큐 생성과 처리의 범위</h2><p>같은 대상 유형·대상 ID의 OPEN 큐가 있으면 재사용하고 새 행 경합도 저장소에서 막는다. 실제 연결에는 반복 익명 제보, 반복 취소 작업, 오래된 이의 작업이 있다. 과거 enqueue 호출처가 전혀 확인되지 않았다는 설명을 현재 상태로 유지하지 않는다.</p>
-<p>이의 지연 작업은 매일 05:00 Asia/Seoul에 SUBMITTED·IN_REVIEW 중 생성 후 14일을 넘긴 대상을 개별 트랜잭션으로 다시 확인하고 APPEAL_OVERDUE 큐를 만든다. 28일을 넘긴 미상향 건에는 escalatedAt과 상향 outbox를 남긴다. 이 처리는 이의를 자동 인용·기각하거나 자동 종결하는 작업이 아니다.</p>
+<p>이의 지연 작업은 매일 05:00 Asia/Seoul에 SUBMITTED·IN_REVIEW 중 생성 후 14일을 넘긴 대상을 개별 트랜잭션으로 다시 확인하고 APPEAL_OVERDUE 큐를 만든다. 28일을 넘긴 미상향 건에는 escalatedAt과 상향 outbox를 남긴다. 이 처리는 이의를 자동 인용·기각하거나 자동 종결하는 작업이 아니다. 닫혔거나 운영이 멈춘 클럽의 이의는 고르지 않는다(2026-12-25, 버그 칸반 #488, 서버 배포 전).</p>
 <p>큐 처리는 같은 클럽의 행을 잠그고 OPEN인지 확인한다. 이미 닫혔으면 현재 행을 반환한다. IGNORE는 IGNORED, APPROVE와 REJECT는 모두 PROCESSED이며 선택 메모·감사·outbox를 기록한다. 이 명령만으로 GRANT나 제재를 자동 생성하지 않는다.</p></section>
 <section id="current-4"><h2>대시보드 지표의 정확한 의미</h2><p>newThisMonthCount는 이번 달 생성된 GRANT 행 수, severe30dCount는 최근 30일 SEVERE 유형으로 부여된 GRANT 행 수다. 현재 심각 제재 후보 회원 수가 아니며 뒤에 감경·정정된 부여를 자동 제외한 수치도 아니다. 대시보드는 현재 등급별 요약 수와 미처리 제보·이의·OPEN 큐 수도 포함한다.</p>
 <p>제보 대기는 SUBMITTED·IN_REVIEW·NEEDS_MORE_INFO, 이의 대기는 SUBMITTED·IN_REVIEW다. outbox 관측값은 WARNING 도메인 전체 수치이며 해당 클럽만의 전송 상태로 제한되지 않는다.</p></section>
