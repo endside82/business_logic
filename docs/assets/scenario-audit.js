@@ -4,14 +4,14 @@ window.SCENARIO_AUDIT = {
   "sourceReferenceCheck": {
     "method": "exact-controller-method-and-http-route",
     "endpointIdentityChecked": true,
-    "sourceRevision": "2345c0901195be6e05f0ad582038d518aa0609d3"
+    "sourceRevision": "bebb14600e79bc9273c01d89a1c85be9b2a90363"
   },
   "countingNote": "시나리오 1,276개는 상세 시나리오 문서 117개에서 식별한 제목 수이고, 상세 시나리오 문서가 없는 기능 58개는 0으로 센다. 어느 숫자도 테스트 통과율의 분모로 쓰지 않는다.",
   "totals": {
     "features": 175,
     "documentedScenarioItems": 1276,
     "definedFeatures": 117,
-    "automatedTestFilesScanned": 6088,
+    "automatedTestFilesScanned": 6091,
     "journeyFilesScanned": 430,
     "unitScenarioDocuments": 117,
     "directlyLinkedAutomatedTests": 75,
@@ -3360,8 +3360,8 @@ window.SCENARIO_AUDIT = {
                 "method": "bankReject",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/bank-reject",
-                "targetLine": 259,
-                "methodLine": 262
+                "targetLine": 271,
+                "methodLine": 274
               }
             ]
           },
@@ -3377,8 +3377,8 @@ window.SCENARIO_AUDIT = {
                 "method": "confirmRefundReceipt",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/prepayment/refund-receipt",
-                "targetLine": 281,
-                "methodLine": 284
+                "targetLine": 293,
+                "methodLine": 296
               }
             ]
           },
@@ -3394,8 +3394,8 @@ window.SCENARIO_AUDIT = {
                 "method": "closeNotReceived",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/payments/{paymentId}/close-not-received",
-                "targetLine": 378,
-                "methodLine": 381
+                "targetLine": 390,
+                "methodLine": 393
               }
             ]
           },
@@ -3411,8 +3411,8 @@ window.SCENARIO_AUDIT = {
                 "method": "refundBankConfirm",
                 "httpMethod": "POST",
                 "httpPath": "/api/v1/events/{eventId}/applications/{applicationId}/refund-bank-confirm",
-                "targetLine": 398,
-                "methodLine": 401
+                "targetLine": 410,
+                "methodLine": 413
               }
             ]
           }
