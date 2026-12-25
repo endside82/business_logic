@@ -1621,7 +1621,7 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "dbac9d1dabc01bf63c5eec0f61a3ead5a66bc3c3721d0f2c999e6e4ae6ff1dbb",
+  "sourceDigest": "0e874dbd3117d5623a68c79772c3b87810d967ceb2d30791d5c03e70efbe5fdc",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 18개입니다. 첫 출시 필수 15개와 출시 전 개선 3개입니다. 다음 조치로 나누면 개발 0개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 23개는 따로 관리합니다.",
@@ -1748,15 +1748,15 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-25T09:07:17+09:00",
+    "updatedAt": "2026-12-25T09:09:45+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "c026f189e68ed13aa4599fea644a10b3d34231f7",
+    "sourceCommit": "cd36b7e0a424df48df913c956a3bd771f979bc15",
     "sourcePath": "docs/plan/NEXT_WORK.md",
-    "sourceSha256": "e0a9a44a50ce17b4ab49c094fde479c1405efe87fe3c0430daf343f15ec008db",
-    "worklistSha256": "c4ac6c096b92cf6731e19e8f3843372bbb901c0006f7e9de4116ff7a06d1257e",
+    "sourceSha256": "aaf1c1d5975e3ee6bd0e51802266b2803eddc911068240974ae6ae4a56e9765d",
+    "worklistSha256": "932b3038591a6ab45b9b35cb5871393d4b9b625dbee567d14165f9bc28ee1c93",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "c4ac6c096b92cf6731e19e8f3843372bbb901c0006f7e9de4116ff7a06d1257e",
-      "docs/plan/NEXT_WORK.md": "e0a9a44a50ce17b4ab49c094fde479c1405efe87fe3c0430daf343f15ec008db",
+      "docs/plan/WORKLIST.md": "932b3038591a6ab45b9b35cb5871393d4b9b625dbee567d14165f9bc28ee1c93",
+      "docs/plan/NEXT_WORK.md": "aaf1c1d5975e3ee6bd0e51802266b2803eddc911068240974ae6ae4a56e9765d",
       "docs/ui-ux/04-shared-flows.md": "3dfc7b939728711f8359671fbd83eed83211cd3c9beea6cfe300fd385bd3e031",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
@@ -1823,8 +1823,8 @@
     },
     {
       "name": "정기모임 과정 중간 신청",
-      "state": "시작 전. 계획을 썼고 [정할 것](REGULAR_MEETING_MID_JOIN_2026-12-25/PLAN.md#정할-것)의 답을 기다립니다(2026-12-25).",
-      "remaining": "답, Windows 세션이 164번과 4번을 이미 고쳤는지 확인, 구현."
+      "state": "구현 중(2026-12-25, 맥. 저장소마다 가지 `w/rm-midjoin`).",
+      "remaining": "서버의 환불 바로잡기와 중간 신청, 앱, 관리자 웹과 AI 도구, 확인, 원격 `main` 반영. 새 기능은 닫아 두고, 두 플랫폼의 새 앱과 최소 버전이 갖춰지면 엽니다."
     },
     {
       "name": "성향·관계·피드백을 되돌려 보여 주기",
