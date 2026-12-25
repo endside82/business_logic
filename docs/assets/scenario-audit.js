@@ -4,14 +4,14 @@ window.SCENARIO_AUDIT = {
   "sourceReferenceCheck": {
     "method": "exact-controller-method-and-http-route",
     "endpointIdentityChecked": true,
-    "sourceRevision": "a8d86c98026486cb279f09e78ec2d69ac9dfafe7"
+    "sourceRevision": "8d643ba389e7dc84170c265a162ab21e3c5d9bde"
   },
   "countingNote": "시나리오 1,276개는 상세 시나리오 문서 117개에서 식별한 제목 수이고, 상세 시나리오 문서가 없는 기능 58개는 0으로 센다. 어느 숫자도 테스트 통과율의 분모로 쓰지 않는다.",
   "totals": {
     "features": 175,
     "documentedScenarioItems": 1276,
     "definedFeatures": 117,
-    "automatedTestFilesScanned": 6173,
+    "automatedTestFilesScanned": 6174,
     "journeyFilesScanned": 432,
     "unitScenarioDocuments": 117,
     "directlyLinkedAutomatedTests": 75,
