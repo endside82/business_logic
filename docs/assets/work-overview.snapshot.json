@@ -1642,26 +1642,26 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "890b52a38"
+      "commit": "8b259a0be"
     },
     {
       "name": "관리자 API",
-      "commit": "890b52a38"
+      "commit": "8b259a0be"
     },
     {
       "name": "앱",
-      "commit": "b718a3653"
+      "commit": "0a1e3f632"
     },
     {
       "name": "관리자 웹",
-      "commit": "a98995f"
+      "commit": "0c886e7"
     },
     {
       "name": "실시간",
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "5d98746cc06447a16f7208b59561ca823d4f9a35f447c41cb42a9a48efe5fed8",
+  "sourceDigest": "520c87fd5119d6a792589ca00ea82acab84e738d9b104a14aea11ad1f66afad1",
   "sourceDeclaredDate": "2026-12-26",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치는 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 별도 관리 23개(서버 정비 1개 · 닫아 둔 기능을 열 때 함께 할 일 22개)",
@@ -1779,19 +1779,19 @@
     "decisions": "모임 신청과 출석, 주최자에게 직접 송금, 모임 정산, 카풀·버스, 클럽 투표·마일리지·스탬프를 첫 출시에서 다룹니다. 플랫폼 실결제와 지급은 닫혀 있습니다. 시험용 결제 결과로 실제 이체나 환불을 확인할 수 없습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-26T15:17:00+09:00",
+    "updatedAt": "2026-12-26T16:17:37+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "204c4ed6105c5b3abffdf4502a947bbf52ae5ca7",
+    "sourceCommit": "026ee59a5bec7b0d4fefb15ead776cf41617976c",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "97d96f2ffcfe9b3f7fb87081c98ceae9cc161b52c955be67d7fe76b77efd1eb7",
-    "worklistSha256": "2f3e2080c9cf53a90b04bacbb9d2b44d22738512bc5d59b0f0aa10f9f9d31d18",
+    "worklistSha256": "ab7b73fb98cc2ba428d38fbd9adfaca49ec290893416ea6ff249c3d91fc5839c",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "2f3e2080c9cf53a90b04bacbb9d2b44d22738512bc5d59b0f0aa10f9f9d31d18",
+      "docs/plan/WORKLIST.md": "ab7b73fb98cc2ba428d38fbd9adfaca49ec290893416ea6ff249c3d91fc5839c",
       "docs/plan/NEXT_WORK.md": "97d96f2ffcfe9b3f7fb87081c98ceae9cc161b52c955be67d7fe76b77efd1eb7",
       "docs/ui-ux/04-shared-flows.md": "6af9614b8144d3ef59dab4a57795b4c06cee06d93f8935de6d3d10d8752303ab",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "3949b7edf54de4ddc23a828c5ddee4e53a0fea9c69ca03643eaa9d7679c7f0b3",
+      "docs/plan/NEXT_DEPLOY.md": "e3105f82721eabd22fbe934e3a13b5dce084eeb29c4126760b83c62548780c9e",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb",
       "docs/release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md": "deee2745301b1f7d33d602477d7b35b2496ecc529286b9f582b7fd29f195bce2",
@@ -1831,14 +1831,24 @@
       "remaining": "구글과 네이버에서 소유 확인과 사이트맵 제출 이력을 확인합니다. 새 페이지를 배포한 뒤 네이버에 새 주소 8개를 알립니다."
     },
     {
+      "name": "관리자 목록과 한정 요율의 버그 열일곱 건",
+      "state": "서버, 관리자 웹, 앱을 고쳐 원격 메인에 올렸고 배포를 기다립니다(2026-12-26).",
+      "remaining": "다음 서버 배포([운영 SQL 1개와 지킬 것](NEXT_DEPLOY.md)), Android 39번, 배포 뒤 관리자 화면 확인, 실기기(#520)."
+    },
+    {
+      "name": "열려 있는 버그 스물네 건",
+      "state": "2026-12-26 에 이 맥에서 고치기 시작했습니다.",
+      "remaining": "고침, 검토, 테스트, 원격 메인 올리기."
+    },
+    {
       "name": "채팅 버그 네 건",
       "state": "1:1 메시지 삭제·순서·누락과 클럽 대화 재진입 문제를 앱에서 고쳤습니다. Android 38번에는 포함되지 않았습니다.",
       "remaining": "Android 39번에서 전송 중 연결을 끊었다 잇고 대화가 많은 클럽에 다시 들어갑니다. 읽음이 저장된 뒤 실패 안내가 남는 문제(#520)는 별도로 확인합니다."
     },
     {
       "name": "QR 체크인·공유와 관리자 인증 앱 등록",
-      "state": "출석·공유·관리자 인증에서 찾은 14가지를 고치는 중입니다. 아직 배포 전입니다.",
-      "remaining": "체크인 코드 재발급과 카메라 재시도, 공유 권한과 인증 앱 등록을 확인하고 서버부터 배포합니다."
+      "state": "열네 가지를 모두 고쳤고 배포가 남았습니다(2026-12-26).",
+      "remaining": ""
     },
     {
       "name": "개인 차단·강퇴·제재·이용 정지",
