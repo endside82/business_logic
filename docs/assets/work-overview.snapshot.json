@@ -1683,7 +1683,7 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "fced533a5c77dcaa825d21346c97ab77891cc73a1d59b15e7f78e3448276374d",
+  "sourceDigest": "72bdfee1f499457262aaa8984de947b7335cd459d0910c6347bd75f8e44de75a",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
@@ -1811,19 +1811,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-26T11:12:52+09:00",
+    "updatedAt": "2026-12-26T11:19:01+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "9963f5bf62418bd7f622553d7f8ef308f4e5aad8",
+    "sourceCommit": "2faa02958235a366186ceb3fa8ef741e69fa8339",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "c85217c0b65f82b5a1dddb399a6d44a4d35578d4047ef40cfc28436d9b117fd3",
-    "worklistSha256": "2d7dedf2b170531d0e2958e20482e138930d1875f5148aeaf1a8f1ec7c24d19f",
+    "worklistSha256": "b1f825c8c2b39c6e15628f3462797d596299d98c89c31bb7fdd35e64fe3226f8",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "2d7dedf2b170531d0e2958e20482e138930d1875f5148aeaf1a8f1ec7c24d19f",
+      "docs/plan/WORKLIST.md": "b1f825c8c2b39c6e15628f3462797d596299d98c89c31bb7fdd35e64fe3226f8",
       "docs/plan/NEXT_WORK.md": "c85217c0b65f82b5a1dddb399a6d44a4d35578d4047ef40cfc28436d9b117fd3",
       "docs/ui-ux/04-shared-flows.md": "6af9614b8144d3ef59dab4a57795b4c06cee06d93f8935de6d3d10d8752303ab",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "84bc72b5470fe815f8f28ddcfb533dbf4df3d1183aca792e6a3d33bea4cf4a73",
+      "docs/plan/NEXT_DEPLOY.md": "57e562fa051d1299789b33757e6edc595ebcf33323d28d8a2f3f3da65e5c0e13",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
@@ -1921,8 +1921,8 @@
     },
     {
       "name": "관리자 명령이 두 번 반영되는 문제",
-      "state": "구현 전(2026-12-25).",
-      "remaining": "계획의 확인, 구현."
+      "state": "열일곱 가지를 모두 고쳐 원격 `main` 에 올렸습니다(2026-12-26. 서버 `597019a53`, 관리자 웹 `a98995f`, 앱의 오류 번호 목록 `39e9f0280`).",
+      "remaining": "다음 배포([지킬 것](NEXT_DEPLOY.md#2-차례))."
     },
     {
       "name": "성향·관계·피드백을 되돌려 보여 주기",
