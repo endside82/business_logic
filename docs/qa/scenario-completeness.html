@@ -34,7 +34,7 @@
         <h1>기능별 시나리오와 검증 근거</h1>
         <p class="lede">175개 기능 정본, 별도 상세 시나리오, 코드 위치와 문서가 가리키는 검사 파일을 연결합니다. 파일 미연결은 구현·테스트 부재의 증거가 아니며, 과거 실행 분류는 현재 후보 통과와 다릅니다.</p>
       </header>
-      <section id="completion-standard"><h2>정의·연결·실행·공개를 구분합니다</h2><p>2026-11-22 현재 문서 대조입니다. <a href="completion-criteria.html">출시 완료 기준</a>과 아래 파일 연결 유무를 같은 완료율로 계산하지 않습니다.</p></section>
+      <section id="completion-standard"><h2>정의·연결·실행·공개를 구분합니다</h2><p>첫 출시 범위와 다음 확인은 <a href="feature-status.html">기능별 구현 현황</a>을 따릅니다. 시나리오와 검사 파일 연결은 아래 기준일의 기록입니다. <a href="completion-criteria.html">출시 완료 기준</a>과 아래 파일 연결 유무를 같은 완료율로 계산하지 않습니다.</p></section>
 
       <section><div class="metrics"><div class="metric"><div class="label">상세 시나리오 문서</div><div class="value" id="m-defined">–</div><div class="hint">기능 PRD의 수용 조건과 별도</div></div><div class="metric"><div class="label">과거 검사 분류</div><div class="value" id="m-feature-proof">–</div><div class="hint">현재 후보 통과 수 아님</div></div><div class="metric"><div class="label">상세 제목 수</div><div class="value" id="m-scenarios">–</div><div class="hint">등록 항목·통과 수와 다름</div></div><div class="metric"><div class="label">검색한 자동 테스트 파일</div><div class="value" id="m-test-files">–</div><div class="hint">문서 연결 후보 검색 범위</div></div><div class="metric"><div class="label">자동 파일 문서 연결</div><div class="value" id="m-auto">–</div><div class="hint">기능별 실제 단언·실행은 별도</div></div><div class="metric"><div class="label">통합 파일 문서 연결</div><div class="value" id="m-journey">–</div><div class="hint">실제 기기 이용 결과와 별도</div></div><div class="metric"><div class="label">과거 로컬 서버 분류</div><div class="value" id="m-local">–</div><div class="hint">현재 후보 재실행 아님</div></div><div class="metric"><div class="label">과거 신규 계정 분류</div><div class="value" id="m-real">–</div><div class="hint">실기기·외부 검증과 별도</div></div><div class="metric"><div class="label">자동·통합 파일 모두 연결</div><div class="value" id="m-chain">–</div><div class="hint">연결 유무만 집계; 완성도 아님</div></div></div>
  <p>175개 기능 정본과 상세 문서 117개 기능을 구분합니다. 상세 제목 1,276개와 등록 확인 항목 1,654개는 서로 다른 집계이며 실제 통과 수가 아닙니다. 별도 상세 문서가 없는 58개 기능은 해당 PRD의 수용 조건을 읽습니다. <a href="coverage.html">시나리오 커버리지</a>에서 집계 기준을 확인합니다.</p>
@@ -83,23 +83,23 @@
         <p class="subtitle">자동 테스트와 통합·E2E 수치는 시나리오 문서가 해당 파일을 직접 지목한 기능 수다. 기능 번호만 발견된 파일은 포함하지 않는다.</p>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>영역</th><th style="text-align:right">기능</th><th style="text-align:right">시나리오 수</th><th style="text-align:right">자동 테스트 문서 연결</th><th style="text-align:right">통합·E2E 문서 연결</th><th style="text-align:right">로컬 서버 E2E</th><th style="text-align:right">로컬 신규 계정</th><th style="text-align:right">자동·통합 파일 모두 연결</th><th style="text-align:right">상태표 연결 항목</th></tr></thead>
+            <thead><tr><th>영역</th><th style="text-align:right">기능</th><th style="text-align:right">시나리오 수</th><th style="text-align:right">자동 테스트 문서 연결</th><th style="text-align:right">통합·E2E 문서 연결</th><th style="text-align:right">로컬 서버 E2E</th><th style="text-align:right">로컬 신규 계정</th><th style="text-align:right">자동·통합 파일 모두 연결</th><th style="text-align:right">과거 상태표에 연결된 기능</th></tr></thead>
             <tbody id="domain-rows"></tbody>
           </table>
         </div>
       </section>
 
       <section>
-        <h2>기능 175개 상세</h2>
+        <h2 id="feature-evidence">기능 175개 상세</h2>
         <div class="toolbar">
           <input id="q" type="search" placeholder="ID·기능명·도메인 검색">
           <select id="domain-filter" aria-label="도메인 필터"><option value="">전체 도메인</option></select>
-          <select id="scope-filter" aria-label="출시 상태 필터"><option value="">전체 출시 상태</option><option value="open">출시</option><option value="partial">일부 출시</option><option value="sealed">봉인</option><option value="retired">설계 철회</option></select>
+          <select id="scope-filter" aria-label="출시 상태 필터"><option value="">전체 출시 상태</option><option value="included">첫 출시 범위</option><option value="partial">일부만 포함</option><option value="later">공개 보류</option><option value="retired">제공 종료</option></select>
           <label class="chip"><input type="checkbox" id="f-no-auto">자동 테스트 문서 연결 없음</label>
           <label class="chip"><input type="checkbox" id="f-no-journey">통합 파일 문서 미연결</label>
           <label class="chip"><input type="checkbox" id="f-chain">자동·통합 파일 중 미연결</label>
           <label class="chip"><input type="checkbox" id="f-trace">코드 위치 확인됨</label>
-          <label class="chip"><input type="checkbox" id="f-gap">상태표 연결 항목 있음</label>
+          <label class="chip"><input type="checkbox" id="f-gap">과거 상태표에 연결된 기능</label>
         </div>
         <p class="feature-count" id="count">불러오는 중…</p>
         <div class="table-wrap">
@@ -128,6 +128,7 @@
   <script src="../assets/sidebar.js"></script>
   <script src="../assets/features.js"></script>
   <script src="../assets/mileage-feature-status.js"></script>
+  <script src="../assets/launch-records.js"></script>
   <script src="../assets/launch-status.js"></script>
   <script src="../assets/scenario-audit.js"></script>
   <script>
@@ -137,13 +138,13 @@
       var featureNames = {};
       (window.PRD_FEATURES || []).forEach(function (feature) { featureNames[feature.id] = feature.name; });
       var data = A.features.map(function (feature) {
-        var current = L.forFeature(feature.id);
+        var record = L.forFeature(feature.id);
         var copied = Object.assign({}, feature, {
           name: featureNames[feature.id] || feature.name,
-          launchScope: current.scope,
-          proof: current.proof,
-          proofNote: current.proofNote,
-          knownIssues: current.issues,
+          launchScope: window.PRODUCT_STATUS.byId[feature.id].scope,
+          proof: record.proof,
+          proofNote: record.proofNote,
+          historicalIssues: record.issues,
         });
         copied.bothFileKinds = feature.automated.directlyLinked && feature.journey.directlyLinked;
         return copied;
@@ -188,7 +189,7 @@
       document.getElementById('trace-asof').textContent = '코드 위치 확인일 ' + A.asOf +
         ' · 서버 버전 ' + (A.sourceReferenceCheck.sourceRevision ? A.sourceReferenceCheck.sourceRevision.slice(0, 12) : '미커밋 변경 포함');
       document.getElementById('asof').textContent = '시나리오·테스트 문서 연결 기준일 ' + A.asOf +
-        ' · 출시 상태표·과거 로컬 분류 기준일 ' + L.asOf + ' · ' + A.countingNote;
+        ' · 이전 상태표·로컬 분류 기준일 ' + L.asOf + ' · ' + A.countingNote;
 
       var domains = [];
       data.forEach(function (feature) {
@@ -213,7 +214,7 @@
           '<td style="text-align:right">' + list.filter(function (feature) { return feature.proof === 'local'; }).length + '/' + list.length + '</td>' +
           '<td style="text-align:right">' + list.filter(function (feature) { return feature.proof === 'real'; }).length + '/' + list.length + '</td>' +
           '<td style="text-align:right">' + list.filter(function (feature) { return feature.bothFileKinds; }).length + '/' + list.length + '</td>' +
-          '<td style="text-align:right">' + list.filter(function (feature) { return feature.knownIssues > 0; }).length + '</td>' +
+          '<td style="text-align:right">' + list.filter(function (feature) { return feature.historicalIssues > 0; }).length + '</td>' +
           '</tr>';
       }).join('');
 
@@ -305,12 +306,7 @@
       }
 
       function nextAction(feature) {
-        if (feature.launchScope === 'retired') return '철회 기록만 보존한다.';
-        if (feature.knownIssues > 0) return '출시 상태표에 연결된 ' + feature.knownIssues + '개 항목의 현재 결함·미실행·결정 대기를 구분한다.';
-        if (!feature.automated.directlyLinked) return '이번 변경과 관련된 기존 근거를 찾고 실제 검증 공백일 때만 보완한다.';
-        if (!feature.journey.directlyLinked && feature.proof !== 'local' && feature.proof !== 'real') return '현재 변경에 실행 확인이 필요한지 판단하고 필요한 통합 범위를 고른다.';
-        if (feature.launchScope === 'sealed') return '공개할 때 필요한 설정·운영·외부 조건을 해당 출시 정본에서 확인한다.';
-        return '기존 근거를 유지하고 변경으로 무효화된 범위만 다시 확인한다.';
+        return window.PRODUCT_STATUS.byId[feature.id].next;
       }
 
       function render() {
@@ -330,7 +326,7 @@
           if (noJourney && feature.journey.directlyLinked) return false;
           if (incompleteChain && feature.bothFileKinds) return false;
           if (trace && !feature.trace.verified) return false;
-          if (gap && !feature.knownIssues) return false;
+          if (gap && !feature.historicalIssues) return false;
           if (query) {
             var haystack = (feature.id + ' ' + feature.name + ' ' + feature.domain).toLowerCase();
             if (haystack.indexOf(query) < 0) return false;
@@ -339,12 +335,12 @@
         });
 
         document.getElementById('rows').innerHTML = list.map(function (feature) {
-          var scopeMeta = L.SCOPE[feature.launchScope];
+          var scopeMeta = window.PRODUCT_STATUS.byId[feature.id];
           return '<tr>' +
             '<td class="nowrap"><a href="../features/' + feature.id + '.html"><code>' + feature.id + '</code></a></td>' +
             '<td style="font-size:12.5px">' + esc(feature.domain) + '</td>' +
             '<td>' + featureCell(feature) + '</td>' +
-            '<td>' + pill(scopeMeta.label, scopeMeta.tone) + (feature.knownIssues ? '<div class="audit-note">상태표 항목 ' + feature.knownIssues + '건</div>' : '') + '</td>' +
+            '<td>' + pill(scopeMeta.label, scopeMeta.scope === 'included' ? 'brand' : '') + (feature.historicalIssues ? '<div class="audit-note">과거 기록 ' + feature.historicalIssues + '건</div>' : '') + '</td>' +
             '<td style="text-align:right"><strong>' + feature.scenarioCount + '</strong>' + scenarioCountDetail(feature) + '</td>' +
             '<td>' + evidenceStageCell(feature) + '</td>' +
             '<td>' + traceCell(feature) + '</td>' +
@@ -361,7 +357,20 @@
         element.addEventListener('input', render);
         element.addEventListener('change', render);
       });
-      render();
+      function showLinkedFeature() {
+        var match = /^#(F[0-9]{2}-[0-9]{2})$/.exec(location.hash);
+        if (!match || !window.PRODUCT_STATUS.byId[match[1]]) return false;
+        document.getElementById('q').value = match[1];
+        domainFilter.value = document.getElementById('scope-filter').value = '';
+        ['f-no-auto', 'f-no-journey', 'f-chain', 'f-trace', 'f-gap'].forEach(function (id) {
+          document.getElementById(id).checked = false;
+        });
+        render();
+        document.getElementById('feature-evidence').scrollIntoView({ block: 'start' });
+        return true;
+      }
+      window.addEventListener('hashchange', showLinkedFeature);
+      if (!showLinkedFeature()) render();
     })();
   </script>
   <script src="../assets/app.js"></script>

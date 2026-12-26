@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 
 const docs = fileURLToPath(new URL('../docs/', import.meta.url));
 const context = { window: {}, document: { readyState: 'loading', addEventListener() {} } };
-for (const name of ['features.js', 'launch-status.js', 'app-tour-data.js', 'app-tour-coverage-data.js']) {
+for (const name of ['features.js', 'launch-status.js', 'launch-records.js', 'app-tour-data.js', 'app-tour-coverage-data.js']) {
   vm.runInNewContext(fs.readFileSync(path.join(docs, 'assets', name), 'utf8'), context);
 }
 const launch = context.window.LAUNCH_STATUS;
@@ -21,7 +21,6 @@ const work = JSON.parse(workPage.match(/<script type="application\/json" id="wor
 // Do not accept arbitrary shot-/feature- prefixes: typos must still fail.
 const renderedAnchors = new Map([
   [path.join(docs, 'index.html'), new Set(work.tasks.map(task => `task-${task.id}`))],
-  [path.join(docs, 'qa/launch-status.html'), new Set(launch.openItems.map(item => `item-${item.id}`))],
   [path.join(docs, 'qa/screen-review.html'), new Set([
     ...tour.shots.map(shot => `shot-${shot.id}`),
     ...tour.groups.filter(group => tour.shots.some(shot => shot.group === group.id)).map(group => `feature-${group.id}`),
@@ -41,11 +40,24 @@ assert.ok(!renderedAnchors.get(path.join(docs, 'tour/index.html')).has('shot-car
 assert.ok(!renderedAnchors.get(path.join(docs, 'qa/screen-review.html')).has('shot-does-not-exist'), '없는 사진 링크는 거부');
 assert.equal(features.length, 175);
 const scopes = {};
+const current = context.window.PRODUCT_STATUS;
+const taskIds = new Set(work.tasks.map(t => t.id));
+assert.equal(Object.keys(current.byId).length, features.length);
+for (const f of features) {
+  const item = current.byId[f.id];
+  assert.ok(item && current.labels[item.scope] && item.current && item.next, f.id);
+  assert.ok(item.tasks.every(t => taskIds.has(t)), f.id);
+  scopes[item.scope] = (scopes[item.scope] || 0) + 1;
+}
+assert.equal(current.byId['F03-13'].scope, 'partial');
+assert.equal(current.byId['F07-09'].scope, 'later');
+assert.equal(current.byId['F10-05'].scope, 'retired');
+assert.equal(current.byId['F04-11'].scope, 'partial');
+// 시나리오와 촬영 기록이 사용하는 당시의 검증 근거도 별도로 검사한다.
 for (const feature of features) {
   const entry = launch.forFeature(feature.id);
   assert.ok(launch.SCOPE[entry.scope], feature.id);
   assert.ok(entry.implementation && entry.automation && entry.environment, feature.id);
-  scopes[entry.scope] = (scopes[entry.scope] || 0) + 1;
 }
 for (const id of ['N-00', 'N-07', 'N-11-POLL', 'N-08-SEASON', 'N-08-PHOTO', 'N-08-REVIEW', 'N-08-STAMP', 'N-08-EVENT-RULE']) {
   const item = launch.openItems.find(value => value.id === id);
@@ -74,7 +86,9 @@ for (const item of launch.openItems) {
   }
 }
 assert.ok(launch.asOf <= work.date, '과거 출시 분류의 기록일은 현재 문서 대조일보다 늦을 수 없음');
-assert.match(fs.readFileSync(path.join(docs, 'qa/launch-status.html'), 'utf8'), /historical-launch-body/, '기존 출시 분류와 현재 근거를 구분');
+const releasePage = fs.readFileSync(path.join(docs, 'qa/launch-status.html'), 'utf8');
+assert.ok(releasePage.includes('id="development-current"') && releasePage.includes('id="validation-current"'));
+assert.doesNotMatch(releasePage, /historical-launch-body|H-492\)도 남았습니다/);
 assert.equal(launch.openItems.find(item => item.id === 'N-12-CALENDAR').readiness.work, 'environment', '직접 권한 철회 안내 반영 뒤에도 운영 OAuth·물리 기기·iOS 확인을 남김');
 for (const id of ['N-03', 'N-13-BANK']) {
   assert.equal(launch.openItems.find(item => item.id === id).readiness.work, 'development', id);
@@ -174,4 +188,4 @@ for (const page of pages) {
     checkedLinks++;
   }
 }
-console.log(JSON.stringify({ scopes, included: scopes.open + scopes.partial, classifiedTasks: launch.openItems.length, pages: pages.length, checkedLinks }, null, 2));
+console.log(JSON.stringify({ scopes, included: scopes.included + scopes.partial, historicalRecords: launch.openItems.length, pages: pages.length, checkedLinks }, null, 2));

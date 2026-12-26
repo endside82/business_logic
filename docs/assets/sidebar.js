@@ -231,6 +231,7 @@
       heading: '시작점',
       links: [
         { href: 'index.html', label: '전체 현황·다음 할 일' },
+        { href: 'qa/feature-status.html', label: '기능별 구현 현황과 남은 일' },
         { href: 'overview/architecture.html#app-navigation', label: '현재 앱 메뉴와 기능 찾기' },
         { href: 'tour/index.html', label: '실제 화면으로 앱 둘러보기' },
       ],
@@ -348,7 +349,6 @@
       links: [
         { href: 'qa/screen-review.html', label: '화면 검수와 남은 촬영' },
         { href: 'qa/external-readiness.html', label: '외부 서비스 가입·계약' },
-        { href: 'qa/feature-status.html', label: '기능별 구현·검사 기록' },
         { href: 'qa/scenario-completeness.html', label: '기능별 시나리오 완성도' },
         { href: 'qa/completion-criteria.html', label: '검증·공개 승인 기준' },
       ],
@@ -402,7 +402,7 @@
   }).join('');
 
   placeholder.innerHTML = `
-    <a href="${base}index.html" class="brand">community PRD</a>
+    <a href="${base}index.html" class="brand">사이숲 제품 문서</a>
     <span class="brand-sub">오프라인 모임·커뮤니티 플랫폼<br/>제품 기획·운영 문서</span>
     <nav aria-label="문서 탐색">${navHtml}</nav>
   `;
@@ -436,7 +436,7 @@
       <button class="hamburger" type="button" aria-label="문서 메뉴 열기" aria-expanded="false" aria-controls="sidebar">
         <span></span><span></span><span></span>
       </button>
-      <a class="topbar-brand" href="${base}index.html">community PRD</a>
+      <a class="topbar-brand" href="${base}index.html">사이숲 제품 문서</a>
       <span class="topbar-spacer"></span>
     `;
     const layout = document.querySelector('.layout');

@@ -199,6 +199,7 @@ aside.sidebar {
 /* Main */
 main {
   min-width: 0;
+  overflow-wrap: anywhere;
   padding: 56px clamp(28px, 5vw, 72px) 96px;
 }
 
@@ -281,6 +282,7 @@ section li > strong { color: var(--ink); }
 /* Tables */
 .table-wrap {
   overflow-x: auto;
+  overflow-wrap: normal;
   margin: 0 0 20px;
   border: 1px solid var(--line);
   border-radius: var(--radius-md);

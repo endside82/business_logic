@@ -14,7 +14,7 @@
       <header class="page-head">
         <div class="breadcrumb"><a href="../index.html">문서 허브</a><span>›</span>제품 이해<span>›</span>운영 모델</div>
         <h1>PRD 작성·검수 운영 기준</h1>
-        <p class="lede">2026-11-22 현재 정본을 대조했습니다. 문서 구조·실제 입구·소스 확인과 실행·공개 결과를 구분합니다.</p>
+        <p class="lede">정책, 구현된 동작, 검증 결과와 다음 작업을 구분해 기록합니다.</p>
       </header>
 
       <!-- derived-from: prd/FEATURE_PRD_STANDARD.md; sha256: bb0409b2ebfe8eb13d45dc0cf06e4cb4b26d4aeebf047d7fb464348d9b70bd22 -->
@@ -35,7 +35,7 @@
 <h3>남은 차이와 위험</h3>
 <div class="table-wrap"><table><thead><tr><th>판정</th><th>항목</th><th>확인 근거</th><th>사용자 영향</th><th>남은 조치·완료 조건</th></tr></thead><tbody></tbody></table></div>
 <ul><li><code>Gap</code>: 확인한 구현 불일치 또는 아직 구현하지 않은 요구사항.</li><li><code>Risk</code>: 현재 구현에서 확인한 제한이나 회귀 위험.</li><li><code>Decision Needed</code>: 정책·운영 등 명시적 결정이 필요한 사항.</li><li><code>미검증</code>: 요구한 실행 확인을 하지 못한 상태. 제품 결함으로 세지 않는다.</li><li><code>미판정</code>: 소스 대조 자체가 끝나지 않은 후보. 무엇을 확인해야 판정되는지 적는다.</li><li><code>해소됨</code>: 현재 근거로 해결을 확인했다. 본문의 과거 결함 설명도 함께 고친다.</li></ul>
-<p>현재 실행할 후속 작업은 <a href="https://github.com/endside82/saisoop_docs/blob/main/docs/plan/NEXT_WORK.md">앞으로 할 일</a>의 해당 항목과 연결한다. 공개 사이트의 현황 사본은 그 정본을 따른다. 기능 문서마다 별도 작업 번호나 독립적인 미완료 총계를 만들지 않는다.</p>
+<p>현재 실행할 후속 작업은 <a href="https://github.com/endside82/saisoop_docs/blob/main/docs/plan/NEXT_WORK.md">앞으로 할 일</a>의 해당 항목과 연결한다. 공개 현황은 작업 목록과 앞으로 할 일에서 생성한다. 기능별 공개 범위와 다음 확인은 <code>docs/assets/launch-status.js</code>에서 관리한다. 범위를 바꿀 때 운영 설정과 배포 기록을 대조하고 유효한 작업 번호만 연결한다. 기능 문서마다 별도 작업 번호나 독립적인 미완료 총계를 만들지 않는다.</p>
 <h3>수용 기준과 검증 근거</h3>
 <p>시작 조건 → 구체적인 조작 → 관찰할 결과로 쓴다. 성공뿐 아니라 해당 기능의 권한·중복 요청·취소·실패·복귀 조건을 포함한다. ‘안전하게 처리’, ‘일관성 유지’, ‘해당 흐름 실행’만으로 결과를 대신하지 않는다.</p>
 <p>시나리오 등록 수, 시험 파일 수, 시험 통과 수, 실제 앱·외부 연동 확인 수를 구분한다. 화면 이미지·탐색 맵·문서 HTML은 실제 앱 업무 성공의 증거가 아니다. 시각 질문이 있는 변경만 대표 화면을 확인한다.</p></section>

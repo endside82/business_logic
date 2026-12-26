@@ -51,7 +51,7 @@ function loadBrowserData(relativePath) {
 }
 
 const featureWindow = loadBrowserData('business_logic/docs/assets/features.js');
-const launchWindow = loadBrowserData('business_logic/docs/assets/launch-status.js');
+const launchWindow = loadBrowserData('business_logic/docs/assets/launch-records.js');
 const features = featureWindow.PRD_FEATURES;
 const launchStatus = launchWindow.LAUNCH_STATUS;
 

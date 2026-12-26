@@ -42,9 +42,7 @@
 <p>API별 정확한 위치는 각 기능 PRD의 코드 위치 표, 소스 SHA와 검토 범위는 <a href="../qa/feature-status.html">문서 최신화 근거 장부</a>에 기록한다. 과거 파일 수·메서드 수를 현재 검증 범위나 현재 API 총수로 사용하지 않는다.</p></section>
 <section id="domain-8"><h2>현재 제한과 확인 범위</h2><p>현재 미해결 사항은 각 기능의 ‘현재 제한과 확인 범위’를 정본으로 한다. 제공 가능 일정, 앱 일부 단계 표현, 개인별 부족액 자동 계산, 취소 coverage 선택 구분, 회수 응답의 실제 미수금 구분, 묶음 UI 키의 영속성 등이 남는다. 해결된 과거 공백인 총액 필드 누락·계약금 CTA 없음·무료 제외 취소 없음·readiness coverage 전용·제공자 지급 화면 없음·운영 심사 UI/알림 없음·다음 회차 DRAFT 고립은 현재 결함으로 다시 올리지 않는다.</p>
 <p>이 문서 대조에서는 돈을 움직이거나 제품 코드를 바꾸거나 앱·관리자 브라우저·실기기 시험을 실행하지 않았다. 문서 링크/정본·파생 일치 검사는 해당 문서 산출물의 검증이다. 전체 출시·외부 계약·배포 준비는 별도 근거가 필요하다.</p></section>
-<section id="domain-9"><h2>과거 집계 원문 보존</h2><p>다음은 당시 집계의 원문이다. 2026-11-22의 API·엔티티·화면·시험 수나 시험 통과 증거로 사용하지 않는다. 현재 계약은 위 기능 정본을 따른다.</p>
-<p>&gt; 문서 상태: <strong>2026-07-29 소스 재실측본</strong>. 공개 API의 <code>curated/</code>와 <code>provider/</code>, 관리자 API의 &gt; <code>provider/</code>, Flutter의 curated/provider 전 레이어를 직접 대조했다. &gt; &gt; - 공개 API: curated 30개 + provider 19개 = <strong>49개 엔드포인트</strong>, 엔티티 <strong>12종</strong> &gt;   (curated 7 + provider 5), 관련 테스트 <strong>34파일/334 <code>@Test</code></strong> &gt; - 관리자 API: 제공자 심사·문서·상품 제재 <strong>8개 엔드포인트</strong>, 관련 테스트 <strong>4파일/16 <code>@Test</code></strong> &gt; - Flutter: curated 5화면 + provider 7화면, 관련 라우트 <strong>13개</strong>, UI·model 테스트 &gt;   <strong>10파일/63개</strong> + 알림 라우터 테스트 <strong>1파일/5개</strong> &gt; &gt; 2026-07-08 이후 핵심 변화는 제공자 프로필·검증·상품 카탈로그, 카탈로그 기반 배정, 버전형 계약조건, &gt; 카테고리 공통 플랫폼 수수료 5%, 이행 통계, 관리자 심사 API의 추가다. 이 수치는 생성 파일을 제외한 &gt; 실제 소스와 테스트 애노테이션/함수 수를 기준으로 한다.</p></section>
-    </main>
+</main>
   </div>
   <script src="../assets/sidebar.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>

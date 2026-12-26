@@ -42,10 +42,8 @@
           <label class="chip"><input type="checkbox" data-impact="review">신뢰</label>
         </div>
         <p style="margin:0 0 12px; color:var(--muted); font-size:12.5px">
-          “첫 출시” 열은 이 기능이 <strong>첫 출시에 고객에게 열리는지</strong>만 나타낸다 —
-          판정 근거와 열린 항목은 <a href="../qa/launch-status.html">첫 출시 현황</a>,
-          기능별 확인 수준은 <a href="../qa/feature-status.html">기능별 출시 상태</a>에서 본다.
-          “문서 대조”는 2026-11-22 기능 정본 대조를 뜻하며 구현·실행 완료와 무관하다.<br>
+          <a href="../qa/feature-status.html">기능별 구현 현황</a>에서 첫 출시 범위와 다음 확인을 봅니다.
+          작업 번호를 누르면 <a href="../index.html">전체 현황</a>의 담당과 완료 조건으로 이동합니다.<br>
           기존 번호 목록 밖의 설명은 별도로 연결한다 — <a href="private-meeting.html">사적 모임 전 과정</a>과
           <a href="club-stamp.html">클럽 스탬프</a> · <a href="club-poll.html">게시글·모임 투표</a>.
           독립 번호를 부여하기 전에는 기능 수 175에 임의로 합산하지 않는다.</p>
@@ -61,7 +59,7 @@
                 <th style="width:130px">주 사용자</th>
                 <th style="width:150px">영향</th>
                 <th style="width:92px">첫 출시</th>
-                <th style="width:128px">문서 대조</th>
+                <th style="width:128px">관련 작업</th>
                 <th style="width:78px;text-align:right">등록 항목</th>
               </tr>
             </thead>
@@ -74,7 +72,7 @@
         <h2>읽는 법</h2><p><a href="catalog.html">175개 기능 정본과 검토 초점</a> · <a href="../qa/completion-criteria.html">전체 수용 기준과 상세 시나리오</a> · <a href="../qa/feature-status.html">기능별 문서 대조 근거</a></p>
         <ul>
           <li><strong>ID</strong> — <code>F도메인번호-순번</code> 형식. 다른 문서·이슈에서 이 ID로 참조한다.</li>
-          <li><strong>완료 확인 조건</strong> — 2026-11-22 기능 정본의 사용자 결과·권한·실패·복귀를 요약한 검토 초점. 실행 통과 기록이 아니며 자세한 조건과 제한은 각 기능 정본을 따른다.</li>
+          <li><strong>완료 확인 조건</strong> — 기능 문서의 사용자 결과·권한·실패·복귀를 요약한 검토 초점. 실행 통과 기록이 아니며 자세한 조건과 제한은 각 기능 정본을 따른다.</li>
           <li><strong>영향</strong> — 이 기능이 변경되면 같이 바뀌는 횡단 영역. 회귀 검토의 기준.</li>
           <li><strong>등록 항목</strong> — 기능 목록의 확인 항목 합은 1,654개다. 별도 상세 시나리오 문서 117개의 제목 1,276개와 구분하며 어느 숫자도 시험 통과 수가 아니다.</li>
           <li><strong>도식 등록값</strong> — 현재 목록의 합은 121개다. 별도 units 도식 120개와 기능 정본의 추가 도식을 포함한 등록값이며 실제 실행 경로 수가 아니다.</li>
@@ -109,16 +107,6 @@
       return map[domain] || '';
     }
 
-    function launchBadge(id) {
-      const L = window.LAUNCH_STATUS;
-      if (!L) return '<span class="pill">미상</span>';
-      const s = L.forFeature(id);
-      const sc = L.SCOPE[s.scope];
-      const n = s.issues;
-      return `<span class="pill ${sc.tone}" title="${esc(s.scopeNote || sc.desc)}">${esc(sc.label)}</span>`
-        + (n ? `<br><span style="color:var(--muted);font-size:11.5px">열린 항목 ${n}</span>` : '');
-    }
-
     function render() {
       const q = document.querySelector('#search').value.trim().toLowerCase();
       const domain = document.querySelector('#domain-filter').value;
@@ -138,26 +126,16 @@
           .filter(([, v]) => v)
           .map(([k]) => `<span class="pill ${IMPACT_CLASSES[k]}">${IMPACT_LABELS[k]}</span>`)
           .join(' ') || '<span class="pill">등록 영향 없음</span>';
-        const statusClass = f.status === 'Golden sample'
-          ? 'brand'
-          : f.status.includes('부분')
-            ? 'warn'
-            : f.status.includes('신규')
-              ? 'violet'
-              : f.status.startsWith('source-first')
-                ? 'info'
-                : f.status.includes('갱신')
-                  ? 'money'
-                  : '';
-        const statusBadge = `<span class="pill" title="${esc(f.statusDetail || '기능 정본과 대조 기록 확인')}">문서 대조 · 11/22</span>`;
+        const status = window.PRODUCT_STATUS.byId[f.id];
+        const links = window.PRODUCT_STATUS.related(status, '../');
         return `<tr>
           <td><code>${esc(f.id)}</code></td>
           <td>${slug ? `<a href="../domains/${slug}.html">${esc(f.domain)}</a>` : esc(f.domain)}</td>
           <td><strong>${esc(f.name)}</strong><br><span style="color:var(--muted); font-size:12.5px">${esc(f.checks)}</span><br><a href="${esc(f.id)}.html">현재 기능 설명과 제한</a> · <a href="${esc(f.id)}.html#release-completion">출시 완료 기준</a></td>
           <td>${esc(f.actor)}</td>
           <td><div style="display:flex; flex-wrap:wrap; gap:4px">${impactChips}</div></td>
-          <td>${launchBadge(f.id)}</td>
-          <td>${statusBadge}</td>
+          <td>${status.label}</td>
+          <td>${links || '—'}</td>
           <td style="text-align:right">${f.scenarios}</td>
         </tr>`;
       }).join('');

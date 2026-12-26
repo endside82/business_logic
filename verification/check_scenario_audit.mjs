@@ -14,11 +14,11 @@ const pagePath = path.join(root, 'docs/qa/scenario-completeness.html');
 const html = fs.readFileSync(pagePath, 'utf8');
 const elements = new Map([...html.matchAll(/\bid="([^"]+)"/g)].map(([, id]) => [id, {
   value: '', checked: false, textContent: '', innerHTML: '', listeners: {},
-  appendChild() {},
+  appendChild() {}, scrollIntoView() {},
   addEventListener(event, callback) { this.listeners[event] = callback; },
 }]));
 const sandbox = {
-  window: {}, location: { pathname: '/qa/scenario-completeness.html' }, setTimeout() {},
+  window: {addEventListener(name, fn) { this[name] = fn; }}, location: { pathname: '/qa/scenario-completeness.html' }, setTimeout() {},
   document: {
     readyState: 'loading', body: { getAttribute: () => '../' },
     getElementById: (id) => elements.get(id) ?? null,
@@ -26,7 +26,7 @@ const sandbox = {
   },
 };
 vm.createContext(sandbox);
-for (const name of ['features', 'mileage-feature-status', 'launch-status', 'scenario-audit']) {
+for (const name of ['features', 'mileage-feature-status', 'launch-records', 'launch-status', 'scenario-audit']) {
   vm.runInContext(fs.readFileSync(path.join(root, 'docs/assets', name + '.js'), 'utf8'), sandbox);
 }
 for (const [, script] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
@@ -85,6 +85,25 @@ assert.doesNotMatch(rendered, /(?:33|67|100)% · 문서 근거 연결/);
 for (const feature of sandbox.window.PRD_FEATURES) {
   assert.ok(rendered.includes(feature.name.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;')), '현재 기능 이름 누락: ' + feature.id);
 }
+
+const status = sandbox.window.PRODUCT_STATUS;
+for (const feature of audit.features) {
+  sandbox.location.hash = '#' + feature.id;
+  sandbox.window.hashchange();
+  const single = elements.get('rows').innerHTML;
+  assert.equal((single.match(/<tr>/g) ?? []).length, 1, feature.id);
+  assert.ok(single.includes(feature.id) && single.includes(status.byId[feature.id].label),feature.id);
+  assert.ok(single.includes(status.byId[feature.id].next),feature.id);
+}
+elements.get('q').value = '';
+for (const key of Object.keys(status.labels)) {
+  elements.get('scope-filter').value = key;
+  elements.get('scope-filter').listeners.change();
+  assert.equal((elements.get('rows').innerHTML.match(/<tr>/g) ?? []).length,
+    audit.features.filter(f => status.byId[f.id].scope === key).length, key);
+}
+elements.get('scope-filter').value = '';
+elements.get('scope-filter').listeners.change();
 
 for (const [id, predicate] of [
   ['f-no-journey', feature => !feature.journey.directlyLinked],

@@ -100,7 +100,7 @@ test('published sections, resource cards and dependencies link to the current in
   const ids = [...html.matchAll(/<article class="item" id="task-([^"]+)"/g)].map(m => m[1]);
   assert.deepEqual(ids.sort(), data.tasks.map(t => t.id).sort());
   const inScope = scope => data.tasks.filter(t => t.scope === scope).map(t => t.id);
-  assert.deepEqual(inScope('conditional'), ['H-683']);
+  assert.ok(!ids.includes('H-683'), '폐기한 클럽 좋아요 제한 검사를 다시 넣지 않음');
   assert.deepEqual(inScope('maintenance'), ['H-599']);
   assert.equal(data.tasks.find(t => t.id === 'H-599').title, '공개 API의 OSIV 끄기');
   assert.ok(inScope('now').includes('H-703'));
@@ -120,6 +120,12 @@ test('published sections, resource cards and dependencies link to the current in
   assert.deepEqual(calendar.ids, ['H-427']);
   const flow = html.split('<h4>' + calendar.title + '</h4>')[1].split('</article>')[0];
   assert.ok(flow.includes('href="#task-H-427"'));
+  assert.ok(data.units.some(u => u.name.includes('QR') && u.remaining.includes('카메라')));
+  assert.ok(data.units.every(u => u.remaining !== '없음.'));
+  assert.equal(data.sourceDeclaredDate, data.date);
+  for (const group of data.decisions) {
+    for (const item of group.items) assert.ok(item.choices && html.includes(item.choices), item.title);
+  }
   assert.equal(data.resources.length, 13);
   for (const card of data.resources) {
     const part = html.split('id="resource-' + card.id + '"')[1].split('</article>')[0];

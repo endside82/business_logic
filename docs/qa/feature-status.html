@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>기능별 구현·검사 기록 — community 제품 문서</title>
+  <title>기능별 구현 현황과 남은 일 — 사이숲</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
   <link rel="stylesheet" href="../assets/styles.css">
   <link rel="stylesheet" href="../assets/release-readability.css">
@@ -14,42 +14,23 @@
     <main>
       <header class="page-head">
         <div class="breadcrumb"><a href="../index.html">문서 허브</a><span>›</span>출시 준비<span>›</span>기능별 출시 상태</div>
-        <h1>현재 기능 계약과 과거 검사 기록</h1>
-        <p class="lede">2026-11-22 문서 대조. 현재 기능 이름·확인 범위와 이전 구현·검사 기록을 구분합니다. 표의 과거 출시 분류와 시험 건수는 현재 공개 설정·미완료 작업 수·통과율이 아닙니다.</p>
+        <h1>기능별 구현 현황과 남은 일</h1>
+        <p class="lede">각 기능에서 지금 할 수 있는 일과 다음에 확인할 동작을 정리했습니다. 첫 출시 범위는 운영 설정과 코드에 따른 분류입니다. 실기기 검사 결과는 <a href="launch-status.html#validation-current">검증 근거</a>에서 확인하세요.</p>
+        <nav class="release-nav"><a href="#lookup">기능 찾기</a><a href="../index.html#launch">출시 필수 작업</a><a href="launch-status.html#development-current">운영 버전과 검증 근거</a></nav>
       </header>
-<section id="source-range-current"><h2>현재 정본과 변경 추적</h2><p>175개 기능의 현재 계약은 아래 기능 문서와 <a href="../features/catalog.html">기능 카탈로그</a>에서 확인합니다. 현재 작업·조건부·보류 항목은 <a href="../index.html">앞으로 할 일</a>을 따릅니다.</p></section>
-<!-- current-work-status:start -->
-<section id="source-update-current"><h2>2026-12-24 최근 구현·검증 반영</h2><p>출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.</p><div class="table-wrap"><table><thead><tr><th scope="col">최근 범위</th><th scope="col">상태</th><th scope="col">후속</th></tr></thead><tbody><tr><td>서버</td><td>12월 26일에 마지막으로 배포했습니다.</td><td>실제 휴대전화와 운영 계정으로 새 기능을 확인합니다.</td></tr><tr><td>Android</td><td>Play 내부 테스트에 1.0.3 (38) 판을 올렸습니다(12월 26일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다.</td><td>기존 설치본 위에 갱신하고 개설 알림, 입금 신고, 계정 전환과 앱 링크를 확인합니다.</td></tr><tr><td>iPhone</td><td>TestFlight에 1.0.3 (30) 판을 올려 내부 그룹에 연결했습니다. 기기 설치가 남았습니다.</td><td>새 빌드는 당분간 올리지 않습니다. 올릴 때 실제 기기에서 설치·푸시·앱 링크를 확인합니다.</td></tr><tr><td>관리자 웹</td><td>12월 26일 판이 운영에 있습니다. 예측이 얼마나 맞았는지와 추천의 결과를 보는 「예측과 추천」 화면이 더해졌고, 그 사이 값이 바뀌었거나 같은 일이 이미 있으면 명령을 거절하고 다시 확인받습니다.</td><td>실제 지급 내역과 화면 금액, 관리자 역할별 동작을 대조합니다.</td></tr></tbody></table></div><p>12월 16일 회귀 186개 사례는 실행 기록 통과 146개, 원본 재확인 6개, 별도 절차 포함 34개로 나눴습니다. 그 뒤의 변경은 걸리는 테스트와 Android 에뮬레이터로 확인했습니다. 같은 출시 후보의 전체 재검사와 실제 휴대전화 확인은 남았습니다.</p><p>아래 기능별 상세 표는 기존 기능 검사 기록입니다. 위 변경을 모든 기능의 새 검증으로 확대하지 않습니다. <a href="launch-status.html#development-current">최근 개발·병합 현황</a>과 <a href="launch-status.html#validation-current">확인한 범위와 남은 일</a>를 함께 확인합니다.</p></section>
-<!-- current-work-status:end -->
-      <p class="document-purpose">전체 우선순위·출시 흐름·준비할 자원은 <a href="../index.html">전체 현황·다음 할 일</a>에서 봅니다. 이 표는 기능 하나의 구현과 검사 근거를 찾을 때 사용합니다.</p>
-      <section>
-        <div class="metrics">
-          <div class="metric"><div class="label">당시 첫 출시 분류</div><div class="value" id="m-open">–</div><div class="hint">일부 기능만 포함된 경우도 집계</div></div>
-          <div class="metric"><div class="label">당시 후속 분류</div><div class="value" id="m-sealed">–</div><div class="hint">별도 준비·승인 후 공개</div></div>
-          <div class="metric"><div class="label">당시 제외 분류</div><div class="value" id="m-retired">–</div><div class="hint">새 기획 없이는 다시 제공하지 않음</div></div>
-          <div class="metric"><div class="label">과거 이용 확인 기록</div><div class="value" id="m-journey">–</div><div class="hint">개발용 계정으로 확인한 기능</div></div>
-        </div>
+      <section id="lookup">
+        <p id="scope-counts"></p>
+        <p>일부만 포함된 기능은 <a href="launch-status.html#existing">신규 이용과 기존 건 처리</a>를 나눠 보세요. 각 행의 「다음 확인」은 점검할 상황입니다. 같은 작업 번호는 <a href="../index.html#launch">업무 목록</a>에서 한 번만 셉니다.</p>
         <div class="toolbar release-toolbar">
-          <input id="q" type="search" aria-label="기능 검색" placeholder="기능명·업무 영역 검색">
-          <select id="domain-filter" aria-label="업무 영역"><option value="">전체 업무 영역</option></select>
-          <select id="scope-filter" aria-label="첫 출시 범위">
-            <option value="">당시 출시 분류 전체</option><option value="included">첫 출시 포함</option>
-            <option value="sealed">후속 출시</option><option value="retired">제품에서 제외</option>
-          </select>
-          <select id="proof-filter" aria-label="확인한 검사">
-            <option value="">과거 확인 기록 전체</option><option value="real">새 계정 이용 확인</option>
-            <option value="local">기존 계정 이용 확인</option><option value="auto">전체 자동 회귀 기록</option>
-          </select>
-          <select id="work-filter" aria-label="남은 일 성격">
-            <option value="">당시 작업 분류 전체</option><option value="development">당시 코드 보완이 기록된 기능</option>
-            <option value="environment">당시 코드 보완 없이 환경 확인 대기</option>
-          </select>
-          <label class="chip"><input type="checkbox" id="f-gap">당시 개별 준비 기록이 있는 기능만</label>
+          <input id="q" type="search" aria-label="기능이나 작업 찾기" placeholder="기능·내용·번호 검색 (예: H-651)">
+          <select id="domain-filter" aria-label="업무 영역"><option value="">전체 영역</option></select>
+          <select id="scope-filter" aria-label="첫 출시 범위"><option value="">전체 범위</option></select>
+          <button id="reset" type="button">초기화</button>
         </div>
         <p class="feature-count" id="count" aria-live="polite">불러오는 중…</p>
         <div class="table-wrap">
           <table class="release-table">
-            <thead><tr><th>기능</th><th>당시 출시 분류</th><th>현재 계약과 과거 검사</th><th>확인할 정본과 과거 계획</th></tr></thead>
+            <thead><tr><th>기능</th><th>첫 출시</th><th>구현 현황</th><th>다음 확인과 관련 작업</th></tr></thead>
             <tbody id="rows"></tbody>
           </table>
         </div>
@@ -58,147 +39,88 @@
           <span id="page-number" aria-live="polite"></span>
           <button id="next-page" type="button">다음</button>
         </div>
-        <p class="release-note">기존 175개 목록과 별도로 <a href="../features/club-stamp.html">클럽 스탬프</a>와
-          <a href="../features/club-poll.html">게시글·모임 투표</a>를 설명한다. 현재 공개 범위는 각 정본과 환경 설정을 대조합니다. 문서를 추가했다고 기존 기능의 검사 등급을 올리지 않습니다.</p>
+        <p class="release-note">별도 기능 문서 · <a href="../features/club-stamp.html">스탬프</a> · <a href="../features/club-poll.html">투표</a> · <a href="sharing-plan.html">공유·설치 후 복원</a> · <a href="scenario-completeness.html">시나리오와 검사 근거</a></p>
       </section>
-
-      <section id="reading-guide">
-        <h2>과거 기록의 상태를 읽는 기준</h2><p>아래 용어는 보존된 데이터의 분류입니다. 현재 동작은 각 행의 정본 확인 범위·기능 문서를 따르고, 실제 실행 상태는 버전·환경·관측 결과를 연결해 판정합니다.</p>
-        <ul>
-          <li><strong>구현 기록 있음</strong>: 해당 범위의 코드가 있다는 기록이다. 모든 시나리오가 검증됐다는 뜻이 아니다. 일부 추가 개발은 빠진 기능의 이름을 따로 적는다.</li>
-          <li><strong>실제 환경 확인 대기</strong>: 배포용 앱·실제 서비스에서 실행한 결과가 없다. 자동 테스트가 없거나 코드가 없다는 뜻은 아니다.</li>
-          <li><strong>일부만 포함</strong>: 기능 안에서 제공할 부분과 막아 둘 부분이 다르다. 범위 설명에서 구분한다.</li>
-          <li><strong>이용 확인</strong>: 개발용 환경에서 앱을 사용하고 서버 결과를 확인한 기록이다. 새 계정으로 시작했는지, 준비된 계정을 썼는지 구분한다.</li>
-          <li><strong>전체 자동 회귀 기록</strong>: 앱·서버 전체 테스트 기록이다. 기능별 세부 실행 근거가 연결되지 않은 경우 따로 표시한다. 이를 모든 기능의 시나리오 통과로 해석하거나 새 결함으로 세지 않는다.</li>
-          <li><strong>공통 출시 준비</strong>: 배포할 버전·외부 서비스·휴대전화 검사·장애 복구·스토어 자료와 공개 승인을 준비한다.</li>
-          <li><strong>문서 검토 후보</strong>: 아직 사실 확인이 끝나지 않은 문장 수다. 확인된 결함 수와 다르며 기능의 검사 범위를 펼치면 볼 수 있다.</li>
-        </ul>
-        <p>상세 근거는 <a href="scenario-completeness.html">기능별 시나리오 완성도</a>에서 확인한다.</p>
-        <p class="release-note" id="asof"></p>
-      </section>
+<!-- current-work-status:start -->
+<section id="source-update-current"><h2>2026-12-26 배포와 검증 범위</h2><p>출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치는 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 별도 관리 23개(서버 정비 1개 · 닫아 둔 기능을 열 때 함께 할 일 22개)</p><div class="table-wrap"><table><thead><tr><th scope="col">최근 범위</th><th scope="col">상태</th><th scope="col">후속</th></tr></thead><tbody><tr><td>서버</td><td>12월 26일 배포 · bundle-20261226c</td><td>공개·관리자 API는 bundle-20261226c(890b52a38)입니다. 정기모임 중간 신청을 열었고 참가 옵션과 유료 대기는 닫아 두었습니다.</td></tr><tr><td>Android</td><td>Play 내부 테스트에 1.0.3 (38) 판을 올렸습니다(12월 26일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다.</td><td>내부 테스트 소스는 39e9f0280입니다. 최신 앱 소스 2edeab969의 채팅 수정은 38번에 없습니다. 39번에서 연결 복구와 클럽 대화 재진입을 확인합니다.</td></tr><tr><td>iPhone</td><td>TestFlight에 1.0.3 (30) 판을 올려 내부 그룹에 연결했습니다. 기기 설치가 남았습니다. 새 빌드 전송은 보류 중입니다.</td><td>30번에서는 기존 취향 선택 표시가 어긋나고 모임 개설 신청이 거절되며 환불 계좌 입력란이 없습니다. 34번은 보관 중이며 새 빌드 전송은 보류했습니다.</td></tr><tr><td>관리자 웹</td><td>운영 버전 a98995f에서 추천 결과를 조회할 수 있습니다. 이미 반영한 명령이거나 조회 후 값이 바뀌면 다시 확인받습니다.</td><td>실제 관리자 계정별로 메뉴 접근과 처리 권한을 대조합니다.</td></tr></tbody></table></div><p>12월 16일 로컬 점검 186건은 실행 기록 통과 146건, 원본 재확인 6건, 별도 절차 포함 34건입니다. 같은 출시 후보의 전체 재검사와 Android·iPhone 실기기 확인이 남았습니다.</p><p><a href="launch-status.html#validation-current">검증 근거와 남은 일</a> · <a href="../index.html#in-progress">진행 중인 개발과 기기 확인</a></p></section>
+<!-- current-work-status:end -->
     </main>
   </div>
   <script src="../assets/sidebar.js"></script>
   <script src="../assets/features.js"></script>
-  <script src="../assets/mileage-feature-status.js"></script>
-  <script src="../assets/launch-status.js?v=20261122-docs"></script>
+  <script src="../assets/launch-status.js"></script>
   <script>
     (function () {
-      var L = window.LAUNCH_STATUS;
-      var page = 1, pageSize = 25;
-      function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
-      function pill(item) { return '<span class="pill ' + esc(item.tone || '') + '">' + esc(item.label) + '</span>'; }
-      function displayName(name) {
-        var plainNames = {
-          '토큰 갱신 & 로그아웃': '로그인 상태 유지·로그아웃',
-          '온보딩': '첫 가입 안내',
-          '자동완성 서제스트': '검색어 자동완성',
-          '일정 항목 라우팅': '일정에서 관련 화면 열기',
-          '역지오코딩': '위치로 주소 찾기',
-          '위치 프라이버시 대시보드': '위치 공개 범위 관리',
-          '클럽 레퓨테이션': '클럽 평판',
-          '호스트 리뷰 모더레이션': '주최자의 후기 관리',
-          '호스트 운영 인박스': '주최자의 운영 요청함',
-          '알림 권한 인라인 안내 배너': '화면 안의 알림 권한 안내',
-          '검토 큐 & 대시보드/통계/감사로그': '검토 대기 목록·운영 현황·통계·처리 기록',
-          '이벤트 수정/생명주기 관리': '모임 수정·상태 변경',
-          '생명주기 (게시·종료·취소·재개)': '정기모임 게시·종료·취소·재개'
-        };
-        return (plainNames[name] || name).replace(/ \((Purchase Refund|Appeal)\)/g, '')
-          .replace('FAQ', '자주 묻는 질문').replace(/호스트/g, '주최자').replace(/랭킹/g, '순위');
+      const status = window.PRODUCT_STATUS;
+      const get = id => document.getElementById(id);
+      const q = get('q'), domain = get('domain-filter'), scope = get('scope-filter');
+      const data = window.PRD_FEATURES.map(f => ({ ...f, ...status.byId[f.id] }));
+      const pageSize = 25;
+      let page = 1;
+      function option(parent, value, label) {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = label;
+        parent.appendChild(opt);
       }
-      var data = (window.PRD_FEATURES || []).map(function (f) {
-        var d = L.forFeature(f.id);
-        d.name = displayName(f.name);
-        d.originalName = f.name;
-        d.currentScope = f.checks;
-        d.domain = f.domain.replace(/^\d+[.·\s-]*/, '');
-        return d;
-      });
-      var domain = document.getElementById('domain-filter');
-      Array.from(new Set(data.map(function (d) { return d.domain; }))).forEach(function (name) {
-        var option = document.createElement('option'); option.value = name; option.textContent = name; domain.appendChild(option);
-      });
-      document.getElementById('m-open').textContent = data.filter(function (d) { return d.scope === 'open' || d.scope === 'partial'; }).length;
-      document.getElementById('m-sealed').textContent = data.filter(function (d) { return d.scope === 'sealed'; }).length;
-      document.getElementById('m-retired').textContent = data.filter(function (d) { return d.scope === 'retired'; }).length;
-      document.getElementById('m-journey').textContent = data.filter(function (d) { return d.proof === 'local' || d.proof === 'real'; }).length;
-      document.getElementById('asof').textContent = '현재 기능 정본 대조: 2026-11-22. 아래 과거 검사 데이터의 기준: ' + L.asOf + '. 현재 운영·실기기·공개 완료 여부는 최신 출시 기록과 해당 환경 근거로 별도 확인합니다.';
-
-      function preparationItems(d) {
-        return d.openItems.filter(function (o) { return o.impact !== 'doc' && !/-20261122$/.test(o.id); });
+      for (const name of new Set(data.map(f => f.domain))) option(domain, name, name);
+      const totals = [];
+      for (const [key, label] of Object.entries(status.labels)) {
+        const count = data.filter(f => f.scope === key).length;
+        option(scope, key, label + ' (' + count + ')');
+        totals.push(label + ' ' + count + '개');
       }
-      function historicalNextSteps(d) {
-        var items = preparationItems(d);
-        if (!items.length) {
-          return '<a href="launch-status.html#blocking"><strong>공통 출시 준비</strong></a><p>배포용 앱 검사와 운영 준비를 마친 뒤 공개 승인을 받는다.</p>';
-        }
-        return items.map(function (o) {
-          var linkedDevelopment = (o.readiness.work === 'development' || o.readiness.work === 'repair') && o.developmentFeatures.indexOf(d.id) === -1;
-          var label = linkedDevelopment ? '연결된 다른 기능의 개발·보완 · 이 기능의 미구현을 뜻하지 않음' :
-            (o.impact === 'next' ? '후속 범위 · ' : (o.impact === 'included' || o.impact === 'block' ? '첫 출시 · ' : '')) + L.WORK[o.readiness.work];
-          return '<div><a href="launch-status.html#item-' + esc(o.id) + '"><strong>' + esc(o.actionLabel) + '</strong></a>' +
-            (label ? '<p>' + esc(label) + '</p>' : '') + '<p>' + esc(o.nextAction) + '</p></div>';
-        }).join('<hr>');
+      get('scope-counts').textContent = '전체 ' + data.length + '개 · ' + totals.join(' · ');
+      function esc(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       }
-      function nextSteps(d) {
-        var currentItems = d.openItems.filter(function (o) { return /-20261122$/.test(o.id); });
-        var findings = currentItems.length ? '<p><strong>2026-11-22 소스 대조 보완</strong></p>' + currentItems.map(function (o) { return '<p><a href="launch-status.html#item-' + esc(o.id) + '">' + esc(o.title) + '</a></p>'; }).join('') : '';
-        return findings + '<p><a href="../features/' + esc(d.id) + '.html">현재 계약·완료 조건·공백 확인</a></p><p><a href="release.html">공개 범위의 증거 확인</a></p><details><summary>당시 후속 계획</summary><p>아래 계획은 현재 할 일로 확정된 목록이 아닙니다.</p>' + historicalNextSteps(d) + '</details>';
-      }
-      function scopeCell(d) {
-        var note = d.scopeNote || (d.scope === 'open' ? '첫 출시에서 제공할 기능이다.' : '준비와 승인 후 별도로 공개한다.');
-        return '<p>당시 계획 분류</p>' + pill(L.SCOPE[d.scope]) + '<details><summary>당시 범위 설명</summary><p>' + esc(note) + '</p></details>';
-      }
-      function proofCell(d) {
-        return '<p><strong>현재 정본의 확인 범위</strong><br>' + esc(d.currentScope) + '</p><details><summary>과거 구현·검사·환경 기록</summary><p><strong>당시 구현</strong><br>' + esc(d.implementation) + '</p>' +
-          '<p><strong>자동 테스트</strong><br>' + esc(d.automation) + '</p>' +
-          '<p><strong>실제 환경</strong><br>' + esc(d.environment) + '</p>' +
-          '<details><summary>확인 범위·검토 항목</summary><p>' + esc(d.proofNote || L.PROOF[d.proof].desc) + '</p>' +
-          pill(L.PROOF[d.proof]) + '<p>당시 연결된 준비 작업: ' + preparationItems(d).length + '건<br>당시 문서 검토 후보: ' + d.pending + '건 — 결함 수가 아님</p>' +
-          '<p>기능 식별자: ' + esc(d.id) + '</p></details></details>';
+      function row(f) {
+        const links = status.related(f, '../');
+        return '<tr><td data-label="기능"><a class="feature-name" href="../features/' + f.id + '.html">' +
+          esc(f.name) + '</a><div class="feature-domain">' + f.id + ' · ' + esc(f.domain) + '</div>' +
+          '<a href="../features/' + f.id + '.html#current-limits">제약·확인 조건</a> · ' +
+          '<a href="scenario-completeness.html#' + f.id + '">코드·검사 근거</a></td>' +
+          '<td data-label="첫 출시"><span class="pill ' + (f.scope === 'included' ? 'brand' : 'warn') + '">' + f.label + '</span></td>' +
+          '<td data-label="구현 현황">' + esc(f.current) + '<details><summary>완료 기준</summary>' + esc(f.checks) + '</details></td>' +
+          '<td data-label="다음 확인과 관련 작업">' + esc(f.next) + (links ? '<p>' + links + '</p>' : '') + '</td></tr>';
       }
       function render() {
-        var q = document.getElementById('q').value.trim().toLowerCase();
-        var scope = document.getElementById('scope-filter').value;
-        var proof = document.getElementById('proof-filter').value;
-        var work = document.getElementById('work-filter').value;
-        var gap = document.getElementById('f-gap').checked;
-        var list = data.filter(function (d) {
-          if (domain.value && d.domain !== domain.value) return false;
-          if (scope === 'included' && d.scope !== 'open' && d.scope !== 'partial') return false;
-          if (scope && scope !== 'included' && d.scope !== scope) return false;
-          if (proof && d.proof !== proof) return false;
-          if (work === 'development' && !d.developmentItems.some(function (o) { return !/-20261122$/.test(o.id); })) return false;
-          if (work === 'environment' && (d.developmentItems.some(function (o) { return !/-20261122$/.test(o.id); }) || d.scope === 'retired')) return false;
-          if (gap && !preparationItems(d).length) return false;
-          return !q || (d.id + ' ' + d.name + ' ' + d.originalName + ' ' + d.domain).toLowerCase().includes(q);
-        });
-        var totalPages = Math.max(1, Math.ceil(list.length / pageSize));
-        page = Math.min(page, totalPages);
-        var start = (page - 1) * pageSize;
-        document.getElementById('rows').innerHTML = list.slice(start, start + pageSize).map(function (d) {
-          return '<tr><td data-label="기능"><a class="feature-name" href="../features/' + esc(d.id) + '.html">' +
-            esc(d.name) + '</a><div class="feature-domain">' + esc(d.domain) + '</div></td>' +
-            '<td data-label="당시 출시 분류">' + scopeCell(d) + '</td>' +
-            '<td data-label="현재 계약과 과거 검사">' + proofCell(d) + '</td>' +
-            '<td data-label="확인할 정본과 과거 계획">' + nextSteps(d) + '</td></tr>';
-        }).join('') || '<tr><td colspan="4">조건에 맞는 기능이 없다. 검색어나 필터를 바꿔 본다.</td></tr>';
-        document.getElementById('count').textContent = list.length ? '검색 결과 ' + list.length + '개 중 ' + (start + 1) + '–' + Math.min(start + pageSize, list.length) + '개 표시 · 전체 ' + data.length + '개 기능' : '검색 결과 없음 · 전체 ' + data.length + '개 기능';
-        document.getElementById('page-number').textContent = page + ' / ' + totalPages + ' 페이지';
-        document.getElementById('previous-page').disabled = page === 1;
-        document.getElementById('next-page').disabled = page === totalPages;
+        const query = q.value.trim().toLowerCase();
+        const list = data.filter(f => (!domain.value || f.domain === domain.value) &&
+          (!scope.value || f.scope === scope.value) &&
+          [f.id, f.name, f.domain, f.current, f.next, f.checks, ...f.tasks].join(' ').toLowerCase().includes(query));
+        const pages = Math.max(1, Math.ceil(list.length / pageSize));
+        page = Math.max(1, Math.min(page, pages));
+        const start = (page - 1) * pageSize;
+        get('rows').innerHTML = list.slice(start, start + pageSize).map(row).join('') ||
+          '<tr><td colspan="4">일치하는 기능이 없습니다. 검색어를 바꾸거나 필터를 초기화하세요.</td></tr>';
+        get('count').textContent = list.length ? '검색 결과 ' + list.length + '개 중 ' + (start + 1) + '–' +
+          Math.min(start + pageSize, list.length) + '개' : '검색 결과 없음';
+        get('page-number').textContent = page + ' / ' + pages + ' 페이지';
+        get('previous-page').disabled = page === 1;
+        get('next-page').disabled = page === pages;
       }
-      ['q', 'domain-filter', 'scope-filter', 'proof-filter', 'work-filter', 'f-gap'].forEach(function (id) {
-        document.getElementById(id).addEventListener(id === 'q' ? 'input' : 'change', function () { page = 1; render(); });
-      });
+      function filter() { page = 1; render(); }
+      function reset(value) { q.value = value; domain.value = scope.value = ''; filter(); }
+      function route() {
+        if (/^#F[0-9]{2}-([0-9]{2})?$/.test(location.hash)) {
+          reset(location.hash.slice(1));
+          get('lookup').scrollIntoView({ block: 'start' });
+        }
+      }
+      q.addEventListener('input', filter);
+      domain.addEventListener('change', filter);
+      scope.addEventListener('change', filter);
+      get('reset').addEventListener('click', () => reset(''));
       function changePage(delta) {
         page += delta; render();
-        document.getElementById('count').scrollIntoView({ block: 'start' });
+        get('count').scrollIntoView({ block: 'start' });
       }
-      document.getElementById('previous-page').addEventListener('click', function () { changePage(-1); });
-      document.getElementById('next-page').addEventListener('click', function () { changePage(1); });
+      get('previous-page').addEventListener('click', () => changePage(-1));
+      get('next-page').addEventListener('click', () => changePage(1));
+      window.addEventListener('hashchange', route);
       render();
+      route();
     })();
   </script>
   <script src="../assets/app.js"></script>
