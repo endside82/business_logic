@@ -1664,11 +1664,11 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "24ec0207d"
+      "commit": "890b52a38"
     },
     {
       "name": "관리자 API",
-      "commit": "24ec0207d"
+      "commit": "890b52a38"
     },
     {
       "name": "앱",
@@ -1676,14 +1676,14 @@
     },
     {
       "name": "관리자 웹",
-      "commit": "6b6a22a"
+      "commit": "a98995f"
     },
     {
       "name": "실시간",
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "72bdfee1f499457262aaa8984de947b7335cd459d0910c6347bd75f8e44de75a",
+  "sourceDigest": "4bb4444d2bd448194b91be03f2a3f14d8f2751fde78ba9062ea573385fbc7f18",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
@@ -1742,7 +1742,7 @@
       ],
       [
         "관리자 웹",
-        "12월 26일 판이 운영에 있습니다. 예측이 얼마나 맞았는지와 추천의 결과를 보는 「예측과 추천」 화면이 더해졌습니다.",
+        "12월 26일 판이 운영에 있습니다. 예측이 얼마나 맞았는지와 추천의 결과를 보는 「예측과 추천」 화면이 더해졌고, 그 사이 값이 바뀌었거나 같은 일이 이미 있으면 명령을 거절하고 다시 확인받습니다.",
         "실제 지급 내역과 화면 금액, 관리자 역할별 동작을 대조합니다."
       ],
       [
@@ -1754,8 +1754,8 @@
     "evidenceRows": [
       [
         "마지막 배포",
-        "12월 26일 10시 58분에 소개 웹을, 11시 9분에 관리자 서버, 관리자 웹, 공개 서버를 바꿨습니다. DB 에는 표 둘과 칸 넷, 알림 글 두 줄을 더했고, 바꾼 뒤 오류 기록은 0건입니다. 공개 서버는 83초, 관리자 서버는 86초 동안 멈췄습니다.",
-        "docs/release-gate/evidence/API-RELEASE-20261226b.json"
+        "12월 26일 11시 47분에 관리자 서버, 관리자 웹, 공개 서버를 바꿨습니다. 관리자 명령이 두 번 반영되지 않게 했고 DB 는 그대로입니다. 바꾼 뒤 오류 기록은 0건입니다. 공개 서버는 85초, 관리자 서버는 92초 동안 멈췄습니다.",
+        "docs/release-gate/evidence/API-RELEASE-20261226c.json"
       ],
       [
         "앱 화면 이동과 복귀",
@@ -1811,19 +1811,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-26T11:21:42+09:00",
+    "updatedAt": "2026-12-26T11:51:48+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "481c30ce4f7fdfaaa7e20e617bbdef44b02ec905",
+    "sourceCommit": "0341e78eb6af8179d06554bc0b4e35d22577e7ab",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "c85217c0b65f82b5a1dddb399a6d44a4d35578d4047ef40cfc28436d9b117fd3",
-    "worklistSha256": "b1f825c8c2b39c6e15628f3462797d596299d98c89c31bb7fdd35e64fe3226f8",
+    "worklistSha256": "03b6d1c84307162e20a105199bcd1be1db0febf1d374103ff48807a5c0b596fc",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "b1f825c8c2b39c6e15628f3462797d596299d98c89c31bb7fdd35e64fe3226f8",
+      "docs/plan/WORKLIST.md": "03b6d1c84307162e20a105199bcd1be1db0febf1d374103ff48807a5c0b596fc",
       "docs/plan/NEXT_WORK.md": "c85217c0b65f82b5a1dddb399a6d44a4d35578d4047ef40cfc28436d9b117fd3",
       "docs/ui-ux/04-shared-flows.md": "6af9614b8144d3ef59dab4a57795b4c06cee06d93f8935de6d3d10d8752303ab",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "e191bbdef171590c94f3f2f30e6c05c405590d989a1e3648a0fb478a81b8b671",
+      "docs/plan/NEXT_DEPLOY.md": "4d752f9953eba34716762b3fe296b881dbb4293bc75055ef60188010b8a358ca",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
@@ -1921,8 +1921,8 @@
     },
     {
       "name": "관리자 명령이 두 번 반영되는 문제",
-      "state": "열일곱 가지를 모두 고쳐 원격 `main` 에 올렸습니다(2026-12-26. 서버 `597019a53`, 관리자 웹 `a98995f`, 앱의 오류 번호 목록 `39e9f0280`).",
-      "remaining": "다음 배포([지킬 것](NEXT_DEPLOY.md#2-차례))."
+      "state": "열일곱 가지를 모두 고쳐 운영에 나갔습니다(2026-12-26 11시 47분. 서버 `597019a53`, 관리자 웹 `a98995f`). 앱의 오류 번호 목록(`39e9f0280`)은 38번에 나갑니다.",
+      "remaining": "Android 38번."
     },
     {
       "name": "성향·관계·피드백을 되돌려 보여 주기",
