@@ -1672,7 +1672,7 @@
     },
     {
       "name": "앱",
-      "commit": "f417f3ff5"
+      "commit": "2edeab969"
     },
     {
       "name": "관리자 웹",
@@ -1683,7 +1683,7 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "2cd1d2287406c5a863c3c50eb8445e1d11cb43c7f928a0a56fbebcadb1a9708f",
+  "sourceDigest": "145fa196feca2897d551171260d3ad45db7a94b801fadae6d8ff28a0ac244120",
   "sourceDeclaredDate": "2026-11-15",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치로 나누면 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 조건부 확인과 출시 뒤 정비, 기능 개방, 채택 전 제안 24개는 따로 관리합니다.",
@@ -1811,19 +1811,19 @@
     "decisions": "플랜과 마켓 상품은 회원에게 하나로 보입니다. 무료 플랜은 심사 없이 바로 공개하고 유료 플랜은 승인되면 바로 판매합니다. 기간권 일할 환불은 회원이 환불을 신청한 시각까지 쓴 날을 뺍니다. 활동을 멈춘 클럽은 「같은 클럽」의 근거로 쓰지 않고, 개인정보 내보내기에 내가 한 투표를 싣습니다. 정산 예외 결정표의 권고 24건을 채택했습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-26T12:01:28+09:00",
+    "updatedAt": "2026-12-26T13:17:49+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "2e2722bb3533b99005dad84c333e7a2c229852ae",
+    "sourceCommit": "00b12592e0c1ef56d2a075abb8a953caab32637c",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "fa7adc07189b5a31c307f665636b619f98422551e98298df8616d4a7c74eb339",
-    "worklistSha256": "f4190a64050c12fbbd15e9173c63bcac9b9932b0f583a8e29fbf62ef4c7e5880",
+    "worklistSha256": "765f815d741ac6356077c8736b254092863ca613fe8727656c72b9b19b026a23",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "f4190a64050c12fbbd15e9173c63bcac9b9932b0f583a8e29fbf62ef4c7e5880",
+      "docs/plan/WORKLIST.md": "765f815d741ac6356077c8736b254092863ca613fe8727656c72b9b19b026a23",
       "docs/plan/NEXT_WORK.md": "fa7adc07189b5a31c307f665636b619f98422551e98298df8616d4a7c74eb339",
       "docs/ui-ux/04-shared-flows.md": "6af9614b8144d3ef59dab4a57795b4c06cee06d93f8935de6d3d10d8752303ab",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "ebee3e63d5273ca8df3fde745a0be253b50a58690f13a59564e4ad3699154355",
+      "docs/plan/NEXT_DEPLOY.md": "2b437871794c6f2032678818b40afb7fe0f11cbd47bded30a6c823115ae0cb52",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb"
     },
@@ -1854,6 +1854,11 @@
     "localVerification": ""
   },
   "units": [
+    {
+      "name": "채팅 버그 네 건",
+      "state": "앱을 고쳐 원격 메인에 올렸고 다음 앱을 기다립니다(2026-12-26).",
+      "remaining": "Android 39번과 실기기(보내는 중에 연결을 끊었다가 잇기, 글이 많은 클럽 채팅에 돌아오기)."
+    },
     {
       "name": "막힌 흐름을 다시 보며 남긴 다섯 가지",
       "state": "서버(`89f453eeb`)와 관리자 웹(`ab077a1`)은 운영에 나갔습니다(2026-12-26 11시 9분). 앱(`72701a80f`)은 Android 38번으로 나갔습니다(12시 0분).",
@@ -1968,6 +1973,11 @@
       "name": "AI 연결을 리뷰해 찾은 것 고치기",
       "state": "고치는 중(2026-12-26). 고침 단위 65개의 구현을 시작했고, 원격 `main` 에는 아직 없습니다.",
       "remaining": "단위 65개의 구현, 끝에 한 번 하는 코덱스 검수와 테스트, 사용자가 정할 넷(쓰기 도구를 처음부터 열지, 끊긴 연결 기록의 보관 기간, AI 로 보내는 다른 회원 정보의 범위, 정기모임 준비 안내 나누기. 정해지기 전까지 쓸 값이 있어 구현을 막지 않습니다). 회원에게 AI 연결을 여는 것은 이 고침과 개인정보 검토 뒤입니다."
+    },
+    {
+      "name": "QR을 쓰는 상황(출석 체크인, 모임과 클럽의 공유, 관리자의 인증 앱 등록)",
+      "state": "고치는 중입니다(2026-12-26, Windows PC). 원격 `main` 에는 아직 없습니다.",
+      "remaining": ""
     },
     {
       "name": "MCP와 모임 초대",
