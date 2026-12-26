@@ -1661,7 +1661,7 @@
       "commit": "fc285bb"
     }
   ],
-  "sourceDigest": "520c87fd5119d6a792589ca00ea82acab84e738d9b104a14aea11ad1f66afad1",
+  "sourceDigest": "6751d950183c69cfc06e1497ba8551cac168d7ca6df63ecfcaf2912bd907a26b",
   "sourceDeclaredDate": "2026-12-26",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치는 개발 1개, 배포·설정 5개, 검증 6개, 결정·외부 답변 6개, 패키지 지원 대기 1개입니다. 별도 관리 23개(서버 정비 1개 · 닫아 둔 기능을 열 때 함께 할 일 22개)",
@@ -1779,19 +1779,19 @@
     "decisions": "모임 신청과 출석, 주최자에게 직접 송금, 모임 정산, 카풀·버스, 클럽 투표·마일리지·스탬프를 첫 출시에서 다룹니다. 플랫폼 실결제와 지급은 닫혀 있습니다. 시험용 결제 결과로 실제 이체나 환불을 확인할 수 없습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-26T16:17:37+09:00",
+    "updatedAt": "2026-12-26T18:46:05+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "026ee59a5bec7b0d4fefb15ead776cf41617976c",
+    "sourceCommit": "dc287fa941af5746f1f67b809d8a846d72959962",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "97d96f2ffcfe9b3f7fb87081c98ceae9cc161b52c955be67d7fe76b77efd1eb7",
-    "worklistSha256": "ab7b73fb98cc2ba428d38fbd9adfaca49ec290893416ea6ff249c3d91fc5839c",
+    "worklistSha256": "a52059c48573eae1f8811dc7dc2bcac799231603db4d1cc05d911973704974e7",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "ab7b73fb98cc2ba428d38fbd9adfaca49ec290893416ea6ff249c3d91fc5839c",
+      "docs/plan/WORKLIST.md": "a52059c48573eae1f8811dc7dc2bcac799231603db4d1cc05d911973704974e7",
       "docs/plan/NEXT_WORK.md": "97d96f2ffcfe9b3f7fb87081c98ceae9cc161b52c955be67d7fe76b77efd1eb7",
       "docs/ui-ux/04-shared-flows.md": "6af9614b8144d3ef59dab4a57795b4c06cee06d93f8935de6d3d10d8752303ab",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "48641be3336c9d6a813c8a02bdbffba85a4b2bfd2b0e30457498a2e0af18de24",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "e3105f82721eabd22fbe934e3a13b5dce084eeb29c4126760b83c62548780c9e",
+      "docs/plan/NEXT_DEPLOY.md": "d21f738ceb2f96dbf8b8815b66a8bd73f4be7b5845a6008650f5e0334796c383",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "c0842bdb5c3eef3a7a944bd55d0e1ea5a43afacf5b868465816482afaec89abb",
       "docs/release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md": "deee2745301b1f7d33d602477d7b35b2496ecc529286b9f582b7fd29f195bce2",
@@ -1902,13 +1902,13 @@
     },
     {
       "name": "빠진 이용 시나리오와 공휴일 설정",
-      "state": "확인한 결함과 추가 결정 사항을 운영과 Android 38번에 반영했습니다. 12월 26일에 정산, 출금, 1월 1일 새벽의 열 가지를 끝까지 써 봤습니다.",
-      "remaining": "거기서 찾은 버그 열다섯 가지(#526~#533, #537, #538, #545, #546, #548~#550)를 고치고, 나머지 시나리오를 실행하고, 운영 공휴일 표를 채웁니다. 결제가 멈춘 동안 기한을 숨기는 동작은 자동 시험만 마쳤습니다."
+      "state": "확인한 결함과 추가 결정 사항을 운영과 Android 38번에 반영했습니다. 12월 26일에 빠진 시나리오를 모두 끝까지 써 봤습니다.",
+      "remaining": "앞의 열 가지에서 찾은 버그(#526~#533, #537, #538, #545, #546, #548~#550)와 나머지에서 찾은 버그 열다섯 가지(#551~#565)를 고치고, 운영 공휴일 표를 채웁니다. 결제가 멈춘 동안 기한을 숨기는 동작은 자동 시험만 마쳤습니다."
     },
     {
       "name": "플랜 편집기",
       "state": "한글 입력, 문단 선택, 복사와 실행 취소를 Android 38번까지 반영했습니다.",
-      "remaining": "갤럭시 키보드, 새 iOS 빌드의 iPhone 한글 조합과 선택 손잡이, iPad 외장 키보드로 확인합니다. 달라진 [기준 그림 넷](PLAN_EDITOR_WRITING_2026-12-24/FINDINGS.md#7-맥에서-다시-찍을-기준-그림)을 맥에서 다시 찍습니다."
+      "remaining": "갤럭시 키보드, 새 iOS 빌드의 iPhone 한글 조합과 선택 손잡이, iPad 외장 키보드로 확인합니다. 달라진 [기준 그림 일곱](PLAN_EDITOR_WRITING_2026-12-24/FINDINGS.md#7-맥에서-다시-찍을-기준-그림)을 맥에서 다시 찍습니다."
     },
     {
       "name": "참가 옵션과 유료 대기",
