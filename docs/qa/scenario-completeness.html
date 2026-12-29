@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기능별 시나리오와 검증 근거 — community PRD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <style>
+    .audit-note { color: var(--muted); font-size: 12.5px; line-height: 1.65; }
+    .audit-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:12px; margin-top:14px; }
+    .audit-card { border:1px solid var(--line); border-radius:12px; padding:16px; background:var(--surface); }
+    .audit-card h3 { margin:0 0 8px; font-size:15px; }
+    .audit-card p { margin:0; color:var(--muted); font-size:13px; line-height:1.65; }
+    .audit-card strong { color:var(--text); }
+    .path-list { margin:7px 0 0; padding-left:18px; color:var(--muted); font-size:11.5px; }
+    .path-list code { white-space:normal; overflow-wrap:anywhere; }
+    .feature-detail summary { cursor:pointer; color:var(--text); }
+    .feature-detail[open] summary { margin-bottom:7px; }
+    .nowrap { white-space:nowrap; }
+    .stack { display:flex; flex-wrap:wrap; gap:4px; }
+    .toolbar select { min-width:150px; }
+    @media (max-width: 900px) {
+      .scenario-table { min-width:1100px; }
+    }
+  </style>
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb"><a href="../index.html">문서 허브</a><span>›</span>QA &amp; 릴리즈<span>›</span>기능별 시나리오와 검증 근거</div>
+        <h1>기능별 시나리오와 검증 근거</h1>
+        <p class="lede">175개 기능 정본, 별도 상세 시나리오, 코드 위치와 문서가 가리키는 검사 파일을 연결합니다. 파일 미연결은 구현·테스트 부재의 증거가 아니며, 과거 실행 분류는 현재 후보 통과와 다릅니다.</p>
+      </header>
+      <section id="completion-standard"><h2>정의·연결·실행·공개를 구분합니다</h2><p>첫 출시 범위와 다음 확인은 <a href="feature-status.html">기능별 구현 현황</a>을 따릅니다. 시나리오와 검사 파일 연결은 아래 기준일의 기록입니다. <a href="completion-criteria.html">출시 완료 기준</a>과 아래 파일 연결 유무를 같은 완료율로 계산하지 않습니다.</p></section>
+
+      <section><div class="metrics"><div class="metric"><div class="label">상세 시나리오 문서</div><div class="value" id="m-defined">–</div><div class="hint">기능 PRD의 수용 조건과 별도</div></div><div class="metric"><div class="label">과거 검사 분류</div><div class="value" id="m-feature-proof">–</div><div class="hint">현재 후보 통과 수 아님</div></div><div class="metric"><div class="label">상세 제목 수</div><div class="value" id="m-scenarios">–</div><div class="hint">등록 항목·통과 수와 다름</div></div><div class="metric"><div class="label">검색한 자동 테스트 파일</div><div class="value" id="m-test-files">–</div><div class="hint">문서 연결 후보 검색 범위</div></div><div class="metric"><div class="label">자동 파일 문서 연결</div><div class="value" id="m-auto">–</div><div class="hint">기능별 실제 단언·실행은 별도</div></div><div class="metric"><div class="label">통합 파일 문서 연결</div><div class="value" id="m-journey">–</div><div class="hint">실제 기기 이용 결과와 별도</div></div><div class="metric"><div class="label">과거 로컬 서버 분류</div><div class="value" id="m-local">–</div><div class="hint">현재 후보 재실행 아님</div></div><div class="metric"><div class="label">과거 신규 계정 분류</div><div class="value" id="m-real">–</div><div class="hint">실기기·외부 검증과 별도</div></div><div class="metric"><div class="label">자동·통합 파일 모두 연결</div><div class="value" id="m-chain">–</div><div class="hint">연결 유무만 집계; 완성도 아님</div></div></div>
+ <p>175개 기능 정본과 상세 문서 117개 기능을 구분합니다. 상세 제목 1,276개와 등록 확인 항목 1,654개는 서로 다른 집계이며 실제 통과 수가 아닙니다. 별도 상세 문서가 없는 58개 기능은 해당 PRD의 수용 조건을 읽습니다. <a href="coverage.html">시나리오 커버리지</a>에서 집계 기준을 확인합니다.</p>
+ <p>검색한 자동 테스트 파일 <span id="c-test-files-inline">–</span>개, 통합·E2E 파일 <span id="c-journey-files-inline">–</span>개 중 상세 문서가 직접 가리키는 기능은 각각 <span id="c-auto">–</span>, <span id="c-journey">–</span>입니다. 기능 번호를 발견한 <span id="c-auto-markers">–</span>·<span id="c-journey-markers">–</span>은 연결 후보입니다. 파일 존재·번호 일치·문서 링크만으로 기대 결과의 단언이나 최신 실행 성공을 증명하지 않습니다.</p>
+ <p>기존 상태표에는 자동 검사 <span id="c-feature-auto">–</span>, 로컬 서버 <span id="c-feature-local">–</span>, 신규 계정 <span id="c-feature-real">–</span> 분류가 있습니다. 과거 분류를 현재 후보의 기능별 통과로 읽지 않습니다. 코드·파일 연결·과거 실행은 독립적인 근거로 표시합니다.</p><p id="asof" class="audit-note"></p></section>
+
+      <section><h2>변경에 맞는 검토 순서</h2><ol><li>현재 작업과 <a href="launch-status.html#unresolved">출시 상태표의 연결 항목</a>을 읽고 실제 결함·미실행·결정 대기를 구분합니다.</li><li>기능 정본과 기존 코드·테스트 단언·실행 기록을 먼저 찾습니다. 파일 미연결을 이유로 시험을 새로 만들거나 제품을 다시 실행하지 않습니다.</li><li>변경이 무효화한 근거와 남은 질문에 맞춰 필요한 검사만 고릅니다. 결과·권한·저장 상태에는 소스와 실행 근거를, 배치·잘림 같은 질문에는 필요한 화면 근거를 씁니다.</li><li>실제 검사를 했다면 버전·조건·기대 결과·관측 결과를 연결합니다. 외부 연동과 공개 판정은 <a href="release.html">릴리즈 증거 확인</a>을 따릅니다.</li></ol></section>
+
+      <section id="source-reference-guide">
+        <h2>코드 위치 교정 결과</h2>
+        <p>문서에 적힌 코드 위치 <strong id="c-trace">–</strong>개를 모두 대조했다.
+          <strong>파일·처리 함수·요청 방식·전체 호출 주소가 일치하는 코드</strong>를 찾아 링크를 교정했다.
+          단순히 옛 줄 번호 근처에 다른 코드가 있다는 이유로 정상 판정하지 않는다.</p>
+        <p class="audit-note" id="trace-asof"></p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>교정 결과</th><th>기록 수</th><th>이제 어떻게 확인하는가</th></tr></thead>
+            <tbody>
+              <tr><td><strong>현재 코드로 연결 완료</strong></td><td id="c-trace-verified">–</td><td>아래 기능의 <strong>확인한 코드 보기</strong>를 열면 처리 함수·호출 주소와 해당 위치로 바로 이동하는 링크를 볼 수 있다. 현재 서버의 처리 함수·주소와 줄 위치를 대조한 링크다. 관련 요구사항 문서의 과거 확인 날짜와 구분한다.</td></tr>
+              <tr><td>철회된 기능으로 분리</td><td id="c-trace-retired">–</td><td><a href="../features/F10-05.html#retired-status">타 사용자 가용시간 조회의 철회 안내</a>를 따른다. 같은 파일을 가리켰던 두 기록이며, <strong>복구할 코드나 출시를 막는 결함이 아니다.</strong></td></tr>
+              <tr><td>위치를 확정하지 못한 기록</td><td id="c-trace-unresolved">–</td><td>이번 교정 범위에 남은 위치 확인 작업이다. 기능 전체의 미구현·테스트 누락 건수와는 다르다.</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>기록 수는 기능 수나 파일 수가 아니다.</strong> 여러 문서가 같은 코드를 가리킬 수 있다.
+          같은 기능 안의 중복 링크는 한 번만 보여 준다. 코드 링크는 확인한 버전에 고정해 이후 줄 이동으로 엉뚱한 위치가 열리지 않게 했다.
+          저장소 접근 권한이 필요할 수 있다.</p>
+        <details class="feature-detail">
+          <summary>단순한 줄 이동 외에 바로잡은 내용</summary>
+          <ul>
+            <li><strong>회원 강퇴:</strong> 현재 사용하는 요청과 기존 호환용 요청이 서로 다른 함수라는 점을 구분했다.</li>
+            <li><strong>가상계좌 입금 통지:</strong> 공급자별 수신 주소와 기존 호환용 주소를 각각 연결했다. 처리 함수가 없다는 옛 설명도 정정했다. 실제 결제사 연동·출시 승인을 뜻하지는 않는다.</li>
+            <li><strong>반복 모임:</strong> 한 섹션에 섞여 있던 이후 회차 수정과 취소의 위치를 각각 연결했다.</li>
+          </ul>
+        </details>
+        <details class="feature-detail">
+          <summary>이후 코드가 이동하거나 계약이 바뀌면</summary>
+          <p>문서 생성기는 줄 번호를 그대로 믿지 않고 저장된 처리 함수·요청 방식·주소로 다시 찾는다.
+            같은 기능의 위치만 이동했다면 새 위치를 계산한다. 함수나 주소가 바뀌어 일치하지 않으면 생성을 중단해 개발자가 변경 내용을 확인하도록 한다.</p>
+        </details>
+        <p class="audit-note">이번 완료 범위는 코드 위치 교정이다. 모든 동작·권한·오류 처리에 대한 테스트나 상세 계약 전체의 재검증으로 세지 않는다.</p>
+      </section>
+
+      <section>
+        <h2>도메인별 현황</h2>
+        <p class="subtitle">자동 테스트와 통합·E2E 수치는 시나리오 문서가 해당 파일을 직접 지목한 기능 수다. 기능 번호만 발견된 파일은 포함하지 않는다.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>영역</th><th style="text-align:right">기능</th><th style="text-align:right">시나리오 수</th><th style="text-align:right">자동 테스트 문서 연결</th><th style="text-align:right">통합·E2E 문서 연결</th><th style="text-align:right">로컬 서버 E2E</th><th style="text-align:right">로컬 신규 계정</th><th style="text-align:right">자동·통합 파일 모두 연결</th><th style="text-align:right">과거 상태표에 연결된 기능</th></tr></thead>
+            <tbody id="domain-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2 id="feature-evidence">기능 175개 상세</h2>
+        <div class="toolbar">
+          <input id="q" type="search" placeholder="ID·기능명·도메인 검색">
+          <select id="domain-filter" aria-label="도메인 필터"><option value="">전체 도메인</option></select>
+          <select id="scope-filter" aria-label="출시 상태 필터"><option value="">전체 출시 상태</option><option value="included">첫 출시 범위</option><option value="partial">일부만 포함</option><option value="later">공개 보류</option><option value="retired">제공 종료</option></select>
+          <label class="chip"><input type="checkbox" id="f-no-auto">자동 테스트 문서 연결 없음</label>
+          <label class="chip"><input type="checkbox" id="f-no-journey">통합 파일 문서 미연결</label>
+          <label class="chip"><input type="checkbox" id="f-chain">자동·통합 파일 중 미연결</label>
+          <label class="chip"><input type="checkbox" id="f-trace">코드 위치 확인됨</label>
+          <label class="chip"><input type="checkbox" id="f-gap">과거 상태표에 연결된 기능</label>
+        </div>
+        <p class="feature-count" id="count">불러오는 중…</p>
+        <div class="table-wrap">
+          <table class="scenario-table">
+            <thead><tr>
+              <th style="width:76px">ID</th>
+              <th style="width:126px">영역</th>
+              <th>기능과 근거</th>
+              <th style="width:92px">첫 출시</th>
+              <th style="width:108px;text-align:right">시나리오</th>
+              <th style="width:104px">근거 종류</th>
+              <th style="width:160px">확인한 코드 위치</th>
+              <th style="width:116px">자동 테스트</th>
+              <th style="width:116px">사용자 여정</th>
+              <th style="width:180px">다음 확인</th>
+            </tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section><h2>표 읽는 법</h2><ul><li><strong>상세 제목</strong>은 별도 상세 문서의 제목 수입니다. 0은 그 문서가 없다는 뜻이며 기능 PRD·수용 조건이 없다는 뜻이 아닙니다.</li><li><strong>근거 종류</strong>는 정본·자동 파일·통합 파일 연결을 별도로 보여 줍니다. 합산 백분율이나 제품 완성도를 표시하지 않습니다.</li><li><strong>코드 위치</strong>는 함수·요청 방식·주소와 실제 선언을 대조합니다. 내부 동작 전체·권한·실패 분기의 검증을 대신하지 않습니다.</li><li><strong>문서 연결</strong>은 특정 파일을 지목했다는 뜻입니다. 번호만 발견한 후보와 실제 기대 결과의 단언·실행 통과를 구분합니다.</li><li><strong>과거 로컬 분류</strong>는 기록된 범위만 뜻합니다. 새 후보·서명 앱·실기기·외부 서비스의 증거로 확대하지 않습니다.</li><li><strong>출시 상태표</strong>는 별도 데이터의 범위와 항목을 연결합니다. 표시된 항목 수를 확정된 미구현·결함 수로 읽지 않습니다.</li></ul></section>
+    </main>
+  </div>
+
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/features.js"></script>
+  <script src="../assets/mileage-feature-status.js"></script>
+  <script src="../assets/launch-records.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/scenario-audit.js"></script>
+  <script>
+    (function () {
+      var A = window.SCENARIO_AUDIT;
+      var L = window.LAUNCH_STATUS;
+      var featureNames = {};
+      (window.PRD_FEATURES || []).forEach(function (feature) { featureNames[feature.id] = feature.name; });
+      var data = A.features.map(function (feature) {
+        var record = L.forFeature(feature.id);
+        var copied = Object.assign({}, feature, {
+          name: featureNames[feature.id] || feature.name,
+          launchScope: window.PRODUCT_STATUS.byId[feature.id].scope,
+          proof: record.proof,
+          proofNote: record.proofNote,
+          historicalIssues: record.issues,
+        });
+        copied.bothFileKinds = feature.automated.directlyLinked && feature.journey.directlyLinked;
+        return copied;
+      });
+      var localServerE2eProof = data.filter(function (feature) { return feature.proof === 'local'; }).length;
+      var localRealAccountProof = data.filter(function (feature) { return feature.proof === 'real'; }).length;
+      var completeEvidenceChain = data.filter(function (feature) { return feature.bothFileKinds; }).length;
+
+      function esc(value) {
+        return String(value == null ? '' : value)
+          .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function pill(text, tone) {
+        return '<span class="pill' + (tone ? ' ' + tone : '') + '">' + esc(text) + '</span>';
+      }
+      function percent(part, total) {
+        return total ? Math.round(part * 100 / total) + '%' : '0%';
+      }
+
+      document.getElementById('m-defined').textContent = A.totals.definedFeatures + '/' + A.totals.features;
+      document.getElementById('m-feature-proof').textContent = A.totals.featureLevelChecked + '/' + A.totals.features;
+      document.getElementById('m-scenarios').textContent = A.totals.documentedScenarioItems.toLocaleString('ko-KR');
+      document.getElementById('m-test-files').textContent = A.totals.automatedTestFilesScanned.toLocaleString('ko-KR');
+      document.getElementById('m-auto').textContent = A.totals.directlyLinkedAutomatedTests + '/' + A.totals.features;
+      document.getElementById('m-journey').textContent = A.totals.directlyLinkedJourneys + '/' + A.totals.features;
+      document.getElementById('m-local').textContent = localServerE2eProof + '/' + A.totals.features;
+      document.getElementById('m-real').textContent = localRealAccountProof + '/' + A.totals.features;
+      document.getElementById('m-chain').textContent = completeEvidenceChain + '/' + A.totals.features;
+      document.getElementById('c-auto').textContent = A.totals.directlyLinkedAutomatedTests + '개 (' + percent(A.totals.directlyLinkedAutomatedTests, A.totals.features) + ')';
+      document.getElementById('c-journey').textContent = A.totals.directlyLinkedJourneys + '개 (' + percent(A.totals.directlyLinkedJourneys, A.totals.features) + ')';
+      document.getElementById('c-feature-auto').textContent = A.totals.featureLevelAutomatedProof + '개';
+      document.getElementById('c-feature-local').textContent = localServerE2eProof + '개';
+      document.getElementById('c-feature-real').textContent = localRealAccountProof + '개';
+      document.getElementById('c-test-files-inline').textContent = A.totals.automatedTestFilesScanned.toLocaleString('ko-KR');
+      document.getElementById('c-journey-files-inline').textContent = A.totals.journeyFilesScanned.toLocaleString('ko-KR');
+      document.getElementById('c-auto-markers').textContent = A.totals.automatedFeatureMarkers + '개 기능';
+      document.getElementById('c-journey-markers').textContent = A.totals.journeyFeatureMarkers + '개 기능';
+      document.getElementById('c-trace').textContent = A.totals.traceMarkers;
+      document.getElementById('c-trace-verified').textContent = A.totals.verifiedTraceRecords + '개';
+      document.getElementById('c-trace-retired').textContent = A.totals.retiredTraceMarkers + '개';
+      document.getElementById('c-trace-unresolved').textContent = A.totals.unresolvedTraceRecords + '개';
+      document.getElementById('trace-asof').textContent = '코드 위치 확인일 ' + A.asOf +
+        ' · 서버 버전 ' + (A.sourceReferenceCheck.sourceRevision ? A.sourceReferenceCheck.sourceRevision.slice(0, 12) : '미커밋 변경 포함');
+      document.getElementById('asof').textContent = '시나리오·테스트 문서 연결 기준일 ' + A.asOf +
+        ' · 이전 상태표·로컬 분류 기준일 ' + L.asOf + ' · ' + A.countingNote;
+
+      var domains = [];
+      data.forEach(function (feature) {
+        if (domains.indexOf(feature.domain) < 0) domains.push(feature.domain);
+      });
+      var domainFilter = document.getElementById('domain-filter');
+      domains.forEach(function (domain) {
+        var option = document.createElement('option');
+        option.value = domain;
+        option.textContent = domain;
+        domainFilter.appendChild(option);
+      });
+
+      document.getElementById('domain-rows').innerHTML = domains.map(function (domain) {
+        var list = data.filter(function (feature) { return feature.domain === domain; });
+        return '<tr>' +
+          '<td>' + esc(domain) + '</td>' +
+          '<td style="text-align:right">' + list.length + '</td>' +
+          '<td style="text-align:right">' + list.reduce(function (sum, feature) { return sum + feature.scenarioCount; }, 0) + '</td>' +
+          '<td style="text-align:right">' + list.filter(function (feature) { return feature.automated.directlyLinked; }).length + '/' + list.length + '</td>' +
+          '<td style="text-align:right">' + list.filter(function (feature) { return feature.journey.directlyLinked; }).length + '/' + list.length + '</td>' +
+          '<td style="text-align:right">' + list.filter(function (feature) { return feature.proof === 'local'; }).length + '/' + list.length + '</td>' +
+          '<td style="text-align:right">' + list.filter(function (feature) { return feature.proof === 'real'; }).length + '/' + list.length + '</td>' +
+          '<td style="text-align:right">' + list.filter(function (feature) { return feature.bothFileKinds; }).length + '/' + list.length + '</td>' +
+          '<td style="text-align:right">' + list.filter(function (feature) { return feature.historicalIssues > 0; }).length + '</td>' +
+          '</tr>';
+      }).join('');
+
+      function traceCell(feature) {
+        var trace = feature.trace;
+        if (feature.launchScope === 'retired') return pill('철회된 기능', '') + '<div class="audit-note">복구 대상 아님</div>';
+        if (!trace.total) return pill('이번 교정 범위 밖', '') + '<div class="audit-note">기능 문서의 별도 코드 근거 참조</div>';
+        return pill('코드 위치 확인', 'brand') + '<div class="audit-note">기록 ' + trace.verified + '/' + trace.total +
+          ' 연결 · 동작 검증과 별개</div>' + traceDetails(feature);
+      }
+
+      function repositoryDocumentHref(file) {
+        return 'https://github.com/endside82/saisoop_business_logic/blob/main/' +
+          file.slice('business_logic/'.length).split('/').map(encodeURIComponent).join('/');
+      }
+
+      function traceDetails(feature) {
+        var trace = feature.trace;
+        var seen = {};
+        return '<details class="feature-detail"><summary>확인한 코드 보기</summary>' +
+          '<p class="audit-note"><a href="' + esc(repositoryDocumentHref(feature.publishedDocumentPath)) + '">제품 요구사항 원문에서 해당 동작 찾기</a></p>' +
+          '<ul class="path-list">' + trace.entries.map(function (entry) {
+            return entry.endpoints.map(function (endpoint) {
+              var key = endpoint.targetPath + '#' + endpoint.method + ' ' + endpoint.httpMethod + ' ' + endpoint.httpPath;
+              if (seen[key]) return '';
+              seen[key] = true;
+              var label = endpoint.targetPath.split('/').pop() + ':' + endpoint.targetLine;
+              var revision = A.sourceReferenceCheck.sourceRevision;
+              var target = '<code>' + esc(label) + '</code>';
+              if (revision) {
+                var href = 'https://github.com/endside82/community_api/blob/' + revision + '/' +
+                  endpoint.targetPath.slice('community_api/'.length).split('/').map(encodeURIComponent).join('/') + '#L' + endpoint.targetLine;
+                target = '<a href="' + esc(href) + '">' + target + '</a>';
+              }
+              return '<li>' + esc(entry.label) + '<br><code>' + esc(endpoint.controller + '#' + endpoint.method) +
+                '</code><br><code>' + esc(endpoint.httpMethod + ' ' + endpoint.httpPath) + '</code><br>' + target +
+                (entry.note ? '<br>' + esc(entry.note) : '') + '</li>';
+            }).join('');
+          }).join('') + '</ul></details>';
+      }
+
+      function evidenceFiles(title, evidence) {
+        if (!evidence.files.length) return '';
+        return '<div class="audit-note"><strong>' + esc(title) + '</strong><ul class="path-list">' +
+          evidence.files.map(function (file) { return '<li><code>' + esc(file) + '</code></li>'; }).join('') +
+          '</ul></div>';
+      }
+
+      function evidenceMethods(evidence) {
+        var methods = [];
+        if (evidence.scenarioReferenceCount) methods.push('시나리오 문서가 지목한 파일 ' + evidence.scenarioReferenceCount);
+        if (evidence.featureMarkerCount) methods.push('기능 번호 발견 후보 ' + evidence.featureMarkerCount);
+        return methods.length ? '<div class="audit-note">' + esc(methods.join(' · ')) + '</div>' : '';
+      }
+
+      function scenarioCountDetail(feature) {
+        var definition = feature.scenarioDefinition;
+        if (definition.documentScenarioCount == null) {
+          return '<div class="audit-note">상세 시나리오 문서 없음</div>';
+        }
+        return '<div class="audit-note">상세 시나리오 문서 제목</div>';
+      }
+
+      function featureCell(feature) {
+        var scenarioHref = repositoryDocumentHref(feature.publishedDocumentPath);
+        var detail = '<div class="audit-note"><a href="' + esc(scenarioHref) + '">제품 요구사항·시나리오 원문 열기 (코드 저장소)</a></div>';
+        detail += '<div class="audit-note">검사한 시나리오 자료 (로컬 경로): <code>' + esc(feature.scenarioPath) + '</code></div>';
+        if (feature.trace.backendPath) {
+          detail += '<div class="audit-note">검사한 개발 메모 (로컬 경로): <code>' + esc(feature.trace.backendPath) + '</code></div>';
+        }
+        detail += evidenceFiles('시나리오 문서가 지목한 자동 테스트', feature.automated);
+        detail += evidenceFiles('시나리오 문서가 지목한 통합·E2E', feature.journey);
+        return '<details class="feature-detail"><summary><a href="../features/' + feature.id + '.html"><strong>' + esc(feature.name) + '</strong></a></summary>' + detail + '</details>';
+      }
+
+      function journeyCell(feature) {
+        var parts = [];
+        parts.push(feature.journey.directlyLinked ? pill('통합·E2E 문서 연결', 'brand') : pill('통합·E2E 문서 미연결', ''));
+        if (feature.proof === 'local') parts.push(pill('과거 로컬 서버 분류', 'info'));
+        if (feature.proof === 'real') parts.push(pill('과거 신규 계정 분류', 'info'));
+        var note = feature.proofNote ? '<div class="audit-note">' + esc(feature.proofNote) + '</div>' : '';
+        return '<div class="stack">' + parts.join('') + '</div>' + evidenceMethods(feature.journey) + note;
+      }
+
+      function evidenceStageCell(feature) {
+        return '<div class="stack">' + pill('기능 정본', '') +
+          pill(feature.automated.directlyLinked ? '자동 파일 연결' : '자동 파일 미연결', '') +
+          pill(feature.journey.directlyLinked ? '통합 파일 연결' : '통합 파일 미연결', '') + '</div>';
+      }
+
+      function nextAction(feature) {
+        return window.PRODUCT_STATUS.byId[feature.id].next;
+      }
+
+      function render() {
+        var query = document.getElementById('q').value.trim().toLowerCase();
+        var domain = domainFilter.value;
+        var scope = document.getElementById('scope-filter').value;
+        var noAuto = document.getElementById('f-no-auto').checked;
+        var noJourney = document.getElementById('f-no-journey').checked;
+        var incompleteChain = document.getElementById('f-chain').checked;
+        var trace = document.getElementById('f-trace').checked;
+        var gap = document.getElementById('f-gap').checked;
+
+        var list = data.filter(function (feature) {
+          if (domain && feature.domain !== domain) return false;
+          if (scope && feature.launchScope !== scope) return false;
+          if (noAuto && feature.automated.directlyLinked) return false;
+          if (noJourney && feature.journey.directlyLinked) return false;
+          if (incompleteChain && feature.bothFileKinds) return false;
+          if (trace && !feature.trace.verified) return false;
+          if (gap && !feature.historicalIssues) return false;
+          if (query) {
+            var haystack = (feature.id + ' ' + feature.name + ' ' + feature.domain).toLowerCase();
+            if (haystack.indexOf(query) < 0) return false;
+          }
+          return true;
+        });
+
+        document.getElementById('rows').innerHTML = list.map(function (feature) {
+          var scopeMeta = window.PRODUCT_STATUS.byId[feature.id];
+          return '<tr>' +
+            '<td class="nowrap"><a href="../features/' + feature.id + '.html"><code>' + feature.id + '</code></a></td>' +
+            '<td style="font-size:12.5px">' + esc(feature.domain) + '</td>' +
+            '<td>' + featureCell(feature) + '</td>' +
+            '<td>' + pill(scopeMeta.label, scopeMeta.scope === 'included' ? 'brand' : '') + (feature.historicalIssues ? '<div class="audit-note">과거 기록 ' + feature.historicalIssues + '건</div>' : '') + '</td>' +
+            '<td style="text-align:right"><strong>' + feature.scenarioCount + '</strong>' + scenarioCountDetail(feature) + '</td>' +
+            '<td>' + evidenceStageCell(feature) + '</td>' +
+            '<td>' + traceCell(feature) + '</td>' +
+            '<td>' + (feature.automated.directlyLinked ? pill('문서 연결', 'brand') + '<div class="audit-note">' + feature.automated.count + '개 파일</div>' + evidenceMethods(feature.automated) : pill('문서 연결 없음', '') + evidenceMethods(feature.automated)) + '</td>' +
+            '<td>' + journeyCell(feature) + '</td>' +
+            '<td style="font-size:12.5px;line-height:1.55">' + esc(nextAction(feature)) + '</td>' +
+            '</tr>';
+        }).join('');
+        document.getElementById('count').textContent = list.length + '개 기능 표시 중 (전체 ' + data.length + '개)';
+      }
+
+      ['q', 'domain-filter', 'scope-filter', 'f-no-auto', 'f-no-journey', 'f-chain', 'f-trace', 'f-gap'].forEach(function (id) {
+        var element = document.getElementById(id);
+        element.addEventListener('input', render);
+        element.addEventListener('change', render);
+      });
+      function showLinkedFeature() {
+        var match = /^#(F[0-9]{2}-[0-9]{2})$/.exec(location.hash);
+        if (!match || !window.PRODUCT_STATUS.byId[match[1]]) return false;
+        document.getElementById('q').value = match[1];
+        domainFilter.value = document.getElementById('scope-filter').value = '';
+        ['f-no-auto', 'f-no-journey', 'f-chain', 'f-trace', 'f-gap'].forEach(function (id) {
+          document.getElementById(id).checked = false;
+        });
+        render();
+        document.getElementById('feature-evidence').scrollIntoView({ block: 'start' });
+        return true;
+      }
+      window.addEventListener('hashchange', showLinkedFeature);
+      if (!showLinkedFeature()) render();
+    })();
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>현재 배포와 검증 근거 — 사이숲</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/release-readability.css">
+</head>
+<body data-document-kind="current" data-base="../" class="release-page">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb"><a href="../index.html">문서 허브</a><span>›</span>출시 준비<span>›</span>첫 출시 현황</div>
+        <h1>현재 배포와 검증 근거</h1>
+        <p class="lede">서버는 운영 중이고 앱은 내부 테스트 단계입니다. 출시 후보 확정과 일반 공개 승인이 남아 있습니다.</p>
+        <nav class="release-nav"><a href="#development-current">운영 버전</a><a href="#validation-current">검증 근거</a><a href="#blocking">공개 전 확인</a><a href="#candidate">후보별 검사</a><a href="#existing">신규·기존 구분</a><a href="#active-fixes">수정 중인 동작</a><a href="feature-status.html">기능별 구현 현황</a></nav>
+        <span id="release-record-current"></span>
+      </header>
+<!-- current-work-status:start -->
+<section id="development-current"><h2>2026-12-29 구현과 배포 현황</h2><p>출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치는 개발 0개, 배포·설정 5개, 검증 8개, 결정·외부 답변 5개, 패키지 지원 대기 1개입니다. 별도 관리 23개(서버 정비 1개 · 닫아 둔 기능을 열 때 함께 할 일 22개)</p><div class="table-wrap"><table><thead><tr><th scope="col">대상</th><th scope="col">현재 상태</th><th scope="col">완료 범위와 다음 행동</th></tr></thead><tbody><tr><td>서버</td><td>12월 27일 배포 · bundle-20261227b</td><td>공개·관리자 API는 a8d6449f8입니다. 정기모임 중간 신청은 열려 있고 참가 옵션과 유료 대기는 닫혀 있습니다. 다음 배포에는 모임·출석, 결제·정산과 차단·제재 변경 외에 탈퇴 회원 표시, 유료 주최자 휴대폰 확인과 미열람 대화의 7일 만료가 포함됩니다.</td></tr><tr><td>Android</td><td>Play 내부 테스트에 1.0.3 (39) 판을 올렸습니다(12월 27일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다.</td><td>내부 테스트 소스는 dfbc0355d입니다. 채팅, 플랜 편집기, QR, 정산과 이동의 고침이 들어 있습니다. 휴대전화에서 연결 복구와 클럽 대화 재진입을 확인합니다. 다음 버전에서 탈퇴 회원 표시, 휴대폰 확인과 미열람 만료 안내를 검증합니다.</td></tr><tr><td>iPhone</td><td>TestFlight에 1.0.3 (30) 판을 올려 내부 그룹에 연결했습니다. 기기 설치가 남았습니다. 새 빌드 전송은 보류 중입니다.</td><td>30번에서는 기존 취향 선택 표시가 어긋나고 모임 개설 신청이 거절되며 환불 계좌 입력란이 없습니다. 34번은 보관 중이며 새 빌드 전송은 보류했습니다.</td></tr><tr><td>관리자 웹</td><td>운영 버전은 38472f34a입니다. 제재 결과 미리보기, 오프라인 명령 자동 전송 방지와 탈퇴 회원 표시는 배포 전입니다.</td><td>실제 관리자 계정별로 메뉴 접근과 처리 권한을 대조합니다. 연결을 복구해도 출금 승인과 영구 정지 명령이 자동 전송되지 않는지 확인합니다.</td></tr><tr><td>실시간 서버</td><td>운영 버전은 4931dab입니다. 개인 차단 시 클럽 채팅 화면과 1:1 대화 처리 변경은 배포 전입니다.</td><td>실제 계정으로 재접속한 뒤 배지와 읽지 않은 메시지 수를 비교합니다.</td></tr><tr><td>AI 연결</td><td>MCP 서버 aa0b368을 배포했습니다. 허용한 AI 서비스가 없어 회원 연결은 닫혀 있습니다.</td><td>동의와 정보 제공 범위의 수정도 배포했습니다. 개인정보 검토 뒤 계정 연결부터 해제까지 확인합니다.</td></tr><tr><td>소개 웹</td><td>대표 주소와 한국어 홈은 0d9041a, 나머지 페이지는 36c4d37로 운영 중입니다.</td><td>서버 배포에 맞춰 계정 삭제 요청, AI 서비스 연결 시 정보 제공, 유료 주최자 확인과 미열람 대화 만료 기준을 안내합니다. 사업자 정보와 시행일을 확정해 약관과 처리방침을 완성합니다.</td></tr></tbody></table></div><h3>첫 출시에서 제공하는 범위</h3><p>모임 신청과 출석, 주최자에게 직접 송금, 모임 정산, 카풀·버스, 클럽 투표·마일리지·스탬프를 첫 출시에서 다룹니다. 플랫폼 실결제와 지급은 닫혀 있습니다. 시험용 결제 결과로 실제 이체나 환불을 확인할 수 없습니다.</p><h3 id="validation-current">확인한 범위와 남은 일</h3><div class="table-wrap"><table><thead><tr><th scope="col">검사 범위</th><th scope="col">기록된 결과와 한계</th><th scope="col">작업공간 근거 위치</th></tr></thead><tbody><tr><td>서버 배포</td><td>12월 27일 6시 5분에 공개·관리자 API와 관리자 웹, 앞단을 교체했습니다. 시나리오 점검에서 찾은 19건의 수정과 연결 수 제한이 포함됐습니다.</td><td>docs/release-gate/evidence/API-RELEASE-20261227b.json</td></tr><tr><td>현재 운영 범위</td><td>정기모임 중간 신청과 남은 회비 계산은 켜져 있습니다. 직접 송금과 시험용 결제를 구분합니다.</td><td>docs/release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md</td></tr><tr><td>정기모임 중간 신청</td><td>운영에서 신청·결제·취소 금액을 확인했습니다. 실제 돈을 쓰지 않았으며 휴대전화에서 입금·취소 결과를 대조해야 합니다.</td><td>docs/plan/REGULAR_MEETING_MID_JOIN_2026-12-25/PLAN.md</td></tr><tr><td>앱 화면 이동과 복귀</td><td>12월 16일에 업무 사례 186개를 로컬에서 확인했습니다. 출시 후보 전체 실행과 운영 계정, 실기기 확인은 남았습니다.</td><td>docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md</td></tr><tr><td>정산 예외</td><td>확정·조건부 결함 각 14건의 수리를 12월 15일에 배포했습니다. 실제 계정의 이중 납부 차단과 닫힌 지갑 입금 차단은 아직 확인하지 않았습니다.</td><td>docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md</td></tr><tr><td>서명 앱과 서버 버전</td><td>운영 서버와 앱의 판을 한 표에 적습니다. 출시 후보를 고정하면 서명본과 다시 대조합니다.</td><td>docs/plan/WORKLIST.md · docs/release-gate/evidence/VER-01/README.md</td></tr><tr><td>빈 설치와 백업 복구</td><td>빈 DB 설치, 기준 데이터 두 차례 재적용과 두 API의 기동을 확인했습니다. 기존 도구의 생성 열 오류를 재현하고 복구 대본과 백업 도구를 고쳤습니다. 별도 시험 DB에서 두 복원본의 표 350개와 1,285행, 표별 체크섬이 모두 일치했습니다. 운영 반영과 외부 보관본 복구는 남았습니다.</td><td>docs/release-gate/LAUNCH_COMPLETION_OVERVIEW.md</td></tr></tbody></table></div><h3>대조한 버전과 집계 기준</h3><div class="table-wrap"><table><thead><tr><th scope="col">저장소</th><th scope="col">대조한 main</th></tr></thead><tbody><tr><td>공개 API</td><td>8c3e83d6e</td></tr><tr><td>관리자 API</td><td>8c3e83d6e</td></tr><tr><td>앱</td><td>8984504c2</td></tr><tr><td>관리자 웹</td><td>ebe351dbc</td></tr><tr><td>실시간</td><td>9651a41</td></tr></tbody></table></div><p>결정 질문 3개와 진행 중인 세부 작업은 추적 번호 집계에 더하지 않습니다. 모임 공유는 첫 출시에 포함하며 별도 계획으로 관리합니다.</p><p>문서 기준은 <code>main 0bc3eec3</code>입니다. 대조 시각은 2026-12-30T03:09:22+09:00입니다. 작업 목록, 배포 기록과 운영 설정 문서를 대조했습니다. 별도 표시한 실기기·실거래 확인은 남아 있습니다.</p><p><a href="../index.html#view-work">전체 추적 항목</a> · <a href="sharing-plan.html">모임 공유의 현재 구현과 남은 작업</a></p></section>
+<!-- current-work-status:end -->
+      <section id="blocking"><h2>공개 전 확인</h2>
+        <p id="unresolved">12월 28일 공개 판단과 29일 소규모 초대는 승인 전 일정안입니다. <a href="../index.html#launch">출시 필수 작업</a>을 마치고 검사한 버전을 기준으로 공개 여부를 결정합니다.</p>
+        <ol>
+          <li><a href="../index.html#step-prepare">기기와 계정 준비</a> · 심사 자료를 준비하고 메일 수신, 비공개 파일 접근과 관리자 권한을 확인합니다.</li>
+          <li><a href="../index.html#step-bundle">출시 후보 고정</a> · 서버·앱·관리자 웹과 서명본을 대조합니다. 빈 데이터베이스에 설치하고 두 API를 연결합니다.</li>
+          <li><a href="../index.html#step-journey">실기기와 통합 검사</a> · 같은 후보로 주최자와 참가자의 결과를 비교합니다. 현금 정기모임과 관리자 응답 세 가지를 따로 기록합니다.</li>
+          <li><a href="../index.html#step-release">복구와 공개 판단</a> · 외부 백업을 격리 환경에 복원하고 이전 버전으로 복귀합니다. 사업자 정보와 신고, 주최자 확인 방법, 대화 보관 기간을 확정합니다.</li>
+        </ol>
+      </section>
+      <section id="candidate">
+        <h2>출시 후보에서 따로 남길 결과</h2>
+        <p>Android 내부 테스트 39번과 iPhone 내부 테스트 30번은 구현 범위가 다릅니다. <a href="../index.html#task-H-241">H-241</a>에서 공개 API·관리자 API·관리자 웹·실시간 서버·서명 앱을 한 묶음으로 정한 뒤 아래 결과에 같은 후보 번호를 붙입니다.</p>
+        <ol>
+          <li><a href="../index.html#task-H-242">새 설치</a> · 빈 DB에 설치하고 기준 자료를 반복 적재합니다. 두 API가 예상한 DB와 캐시에 연결되는지 봅니다.</li>
+          <li><a href="../index.html#task-H-243">서명한 두 기기</a> · 기존 앱 위에 설치해 로그인 유지와 계정 전환을 봅니다. 앱을 종료한 채 초대 링크를 열고 두 계정이 마지막 한 자리를 신청합니다. 푸시 도착과 실제 달력의 일정 가져오기도 기록합니다.</li>
+          <li><a href="../features/F17-07.html">현금 정기모임</a> · 신청 → 계좌 안내 → 송금 신고 → 주최자 확인 → 등록 완료 → 다음 일정까지 두 계정에서 맞춰 봅니다. 3회차를 시간 순서대로 운영하며 중간 등록자의 대상 회차와 <a href="../features/F17-08.html">취소 후 환불액</a>을 확인합니다.</li>
+          <li><a href="../index.html#task-H-531">관리자 응답 세 종류</a> · 자료를 넣고 <code>pnpm api:check:live</code>로 정산 두 건의 금액·상태, 전자세금계산서의 상태별 건수, 결제 대사의 상태별 건수를 각각 대조합니다. 빈 응답으로는 판정할 수 없습니다.</li>
+          <li><a href="../index.html#task-H-531">앱과 브라우저 통합</a> · 격리 서버의 <code>money</code> 모드 기동, P71·P72·현금·투표와 P75 묶음을 기록합니다. 현금 정기모임과 관리자 응답은 별도로 판정합니다.</li>
+          <li><a href="../index.html#task-H-246">복구와 이전 버전 기동</a> · 외부 보관본을 격리 환경에 복원합니다. 생성 열 복구와 표별 행 수 차이를 확인하고 이전 버전이 다시 시작되는지 기록합니다.</li>
+        </ol>
+        <p>이 목록은 <a href="../index.html#launch">출시 필수 업무</a> 중 후보가 정해져야 마무리할 수 있는 검사입니다. <a href="completion-criteria.html#evidence">실행 결과와 승인 기록</a>에는 기기·역할·버전과 확인한 자료를 남깁니다.</p>
+      </section>
+      <section id="existing">
+        <h2>신규 이용이 닫혀도 처리할 수 있는 일</h2>
+        <p>2026년 12월 26일 운영 설정 기록과 앱·서버 코드 기준입니다. 기존 건도 소유자와 담당 권한, 처리 상태, 결제 수단에 따라 허용 여부가 달라집니다.</p>
+        <div class="table-wrap"><table>
+          <thead><tr><th>기능</th><th>닫힌 동작</th><th>유지하는 동작</th><th>다음 확인</th></tr></thead>
+          <tbody>
+            <tr><td><a href="../features/F03-07.html">참가 옵션·유료 대기</a></td><td>모임을 새 옵션으로 나누기, 유료 대기 등록과 승격</td><td>기존 옵션 조회·취소·환불, 기존 대기의 취소·거절. 무료 대기는 가능</td><td>옵션 없는 유료 모임도 자리가 없으면 대기로 보내지 않는지 확인</td></tr>
+            <tr><td><a href="../features/F03-13.html">참가비</a>·<a href="../features/F07-09.html">정산 선입금</a></td><td>플랫폼 실결제·정산 선입금</td><td>모임 참가비와 정기모임 회비의 직접 송금, 주최자 입금 확인·환불 기록</td><td>입금 확인 취소와 일부 반환 뒤 양쪽 잔액 대조</td></tr>
+            <tr><td><a href="../features/F06-08.html">개인 구독</a>·<a href="../features/F06-07.html">개설권</a></td><td>신규 가입·재활성화와 새 개설권 판매</td><td>기존 구독 조회·자동 갱신 해제. 개설권의 기존 사용분 반환 규칙 유지</td><td>해제 뒤 청구와 원래 개설권에 대한 반환 확인</td></tr>
+            <tr><td><a href="../features/F08-12.html">마켓 보관함</a>·<a href="../features/F08-14.html">환불</a></td><td>상품 탐색·신규 구매·판매</td><td>보유 권리의 조회와 이용, 구매자의 환불·이의, 판매자의 심사 결과 조회와 환불 응답</td><td>번들 일부 환불 뒤 나머지 권리와 판매액 대조</td></tr>
+            <tr><td><a href="../features/F09-01.html">본인확인</a>·<a href="../features/F09-02.html">데이트</a></td><td>데이트용 신규 증빙·프로필 생성·매칭·대화</td><td>계정 본인확인 경로, 기존 증빙 조회·철회, 프로필·사진과 차단 관리</td><td>외부 업체 인증과 기존 증빙 접근을 따로 확인</td></tr>
+            <tr><td><a href="../features/F21-01.html">제공자 배정</a>·<a href="../features/F21-07.html">묶음 정산</a></td><td>신규 등록·배정·조건 협상과 실제 지급</td><td>기존 배정 수락·거절, 수행 기록, 취소·환불과 정산 처리</td><td>정산 확정과 지급 결과를 구분하고 실패 뒤 금액 대조</td></tr>
+            <tr><td><a href="../features/F10-01.html">달력</a></td><td>Google Calendar 서버 연동</td><td>앱의 월간·일간 달력, 본인 가능 시간, 일정 파일 내보내기</td><td>파일 가져오기와 계정 연동·재연결을 나눠 확인</td></tr>
+          </tbody>
+        </table></div>
+        <details><summary>어떤 코드와 설정을 대조했나요?</summary>
+          <p>운영 설정 문서 <code>PRODUCTION_SERVER_CONFIG.md</code>의 출시 범위·결제·달력 항목을 기준으로 삼았습니다. 앱의 <code>ReleaseScopeRoutes</code>는 들어갈 수 있는 화면을 정합니다. 서버의 <code>EventEntryTypeScope</code>·<code>PaymentMethodScope</code>와 각 API의 <code>safetyExit</code>는 신규 접수와 기존 처리의 허용 조건을 구분합니다. 화면이 열린다는 사실만으로 실제 결제나 지급 성공을 판단할 수 없습니다.</p>
+        </details>
+      </section>
+      <section id="active-fixes">
+        <h2>수정 중인 동작과 배포 뒤 확인</h2>
+        <p>아래 항목은 <a href="../index.html#in-progress">진행 중인 작업</a>의 세부 조건입니다. 업무 번호별 합계에 더하지 않습니다.</p>
+        <ul>
+          <li><strong>채팅</strong> · 앱 소스 <code>2edeab969</code>에서 1:1 대화의 삭제·정렬·누락과 클럽 대화 재진입을 고쳐 12월 27일 Android 39번으로 냈습니다. 휴대전화에서 전송 중 연결을 끊었다 잇고, 글이 많은 클럽에 다시 들어갑니다. 읽음 저장 후 실패 안내가 남는 #520은 별건입니다.</li>
+          <li><strong>체크인 QR</strong> · <a href="../features/F03-08.html">현재 발급·만료 규칙</a>에 더해 관리자의 본인 체크인, 화면을 다시 열거나 같은 계정으로 두 기기를 쓸 때 유효한 번호 유지, 인식 실패 후 자동 재시도와 원인 안내, 유출된 QR 일괄 무효화, 화면 유지와 확대를 확인합니다.</li>
+          <li><strong>공유와 관리자 인증</strong> · 모임·플랜에서 링크를 가진 사람만 보는 설정을 선택하고 공유 창을 유지한 채 링크를 재발급합니다. 사진 권한 설정 이동, 앱·소개 웹 안내, 관리자 인증 앱 등록의 5분 제한과 표시 이름까지 확인합니다. <a href="sharing-plan.html">공유 계획</a>과 <a href="../index.html#task-H-704">유료 개설권의 비공개 모임</a>은 별도로 관리합니다.</li>
+          <li><strong>차단과 제재</strong> · 공용 활동의 열람·좋아요는 허용합니다. 개인 차단·강퇴·이용 정지가 겹칠 때 환불·정산을 끝낼 수 있는지, 제재 사실이 다른 회원에게 드러나지 않는지 확인합니다.</li>
+          <li><strong>AI 서비스 연결</strong> · 개인정보 검토 뒤 허용할 네 서비스에서 연결·해제, 계정 전환, 운영진 권한과 쓰기 결과를 확인합니다. 금전 처리는 후속 범위입니다.</li>
+        </ul>
+      </section>
+      <section><h2>기능별로 남은 확인</h2>
+        <ul>
+          <li id="settlement-ux"><a href="../index.html#task-H-243">직접 송금과 정산</a> · 입금 신고 후 지갑으로 다시 낼 수 없어야 합니다. 입금 확인을 되돌리고 일부 환불을 재시도한 뒤 양쪽 잔액을 대조합니다. <a href="../index.html#task-H-651">정산 선입금</a>은 후속 범위입니다.</li>
+          <li id="transport-rework"><a href="../index.html#task-H-209">차량 배정</a> · 좌석 도면 16종을 실차와 대조하고 배정·변경·취소가 운전자와 승객에게 같은 결과로 보이는지 확인합니다.</li>
+          <li id="item-N-11-POLL"><a href="../features/club-poll.html">투표</a> · 게시글 투표와 모임의 일정·장소 결정에서 권한, 마감과 결과 반영을 확인합니다.</li>
+          <li id="item-N-08-STAMP"><a href="../features/club-stamp.html">클럽 스탬프</a> · 운영진의 도장 처리와 회원 카드, 중복 요청 후 기록을 대조합니다.</li>
+          <li id="item-N-10"><a href="../index.html#task-H-250">추가 소셜 로그인</a> · 제공자별 실계정과 서명 앱 검증 후에 공개합니다.</li>
+          <li id="item-N-12-CALENDAR"><a href="../index.html#task-H-427">Google Calendar</a> · Android와 iPhone에서 권한 철회, 재연결과 일정 변경을 확인합니다.</li>
+        </ul>
+        <p><a href="../index.html#in-progress">수정 중인 기능과 기기 확인</a> · <a href="completion-criteria.html#evidence">승인 기록에 남길 내용</a></p>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

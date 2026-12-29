@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F09-02 데이트 프로필 생성·편집과 사진 관리</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">문서 허브</a><span>›</span>
+          <a href="../domains/09-dating.html">09 프라이빗 데이팅</a><span>›</span>
+          F09-02 데이팅 프로필 관리
+        </div>
+        <h1>F09-02 데이트 프로필 생성·편집과 사진 관리</h1>
+        <p class="lede">검증 신원 기반 생성과 사진 3~6장 원자 저장, 공개·제재 조건, 실제 사진 UI와 편집 초기화 차이를 맞춘다. 2026-11-22 소스 대조이며 새 제품 실행과 구분합니다.</p>
+      </header>
+
+      <div class="launch-strip" id="launch-strip"></div>
+
+      <section id="current-1"><h2>현재 입구와 공개 범위</h2><p>현재 앱에는 /dating/profile/create 생성 화면과 /dating/profile 조회, /dating/profile/edit 편집이 모두 있다. 유효 인증 화면의 프로필 만들기에서 생성 화면으로 들어가며 성공하면 /dating/profile로 이동하고 후보 목록을 갱신한다. 프로필이 없는 조회 화면은 안내와 인증 입구를 제공한다. 인증 입구와 생성 폼을 같은 화면으로 설명하지 않는다.</p>
+<p>프로필 화면에는 편집·사진 추가/삭제·노출 토글·차단 목록이 있다. 방문자 입구는 DATING이 열려 있을 때 표시한다. 출시 범위가 닫혀도 본인 프로필·편집·인증·차단 경로는 유지하지만 새 생성·방문자·후보 진입은 허용 예외가 아니다. 서버의 본인 조회·편집·활성/사진 명령은 safetyExit 경로이며 서비스가 노출 증가를 추가로 검사한다.</p></section>
+<section id="current-2"><h2>생성 입력과 검증된 신원</h2><p>POST /api/v1/date/profile은 DateProfileAddParam을 받고 201 DateProfileVo를 반환한다. 입력은 표시 이름·자기소개·선호 성별·선택 키/직업/지역/선호 나이, photoFileIds, discoverableConsent와 개별 공개·특성·선호·동의 필드다. 생년과 성별을 임의 입력으로 받아 저장하지 않고 유효 본인 인증의 실제 생년월일·검증 성별을 사용한다. 만 20세 미만, 검증 성별이 1/2가 아니거나 인증이 만료된 경우 생성 자격이 없다.</p>
+<p>닫힌 계정·전역 DATE_PROFILE_BLOCK·기존 프로필을 검사한다. 표시 이름은 공백 불가·trim 기준 최대 50자, 자기소개는 10~300자, 직업 100자·지역 50자 이내, 키는 선택 또는 100~250, 선호 나이는 선택 또는 20~100이며 최소가 최대를 넘지 않아야 한다. 선호 성별과 discoverableConsent=true가 필요하다.</p>
+<p>photoFileIds는 서로 다른 3~6개다. 파일마다 본인 소유·업로드 COMPLETED·DATE_PROFILE 목적을 확인한다. 프로필과 사진 행을 같은 생성 흐름에서 저장하고 파일 참조를 등록한다. 처음 사진이 대표이며 표시 순서를 입력 순서로 정한다. 초기 사진은 APPROVED, isVerified=false다. 과거 photoUrls만 받고 사진 행이 생기지 않는다는 설명은 현재 코드와 다르다.</p></section>
+<section id="current-3"><h2>프로필 본문과 공개 설정</h2><p>GET /profile은 본인의 삭제되지 않은 사진과 actions.activate를 포함한다. 사진 URL은 표시용 서명 URL로 바꾼다. 본인 목록에는 검수 상태도 포함하므로 본인이 보는 사진 수와 타인에게 공개할 수 있는 사진 수를 구분한다.</p>
+<p>PATCH /profile은 null 필드를 유지한다. smoking·drinking·datingPurpose·religion 문자열은 빈 값이면 지울 수 있다. 종교 값을 저장할 때 같은 요청의 religionConsent=true가 필요하고 지우면 동의 시각도 지운다. excludeSmoker·excludeHeavyDrinker·excludeCasualPurpose·sameReligionOnly는 별도 토글이며 communityDataOptIn=true면 동의 시각을 설정하고 false면 지운다. 이 문서는 저장 계약을 다루며 실제 후보 점수 적용은 <a href="F09-03.html">후보 탐색과 선택</a>을 따른다.</p>
+<p>출생연도·성별·소개·키·직업·지역의 disclose 필드도 각각 저장한다. 공개 범위는 PUBLIC·MATCHED_ONLY·HIDDEN이며 노출 활성과 별개의 값이다. DATING이 닫혀 있을 때 비활성→활성, 숨김→매칭 대상, 비공개 범위→PUBLIC 등 노출을 늘리는 변경을 거절한다. 열려 있더라도 활성 PUBLIC으로 노출시키는 요청에는 제재·신원·승인 사진 최소 3장을 확인한다.</p>
+<p>PATCH /profile/active의 active=true는 공개 범위와 별개로 노출 자격 검사를 거친다. false는 노출을 끄며 원본 데이터를 삭제하지 않는다. 앱은 actions.activate가 없거나 허용되지 않으면 새 활성화를 허용하지 않지만 이미 켜진 프로필을 끄는 입구는 유지한다.</p></section>
+<section id="current-4"><h2>사진 추가와 삭제</h2><p>POST /profile/photos는 fileId·primary·displayOrder를 받고 201 DateProfilePhotoVo를 반환한다. Java의 isPrimary는 JSON primary이며 앱도 이를 명시적으로 매핑한다. 본인 프로필 잠금 아래 최대 6장·동일 fileId 중복·파일 자격을 검사하고 사진과 파일 참조를 저장한다. 응답은 사진 ID·URL·primary/verified·검수 상태·시각이며 fileId를 반환해야만 삭제할 수 있는 계약은 아니다.</p>
+<p>DELETE /profile/photos/{photoId}는 사진 소유권을 확인하며 이미 삭제한 사진은 다시 삭제하지 않는다. 신고 보류 대상이면 거절한다. 전체 남은 사진 3장, 승인 사진을 지울 때 승인 사진 3장을 유지해야 한다. 성공은 deletedAt과 참조 해제이며 원본 이력을 물리적으로 지우는 동작은 아니다.</p></section>
+<section id="current-5"><h2>앱의 생성·사진·편집 복구</h2><p>생성 화면은 갤러리/카메라 업로드에서 fileId를 모으고 중복 조작·다른 세션에서 이어진 제출을 막는다. 저장 전 기본 입력·사진 3장·노출 동의를 확인한다. 실패하면 생성 폼을 유지하고 일반적인 인증/입력 확인 안내를 보인다. 임시 사진을 사용자가 제거할 때는 업로드 파일 정리에 성공해야 목록에서도 뺀다. 미저장 이탈 확인이 있으며 이 확인을 모든 임시 파일의 즉시 삭제 완료로 해석하지 않는다.</p>
+<p>기존 프로필의 사진 추가는 업로드 완료 후 fileId를 보내고 결과가 불명확하면 목록을 다시 읽어 확인하도록 안내한다. 사진 삭제는 최소 수량·승인 사진·신고 검토 상태를 확인하고 사용자 확인 뒤 명령한다. 성공 시 프로필을 다시 읽는다.</p>
+<p>편집 성공은 응답으로 상태를 바꾸고 원래 화면으로 돌아가며 실패는 입력을 유지한다. 현재 편집 화면의 표시 이름 상한은 20자로 생성 화면·서버의 50자와 다르다. 소개·직업·지역을 빈칸으로 저장하면 앱이 null을 보내므로 서버의 기존 값을 지우지 못한다. 특성 선택 해제는 빈 문자열을 보내 지울 수 있다. 일반 텍스트와 특성 초기화의 차이를 유지한다.</p></section>
+<section id="current-limits"><h2>현재 제한과 확인 범위</h2><div class="table-wrap"><table><thead><tr><th>분류</th><th>현재 경계</th><th>문서 처리</th></tr></thead><tbody><tr><td>Gap</td><td>편집 이름 20자와 생성/서버 50자가 다르고 일반 텍스트 빈 입력은 null로 유지된다.</td><td>입력·초기화 차이를 남긴다.</td></tr><tr><td>Risk</td><td>노출 범위·활성·현재 인증·승인 사진·출시 범위는 서로 다른 조건이다.</td><td>생성 성공을 모든 대상에게 노출 완료로 설명하지 않는다.</td></tr><tr><td>미검증</td><td>실제 사진 업로드·신고 보류·동시 삭제·기기 복귀를 실행하지 않았다.</td><td>현재 연결과 실행 결과를 구분한다.</td></tr></tbody></table></div></section>
+<section><h2>수용 기준과 검증 근거</h2><ul><li><strong>AC-01 생성 입구:</strong> 인증 완료 뒤 실제 생성 화면·POST·프로필 복귀가 연결돼 있다.</li><li><strong>AC-02 신원과 입력:</strong> 검증 생년/성별·만 20세·입력 길이/범위·노출 동의를 적용한다.</li><li><strong>AC-03 사진 원자성:</strong> 서로 다른 본인 완료 파일 3~6개로 프로필과 사진·참조를 함께 저장한다.</li><li><strong>AC-04 공개 자격:</strong> 출시 범위·제재·인증·승인 사진과 actions.activate를 기준으로 노출을 허용한다.</li><li><strong>AC-05 사진 삭제:</strong> 소유권·신고 보류·전체/승인 최소 수량과 소프트 삭제를 적용한다.</li><li><strong>AC-06 특성 동의:</strong> null 유지·빈 특성 삭제·종교 동의·커뮤니티 옵트인 시각을 구분한다.</li><li><strong>AC-07 앱 복구:</strong> 생성/편집 입력 유지·사진 불명 결과 재조회·미저장 이탈과 입력 상한 차이를 명시한다.</li></ul></section>
+<section id="release-completion">
+        <h2>이 기능의 출시 완료 기준</h2><p><a href="#current-limits">현재 제한과 확인 범위</a>를 함께 판정한다.</p>
+        <p>2026년 10월 13일 정리한 <strong>판정 조건</strong>입니다. 아래 목록 자체는 검사 통과 기록이 아닙니다.
+          현재 공개 범위와 실행 확인은 <a href="../qa/launch-status.html">출시 상태와 근거</a>를 따릅니다. 위의 날짜별 기존 분류는 현재 운영 설정이나 검사 통과를 대신하지 않습니다. 후속 기능은 첫 출시에서 신규 이용 제한을 확인하고, 기능을 열 때 아래 결과를 검증합니다.</p>
+        <ul>
+          <li>후속 프로필 작성·공개 동의·사진 관리·비활성 결과가 후보 노출과 일치한다.</li>
+          <li>비공개 기본값·본인확인 미완료·제재·신고 사진·계정 탈퇴 후 노출을 제한한다.</li>
+        </ul>
+        <p>기능 본문에 남은 미구현·결함은 해결 증거 또는 명시적인 공개 범위 결정 없이 완료 처리하지 않습니다.
+          <a href="../qa/completion-criteria.html#common">함께 적용하는 권한·실패·복구 확인</a>과
+          <a href="../qa/completion-criteria.html#evidence">버전·환경·결과·승인 기록</a>을 갖춘 뒤 판정합니다.
+          <a href="../qa/completion-criteria.html#domain-09">프라이빗 데이팅의 관련 완료 기준</a>도 함께 확인합니다.</p>
+      </section>
+      <section>
+        <h2>이어지는 단위</h2>
+        <div class="hub-grid">
+          <a class="card" href="../domains/09-dating.html"><div class="eyebrow">상위 도메인</div><h3>09 프라이빗 데이팅</h3><p>본 프로필이 입력하는 매칭 풀의 시작.</p></a>
+          <a class="card" href="F09-01.html"><div class="eyebrow">앞 단위</div><h3>F09-01 본인 인증</h3><p>본 단위 진입 전 통과해야 하는 가드.</p></a>
+          <a class="card" href="F09-03.html"><div class="eyebrow">다음</div><h3>F09-03 매칭 액션</h3><p>본 단위가 노출한 프로필을 사용자가 만나는 자리.</p></a>
+          <a class="card" href="F09-07.html"><div class="eyebrow">관련</div><h3>F09-07 사용자 차단</h3><p>프로필 화면에서 진입하는 차단 목록.</p></a>
+          <a class="card" href="F09-08.html"><div class="eyebrow">관련</div><h3>F09-08 프로필 조회 이력</h3><p>내 프로필을 누가 봤는지 확인하는 부가 동선.</p></a>
+        </div>
+      </section>
+
+<!--
+  원천 자료 (개발 참고용 — 비즈니스 독자에게는 노출되지 않음)
+  - business_logic/units/09_private_date/F09-02_profile/{scenarios,backend,frontend,diagrams}.md
+-->
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

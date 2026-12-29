@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>사적 모임 전 과정 — community PRD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main class="money-flow-doc" data-doc="private-meeting">
+      <header class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">문서 허브</a><span>›</span>
+          기능 인벤토리<span>›</span>
+          사적 모임 전 과정
+        </div>
+        <h1>사적 모임 전 과정</h1>
+        <p class="lede">호스트가 한 명을 선정하는 사적 모임의 접근 권한·개설·참가비 보관·완료·분쟁·운영 복구를 설명합니다. 2026-11-22 소스와 현재 정본을 대조했으며, 실제 공개·실거래 완료 여부는 별도 확인합니다.</p>
+      </header>
+
+      <section class="doc-links">
+        <a class="card" href="catalog.html"><div class="eyebrow">기능 목록</div><h3>175개 기능 카탈로그</h3><p>사적 모임은 이벤트·결제·사람 관계 세 도메인에 걸쳐 있어 단일 기능 번호를 갖지 않는다.</p><div class="meta"><span class="pill brand">Catalog</span></div></a>
+        <a class="card" href="../domains/03-event.html"><div class="eyebrow">도메인 안내서</div><h3>03 이벤트</h3><p>사적 모임을 이벤트의 변형으로 다루는 상위 문서.</p><div class="meta"><span class="pill">Domain</span></div></a>
+        <a class="card" href="../qa/launch-status.html"><div class="eyebrow">출시 상태표</div><h3>첫 출시 현황</h3><p>출시 기록과 현재 설정 확인의 출발점.</p><div class="meta"><span class="pill danger">Launch</span></div></a>
+      </section>
+
+      <nav class="local-toc" aria-label="페이지 목차"><strong>이 페이지에서 보기</strong><div>
+        <a href="#1-이-모임이-일반-모임과-다른-점">사적 모임과 일반 모임의 차이</a>
+        <a href="#2-다섯-단계">모임 단계와 돈의 상태</a>
+        <a href="#3-고객이-지나는-길">참가자가 지나는 길</a>
+        <a href="#4-호스트가-지나는-길">호스트가 지나는 길</a>
+        <a href="#5-돈이-들어오고-나가는-자리">돈이 들어오고 나가는 자리</a>
+        <a href="#6-분쟁이-열리고-닫히는-자리">분쟁과 보관금 보류</a>
+        <a href="#7-운영자가-할-수-있는-것과-없는-것">운영자의 재시도와 수동 복구</a>
+        <a href="#8-첫-출시-봉인-오버레이">기능 공개 조건과 실제 출시 증거</a>
+        <a href="#9-지금-비어-있는-자리">현재 남은 공백과 안내 한계</a>
+        <a href="#10-이어지는-문서">이어지는 문서와 근거</a>
+      </div></nav>
+
+      <article class="doc-body">
+<p><strong>2026-11-22 문서·소스 대조.</strong> 사적 모임은 호스트가 신청자 중 한 명을 선정하는 PRIVATE 이벤트다. 아래는 구현 계약과 앱의 연결 범위다. 운영 공개 설정, 두 계정의 실제 이용, 실거래·지급 성공을 새로 확인한 결과가 아니다. 과거의 “기능 전체 완료”, “돈이 드는 입구만 닫힘” 설명을 현재 출시 판정으로 사용하지 않는다.</p>
+<h2 id="1-이-모임이-일반-모임과-다른-점">사적 모임과 일반 모임의 차이</h2>
+<p>호스트의 개설 비용과 선정된 참가자의 참가비는 별도 거래다. 참가비가 있으면 선정 시 유료 지갑 잔액에서 차감해 보관하고, 완료·취소·분쟁·계정 상태에 따라 지급 또는 반환을 판정한다. 비공개 초대 모임이나 <a href="../domains/09-dating.html">소개팅 프로필·매칭</a> 전체와 같은 기능으로 묶지 않는다.</p>
+<p>일반 이벤트의 발견·신청 권한과 사적 모임 전용 상세 권한도 다르다. 전용 상세는 호스트 또는 선정된 참가자만 조회한다. 신청했지만 선정되지 않은 회원에게 금액·채팅방만 가린 전용 상세를 제공한다는 옛 설명은 현재 계약과 다르다.</p>
+<h2 id="2-다섯-단계">모임 단계와 돈의 상태</h2>
+<div class="table-wrap"><table><thead><tr><th>모임 단계</th><th>판정과 의미</th></tr></thead><tbody><tr><td>WAITING_PAYMENT</td><td>초안(DRAFT). 개설 처리 전이며, 돈의 상태를 뜻하지 않는다.</td></tr><tr><td>RECRUITING</td><td>모집 중(OPEN). 호스트가 신청자를 선정한다.</td></tr><tr><td>MATCHED</td><td>모집이 닫혔고 선정 시각이 있으며 완료 시각은 없다.</td></tr><tr><td>COMPLETED</td><td>닫힌 모임에 완료 시각이 있다. 지급·환불 결과는 보관금 상태를 따로 본다.</td></tr><tr><td>CANCELLED</td><td>모임 상태 CANCELED. 취소와 참가비 반환 성공은 같은 판정이 아니다.</td></tr></tbody></table></div>
+<p>보관금 상태는 HELD(보관), RELEASED(호스트 지급), REFUNDED(참가자 반환), RECOVERY_REQUIRED(복구 필요), WRITTEN_OFF(회계상 상각), FORFEITED(탈퇴 수취인의 몰수 처리)로 구분한다. 상각·몰수는 지급이나 환불 완료가 아니다. 참가비가 없는 경우에는 보관금 상태가 없을 수 있다.</p>
+<h2 id="3-고객이-지나는-길">참가자가 지나는 길</h2>
+<h3 id="3-1-발견">발견과 상세 권한</h3>
+<p>일반 목록·검색·공유 링크의 노출은 <a href="F03-01.html">이벤트 목록</a>과 <a href="F03-02.html">이벤트 상세</a>의 현재 공개·차단·권한 조건을 따른다. 링크를 갖고 있다는 이유로 PRIVATE 전용 상세 권한을 얻지 않는다. 앱은 PRIVATE 상세 안에 전용 영역을 연결하지만, 서버가 전용 조회를 거절하면 그 영역의 오류 표시는 현재 비어 있다.</p>
+<h3 id="3-2-신청">신청과 선정</h3>
+<p>신청은 <a href="F03-05.html">참가 신청</a>의 조건을 따른다. 호스트가 대기 신청 하나를 선정할 때 서버는 모임 소유자·PRIVATE 종류·모집 상태·신청 소속·상호 차단을 다시 확인한다. 참가비가 양수이면 선정된 회원의 유료 지갑에서 차감하고 보관금을 만든 뒤 승인·참석 기록·모집 종료를 처리한다. 잔액이나 현재 권한이 맞지 않으면 선정 완료로 표시하지 않는다.</p>
+<p>선정된 신청에는 승인 알림을 outbox에 등록하고 나머지 대기 신청은 거절한다. 알림 등록은 실제 푸시 수신의 증거가 아니다. 같은 선정 요청의 재도착은 이미 선정된 신청을 확인해 현재 결과를 돌려주는 분기가 있다.</p>
+<h3 id="3-3-선정된-뒤">선정된 뒤의 채팅과 완료 확인</h3>
+<p>선정 시 전용 대화방을 연결한다. 앱의 채팅 버튼은 대화방 번호뿐 아니라 소개팅 공개 기능 조건과 취소 여부도 확인한다. 대화방 레코드 생성만으로 앱 입구가 공개되었다고 판정하지 않는다. 호스트와 선정된 참가자는 종료 시각이 지난 뒤 각자의 완료 확인을 남길 수 있다. 종료 시각이 없거나 아직 미래면 서버도 거절한다.</p>
+<h3 id="3-4-끝나는-방식-세-가지">완료·자동 정산·취소의 결과</h3>
+<p>참가비가 없으면 양측 확인으로 완료된다. 보관 중인 참가비가 있으면 양측 확인 후 분쟁 보류 여부를 검사하고 호스트 지급을 처리한다. 분쟁 중에는 확인 시각이 남아도 지급과 완료를 확정하지 않는다. 양측 확인이 끝나지 않은 HELD도 모임 종료 후 24시간이 지난 후보가 되면 시간별 작업에서 다시 검사한다. 이는 정확히 24시간에 지급된다는 약속이 아니다. 취소·수취인 탈퇴·원거래 누락의 결과는 아래 돈의 상태를 따른다.</p>
+<h2 id="4-호스트가-지나는-길">호스트가 지나는 길</h2>
+<h3 id="4-1-만들기">생성과 다음 일정</h3>
+<p>서버 생성 입력의 hostingCostType은 PRIVATE 분기를 만들지만 공통 생성 폼에서 이 값을 사용자가 고르는 입구는 확인되지 않았다. 따라서 일반 생성 화면만으로 사적 모임을 처음부터 만들 수 있다고 안내하지 않는다. <a href="F03-03.html">이벤트 생성과 다음 일정·반복 일정</a>의 현재 범위와 공백을 따른다.</p>
+<p>상세의 “이 이벤트로 새로 만들기”는 권한과 원본 조건을 확인하는 서버 복제다. 서버는 독립 모임과 PRIVATE를 받으며 취소·숨김·정기모임 회차는 거절한다. 내용·위치·조건을 새 초안에 복제하고 참석·결제 실적은 옮기지 않는다. 새 시각 없이 요청하면 원본 시작 +7일을 사용하므로 오래된 원본은 복제 단계에서 거절될 수 있다.</p>
+<h3 id="4-2-호스팅비를-내고-모집을-연다">개설 비용과 모집 마감</h3>
+<p>PRIVATE 전용 개설은 호스트 본인·초안·유형·현재 공개 가능 조건을 검사한다. 무료 포인트 전용, 유료 포인트 전용, 호스팅 티켓을 구분해 비용 또는 원본 티켓 사용을 기록한다. 개설 비용을 참가자의 보관금이나 호스트 수익으로 합산하지 않는다. 비용·티켓 반환 조건은 <a href="../money-flow/flowcharts.html#11-개인-구독-프라이빗-호스팅-비용-호스팅-티켓">개인 구독, 프라이빗 호스팅 비용, 호스팅 티켓</a>과 <a href="F06-07.html">개설권 사용·반환</a>을 따른다.</p>
+<p>앱은 날짜와 시간을 고른 뒤 모집 마감 closedAt을 보낸다. 선택을 취소하면 개설하지 않는다. 돈을 쓰는 개설 입구는 현재 금전 기능 허용 상태를 확인하고, 티켓 경로는 이 클라이언트 검사에서 별도로 처리한다. 티켓이라고 모든 서버 조건을 우회하는 것은 아니다.</p>
+<h3 id="4-3-한-명을-고른다">한 명 선정과 중복 조작</h3>
+<p>호스트는 전용 영역의 신청자 목록과 신청 관리 입구를 이용한다. 명령 진행 중에는 선정 버튼을 잠근다. 현재 선정 동작에는 별도 확인 대화상자가 없으며, 서버의 참가비 차감과 선정 결과를 확인해야 한다. 신청자 목록 실패 안내는 존재한다. 서버 전용 상세 응답에는 applicantCount가 없으므로 앱의 해당 값 표시 분기를 실제 제공되는 신청자 수 계약으로 쓰지 않는다.</p>
+<h3 id="4-4-완료-확인과-취소">완료 확인과 취소</h3>
+<p>완료 확인은 본인 확인 여부와 종료 시각을 검사한다. 취소는 확인 대화상자를 거친 뒤 세션과 진행 중 명령을 재확인한다. 서버는 호스트 본인·현재 상태·완료 여부와 보관금 분쟁 조건을 검사하므로 모든 단계에서 취소할 수 있는 것은 아니다. 완료된 만남이나 허용되지 않는 상태의 취소를 비용·티켓 반환 성공으로 안내하지 않는다.</p>
+<p>개설·취소는 요청 키를 사용하는 명령이고, 선정·완료는 현재 API에서 그 헤더를 받지 않는다. 앱은 명령 실패를 토스트로 안내하고, 응답이 불명확하지만 저장됐을 가능성이 있으면 해당 상세·목록을 다시 조회한다. “실패 안내 없음” 또는 “버튼을 다시 누르면 언제나 안전”으로 단순화하지 않는다.</p>
+<h2 id="5-돈이-들어오고-나가는-자리">돈이 들어오고 나가는 자리</h2>
+<h3 id="5-1-들어오는-자리는-둘">개설 비용과 참가비 보관</h3>
+<p>호스트 개설 비용은 선택한 통화·티켓 규칙을 따른다. 참가비 보관은 선정된 참가자의 유료 지갑 거래와 연결된다. 참가비가 0이면 차감·보관금 정산이 없는 모임이다. <a href="../policies/payment.html">결제·환불과 실제 외부 지급의 경계</a>에 따라 임시 결제나 내부 지갑 기록을 실제 현금 이동으로 표현하지 않는다.</p>
+<h3 id="5-2-나가는-자리는-셋">지급·환불·상각·몰수</h3>
+<div class="table-wrap"><table><thead><tr><th>결과</th><th>현재 처리</th></tr></thead><tbody><tr><td>RELEASED</td><td>보관금을 호스트 지갑에 지급하고 원장에 기록한다. 외부 은행 송금 완료와 다르다.</td></tr><tr><td>REFUNDED</td><td>취소된 모임의 참가자 원거래로 반환한다. 원거래나 선정 참가자 연결이 없으면 복구 필요로 남길 수 있다.</td></tr><tr><td>WRITTEN_OFF</td><td>운영 수동 복구에서 원장상 상각한다. 호스트나 참가자에게 돈을 보낸 결과가 아니다.</td></tr><tr><td>FORFEITED</td><td>수취인이 탈퇴한 경우 적용되는 별도 종결이다. 수동 처리에서는 유효한 몰수 동의도 검사한다.</td></tr></tbody></table></div>
+<p>호스트 취소의 개설 비용 환불과 티켓 반환은 참가비 반환과 별개다. 원본 거래와 티켓 상태를 검사하며, 만료된 티켓을 새로운 유효기간으로 되살리지 않는다. 모임 취소 응답만 보고 모든 거래가 반환됐다고 결론내리지 않는다.</p>
+<h3 id="5-3-확정하지-못하면-격리한다">일시 장애와 복구 필요의 구분</h3>
+<p>자동 정산 작업은 매시간 30분에 종료 후 24시간이 지난 HELD 후보를 검사한다. 분쟁 중이면 보관 상태를 유지한다. 일시적 데이터베이스·트랜잭션 장애는 HELD로 두고 다음 실행에서 다시 시도한다. 그 밖의 실패는 별도 기록으로 RECOVERY_REQUIRED 전환을 시도한다. 이 기록 자체가 실패한 경우까지 복구 등록 성공으로 단정하지 않는다.</p>
+<p>복구 필요는 자동 지급·환불 성공과 다르다. 운영자는 현재 상태와 원거래를 대조한 뒤 자동 방향 재시도 또는 수동 복구 절차를 선택한다. 일반 HELD를 임의로 수동 처분하는 기능이 아니다.</p>
+<h2 id="6-분쟁이-열리고-닫히는-자리">분쟁과 보관금 보류</h2>
+<h3 id="6-1-돈을-멈추는-것은-신고를-동반한-차단이다">사적 모임 분쟁과 신고를 동반한 차단</h3>
+<p>사적 모임 원천에 걸린 활성 분쟁 보류와 당사자 사이의 증거 보존 중인 신고·차단 사건을 함께 검사한다. 신고를 동반한 차단만이 유일한 보류 경로라는 옛 설명은 현재와 다르다. 회원의 접수 입구는 <a href="F18-02.html">분쟁 접수</a>, 처리·증거·권한은 <a href="../domains/18-dispute.html">분쟁 해결</a>을 따른다. 앱 접수 연결은 전용 상세 번호(privateMeetingId)와 모임 번호(eventId)를 구분한다.</p>
+<h3 id="6-2-잠금은-양쪽을-다-막는다">지급·환불·수동 복구의 보류</h3>
+<p>활성 보류는 양측 완료 후 지급, 기한 경과 자동 지급, 운영자 재시도와 수동 복구 판정에 반영된다. 취소 역시 현재 보관금 조건을 검사한다. 단순 차단 여부·문의 등록·접수 화면 도달만으로 보관금 동결 성공을 추정하지 않는다.</p>
+<h3 id="6-3-닫히면-스스로-풀린다">사건 종결 뒤의 재판정</h3>
+<p>정산 판정 시 종결된 사건의 보류를 정리하고 남은 보류와 양방향 신고·차단 사건의 증거 보존 상태를 다시 검사한다. 사건 하나를 닫았다고 모든 보류가 없어지는 것은 아니다. 보류 해제는 그 순간 지급 완료를 뜻하지 않으며, 이후 해당 처리의 상태·기한·원거래 조건을 다시 만족해야 한다.</p>
+<h2 id="7-운영자가-할-수-있는-것과-없는-것">운영자의 재시도와 수동 복구</h2>
+<h3 id="7-1-전용-화면에서-할-수-있는-것">전용 화면과 권한</h3>
+<p>관리자에는 사적 모임 예치금 복구 목록과 모임별 수동 복구 화면이 있다. MANAGE_PAYMENT 읽기 권한으로 판정·이력을 조회하고 쓰기 권한으로 재시도·제안·승인·취소한다. 명령에는 요청 키가 필요하다. 서버가 계산한 retryable·manualRecoverable 및 차단 사유가 행동 가능 여부의 기준이다.</p>
+<h3 id="7-2-방향은-운영자가-고르지-않는다">자동 방향 재시도</h3>
+<p>RECOVERY_REQUIRED의 모임이 CANCELED이면 원 결제와 선정 참가자를 찾아 환불 방향을, CLOSED이면 호스트 지급 방향을 산출한다. 운영자가 재시도 버튼에서 임의의 수취인이나 금액을 고르지 않는다. 호스트 지급 재시도는 종료 후 24시간 조건도 검사한다. 수취인 탈퇴, 분쟁 보류, 실패 환불 기록의 연결 상태를 확인한 뒤 거래·원장·연관 실패 기록을 함께 처리한다.</p>
+<h3 id="7-3-막히는-다섯-가지-사유">재시도를 막는 사유</h3>
+<div class="table-wrap"><table><thead><tr><th>차단 사유</th><th>의미</th></tr></thead><tbody><tr><td>NOT_STUCK</td><td>보관 중이거나 복구 필요 상태가 아님</td></tr><tr><td>ALREADY_SETTLED</td><td>지급·환불·상각·몰수로 이미 종결</td></tr><tr><td>DISPUTE_HELD</td><td>분쟁·안전 사건으로 보류 중</td></tr><tr><td>DIRECTION_UNDERIVABLE</td><td>현재 모임 상태로 지급·환불 방향을 산출할 수 없음</td></tr><tr><td>PAYMENT_LINK_MISSING</td><td>환불에 필요한 원 결제 또는 선정 참가자 연결 없음</td></tr><tr><td>NOT_YET_DUE</td><td>호스트 지급 재시도의 종료 후 24시간 조건 미충족</td></tr></tbody></table></div>
+<h3 id="7-4-운영자가-할-수-없는-것">수동 제안·승인·취소의 경계</h3>
+<p>자동 방향을 산출할 수 없는 복구 필요 건은 서버가 수동 가능으로 판정할 때 대조 결과를 제안한다. 방향은 호스트 지급(PAYOUT_HOST), 참가자 환불(REFUND_PARTICIPANT), 상각(WRITE_OFF)이다. 보관액과 같은 양수 금액, 외부 대조 참조, 대조 설명과 필요한 수취인을 기록한다. 제안 단계에는 돈이 움직이지 않는다.</p>
+<p>승인은 열린 제안 번호(expectedCaseId)와 판단 메모를 받아 현재 보류·모임·금액·수취인을 다시 검사하고 집행한다. 취소된 모임의 호스트 지급, 임의의 호스트 수취인, 원 참가자가 남아 있는데 다른 사람에게 환불하는 요청을 거절한다. 참가자 연결이 사라진 환불은 존재하는 회원과 대조 근거가 필요하다. 자동 방향을 산출할 수 있으면 수동 절차로 우회하지 않는다.</p>
+<p>열린 제안 취소는 집행 없이 이력을 닫는다. 지급이나 환불 뒤 이를 되돌리는 취소가 아니다. 이미 종결됐거나 방향이 바뀐 제안은 승인하지 않고 취소로 정리한다. 제안자와 승인자 기록은 남지만 두 사람이 달라야 한다는 강제 조건을 현재 서비스의 계약으로 쓰지 않는다. 승인된 지급·환불은 수취인 알림을 등록하며 실제 전달은 별도 확인한다.</p>
+<h2 id="8-첫-출시-봉인-오버레이">기능 공개 조건과 실제 출시 증거</h2>
+<p>서버 코드·앱 버튼·금전 허용 설정·소개팅 공개 설정·운영 배포는 서로 다른 근거다. 이 문서에서 모든 금전 기능이 OFF라고 고정하거나 외부 사업자 네 곳이 모두 연결돼야 기능 전체가 열린다고 단정하지 않는다. <a href="../policies/payment.html">현재 결제 정책</a>과 <a href="../qa/release.html">릴리즈 증거 확인</a>을 기준으로 해당 환경의 설정과 실거래 여부를 확인한다.</p>
+<p>티켓 개설, 참가자 선정의 유료 지갑 차감, 대화방 생성, 앱 채팅 입구는 각각의 조건을 가진다. 한 조건의 성공이나 해제만으로 처음 생성부터 완료·환불까지 전체 이용 가능으로 발표하지 않는다.</p>
+<h2 id="9-지금-비어-있는-자리">현재 남은 공백과 안내 한계</h2>
+<div class="table-wrap"><table><thead><tr><th>항목</th><th>소스에서 확인된 범위와 남은 판단</th></tr></thead><tbody><tr><td>처음 생성</td><td>공통 폼에서 hostingCostType을 고르는 사용자 입구 미확인. 전용 개설 API 존재와 구분.</td></tr><tr><td>상세 조회 실패</td><td>전용 상세 오류는 빈 영역 처리. 권한 거절과 장애를 사용자에게 구별해 안내하는 범위가 남음.</td></tr><tr><td>신청자 수</td><td>전용 서버 VO에는 applicantCount가 없음. 호스트 신청 목록과 미선정 회원의 수 표시 분기를 구분.</td></tr><tr><td>선정 확인</td><td>중복 조작 방지와 실패 안내는 있으나 선정 전 별도 확인 대화상자는 없음.</td></tr><tr><td>완료 안내 문구</td><td>앱의 양측 확인·24시간 안내만으로 분쟁 보류·복구 필요 분기까지 자동 지급을 보장하지 않음.</td></tr></tbody></table></div>
+<h3 id="9-1-확인하지-못한-것">이번 갱신에서 확인하지 않은 실행 결과</h3>
+<p>운영 설정, 실제 생성 입구의 접근 가능성, 두 회원의 참가·선정·채팅·완료 왕복, 외부 실거래, 알림 수신, 관리자 실집행을 이번 문서 작업에서 실행하지 않았다. 소스 대조로 확인한 보호 조건과 남은 제품 공백을 실행 통과 수로 바꾸지 않는다.</p>
+<h2 id="10-이어지는-문서">이어지는 문서와 근거</h2>
+<p><a href="F03-03.html">이벤트 생성과 다음 일정·반복 일정</a> · <a href="F03-04.html">이벤트 수정·관리</a> · <a href="F06-07.html">개설권 사용·반환</a> · <a href="F18-02.html">분쟁 접수</a> · <a href="../money-flow/index.html">돈의 성격과 공통 원칙</a> · <a href="../tour/coverage.html#feature-private-meeting">사적 모임의 정본과 과거 촬영 구상</a></p>
+<p>주요 구현 근거는 <span class="workspace-reference" title="로컬 근거: ../../community_api/domain/src/main/java/com/endside/community/event/service/PrivateMeetingService.java">참가자 선정·완료·취소·정산 서비스 <small>(로컬 근거)</small></span>, <span class="workspace-reference" title="로컬 근거: ../../community_api/domain/src/main/java/com/endside/community/event/service/PrivateMeetingEscrowManualRecoveryService.java">수동 복구 서비스 <small>(로컬 근거)</small></span>, <span class="workspace-reference" title="로컬 근거: ../../community_app/lib/presentation/event/widgets/private_meeting_section.dart">앱 전용 영역 <small>(로컬 근거)</small></span>이다. 파일별 대조 범위와 해시는 <a href="../qa/feature-status.html">문서 최신화 기록</a>에 남긴다.</p>
+</article>
+
+      <section>
+        <div class="hub-grid">
+          <a class="card" href="../domains/03-event.html"><div class="eyebrow">상위 도메인</div><h3>03 이벤트</h3><p>사적 모임을 이벤트의 변형으로 다루는 도메인 안내서.</p></a>
+          <a class="card" href="F06-07.html"><div class="eyebrow">호스팅비</div><h3>F06-07 호스팅 티켓 구매</h3><p>개최권을 사는 화면과 그 화면의 등급 표기 문제.</p></a>
+          <a class="card" href="../domains/09-dating.html"><div class="eyebrow">대화방·차단</div><h3>09 프라이빗 데이팅</h3><p>전용 대화방과 차단·신고가 사는 영역.</p></a>
+          <a class="card" href="../domains/18-dispute.html"><div class="eyebrow">분쟁</div><h3>18 분쟁 해결</h3><p>사건이 열리고 닫히는 공통 구조.</p></a>
+          <a class="card" href="../money-flow/index.html"><div class="eyebrow">돈</div><h3>돈·포인트 흐름 개요</h3><p>유료·무료 잔액의 성격과 공통 원칙.</p></a>
+          <a class="card" href="../qa/launch-status.html"><div class="eyebrow">출시 상태표</div><h3>첫 출시 현황</h3><p>봉인 사유와 후속 출시 계획의 정본.</p></a>
+          <a class="card" href="catalog.html"><div class="eyebrow">기능 목록</div><h3>기능 카탈로그</h3><p>도메인별 기능 인벤토리.</p></a>
+        </div>
+      </section>
+
+<!--
+  원천 자료 (개발 참고용 — 비즈니스 독자에게는 노출되지 않음)
+  - community_api: event/service/PrivateMeetingService.java, event/service/PrivateMeetingEscrowScheduler.java,
+    event/service/PrivateMeetingEscrowRecoveryQueueService.java, event/service/PrivateMeetingAccessPolicy.java,
+    event/controller/EventController.java(private 구간), event/controller/PrivateMeetingEscrowInternalController.java,
+    event/constants/PrivateMeetingPhase.java · PrivateMeetingEscrowStatus.java · PrivateMeetingEscrowRecoveryBlock.java,
+    host/dispute/service/PrivateMeetingEscrowDisputeHoldService.java, privatedate/service/DateBlockService.java,
+    payment/service/WalletSpendService.java, payment/service/HostingTicketService.java, config/money/MoneyLiveGate.java
+  - community_api/admin-app: event/controller/ManagePrivateMeetingEscrowController.java,
+    event/service/ManagePrivateMeetingEscrowService.java, admin/service/ManageService.java(cancelEvent)
+  - community_admin_front: features/payments/ui/private-meeting-escrow-screen.tsx, e2e/private-meeting-escrow.spec.ts
+  - community_app: presentation/event/widgets/private_meeting_section.dart,
+    data/models/event/private_meeting_phase.dart, core/router/release_scope_routes.dart
+  - 관련 계획서: docs/plan/payment/MNY03B_HOST_DIRECT_CASH_PLAN_2026-08-17.md,
+    docs/plan/payment/DSP01_DISPUTE_CLOSURE_PLAN_2026-08-16.md, docs/release-gate/plans/POST_LAUNCH_GAP_CLOSURE_PLAN.md
+-->
+<section id="release-completion"><h2>후속 공개의 완료 판단</h2><p>공개하려는 경로와 환경을 먼저 정하고 실제 입구, 역할·권한, 정상 결과, 거절·응답 불명·분쟁 보류·복구의 남은 질문에 맞는 근거를 확보합니다. 생성 입구와 오류 안내 등 위 공백은 해결 여부 또는 공개 범위 결정을 남깁니다. 기존 유효 근거를 재사용하며, 이 문서 갱신만으로 새 두 계정 시험·스크린샷·실거래를 실행했거나 공개가 끝났다고 판정하지 않습니다.</p></section>
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F08-06 내 상품 등록·심사·판매 관리</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">문서 허브</a><span>›</span>
+          <a href="../domains/08-plan-market.html">08 플랜 마켓</a><span>›</span>
+          F08-06 마켓 아이템 관리
+        </div>
+        <h1>F08-06 내 상품 등록·심사·판매 관리</h1>
+        <p class="lede">실제 관리 입구에서 콘텐츠를 연결하고 후보 버전을 심사받는다. 변경 필드 저장·재심사·판매 상태·설명 사진·예약·플랫폼 기간권의 경계를 구분한다. 2026-11-22 소스 대조이며 새 제품 실행과 구분합니다.</p>
+      </header>
+      <div class="launch-strip" id="launch-strip"></div>
+<section id="current-1"><h2>실제 입구와 공개 범위</h2><p>전체 메뉴의 <strong>내 상품</strong>은 MARKET 범위가 열려 있고 상품 기록이 있을 때 표시한다. <code>CreatorMarketItemsScreen</code>은 본인 상품을 100개씩 추가 조회하며 새 상품, 받은 환불 요청, 각 카드의 미리보기와 <strong>편집·판매 관리</strong>를 제공한다. 빈 목록도 당겨 새로고침과 상품 만들기를 제공하며 목록 오류와 추가 조회 실패를 각각 재시도한다.</p>
+<p>편집·판매 관리는 <code>planMarketItemEdit</code> 경로로 들어간다. 상품 상세의 후기 더보기 안에 있는 수정은 후기 수정이므로 이 상품 편집 입구와 혼동하지 않는다. 화면 진입 자체를 쓰기 권한의 승인으로 보지 않으며 서버는 회원 소유자를 확인한다. 플랫폼 소유 상품은 회원 소유 판정에 포함하지 않는다.</p>
+<p>공개 API의 상품 등록·수정·심사 제출·판매 시작/중지·삭제는 MARKET 범위에 속한다. 본인 상품 목록과 본인 심사 이력에는 <code>safetyExit</code> 선언이 있다. MARKET이 닫히면 앱 편집 화면은 수정 폼 대신 심사 결과와 제한 안내를 보여준다. 후속 기능의 소스 존재와 실제 출시 활성화를 구분한다.</p></section>
+<section id="current-2"><h2>새 상품과 판매할 콘텐츠</h2><p>앱의 새 상품 유형은 <code>PLAN</code>, <code>EVENT_PACKAGE</code>, <code>VIRTUAL_ITEM</code>이다. 판매할 실제 콘텐츠를 선택하고 제목·가격을 입력한 뒤 등록한다. 공개한 플랜은 <a href="F08-05.html">플랜 공개와 예약 공개</a> 과정에서 상품 READY가 이미 생성될 수 있으므로 같은 유형·콘텐츠를 다시 연결하지 않는다. 서버도 같은 <code>itemType/resourceId</code> 연결을 거절한다. 앱이 현재 읽은 내 상품 목록으로 제외한 후보만을 최종 중복 판정으로 삼지 않는다.</p>
+<div class="table-wrap"><table><thead><tr><th>콘텐츠</th><th>현재 준비 조건과 연결</th></tr></thead><tbody><tr><td>플랜</td><td>본인 소유 PUBLISHED 플랜. 플랜 생성은 플랜 목록으로 이동한다.</td></tr><tr><td>이벤트 패키지</td><td>본인 공개 플랜에 연결한 패키지. 생성 시 모임 개설권 1~100개, 유효 일수 1~365일을 검사하며 버전 발급에서도 소유·공개 상태와 양수 조건을 확인한다.</td></tr><tr><td>디지털 파일</td><td>본인 파일을 MARKET_DIGITAL_GOOD 용도로 업로드하고 파일 자원을 생성한다. 자원 생성·상품 버전 발급에서 소유와 준비 상태를 검사한다. 상품 설명 사진과는 별도 원본이다.</td></tr></tbody></table></div>
+<p>콘텐츠 준비와 상품 등록은 별도 요청이다. 콘텐츠 준비가 성공하면 선택값과 빈 제목에 반영하지만 아직 상품이 생긴 것은 아니다. 앱의 현재 상품 생성 요청은 <code>PAID_POINT</code>, <code>periodType=NONE</code>을 사용하며 준비한 <code>resourceId</code>, 분류, 제목·설명·가격·설명 사진을 보낸다. 제목은 서버에서 비어 있지 않고 200자 이하여야 하며, 가격은 0 이상의 정수 값이어야 한다. 성공은 <code>201 MarketItemVo</code>, 상태는 <strong>READY</strong>이며 생성한 상품의 편집 화면으로 전환한다.</p>
+<p>회원 소유자, 상품 유형, 결제 수단은 생성 때 정한다. 수정 요청에 <code>itemType</code>·<code>currencyType</code> 필드는 없으며 동일 유형 내 콘텐츠 연결 변경은 서버에서 소유·준비 상태·중복을 다시 검사한다.</p></section>
+<section id="current-3"><h2>편집과 최신 내용 유지</h2><p>현재 편집 폼은 연결 콘텐츠·이름·서식 있는 설명/사진·가격·재고·분류를 다룬다. 원래 서버값과 비교하여 <strong>바꾼 필드만</strong> 전송한다. 서버에 존재하는 무료 포인트 가격·할인·기간·대표 이미지 필드를 이 폼에서 모두 편집할 수 있는 것으로 설명하지 않는다.</p>
+<p>설명을 모두 지우면 빈 설명을, 가격을 비우거나 0으로 바꾸면 0을 명시적으로 보내 삭제·무료 전환이 서버에 도달하게 한다. 반대로 <strong>기존 재고를 비우면 현재 재고 유지</strong>이며 앱도 지울 수 없다고 안내한다. 이미 지정된 분류를 null로 해제하는 조작도 제공하지 않는다. API의 nullable 필드는 기본적으로 기존값 유지다.</p>
+<p>새 서버값이 들어오면 고친 칸과 비교한다. 충돌하는 입력이 있으면 최신 내용으로 다시 채울지 묻고, 고친 내용 유지를 고르면 편집한 칸만 보존하며 나머지는 새 값으로 채운다. 이 동작을 서버 개정 번호에 의한 낙관적 잠금이나 다른 기기 변경의 완전한 병합 보장으로 확대하지 않는다.</p>
+<p>설명 사진 작업과 상품 명령은 진행 상태를 공유한다. 상품별 <code>commandInFlightProvider</code>로 명령 중복을 막고 화면 재진입에서도 진행 상태를 읽는다. 이탈 가드는 미저장 내용과 진행 중 명령을 확인한다. 성공하면 상세·내 상품 자료를 갱신하고 해당 편집 경로를 <code>true</code> 결과로 닫는다. 실패하면 화면과 입력을 유지하며 원인에 맞는 안내 또는 서버 권한 자료 재조회를 수행한다. 서버 반영 가능성이 있는 응답 실패도 목록 갱신 대상으로 처리한다.</p></section>
+<section id="publication-and-ownership-current"><h2>심사 상태와 승인 버전</h2><div class="table-wrap"><table><thead><tr><th>현재 상태</th><th>주요 행동과 결과</th></tr></thead><tbody><tr><td>DRAFT·READY</td><td>내용 저장 후 심사 제출 → SUBMITTED</td></tr><tr><td>REJECTED</td><td>수정값 저장 후 다시 제출 → SUBMITTED</td></tr><tr><td>SUBMITTED</td><td>심사 중 안내. 주요 상태 전환 버튼은 없지만 메타 저장까지 금지된 상태는 아니다. 심사 대상 값을 바꾸면 후보 버전을 교체한다.</td></tr><tr><td>APPROVED</td><td>승인된 활성 버전과 판매 가능 조건을 확인한 뒤 판매 시작 → ON_SALE</td></tr><tr><td>ON_SALE</td><td>판매 중지 → STOP_SELLING</td></tr><tr><td>STOP_SELLING</td><td>조건 재확인 후 판매 다시 시작 → ON_SALE</td></tr><tr><td>SUSPENDED</td><td>정책 비공개 안내와 이력 확인. 회원의 직접 판매 재개·심사 재제출 경로가 없다. 메타 수정과 재공개 허용을 혼동하지 않는다.</td></tr><tr><td>REMOVED</td><td>삭제됨. 서버 메타 수정 불가.</td></tr></tbody></table></div>
+<p>앱 심사 제출은 <code>POST /api/v1/market/items/{itemId}/submit</code>이며 성공은 <strong>204</strong>다. 이전 <code>/publish</code>도 남아 있지만 내부 동작은 심사 제출 위임이며 판매 시작 API가 아니다. 변경된 내용이 있거나 반려 후 재제출이면 먼저 PUT 저장 후 제출한다. 저장 실패는 제출을 막고, 저장 성공 뒤 제출 실패는 저장된 내용까지 롤백하지 않는다.</p>
+<p>심사 제출에서 상품과 실제 콘텐츠의 후보 계약 버전을 만든다. 운영자 승인 시 그 후보를 활성 버전으로 지정하고 APPROVED로 바꾸며, 승인만으로 ON_SALE이 되지 않는다. 심사 중 계약 필드를 변경하면 새 후보를 만들고 이력에 남겨 옛 후보를 그대로 승인하지 않도록 한다.</p>
+<p>운영자 경로는 현재 <code>community_api/admin-app</code>의 <code>/admin/v1/manage/marketplace/items/{itemId}/{approve|reject|suspend}</code>다. <code>MANAGE_MARKETPLACE</code> 권한과 필수 멱등 키를 확인한다. 승인·반려는 SUBMITTED에서만 가능하고, 정책 비공개는 APPROVED·ON_SALE·STOP_SELLING에서 가능하다. 반려·비공개 사유는 필수이며 500자 이하다. 상품 행 잠금으로 상태 전이를 직렬화하고 이력·관리 기록·알림 의도를 남긴다. 실제 알림 수신 확인과는 별개다.</p></section>
+<section id="current-5"><h2>재심사 대상과 판매 중단</h2><p>APPROVED·ON_SALE·STOP_SELLING 상품에서 연결 콘텐츠·제목·설명/서식·설명 사진·가격·무료 포인트 가격·원가·할인·기간·대표 이미지 중 심사 대상 값이 달라지면 새 후보를 만들고 SUBMITTED로 돌아간다. 재고와 분류 변경은 이 심사 변경 플래그에 포함하지 않는다. 현재 수정 DTO에는 과거 문서가 언급한 표시 순서 필드가 없다.</p>
+<p>앱은 승인 이후 심사 대상 칸을 고쳐 저장할 때 재심사 동안 판매가 멈춘다는 확인을 먼저 받는다. 재고만 변경하면 이 확인을 요구하지 않는다. 서버가 최종 변경 여부와 상태를 판정하므로 화면의 안내만으로 재심사 여부를 확정하지 않는다.</p>
+<p>상품이 판매 상태를 벗어나면 포함된 판매 중 번들도 중단한다. 상품 재판매를 시작한다고 포함 번들을 자동 재판매하는 것은 아니다. 구매자에게 이미 전달된 권리의 처리와 상품 판매 상태는 별도 계약이며 구매·환불 기능에서 다룬다.</p></section>
+<section id="content-photos"><h2>설명 사진과 파일 용도</h2><p>상품 설명 사진은 <code>MARKET_DESCRIPTION_IMAGE</code>이며 최대 10장이다. 대표 이미지 <code>MARKET_THUMBNAIL</code>, 구매자에게 제공할 디지털 원본 <code>MARKET_DIGITAL_GOOD</code>와 구분한다. 서버는 사진 키의 중복·빈 값·장수, 파일 용도·소유 또는 기존 연결 권한·업로드 완료·CLEAN 검사 상태·이미지 MIME·삭제 예정 여부를 확인한다.</p>
+<p>요청 목록의 순서대로 연결 순서를 저장하고 빠진 사진 연결을 제거한다. 상품 수정과 사진 연결은 같은 요청의 트랜잭션에 속한다. 사진 목록 변경은 재심사 판단에 포함한다. 기기에서 업로드됐다는 사실만으로 상품 설명에 저장됐다고 기록하지 않는다.</p></section>
+<section id="current-7"><h2>판매 시작·중지·삭제와 예약</h2><p>판매 시작/재개는 상태뿐 아니라 소유자·상품 접근 가능 범위·승인된 활성 버전·연결 플랜의 판매 가능 상태를 확인한다. 연결된 플랜을 판매할 수 없으면 APPROVED여도 시작할 수 없다. 앱은 응답의 <code>actions.startSale</code>·<code>actions.delete</code>를 사용하며 값이 없으면 임의로 허용하지 않는다.</p>
+<p>미저장 입력이 있는 상태에서 판매 시작·중지·예약을 선택하면 먼저 고친 내용을 버리고 진행할지 묻는다. 여기서는 변경 메타를 자동 저장하여 재심사를 유발하지 않는다. 취소하면 입력을 유지한다. 심사 제출의 선저장 흐름과 명확히 구분한다.</p>
+<p>삭제는 REMOVED로 바꾸는 동작이며 판매 이력이 있는 상품은 <code>MARKET_ITEM_SOLD_NOT_DELETABLE</code>로 거절한다. 서버는 상품을 잠근 뒤 현재 커밋된 소장품 행의 존재를 다시 확인하므로 환불되었다는 이유만으로 삭제를 허용하지 않는다. 판매 중지나 삭제 시 포함 번들도 중단한다.</p>
+<p>예약은 APPROVED·STOP_SELLING에서 <code>targetType=MARKET_ITEM</code>으로 생성한다. 앱 예약 버튼은 상태를 기준으로 표시하며 즉시 판매 버튼의 <code>actions.startSale</code>과 완전히 같은 조건은 아니다. 서버 예약 생성도 작성자와 대상 상태를 확인하고, 실행 때 <code>activateSale</code>의 최종 조건을 다시 검사한다. 따라서 예약 성공은 판매 시작의 보장이 아니다. MARKET이 봉인된 동안 폴러는 MARKET_ITEM 실행을 건너뛴다. 공통 시각·목록·취소·실패 알림·실행 차수는 <a href="F08-05.html#current-5">플랜 공개와 예약 공개의 예약 생성과 내 예약 관리</a> 및 <a href="F08-05.html#current-6">예약 실행과 복구</a>를 함께 따른다.</p></section>
+<section id="platform-period-pass"><h2>회원 상품과 플랫폼 기간권</h2><p><code>ItemType</code>의 SUBSCRIPTION을 회원의 새 상품 유형으로 제공하지 않는다. 회원 콘텐츠 조회도 기간권에는 빈 목록을 반환한다. 기간권은 플랫폼 상품과 회원 상품의 소유를 구분하여 다루며, 현재 자원 계약은 공개된 PREMIUM 1·3·6개월 조건을 확인한다. MARKET과 별도의 MARKET_PERIOD_PASS 판매 범위가 있다.</p>
+<p>개인 구독과 이미 받은 기간의 설명은 <a href="F06-08.html">개인 구독</a>을 따른다. 이 회원 관리 기능의 검토만으로 플랫폼 편성·환불·매출 집계·운영 전체가 완료됐다고 기록하지 않는다. 과거 날짜의 추가 개발 목록은 현재 구현의 부재를 증명하는 자료로 재사용하지 않는다.</p></section>
+<section id="current-9"><h2>요청과 응답</h2><div class="table-wrap"><table><thead><tr><th>동작</th><th>공개 API</th><th>응답</th></tr></thead><tbody><tr><td>내 상품</td><td><code>GET /api/v1/market/items/my</code></td><td>본인 소유의 <code>Page&lt;MarketItemVo&gt;</code>; 생성 시각·ID 내림차순</td></tr><tr><td>생성</td><td><code>POST /api/v1/market/items</code></td><td>201 MarketItemVo</td></tr><tr><td>부분 필드 수정</td><td><code>PUT /api/v1/market/items/{itemId}</code></td><td>MarketItemVo</td></tr><tr><td>심사 제출</td><td><code>POST /api/v1/market/items/{itemId}/submit</code></td><td>204, 본문 없음</td></tr><tr><td>이전 제출 호환</td><td><code>POST /api/v1/market/items/{itemId}/publish</code></td><td>MarketItemVo; 판매 시작 아님</td></tr><tr><td>판매 시작/재개</td><td><code>POST /api/v1/market/items/{itemId}/on-sale</code></td><td>MarketItemVo</td></tr><tr><td>판매 중지</td><td><code>POST /api/v1/market/items/{itemId}/stop</code></td><td>MarketItemVo</td></tr><tr><td>본인 심사 이력</td><td><code>GET /api/v1/market/items/{itemId}/review-history</code></td><td>생성 시각 오름차순 <code>List&lt;MarketItemReviewHistoryVo&gt;</code></td></tr><tr><td>삭제</td><td><code>DELETE /api/v1/market/items/{itemId}</code></td><td>204, 본문 없음</td></tr></tbody></table></div>
+<p><code>MarketItemVo</code>는 소유 유형·회원 판매자 ID, 콘텐츠·활성/후보 버전, 가격·재고·상태·설명 사진과 행동 권한을 포함한다. 상품·심사 이력 목록의 Page와 List를 혼동하지 않는다. <code>amount/freePointPrice</code>의 서버 BigDecimal은 이 API에서 음수와 소수 금액을 거절하며, 유료 상품의 FREE_POINT/ANY_POINT 지정 무료 가격은 1 이상이어야 한다. null을 기본 가격으로 처리하는 분기는 별도다.</p></section>
+<section id="current-limits"><h2>현재 제한과 확인 범위</h2><div class="table-wrap"><table><thead><tr><th>구분</th><th>현재 판단</th><th>문서 처리</th></tr></thead><tbody><tr><td>Gap</td><td>현재 운영자 approve도 SUBMITTED만 받는다. SUSPENDED를 직접 승인해 재공개한다는 이전 설명은 맞지 않는다.</td><td>복구/재심사 정책을 별도로 정해야 하며 구현된 해제 경로로 기록하지 않는다.</td></tr><tr><td>제한</td><td>폼에서 무료 포인트 가격·할인·기간 등 모든 서버 필드를 편집하지 않으며 기존 재고·분류를 비워 해제할 수도 없다.</td><td>서버 계약과 현재 앱 조작 범위를 구분한다.</td></tr><tr><td>Risk</td><td>콘텐츠 준비·상품 등록·수정 후 심사 제출·예약 실행은 여러 요청이다. 실패 응답만으로 서버 미반영을 보장하지 않는다.</td><td>이미 저장된 값과 최신 상태를 확인하고 재시도한다.</td></tr><tr><td>Risk</td><td>새 서버값과 입력을 비교하는 앱 동작은 존재하지만 서버 수정 요청에는 개정 번호 조건이 없다.</td><td>다른 기기와의 동시 수정 완전 보호나 무조건 최종 쓰기 성공을 약속하지 않는다.</td></tr><tr><td>미검증</td><td>파일 업로드·운영자 조작·예약 실행·실제 판매/환불·기기 화면은 이번에 실행하지 않았다.</td><td>소스와 선택한 기존 단언을 읽은 기록만 남긴다.</td></tr></tbody></table></div></section>
+<section><h2>수용 기준과 검증 근거</h2><ul><li><strong>AC-01 입구와 범위:</strong> 내 상품 카드의 편집·판매 관리와 후기 수정 입구를 구분하고, MARKET 봉인 시 결과 확인과 수정 가능 여부를 구분한다.</li><li><strong>AC-02 콘텐츠 연결:</strong> 본인 준비된 실제 콘텐츠를 연결하고 같은 유형·자원 중복을 서버에서 검사한다. 콘텐츠 준비와 상품 등록을 별도 결과로 처리한다.</li><li><strong>AC-03 생성 결과:</strong> 앱의 지원 유형·PAID_POINT/NONE 요청, 서버 제목·정수 금액 검증, READY 생성과 편집 화면 전환을 확인한다.</li><li><strong>AC-04 변경 필드:</strong> 바꾼 필드만 전송하고 빈 설명/가격은 명시적으로 지우되, 빈 재고와 분류는 기존값을 유지한다.</li><li><strong>AC-05 새 서버값:</strong> 편집한 칸의 충돌을 묻고 유지 또는 다시 채우기를 선택한다. 서버 개정 번호 잠금과 동일시하지 않는다.</li><li><strong>AC-06 심사 제출:</strong> 실제 <code>/submit</code> 204 응답을 사용하며 필요한 선저장 실패는 제출을 막고 후속 제출 실패는 선저장을 롤백하지 않는다.</li><li><strong>AC-07 후보와 승인:</strong> 후보 버전 심사·승인된 활성 버전·별도 판매 시작을 구분하고 심사 중 변경은 후보를 교체한다.</li><li><strong>AC-08 재심사:</strong> 승인 이후 계약 필드 변경 시 재심사를 안내하고 SUBMITTED로 전환한다. 재고·분류만 변경하는 경우와 구분한다.</li><li><strong>AC-09 설명 사진:</strong> 최대 10장과 파일 용도·상태·연결 권한을 검증하고 사진 순서·제거를 상품 변경과 함께 반영한다.</li><li><strong>AC-10 판매 명령:</strong> 서버 행동 권한·승인 버전·플랜 상태를 확인하며 미저장 입력을 버릴지 확인한 뒤 판매 상태를 바꾼다.</li><li><strong>AC-11 삭제와 번들:</strong> 판매 이력이 있으면 삭제를 거절하고 판매 중지·삭제·정책 비공개·재심사 시 포함 번들의 판매 중단을 구분한다.</li><li><strong>AC-12 예약 판매:</strong> 생성 성공과 실제 실행을 구분하고 실행 때 현재 조건을 검사한다. 봉인된 MARKET_ITEM 실행은 건너뛴다.</li><li><strong>AC-13 운영자 경계:</strong> admin-app의 권한·멱등 키·허용 상태를 확인하고 SUSPENDED 해제 기능을 추정하지 않는다.</li><li><strong>AC-14 실패와 복귀:</strong> 상품별 명령 중복 방지, 실패 입력 보존·결과 불명 갱신, 성공 후 해당 경로 닫기와 목록 갱신을 구분한다.</li><li><strong>AC-15 플랫폼 기간권:</strong> 회원 상품 생성과 플랫폼 기간권·별도 판매 범위를 분리한다.</li></ul>
+<p>이번에는 공개/관리자 Controller, 상품·심사·콘텐츠·사진·권한 서비스, 앱의 목록/생성/수정·명령·상태·API·Repository를 대조했다. 기존 <code>market_item_edit_screen_test.dart</code>에서 재고만 저장 시 재심사 안내 없음, 수정 후 제출 순서, 빈 설명·가격 전송, 재고 삭제 불가 안내 단언을 읽었다. 해당 제품 시험은 새로 실행하지 않았다.</p></section>
+<section id="release-completion">
+        <h2>이 기능의 출시 완료 기준</h2><p><a href="#current-limits">현재 제한과 확인 범위</a>를 함께 판정한다.</p>
+        <p>2026년 10월 13일 정리한 <strong>판정 조건</strong>입니다. 아래 목록 자체는 검사 통과 기록이 아닙니다.
+          현재 공개 범위와 실행 확인은 <a href="../qa/launch-status.html">출시 상태와 근거</a>를 따릅니다. 위의 날짜별 기존 분류는 현재 운영 설정이나 검사 통과를 대신하지 않습니다. 후속 기능은 첫 출시에서 신규 이용 제한을 확인하고, 기능을 열 때 아래 결과를 검증합니다.</p>
+        <ul>
+          <li>허용된 공개 범위에서 회원 판매자의 등록·심사·판매 상태 변경과 실패 후 복귀를 확인한다.</li>
+          <li>플랫폼 기간권은 별도 운영 범위로 판정하고, 판매 중 계약 변경·구매 당시 조건·판매자 제한을 함께 검증한다.</li>
+        </ul>
+        <p>기능 본문에 남은 미구현·결함은 해결 증거 또는 명시적인 공개 범위 결정 없이 완료 처리하지 않습니다.
+          <a href="../qa/completion-criteria.html#common">함께 적용하는 권한·실패·복구 확인</a>과
+          <a href="../qa/completion-criteria.html#evidence">버전·환경·결과·승인 기록</a>을 갖춘 뒤 판정합니다.
+          <a href="../qa/completion-criteria.html#domain-08">플랜 마켓의 관련 완료 기준</a>도 함께 확인합니다.</p>
+      </section>
+      <section>
+        <h2>이어지는 단위</h2>
+        <div class="hub-grid">
+          <a class="card" href="../domains/08-plan-market.html"><div class="eyebrow">상위 도메인</div><h3>08 플랜 마켓</h3></a>
+          <a class="card" href="F08-05.html"><div class="eyebrow">앞 단위</div><h3>F08-05 플랜 발행</h3><p>플랜 공개로 생기는 READY 상품과 이후 심사·판매를 구분한다.</p></a>
+          <a class="card" href="F08-10.html"><div class="eyebrow">결과 노출</div><h3>F08-10 마켓 아이템 상세</h3><p>등록한 아이템이 구매자에게 보이는 자리.</p></a>
+          <a class="card" href="F08-07.html"><div class="eyebrow">관련</div><h3>F08-07 크리에이터 통계</h3><p>판매 결과를 누적해서 보는 곳.</p></a>
+        </div>
+      </section>
+
+<!--
+  원천 자료 (페이지에는 노출하지 않음)
+  - business_logic/units/08_plan_market/F08-06_market-item-management/{backend,frontend,scenarios,diagrams}.md
+-->
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

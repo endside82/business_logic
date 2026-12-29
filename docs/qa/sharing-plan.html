@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>모임 공유·설치 후 복원 계획 — 사이숲 제품 문서</title>
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout"><aside class="sidebar" id="sidebar"></aside><main>
+      <header class="page-head"><div class="breadcrumb"><a href="../index.html">문서 허브</a><span>›</span>모임 공유</div>
+      <h1>모임 공유·설치 후 복원</h1>
+      <p class="lede">첫 출시에는 공유와 iOS 신규 설치의 수동 복구를 포함하고, iOS 자동 설치 복원 공급자·SDK 연동은 후속으로 둡니다. 구현·로컬 검사·운영 배포·실제 설치·공개 판단은 별도입니다.</p></header>
+      <section id="current"><h2>구현 범위와 현재 근거</h2>
+      <p>공통 주소 파서·목적지 판정·보안 저장·인증 후 복원, 공유 메뉴·QR, 설치 안내 웹과 Android 전달표, 회원 지정 전달·클럽방·공유 카드·신고 검토 화면의 구현 범위는 <a href="https://github.com/endside82/saisoop_docs/blob/main/docs/plan/event-sharing/EXECUTION_PLAN.md#완료된-구현과-로컬-검증의-범위">완료된 구현과 로컬 검증의 범위</a>을 따른다. 코드가 있다는 사실만으로 실제 두 기기 전달이나 스토어 설치 복원을 완료했다고 판단하지 않는다.</p>
+      <p>공유 링크와 설치 안내 웹, 로그인 뒤 목적지 복원은 구현했습니다. QR 재발급과 공유 창 동작은 <a href="../index.html#in-progress">수정 중</a>입니다. <a href="../index.html#task-H-531">서명 앱 링크 확인</a>에서 앱을 종료한 상태의 진입과 설치 뒤 복원을 따로 기록합니다.</p></section>
+      <section id="sequence"><h2>첫 출시와 후속 자동 복원</h2>
+      <div class="table-wrap"><table><thead><tr><th>범위</th><th>완료를 판단할 결과</th></tr></thead><tbody>
+      <tr><td>운영 설정과 서명</td><td>기존 도메인·API·웹·AASA·assetlinks·Play 서명·iOS capability·스토어 주소를 같은 후보와 연결한다. 준비된 계정·키를 없는 것으로 판단해 재발급하지 않는다.</td></tr>
+      <tr><td>서명 앱과 두 기기</td><td>역할별 링크·QR·회원 지정 전달·클럽방 수신, 인증 후 복귀·재시작·재연결·접근 회수를 실제 화면과 서버 결과로 확인한다.</td></tr>
+      <tr><td>실제 신규 설치</td><td>Play와 App Store를 나눠 설치→첫 실행→인증→원래 모임/클럽 도착을 확인한다. iOS 첫 출시는 수동 복구 범위로 판정한다.</td></tr>
+      <tr><td>클럽방 옵션과 공개</td><td>현재 계획은 CLUB_CHAT 공유 옵션을 두 기기 검증 뒤 공개하도록 둔다. 서버·웹·앱의 호환 배포·복귀와 공개 범위를 기록한다.</td></tr>
+      <tr><td>후속 iOS 자동 복원</td><td>공급자는 미정이고 Branch는 조사 후보다. 후보 최소 연동·TestFlight 비교·SDK 본 연동·실제 스토어 검증을 별도 수행한다. 수동 복구나 TestFlight 성공을 App Store 자동 복원 완료로 세지 않는다.</td></tr>
+      </tbody></table></div></section>
+      <section id="completion"><h2>도착·권한·복구의 기준</h2>
+      <ul><li>독립 이벤트는 해당 모임, 외부 클럽 모임은 클럽 소개로 도착한다. 링크를 열었다는 이유로 가입·참가 신청을 자동 실행하지 않는다.</li>
+      <li>미로그인·신규 가입·인증번호 확인·온보딩·프로세스 종료를 각각 구분한다. 수동 입력이나 원래 링크 재탭을 자동 복원 성공으로 세지 않는다.</li>
+      <li>호스트·활성 공동주최자와 수신 가능한 회원의 경계를 지킨다. 삭제·취소·회전된 링크·만료 전달표·강퇴·제재·차단·계정 전환 뒤 옛 목적지와 권한을 재사용하지 않는다.</li>
+      <li>응답 유실·재시작 뒤 같은 공유 요청과 성공 영수증을 확인한다. 새 식별자로 중복 발송하거나 확정되지 않은 결과를 성공으로 표시하지 않는다.</li>
+      <li>QR 이미지 저장·읽기나 화면 배치처럼 시각 증거가 필요한 질문과, API 권한·소켓·저장소·서버 상태를 확인할 질문을 구분한다.</li></ul>
+      <p>자료 내보내기·보존·탈퇴는 <a href="../features/F13-05.html">현재 데이터 내보내기 계약</a>과 <a href="../features/F13-06.html">계정 삭제 계약</a>을 따른다. 과거 공유 구현 기록의 자료 포함 설명이 최신 개인정보 결정과 다르면 최신 정본을 우선한다.</p></section>
+      <section id="resources"><h2>검증 기록과 상세 정본</h2>
+      <p>각 결과에 서버·웹·실시간·앱 버전, 기기·OS·설치 채널, 목적지·인증 단계, 추가 행동·실패 복구를 남긴다. 공유 URL의 비밀 query·전달표·JWT는 가린다. API·소켓 시나리오를 네이티브 화면이나 스토어 설치 결과로 확대하지 않는다.</p>
+      <p><a href="https://github.com/endside82/saisoop_docs/blob/main/docs/plan/event-sharing/LINK_CONTRACT.md">공개 주소와 목적지 복원 계약</a> · <a href="https://github.com/endside82/saisoop_docs/blob/main/docs/plan/event-sharing/EXECUTION_PLAN.md#필수-기기-여정과-기록">필수 기기 여정과 기록</a> · <a href="https://github.com/endside82/saisoop_docs/blob/main/docs/plan/NEXT_WORK.md">현재 공유 개선 결정</a></p>
+      <p>최초 전체 공수를 남은 기간으로 다시 쓰지 않는다. 후속 자동 복원의 공급자·환경·스토어 심사 대기는 조건이 정해진 뒤 별도 산정한다.</p></section>
+    </main></div>
+  <script src="../assets/sidebar.js"></script><script src="../assets/app.js"></script>
+</body>
+</html>

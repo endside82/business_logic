@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F01-08 소셜 연결 해제 — community PRD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">문서 허브</a><span>›</span>
+          <a href="../domains/01-auth.html">01 인증·온보딩</a><span>›</span>
+          F01-08 소셜 연결 해제
+        </div>
+        <h1>F01-08. 소셜 계정 연결 해제</h1>
+        <p class="lede">전체 메뉴의 설정에서 ‘로그인 연동 계정’을 열어 실제 연결된 소셜 계정을 해제한다. 서버의 활성 제공자 목록과 회원의 연결 목록을 함께 사용하며, 비활성 제공자도 과거 연결이 남아 있으면 해제용으로 표시한다. 최소 로그인 수단 보호는 구현돼 있지만, 현재 계산에는 비활성 제공자도 포함되므로 ‘항상 다시 로그인할 수 있다’고 보장할 수 없다.</p>
+      </header>
+
+      <div class="launch-strip" id="launch-strip"></div>
+
+      <section><h2>실제 진입과 복귀</h2><ol><li>전체 메뉴 → 설정 → 계정의 ‘로그인 연동 계정’에서 연동 계정 관리 화면을 연다. 전용 화면이 없거나 진입 위치가 추정이라는 옛 설명은 현재와 다르다.</li><li>활성 제공자와 실제 연결 목록을 읽는다. 어느 조회든 실패하면 오류와 다시 시도를 표시하고 두 자료를 다시 읽는다. 읽는 중에는 로딩을 표시한다.</li><li>비밀번호 로그인 사용 여부를 별도로 표시한다. 소셜 제공자는 활성화됐거나 이미 연결돼 있을 때만 보인다. 연결되지 않은 비활성 제공자의 신규 연결 입구는 숨긴다.</li><li>연결된 제공자의 해제를 누르면 확인 창을 연다. 취소하면 요청하지 않는다. 마지막 로그인 수단으로 계산되는 항목은 화면에서 해제를 막는다.</li><li>확인 뒤 해당 제공자의 처리 중 상태를 표시한다. 성공하면 연결 목록을 다시 읽고 해제 안내를 보여 준다. 화면에 머물러 다른 로그인 수단을 확인할 수 있다.</li><li>마지막 수단·연결되지 않은 계정·기타 실패를 구분해 안내한다. 화면 뒤로 가기는 설정으로 돌아간다. 해제는 로그아웃이나 계정 탈퇴가 아니다.</li></ol></section>
+      <section><h2>연결 해제 규칙</h2><ul><li>요청은 현재 인증 회원의 연결을 대상으로 한다. 제공자 이름의 앞뒤 공백과 대소문자를 정규화하고 모르는 값·이메일 제공자 해제는 거절한다.</li><li>서버는 회원 행을 잠근 뒤 연결 존재와 남을 수단을 검사한다. 트랜잭션이 있다는 이유만으로 동시성이 보장된다고 설명하지 않는다. 같은 회원의 연결·해제가 공유하는 잠금이 근거다.</li><li>비어 있지 않은 비밀번호를 한 수단으로, 이메일을 제외한 연결된 소셜 행을 각각 한 수단으로 센다. 합이 1 이하이면 마지막 수단 해제를 거절한다.</li><li>서비스 내부의 소셜 연결 행을 지운다. 외부 제공자의 계정·동의·앱 권한을 철회하는 호출이나 현재 로그인 세션을 종료하는 호출은 포함하지 않는다.</li><li>서버 기본 활성 목록은 이메일·Google이며 운영 설정과 활성 목록 응답이 실제 노출을 정한다. Apple·카카오·네이버 모두가 현재 신규 로그인 수단으로 제공된다고 쓰지 않는다.</li><li>이메일 행은 현재 비밀번호 로그인 사용 여부를 보여 주는 표시다. 이 화면에 비밀번호 설정 버튼이 있으니 먼저 설정하라고 안내하지 않는다. 새 연결과 해제 후 재로그인의 계정 선택은 <a href="F01-02.html">소셜 로그인 PRD</a>의 별도 확인 범위다.</li></ul></section>
+      <section><h2>상태별 결과</h2><div class="table-wrap"><table><thead><tr><th>조건</th><th>화면·서버 결과</th><th>복귀·실패 처리</th></tr></thead><tbody><tr><td>비밀번호 있고 소셜 1개 연결</td><td>해제 가능</td><td>비밀번호 로그인은 남음, 연결 목록 새로 읽음</td></tr><tr><td>비밀번호 없고 소셜 1개 연결</td><td>화면 비활성·서버 마지막 수단 거절</td><td>연결 유지</td></tr><tr><td>활성 소셜과 비활성 기존 소셜이 함께 있고 비밀번호 없음</td><td>현재 계산은 두 수단으로 취급</td><td>활성 수단 해제 후 비활성 수단만 남을 수 있음. 아래 Gap 참조</td></tr><tr><td>비활성 제공자가 이미 연결됨</td><td>해제용 항목 표시</td><td>신규 연결·로그인 허용과 구분</td></tr><tr><td>비활성 제공자가 연결되지 않음</td><td>항목 비노출</td><td>임의로 신규 연결을 안내하지 않음</td></tr><tr><td>목록 읽기 실패</td><td>오류·다시 시도</td><td>활성 목록과 연결 목록 다시 읽음</td></tr><tr><td>중복 해제·이미 없는 연결</td><td>서버 입력 오류, ‘연동되지 않은 계정’ 안내</td><td>성공 재생 응답이 아니며 현재 목록 재확인 필요</td></tr><tr><td>확인 창 취소</td><td>서버 요청 없음</td><td>기존 목록 유지</td></tr></tbody></table></div></section>
+      <section id="current-limits"><h2>현재 제한과 확인 범위</h2><div class="table-wrap"><table><thead><tr><th>판정</th><th>항목</th><th>영향·다음 확인</th></tr></thead><tbody><tr><td>Gap</td><td>비활성 제공자도 마지막 수단 계산에 포함</td><td>비밀번호 없이 활성 Google과 비활성 기존 소셜이 연결돼 있으면 앱·서버 모두 Google 해제를 허용할 수 있다. 이후 비활성 제공자의 로그인은 거절된다. 실제 대상 계정 존재를 확인한 기록은 아니며, 이용 가능한 수단 보호와 구현의 조건부 차이임</td></tr><tr><td>Risk</td><td>해제 응답 유실 뒤 목록</td><td>성공 응답 때만 연결 목록을 다시 읽는다. 서버가 해제했으나 응답을 잃으면 오래된 연결이 남고 재시도는 ‘연동되지 않은 계정’이 될 수 있음</td></tr><tr><td>미검증</td><td>실제 제공자·계정 전환 여정</td><td>이번에는 서버·앱 코드와 시험 목적을 확인했다. 운영 제공자 설정·실제 외부 계정·해제 후 재로그인을 새로 실행하지 않음</td></tr></tbody></table></div></section>
+<section><h2>수용 기준과 검증 범위</h2><ul><li><strong>AC-01 입구와 목록:</strong> 설정의 로그인 연동 계정에서 비밀번호 여부·활성 제공자·실제 연결을 구분하고 로딩·오류·재시도를 제공한다.</li><li><strong>AC-02 해제와 취소:</strong> 해제 확인을 취소하면 변경하지 않는다. 성공하면 같은 화면에서 목록과 안내가 갱신된다.</li><li><strong>AC-03 마지막 수단:</strong> 비밀번호 없는 단일 소셜은 화면과 서버 모두 해제를 막는다. 비활성 기존 연결이 함께 있는 경우 실제 이용 가능한 수단이 남는지 별도로 확인한다.</li><li><strong>AC-04 회원과 제공자:</strong> 다른 회원의 연결을 바꾸지 못하고 이메일·알 수 없는 제공자·연결되지 않은 제공자를 거절한다.</li><li><strong>AC-05 동시 요청:</strong> 같은 회원의 동시 연결·해제가 잠금 아래 최종 상태를 다시 판정한다. 반복 해제의 입력 오류와 첫 성공을 구분한다.</li><li><strong>AC-06 범위와 복귀:</strong> 내부 연결 해제·외부 제공자 권한 철회·로그아웃·계정 탈퇴를 구분하고 설정으로 돌아올 수 있다.</li><li><strong>AC-07 비활성 제공자:</strong> 과거 연결은 해제용으로 표시하되 신규 연결·로그인 가능으로 안내하지 않는다.</li><li><strong>AC-08 결과 유실:</strong> 해제 응답이 없을 때 미변경으로 단정하지 않고 목록을 재확인한다. 마지막 수단과 재로그인 경로를 실제 계정에서 확인한다.</li></ul><p>2026-11-22 코드와 시험 목적을 대조했다. 현재 기기·외부 계정·운영 환경에서 실행한 통과 기록은 아니다.</p></section>
+      <section id="release-completion">
+        <h2>이 기능의 출시 완료 기준</h2><p>위 <a href="#current-limits">현재 제한과 확인 범위</a>를 함께 읽는다. 남은 차이와 미검증을 해결한 근거가 있어야 완료로 판단한다.</p>
+        <p>2026년 11월 22일 소스와 대조한 <strong>판정 조건</strong>입니다. 아래 목록 자체는 검사 통과 기록이 아닙니다.
+          현재 공개 범위와 실행 확인은 <a href="../qa/launch-status.html">출시 상태와 근거</a>를 따릅니다. 위의 날짜별 기존 분류는 현재 운영 설정이나 검사 통과를 대신하지 않습니다. 후속 기능은 첫 출시에서 신규 이용 제한을 확인하고, 기능을 열 때 아래 결과를 검증합니다.</p>
+        <ul>
+          <li>연결한 소셜 계정을 해제하면 목록과 실제 로그인 가능 수단이 함께 바뀐다.</li>
+          <li>마지막 로그인 수단을 없애지 못하고 타인 연결 해제·중복 요청·실패 후 재시도도 안전하게 처리한다.</li>
+        </ul>
+        <p>기능 본문에 남은 미구현·결함은 해결 증거 또는 명시적인 공개 범위 결정 없이 완료 처리하지 않습니다.
+          <a href="../qa/completion-criteria.html#common">함께 적용하는 권한·실패·복구 확인</a>과
+          <a href="../qa/completion-criteria.html#evidence">버전·환경·결과·승인 기록</a>을 갖춘 뒤 판정합니다.
+          <a href="../qa/completion-criteria.html#domain-01">인증 &amp; 온보딩의 관련 완료 기준</a>도 함께 확인합니다.</p>
+      </section>
+      <section>
+        <h2>이어지는 단위</h2>
+        <div class="hub-grid">
+          <a class="card" href="../domains/01-auth.html"><div class="eyebrow">상위 도메인</div><h3>01 인증·온보딩</h3></a>
+          <a class="card" href="F01-02.html"><div class="eyebrow">대응 단위</div><h3>F01-02 소셜 로그인</h3><p>본 단위가 분리하는 연결의 생성 지점.</p></a>
+          <a class="card" href="F01-04.html"><div class="eyebrow">사전 조건</div><h3>F01-04 비밀번호 재설정</h3><p>소셜만 쓰던 사용자가 비밀번호를 만들고 싶을 때.</p></a>
+        </div>
+      </section>
+
+<!--
+  원천 자료 (개발 참고용 — 비즈니스 독자에게는 노출되지 않음)
+  - business_logic/units/01_auth_onboarding/F01-08_social-unlink/{scenarios,backend,frontend,diagrams}.md
+-->
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

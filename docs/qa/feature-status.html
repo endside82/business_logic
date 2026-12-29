@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기능별 구현 현황과 남은 일 — 사이숲</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <link rel="stylesheet" href="../assets/release-readability.css">
+</head>
+<body data-document-kind="current" data-base="../" class="release-page">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb"><a href="../index.html">문서 허브</a><span>›</span>출시 준비<span>›</span>기능별 출시 상태</div>
+        <h1>기능별 구현 현황과 남은 일</h1>
+        <p class="lede">각 기능에서 지금 할 수 있는 일과 다음에 확인할 동작을 정리했습니다. 첫 출시 범위는 운영 설정과 코드에 따른 분류입니다. 실기기 검사 결과는 <a href="launch-status.html#validation-current">검증 근거</a>에서 확인하세요.</p>
+        <nav class="release-nav"><a href="#lookup">기능 찾기</a><a href="../index.html#launch">출시 필수 작업</a><a href="launch-status.html#development-current">운영 버전과 검증 근거</a></nav>
+      </header>
+      <section id="lookup">
+        <p id="scope-counts"></p>
+        <p>일부만 포함된 기능은 <a href="launch-status.html#existing">신규 이용과 기존 건 처리</a>를 나눠 보세요. 각 행의 「다음 확인」은 점검할 상황입니다. 같은 작업 번호는 <a href="../index.html#launch">업무 목록</a>에서 한 번만 셉니다.</p>
+        <div class="toolbar release-toolbar">
+          <input id="q" type="search" aria-label="기능이나 작업 찾기" placeholder="기능·내용·번호 검색 (예: H-651)">
+          <select id="domain-filter" aria-label="업무 영역"><option value="">전체 영역</option></select>
+          <select id="scope-filter" aria-label="첫 출시 범위"><option value="">전체 범위</option></select>
+          <button id="reset" type="button">초기화</button>
+        </div>
+        <p class="feature-count" id="count" aria-live="polite">불러오는 중…</p>
+        <div class="table-wrap">
+          <table class="release-table">
+            <thead><tr><th>기능</th><th>첫 출시</th><th>구현 현황</th><th>다음 확인과 관련 작업</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="release-pagination">
+          <button id="previous-page" type="button">이전</button>
+          <span id="page-number" aria-live="polite"></span>
+          <button id="next-page" type="button">다음</button>
+        </div>
+        <p class="release-note">별도 기능 문서 · <a href="../features/club-stamp.html">스탬프</a> · <a href="../features/club-poll.html">투표</a> · <a href="sharing-plan.html">공유·설치 후 복원</a> · <a href="scenario-completeness.html">시나리오와 검사 근거</a></p>
+      </section>
+<!-- current-work-status:start -->
+<section id="source-update-current"><h2>2026-12-29 배포와 검증 범위</h2><p>출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치는 개발 0개, 배포·설정 5개, 검증 8개, 결정·외부 답변 5개, 패키지 지원 대기 1개입니다. 별도 관리 23개(서버 정비 1개 · 닫아 둔 기능을 열 때 함께 할 일 22개)</p><div class="table-wrap"><table><thead><tr><th scope="col">최근 범위</th><th scope="col">상태</th><th scope="col">후속</th></tr></thead><tbody><tr><td>서버</td><td>12월 27일 배포 · bundle-20261227b</td><td>공개·관리자 API는 a8d6449f8입니다. 정기모임 중간 신청은 열려 있고 참가 옵션과 유료 대기는 닫혀 있습니다. 다음 배포에는 모임·출석, 결제·정산과 차단·제재 변경 외에 탈퇴 회원 표시, 유료 주최자 휴대폰 확인과 미열람 대화의 7일 만료가 포함됩니다.</td></tr><tr><td>Android</td><td>Play 내부 테스트에 1.0.3 (39) 판을 올렸습니다(12월 27일). 1.0.3 판보다 오래된 앱은 업데이트를 요구합니다.</td><td>내부 테스트 소스는 dfbc0355d입니다. 채팅, 플랜 편집기, QR, 정산과 이동의 고침이 들어 있습니다. 휴대전화에서 연결 복구와 클럽 대화 재진입을 확인합니다. 다음 버전에서 탈퇴 회원 표시, 휴대폰 확인과 미열람 만료 안내를 검증합니다.</td></tr><tr><td>iPhone</td><td>TestFlight에 1.0.3 (30) 판을 올려 내부 그룹에 연결했습니다. 기기 설치가 남았습니다. 새 빌드 전송은 보류 중입니다.</td><td>30번에서는 기존 취향 선택 표시가 어긋나고 모임 개설 신청이 거절되며 환불 계좌 입력란이 없습니다. 34번은 보관 중이며 새 빌드 전송은 보류했습니다.</td></tr><tr><td>관리자 웹</td><td>운영 버전은 38472f34a입니다. 제재 결과 미리보기, 오프라인 명령 자동 전송 방지와 탈퇴 회원 표시는 배포 전입니다.</td><td>실제 관리자 계정별로 메뉴 접근과 처리 권한을 대조합니다. 연결을 복구해도 출금 승인과 영구 정지 명령이 자동 전송되지 않는지 확인합니다.</td></tr></tbody></table></div><p>12월 16일 로컬 점검 186건은 실행 기록 통과 146건, 원본 재확인 6건, 별도 절차 포함 34건입니다. 같은 출시 후보의 전체 재검사와 Android·iPhone 실기기 확인이 남았습니다.</p><p><a href="launch-status.html#validation-current">검증 근거와 남은 일</a> · <a href="../index.html#in-progress">진행 중인 개발과 기기 확인</a></p></section>
+<!-- current-work-status:end -->
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/features.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script>
+    (function () {
+      const status = window.PRODUCT_STATUS;
+      const get = id => document.getElementById(id);
+      const q = get('q'), domain = get('domain-filter'), scope = get('scope-filter');
+      const data = window.PRD_FEATURES.map(f => ({ ...f, ...status.byId[f.id] }));
+      const pageSize = 25;
+      let page = 1;
+      function option(parent, value, label) {
+        const opt = document.createElement('option');
+        opt.value = value;
+        opt.textContent = label;
+        parent.appendChild(opt);
+      }
+      for (const name of new Set(data.map(f => f.domain))) option(domain, name, name);
+      const totals = [];
+      for (const [key, label] of Object.entries(status.labels)) {
+        const count = data.filter(f => f.scope === key).length;
+        option(scope, key, label + ' (' + count + ')');
+        totals.push(label + ' ' + count + '개');
+      }
+      get('scope-counts').textContent = '전체 ' + data.length + '개 · ' + totals.join(' · ');
+      function esc(s) {
+        return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      }
+      function row(f) {
+        const links = status.related(f, '../');
+        return '<tr><td data-label="기능"><a class="feature-name" href="../features/' + f.id + '.html">' +
+          esc(f.name) + '</a><div class="feature-domain">' + f.id + ' · ' + esc(f.domain) + '</div>' +
+          '<a href="../features/' + f.id + '.html#current-limits">제약·확인 조건</a> · ' +
+          '<a href="scenario-completeness.html#' + f.id + '">코드·검사 근거</a></td>' +
+          '<td data-label="첫 출시"><span class="pill ' + (f.scope === 'included' ? 'brand' : 'warn') + '">' + f.label + '</span></td>' +
+          '<td data-label="구현 현황">' + esc(f.current) + '<details><summary>완료 기준</summary>' + esc(f.checks) + '</details></td>' +
+          '<td data-label="다음 확인과 관련 작업">' + esc(f.next) + (links ? '<p>' + links + '</p>' : '') + '</td></tr>';
+      }
+      function render() {
+        const query = q.value.trim().toLowerCase();
+        const list = data.filter(f => (!domain.value || f.domain === domain.value) &&
+          (!scope.value || f.scope === scope.value) &&
+          [f.id, f.name, f.domain, f.current, f.next, f.checks, ...f.tasks].join(' ').toLowerCase().includes(query));
+        const pages = Math.max(1, Math.ceil(list.length / pageSize));
+        page = Math.max(1, Math.min(page, pages));
+        const start = (page - 1) * pageSize;
+        get('rows').innerHTML = list.slice(start, start + pageSize).map(row).join('') ||
+          '<tr><td colspan="4">일치하는 기능이 없습니다. 검색어를 바꾸거나 필터를 초기화하세요.</td></tr>';
+        get('count').textContent = list.length ? '검색 결과 ' + list.length + '개 중 ' + (start + 1) + '–' +
+          Math.min(start + pageSize, list.length) + '개' : '검색 결과 없음';
+        get('page-number').textContent = page + ' / ' + pages + ' 페이지';
+        get('previous-page').disabled = page === 1;
+        get('next-page').disabled = page === pages;
+      }
+      function filter() { page = 1; render(); }
+      function reset(value) { q.value = value; domain.value = scope.value = ''; filter(); }
+      function route() {
+        if (/^#F[0-9]{2}-([0-9]{2})?$/.test(location.hash)) {
+          reset(location.hash.slice(1));
+          get('lookup').scrollIntoView({ block: 'start' });
+        }
+      }
+      q.addEventListener('input', filter);
+      domain.addEventListener('change', filter);
+      scope.addEventListener('change', filter);
+      get('reset').addEventListener('click', () => reset(''));
+      function changePage(delta) {
+        page += delta; render();
+        get('count').scrollIntoView({ block: 'start' });
+      }
+      get('previous-page').addEventListener('click', () => changePage(-1));
+      get('next-page').addEventListener('click', () => changePage(1));
+      window.addEventListener('hashchange', route);
+      render();
+      route();
+    })();
+  </script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>기능별 영향 표 — community PRD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb"><a href="../index.html">문서 허브</a><span>›</span>기능 인벤토리<span>›</span>기능별 영향 표</div>
+        <h1>기능별 영향 표</h1>
+        <p class="lede">21개 도메인·175개 기능을 바꿀 때 함께 읽을 영역이다. ●는 현재 PRD의 생성·조회·설정·연결·보존 조건을 뜻한다. 실제 알림 수신·돈 이동·제품 실행의 통과 표시가 아니다. ·도 영향 없음이나 검토 면제가 아니다.</p>
+        <p>2026-11-22 기능 정본과 대조했다. 기능 이름에서 해당 PRD를 열 수 있다.</p>
+      </header>
+
+      <section>
+        <h2>함께 읽을 다섯 영역</h2>
+        <div class="table-wrap"><table><thead><tr><th>영역</th><th>직접 다루는 계약</th></tr></thead><tbody>
+          <tr><td>알림</td><td>앱 알림·푸시·인증 이메일, 설정·방해금지·기기·배지·업무 이동·보존</td></tr>
+          <tr><td>금전</td><td>가격·결제·지갑·납부·반환·정산·거래 조회·구매 권리와 금전 분쟁</td></tr>
+          <tr><td>일정</td><td>이벤트·만남·회차·참석, 가능 시간·반복·달력 조회와 공개 경계</td></tr>
+          <tr><td>위치</td><td>주소·좌표·장소·거리·길찾기·공유·개인 승차 장소와 위치 자료</td></tr>
+          <tr><td>후기·안전</td><td>후기·피드백·신뢰·차단·신고·노쇼·경고·제재·분쟁과 보존</td></tr>
+        </tbody></table></div>
+        <p>기능 정본에서 변경할 입력·상태·대상·권한을 먼저 확인한다. 표시된 연결을 따라 정책을 읽고, 새로 생기는 영향과 다섯 열 밖의 개인정보·마일리지·스탬프·파일·세션·복구도 판단한다. 마일리지 점수는 현금이나 신뢰점수와 다르며, 단순 시각 정보가 달력 반영을 뜻하지 않는다.</p>
+      </section>
+
+      <section>
+        <h2>도메인별 분류 수</h2>
+        <p class="subtitle">색은 해당 분류의 기능 수만 나타낸다. 위험도·완성도·필요한 시험량을 뜻하지 않는다.</p>
+        <div class="table-wrap" id="heatmap-wrap">
+          <table class="compact center">
+            <thead>
+              <tr><th>도메인</th><th>알림</th><th>금전</th><th>일정</th><th>위치</th><th>후기·안전</th><th>기능 수</th></tr>
+            </thead>
+            <tbody id="heatmap-body"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>기능별 영향</h2>
+        <p class="subtitle">175개 기능의 정본과 분류 이유. 복수 분류를 선택하면 모두 해당하는 기능만 표시한다.</p>
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="기능 검색">
+          <select id="domain-filter"><option value="">전체 도메인</option></select>
+          <label class="chip"><input type="checkbox" data-impact="notification">알림</label>
+          <label class="chip"><input type="checkbox" data-impact="money">금전</label>
+          <label class="chip"><input type="checkbox" data-impact="calendar">일정</label>
+          <label class="chip"><input type="checkbox" data-impact="location">위치</label>
+          <label class="chip"><input type="checkbox" data-impact="review">후기·안전</label>
+        </div>
+        <p class="feature-count" id="feature-count"></p>
+        <div class="table-wrap">
+          <table class="center">
+            <thead>
+              <tr>
+                <th style="width:70px">ID</th>
+                <th>기능</th>
+                <th style="width:50px">알림</th>
+                <th style="width:50px">금전</th>
+                <th style="width:50px">일정</th>
+                <th style="width:50px">위치</th>
+                <th style="width:50px">후기·안전</th>
+                <th>분류 이유</th>
+              </tr>
+            </thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script>
+    function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+    let FEATURES = [];
+
+    function renderHeatmap() {
+      const byDomain = {};
+      FEATURES.forEach(f => {
+        const d = byDomain[f.domain] || (byDomain[f.domain] = { domain: f.domain, count: 0, n: 0, m: 0, c: 0, l: 0, r: 0 });
+        d.count++;
+        if (f.impacts.notification) d.n++;
+        if (f.impacts.money) d.m++;
+        if (f.impacts.calendar) d.c++;
+        if (f.impacts.location) d.l++;
+        if (f.impacts.review) d.r++;
+      });
+      const max = Math.max(...Object.values(byDomain).flatMap(d => [d.n, d.m, d.c, d.l, d.r]));
+      const cell = v => {
+        const lvl = max === 0 ? 0 : Math.ceil((v / max) * 4);
+        return `<td><span class="heat heat-${lvl}">${v}</span></td>`;
+      };
+      document.querySelector('#heatmap-body').innerHTML = Object.values(byDomain).map(d => `
+        <tr>
+          <th style="text-align:left">${esc(d.domain)}</th>
+          ${cell(d.n)}${cell(d.m)}${cell(d.c)}${cell(d.l)}${cell(d.r)}
+          <td>${d.count}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderRows() {
+      const q = document.querySelector('#search').value.trim().toLowerCase();
+      const domain = document.querySelector('#domain-filter').value;
+      const impacts = [...document.querySelectorAll('.toolbar input[type=checkbox]')]
+        .filter(el => el.checked).map(el => el.dataset.impact);
+      const filtered = FEATURES.filter(f => {
+        if (domain && f.domain !== domain) return false;
+        if (impacts.length && !impacts.every(k => f.impacts[k])) return false;
+        if (!q) return true;
+        return (f.id + ' ' + f.name).toLowerCase().includes(q);
+      });
+      const mark = v => v ? '<span class="heat heat-3">●</span>' : '<span class="heat heat-0">·</span>';
+      document.querySelector('#rows').innerHTML = filtered.map(f => `
+        <tr>
+          <td style="text-align:left"><code>${esc(f.id)}</code></td>
+          <td style="text-align:left"><a href="${esc(f.id)}.html">${esc(f.name)}</a></td>
+          <td>${mark(f.impacts.notification)}</td>
+          <td>${mark(f.impacts.money)}</td>
+          <td>${mark(f.impacts.calendar)}</td>
+          <td>${mark(f.impacts.location)}</td>
+          <td>${mark(f.impacts.review)}</td>
+          <td style="text-align:left">${esc(f.impactReason)}</td>
+        </tr>
+      `).join('');
+      document.querySelector('#feature-count').textContent = filtered.length + '개 / 전체 ' + FEATURES.length + '개';
+    }
+
+    function init() {
+      const data = window.PRD_FEATURES || [];
+      FEATURES = data;
+      const domains = [...new Set(data.map(f => f.domain))];
+      const sel = document.querySelector('#domain-filter');
+      domains.forEach(d => {
+        const o = document.createElement('option'); o.value = d; o.textContent = d; sel.appendChild(o);
+      });
+      document.querySelector('#search').addEventListener('input', renderRows);
+      document.querySelector('#domain-filter').addEventListener('change', renderRows);
+      document.querySelectorAll('.toolbar input[type=checkbox]').forEach(el => el.addEventListener('change', renderRows));
+      renderHeatmap();
+      renderRows();
+    }
+  </script>
+  <script src="../assets/features.js"></script>
+  <script src="../assets/mileage-feature-status.js"></script>
+  <script>init();</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

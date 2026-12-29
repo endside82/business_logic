@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>175개 기능 카탈로그 — community PRD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb"><a href="../index.html">문서 허브</a><span>›</span>기능 인벤토리<span>›</span>175개 기능 카탈로그</div>
+        <h1>175개 기능 카탈로그</h1>
+        <p class="lede">
+          전 기능을 한 화면에서 검색·필터링한다. 키워드는 ID·이름·주 사용자·완료 확인 조건 전부에서 찾는다.
+          등록된 영향 영역(알림·돈·캘린더·위치·신뢰)으로 좁혀 회귀 검토 대상을 찾는다. 표의 영향 분류가 모든 실제 부수효과를 증명하는 것은 아니다.
+        </p>
+      </header>
+      <p><a href="content-photos.html">본문 아래 사진 첨부와 용도별 관리</a>는 공지·모임·상품 설명에 함께 적용하는 규칙이다.</p>
+      <p><a href="../qa/completion-criteria.html">출시 완료 기준과 승인 기록</a>에서 기능 조건과 공통 증거·승인 기준을 확인합니다. 아래 조건은 통과 선언이 아닙니다.</p>
+
+      <section>
+        <div class="metrics">
+          <div class="metric"><div class="label">총 기능</div><div class="value" id="metric-total">175</div></div>
+          <div class="metric"><div class="label">확인 항목 등록값</div><div class="value" id="metric-scenarios">1654</div><div class="hint">목록 숫자의 합 · 통과 건수 아님</div></div>
+          <div class="metric"><div class="label">도식 등록값</div><div class="value" id="metric-diagrams">121</div></div>
+          <div class="metric"><div class="label">현재 표시</div><div class="value" id="metric-shown">175</div><div class="hint" id="metric-shown-hint">전체 표시 중</div></div>
+        </div>
+
+        <div class="toolbar">
+          <input id="search" type="search" placeholder="ID·이름·사용자·완료 확인 조건 검색">
+          <select id="domain-filter" aria-label="도메인 필터">
+            <option value="">전체 도메인</option>
+          </select>
+          <label class="chip"><input type="checkbox" data-impact="notification">알림</label>
+          <label class="chip"><input type="checkbox" data-impact="money">돈</label>
+          <label class="chip"><input type="checkbox" data-impact="calendar">캘린더</label>
+          <label class="chip"><input type="checkbox" data-impact="location">위치</label>
+          <label class="chip"><input type="checkbox" data-impact="review">신뢰</label>
+        </div>
+        <p style="margin:0 0 12px; color:var(--muted); font-size:12.5px">
+          <a href="../qa/feature-status.html">기능별 구현 현황</a>에서 첫 출시 범위와 다음 확인을 봅니다.
+          작업 번호를 누르면 <a href="../index.html">전체 현황</a>의 담당과 완료 조건으로 이동합니다.<br>
+          기존 번호 목록 밖의 설명은 별도로 연결한다 — <a href="private-meeting.html">사적 모임 전 과정</a>과
+          <a href="club-stamp.html">클럽 스탬프</a> · <a href="club-poll.html">게시글·모임 투표</a>.
+          독립 번호를 부여하기 전에는 기능 수 175에 임의로 합산하지 않는다.</p>
+        <p class="feature-count" id="feature-count">불러오는 중…</p>
+
+        <div class="table-wrap">
+          <table id="feature-table">
+            <thead>
+              <tr>
+                <th style="width:78px">ID</th>
+                <th style="width:130px">도메인</th>
+                <th>기능명·완료 확인 조건</th>
+                <th style="width:130px">주 사용자</th>
+                <th style="width:150px">영향</th>
+                <th style="width:92px">첫 출시</th>
+                <th style="width:128px">관련 작업</th>
+                <th style="width:78px;text-align:right">등록 항목</th>
+              </tr>
+            </thead>
+            <tbody id="feature-rows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section>
+        <h2>읽는 법</h2><p><a href="catalog.html">175개 기능 정본과 검토 초점</a> · <a href="../qa/completion-criteria.html">전체 수용 기준과 상세 시나리오</a> · <a href="../qa/feature-status.html">기능별 문서 대조 근거</a></p>
+        <ul>
+          <li><strong>ID</strong> — <code>F도메인번호-순번</code> 형식. 다른 문서·이슈에서 이 ID로 참조한다.</li>
+          <li><strong>완료 확인 조건</strong> — 기능 문서의 사용자 결과·권한·실패·복귀를 요약한 검토 초점. 실행 통과 기록이 아니며 자세한 조건과 제한은 각 기능 정본을 따른다.</li>
+          <li><strong>영향</strong> — 이 기능이 변경되면 같이 바뀌는 횡단 영역. 회귀 검토의 기준.</li>
+          <li><strong>등록 항목</strong> — 기능 목록의 확인 항목 합은 1,654개다. 별도 상세 시나리오 문서 117개의 제목 1,276개와 구분하며 어느 숫자도 시험 통과 수가 아니다.</li>
+          <li><strong>도식 등록값</strong> — 현재 목록의 합은 121개다. 별도 units 도식 120개와 기능 정본의 추가 도식을 포함한 등록값이며 실제 실행 경로 수가 아니다.</li>
+        </ul>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script>
+    const IMPACT_LABELS = { notification: '알림', money: '돈', calendar: '캘린더', location: '위치', review: '신뢰' };
+    const IMPACT_CLASSES = { notification: 'info', money: 'money', calendar: 'brand', location: 'violet', review: 'danger' };
+    // 기능별 완료 조건은 features.js와 각 기능 문서의 출시 완료 기준을 함께 갱신한다.
+    let FEATURES = [];
+
+    function esc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function domainSlug(domain) {
+      const map = {
+        '인증 & 온보딩': '01-auth', '홈 피드': '02-home', '이벤트': '03-event',
+        '클럽': '04-club', '검색': '05-search', '결제 & 지갑': '06-payment',
+        '모임 정산': '07-settlement', '플랜 마켓': '08-plan-market',
+        '프라이빗 데이팅': '09-dating', '캘린더': '10-calendar',
+        '리뷰 & 신고': '11-review', '알림': '12-notification',
+        '프로필 & 설정': '13-profile', '위치 & 길찾기': '14-location',
+        '경고 & 징계': '15-warning', '마일리지': '16-mileage',
+        '정기모임': '17-regular-meeting', '분쟁 해결': '18-dispute',
+        '관심인': '19-favorite', '고객지원': '20-support',
+        '제공자 배정·정산': '21-curated',
+      };
+      return map[domain] || '';
+    }
+
+    function render() {
+      const q = document.querySelector('#search').value.trim().toLowerCase();
+      const domain = document.querySelector('#domain-filter').value;
+      const impacts = [...document.querySelectorAll('.toolbar input[type="checkbox"]')]
+        .filter(el => el.checked).map(el => el.dataset.impact);
+      const filtered = FEATURES.filter(f => {
+        if (domain && f.domain !== domain) return false;
+        if (impacts.length && !impacts.every(k => f.impacts[k])) return false;
+        if (!q) return true;
+        const hay = [f.id, f.domain, f.name, f.actor, f.checks].join(' ').toLowerCase();
+        return hay.includes(q);
+      });
+      const tbody = document.querySelector('#feature-rows');
+      tbody.innerHTML = filtered.map(f => {
+        const slug = domainSlug(f.domain);
+        const impactChips = Object.entries(f.impacts)
+          .filter(([, v]) => v)
+          .map(([k]) => `<span class="pill ${IMPACT_CLASSES[k]}">${IMPACT_LABELS[k]}</span>`)
+          .join(' ') || '<span class="pill">등록 영향 없음</span>';
+        const status = window.PRODUCT_STATUS.byId[f.id];
+        const links = window.PRODUCT_STATUS.related(status, '../');
+        return `<tr>
+          <td><code>${esc(f.id)}</code></td>
+          <td>${slug ? `<a href="../domains/${slug}.html">${esc(f.domain)}</a>` : esc(f.domain)}</td>
+          <td><strong>${esc(f.name)}</strong><br><span style="color:var(--muted); font-size:12.5px">${esc(f.checks)}</span><br><a href="${esc(f.id)}.html">현재 기능 설명과 제한</a> · <a href="${esc(f.id)}.html#release-completion">출시 완료 기준</a></td>
+          <td>${esc(f.actor)}</td>
+          <td><div style="display:flex; flex-wrap:wrap; gap:4px">${impactChips}</div></td>
+          <td>${status.label}</td>
+          <td>${links || '—'}</td>
+          <td style="text-align:right">${f.scenarios}</td>
+        </tr>`;
+      }).join('');
+      const cnt = document.querySelector('#feature-count');
+      cnt.textContent = filtered.length + '개 표시 / 전체 ' + FEATURES.length + '개';
+      document.querySelector('#metric-shown').textContent = filtered.length;
+      document.querySelector('#metric-shown-hint').textContent =
+        filtered.length === FEATURES.length ? '전체 표시 중' : '필터링됨';
+    }
+
+    function init() {
+      const data = window.PRD_FEATURES || [];
+      FEATURES = data;
+      const domains = [...new Set(data.map(f => f.domain))];
+      const sel = document.querySelector('#domain-filter');
+      domains.forEach(d => {
+        const o = document.createElement('option'); o.value = d; o.textContent = d; sel.appendChild(o);
+      });
+      document.querySelector('#metric-total').textContent = data.length;
+      document.querySelector('#metric-scenarios').textContent = data.reduce((s, f) => s + f.scenarios, 0);
+      document.querySelector('#metric-diagrams').textContent = data.reduce((s, f) => s + f.diagrams, 0);
+      document.querySelector('#search').addEventListener('input', render);
+      document.querySelector('#domain-filter').addEventListener('change', render);
+      document.querySelectorAll('.toolbar input[type="checkbox"]')
+        .forEach(el => el.addEventListener('change', render));
+      render();
+    }
+  </script>
+  <script src="../assets/features.js"></script>
+  <script src="../assets/mileage-feature-status.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script>init();</script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F08-04 블록 순서와 계층 변경</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">문서 허브</a><span>›</span>
+          <a href="../domains/08-plan-market.html">08 플랜 마켓</a><span>›</span>
+          F08-04 블록 재정렬
+        </div>
+        <h1>F08-04 블록 순서와 계층 변경</h1>
+        <p class="lede">편집기 메뉴에서 순서·계층을 바꾸고 최신 트리에 이동 의도를 재적용한다. 범위별 저장, 개정 번호 보호와 부분 반영 복구를 구분한다. 2026-11-22 소스 대조이며 새 제품 실행과 구분합니다.</p>
+      </header>
+
+      <div class="launch-strip" id="launch-strip"></div>
+
+      <section id="current-1"><h2>진입과 로컬 변경</h2><p>작성자는 초안 편집기의 <strong>편집기 메뉴 → 재정렬</strong>에서 <code>/plan/:planId/reorder</code>로 들어간다. 이 항목은 <code>DRAFT</code>이며 블록이 있을 때 표시되고, 라우터도 작성자 접근을 확인한다. 서버는 모든 이동·정렬 요청에서 작성자와 <code>DRAFT</code>를 다시 검사한다. 편집 화면 자체의 평탄 트리 인라인 정렬은 <a href="F08-03.html">블록 에디터</a>의 별도 조작이다.</p>
+<p>드래그·들여쓰기·내어쓰기는 화면의 <code>BlockReorderModel</code>만 바꾼다. 이동 대상 ID, 목적지 부모 ID, 앞에 놓일 형제 ID를 의도로 기록하며 이때 API를 보내지 않는다. 부모를 옮기면 자손도 함께 이동하고, 내어쓰기는 해당 블록과 그 자손만 원래 부모 다음으로 옮긴다. 루트 깊이는 0, 최대 깊이는 3이다. 들여쓰기는 바로 앞 항목이 같은 깊이이고 전체 자손까지 한도 안에 들어갈 때 가능하다.</p>
+<p>잠긴 블록은 내부 자손을 별도 행으로 펼치지 않고 직접 드래그·들여쓰기·내어쓰기를 막는다. 일반 블록을 잠긴 부모 밑으로 보내거나 잠긴 블록의 부모를 간접 변경한 경우에는 로컬 검사를 거쳐 거절하고, 저장 직전에도 다시 검사한다. 같은 부모의 전체 형제 순서를 전송할 때에는 잠긴 형제의 ID도 빠뜨리지 않는다.</p>
+<p>최초 조회는 로딩·오류와 재시도를 제공한다. 블록이 없으면 편집 화면에서 먼저 추가하라는 빈 화면을 보여준다. 저장 전 취소는 로컬 변경만 폐기한다. 변경이 없는 상태의 완료는 쓰기 없이 돌아간다.</p></section>
+<section id="current-2"><h2>최신 트리와 저장 순서</h2><p>새 트리를 받으면 과거 목록 전체를 덮어쓰지 않고 사용자가 기록한 이동 의도를 최신 트리에 다시 적용한다. 새로 생긴 블록과 사용자가 건드리지 않은 순서는 최신 트리에 남긴다. 사라진 대상의 변경은 제외하고, 목적지 소실이나 깊이 초과로 적용할 수 없는 변경도 제외하며 화면에 알린다.</p>
+<p>완료를 누르면 저장 시작 시점의 의도를 사용하여 다음 순서로 처리한다.</p>
+<ol><li>부모가 달라진 블록마다 <code>moveBlockAnchored</code>를 순차 호출한다. 실제 전송 직전 최신 트리에 의도를 투영하여 부모·위치·깊이를 다시 계산한다.</li><li>기록한 의도에 등장한 <strong>목적지 부모 범위</strong>에만 <code>reorderSiblingsAnchored</code>를 순차 호출한다. 손대지 않은 모든 부모 범위를 재전송하지 않는다. 각 요청의 <code>siblingIds</code>는 최신 트리에 의도를 반영한 해당 부모의 전체 형제 ID다.</li><li>전송 직전 대상·부모가 없어지거나 빈 형제 목록이 되면 임의의 대체 위치로 보내지 않고 오류로 중단한다. 모든 호출 성공 후 성공 안내와 함께 이전 화면으로 돌아간다.</li></ol>
+<p>서버의 <code>move</code> 응답은 이동한 블록 한 건이다. 앱은 그 응답만으로 전체 자손과 형제 구조를 확정하지 않고 트리를 불완전 상태로 표시하여 다음 쓰기 전에 재조회한다. 이 선행 조회가 실패하면 오래된 트리를 이용한 후속 쓰기를 막는다.</p></section>
+<section id="current-3"><h2>서버 요청과 트리 무결성</h2><div class="table-wrap"><table><thead><tr><th>동작</th><th>요청과 응답</th><th>서버 검사</th></tr></thead><tbody><tr><td>형제 순서 변경</td><td><code>PUT /api/v1/plans/{planId}/blocks/reorder</code>; <code>{parentBlockId?, siblingIds, revision}</code> → <code>List&lt;PlanBlockVo&gt;</code>와 개정 헤더</td><td>현재 살아 있는 전체 형제와 ID 집합이 같고 중복·누락·외부 ID가 없어야 한다. 형제들의 기존 정렬 슬롯을 요청 순서에 배정한다.</td></tr><tr><td>부모·위치 변경</td><td><code>PATCH /api/v1/plans/{planId}/blocks/{blockId}/move</code>; <code>{parentBlockId?, sortOrder, depth, revision}</code> → <code>PlanBlockVo</code>와 개정 헤더</td><td>같은 플랜의 부모, 자신·자손으로의 이동 금지, 깊이·위치·읽기 전용 범위를 검사한다.</td></tr></tbody></table></div>
+<p><code>parentBlockId=null</code>은 루트다. 부모 범위 방식의 <code>siblingIds</code>가 제공되면 그 방식을 우선한다. 이전 <code>blockIds</code> 방식은 전체 살아 있는 플랜 블록 집합을 정확히 보내야 하며, 읽기 전용 조상 내부가 포함되는 전역 정렬은 거절한다. 현재 화면은 부모 범위 방식을 사용한다.</p>
+<p><code>sortOrder</code>의 서버 허용 범위는 <strong>0부터 목적지 형제들의 최대 기존 sortOrder + 1까지</strong>다. 이동하는 블록 자체는 그 최댓값 계산에서 제외한다. 따라서 단순히 형제 수 이하라는 규칙으로 설명하지 않는다. 서버는 요청 <code>depth</code>를 신뢰하지 않고 새 부모 기준으로 산출하고 자손 깊이도 다시 계산한다. 한 자손이라도 깊이 3을 넘으면 해당 요청 전체가 롤백된다.</p>
+<p><code>PlanBlock</code>의 <code>deleted_at IS NULL</code> 조건으로 삭제된 블록은 대상 집합에서 제외한다. 미지 타입·미래 스키마·원형 봉투를 가진 읽기 전용 블록 자체와 그 내부에서는 직접 이동을 허용하지 않는다. 읽기 전용 형제 바깥에서 그 ID를 포함한 형제 순서를 정하는 것과 내부 구조를 바꾸는 것은 구분한다.</p></section>
+<section id="current-4"><h2>동시 수정과 개정 번호</h2><p>서버는 플랜 행의 쓰기 잠금으로 변경을 직렬화한다. <code>revision</code>이 현재 값과 다르면 <code>409 CONCURRENT_MODIFICATION</code>이며 해당 요청의 변경과 개정 증가를 롤백한다. 성공 응답은 <code>X-Plan-Block-Tree-Revision</code>을 반환한다.</p>
+<p>현재 <code>plan.editor.revision-fail-closed</code>의 <strong>코드 기본값은 true</strong>다. 개정 번호 없는 쓰기는 기본적으로 <code>428 PLAN_BLOCK_REVISION_REQUIRED</code>다. 명시적으로 false로 설정한 호환 분기에서는 번호 없는 요청도 개정을 증가시키며 받지만, 번호가 제공되면 설정에 관계없이 일치를 검사한다. 이는 소스 기본값이며 실행 환경의 설정을 관측했다는 뜻은 아니다.</p>
+<p>앱은 플랜별 변경을 직렬 큐에 넣고 검증 가능한 개정 번호를 전송한다. 조회 헤더 누락·판독 실패·아직 조회 전인 상태에서는 쓰기를 막는다. 저장 응답의 개정 헤더를 잃어도 성공한 쓰기를 없던 일로 취급하지 않으며 후속 쓰기를 막고 상태 복구를 진행한다.</p>
+<p>충돌 처리에서는 트리와 개정 번호를 다시 읽고, 유효한 번호를 확보한 경우 <strong>최대 한 번</strong> 다시 시도한다. 재시도 시 동일한 옛 ID 배열을 고정해 보내는 것이 아니라 최신 트리에서 이동·정렬 인자를 다시 만든다. 대상 소실, 해석할 수 없는 개정 번호, 재조회 실패 등의 경우는 자동 재전송을 보장하지 않는다. 성공한 재시도가 외부 변경을 건너뛴 경우와 자신의 직전 응답 번호를 놓친 경우를 구분하여 안내한다.</p></section>
+<section id="current-5"><h2>실패와 돌아오기</h2><div class="table-wrap"><table><thead><tr><th>상황</th><th>현재 처리</th></tr></thead><tbody><tr><td>앞선 요청이 성공 반환하기 전에 실패</td><td>이후 호출을 중단하고 트리를 다시 읽되 로컬 이동 의도를 유지하여 새 트리에 재적용한다. 원인별 미반영·새로고침 안내를 표시하고 화면에 남는다.</td></tr><tr><td>하나 이상의 요청이 성공 반환한 뒤 실패</td><td>이후 호출을 중단하고 로컬 모델을 비운 뒤 서버 트리로 재동기화한다. 일부 반영 안내 후 화면에 남는다.</td></tr><tr><td>대상·목적지 소실 또는 깊이 초과</td><td>가능한 남은 의도만 재적용하고 적용할 수 없는 변경을 제외한다. 사용자는 최신 구조를 확인한다.</td></tr><tr><td>개정 번호 때문에 쓰기가 막힘</td><td>편집 화면에서 새로고침한 뒤 다시 시도하도록 안내한다.</td></tr><tr><td>모든 요청 성공</td><td>성공 안내 후 이전 화면으로 돌아간다.</td></tr></tbody></table></div>
+<p>여러 <code>move</code>와 <code>reorder</code>는 하나의 서버 트랜잭션이 아니다. <strong>각 요청 안에서는 롤백되지만 요청 사이의 부분 반영은 가능하다.</strong> 저장 시작 뒤 화면을 떠나는 행동도 이미 보낸 요청의 서버 롤백을 뜻하지 않는다.</p></section>
+<section id="current-limits"><h2>현재 제한과 확인 범위</h2><div class="table-wrap"><table><thead><tr><th>구분</th><th>현재 판단</th><th>문서 처리</th></tr></thead><tbody><tr><td>Risk</td><td>여러 요청 중 앞선 저장만 반영될 수 있다.</td><td>전체 완료를 일괄 원자 저장으로 표현하지 않고 재조회·부분 반영 흐름을 명시한다.</td></tr><tr><td>Risk</td><td>화면의 성공 횟수는 성공 응답을 받은 호출 수다. 네트워크 실패 시 서버가 실제 반영했는지와 일치한다고 단정할 수 없다.</td><td>첫 요청 실패 안내를 서버 미반영의 증명으로 쓰지 않는다. 재조회 결과를 확인해야 한다.</td></tr><tr><td>미검증</td><td>실제 기기의 빠른 반복 이동·저장 중 이탈, 다른 기기와의 동시 수정, 운영 개정 번호 설정은 이번에 실행하지 않았다.</td><td>소스 대조와 기존 단언을 읽은 기록만 남긴다.</td></tr></tbody></table></div></section>
+<section><h2>수용 기준과 검증 근거</h2><ul><li><strong>AC-01 접근과 상태:</strong> 초안 작성자만 저장하며 편집기 메뉴의 재정렬 입구, 라우터, 서버의 권한 검사를 구분한다.</li><li><strong>AC-02 저장 전 로컬 처리:</strong> 드래그·들여쓰기·내어쓰기는 로컬 의도만 기록하고 변경 없는 완료와 저장 전 취소는 쓰기를 보내지 않는다.</li><li><strong>AC-03 자손과 읽기 전용 범위:</strong> 자손을 동반하여 깊이를 계산하고 잠긴 블록 내부와 간접 부모 변경을 막는다. 잠긴 형제 ID는 형제 정렬에서 누락하지 않는다.</li><li><strong>AC-04 최신 트리 재적용:</strong> 새 블록과 손대지 않은 순서를 보존하면서 사용자 의도를 다시 적용하고 사라진 대상·목적지·깊이 초과 변경을 제외한다.</li><li><strong>AC-05 저장 대상과 순서:</strong> 부모 이동을 먼저 처리하고 의도에 등장한 목적지 부모 범위만 전체 형제 ID로 정렬한다. 모든 부모 범위를 덮어쓰지 않는다.</li><li><strong>AC-06 서버 무결성:</strong> 형제 집합의 중복·누락·외부 ID, 자신·자손 부모, 잘못된 위치와 깊이를 서버에서 거절하고 한 요청 내 변경을 롤백한다.</li><li><strong>AC-07 개정 번호 보호:</strong> 번호 없는 쓰기의 기본 거절, 잘못된 번호의 충돌, 성공 헤더 전달과 앱의 번호 누락 시 후속 쓰기 중단을 구분한다.</li><li><strong>AC-08 제한된 충돌 재시도:</strong> 최신 트리와 유효 번호를 얻은 뒤 인자를 다시 만들어 최대 한 번 재시도하며 대상 소실·조회 실패는 별도 실패로 처리한다.</li><li><strong>AC-09 실패 복구 분기:</strong> 성공 반환한 앞선 요청이 없으면 로컬 의도를 유지하고, 앞선 성공이 있으면 모델을 초기화하여 서버 상태로 돌아온다. 응답 실패만으로 실제 서버 미반영을 확정하지 않는다.</li><li><strong>AC-10 완료와 원자성:</strong> 모든 요청 성공 시 돌아가되 전체 저장의 요청 간 부분 반영 가능성과 저장 후 이탈의 한계를 명시한다.</li></ul>
+<p>이번에는 Controller·Service·요청 모델·개정 저장소와 앱 API·Repository·Provider·화면·정렬 모델을 대조했다. 기존 <code>block_reorder_screen_test.dart</code>의 손대지 않은 부모 범위 제외, 첫 요청 실패 시 의도 보존, 앞선 성공 이후 부분 반영 안내 단언과 <code>PlanBlockServiceTest</code>의 기본 개정 번호 거절 단언을 읽었다. 해당 제품 시험은 새로 실행하지 않았다.</p></section>
+<section id="release-completion">
+        <h2>이 기능의 출시 완료 기준</h2><p><a href="#current-limits">현재 제한과 확인 범위</a>를 함께 판정한다.</p>
+        <p>2026년 10월 13일 정리한 <strong>판정 조건</strong>입니다. 아래 목록 자체는 검사 통과 기록이 아닙니다.
+          현재 공개 범위와 실행 확인은 <a href="../qa/launch-status.html">출시 상태와 근거</a>를 따릅니다. 위의 날짜별 기존 분류는 현재 운영 설정이나 검사 통과를 대신하지 않습니다. 후속 기능은 첫 출시에서 신규 이용 제한을 확인하고, 기능을 열 때 아래 결과를 검증합니다.</p>
+        <ul>
+          <li>블록 이동 후 저장·재열기에서 순서와 각 블록의 내용이 함께 유지된다.</li>
+          <li>빈 본문·빠른 반복 이동·중간 취소·저장 실패가 중복/유실을 만들지 않는다.</li>
+        </ul>
+        <p>기능 본문에 남은 미구현·결함은 해결 증거 또는 명시적인 공개 범위 결정 없이 완료 처리하지 않습니다.
+          <a href="../qa/completion-criteria.html#common">함께 적용하는 권한·실패·복구 확인</a>과
+          <a href="../qa/completion-criteria.html#evidence">버전·환경·결과·승인 기록</a>을 갖춘 뒤 판정합니다.
+          <a href="../qa/completion-criteria.html#domain-08">플랜 마켓의 관련 완료 기준</a>도 함께 확인합니다.</p>
+      </section>
+      <section>
+        <h2>이어지는 단위</h2>
+        <div class="hub-grid">
+          <a class="card" href="../domains/08-plan-market.html"><div class="eyebrow">상위 도메인</div><h3>08 플랜 마켓</h3></a>
+          <a class="card" href="F08-03.html"><div class="eyebrow">앞 단위</div><h3>F08-03 블록 에디터</h3><p>이 화면의 진입처. 작성 중 플랜의 본문 편집 메인.</p></a>
+        </div>
+      </section>
+
+<!--
+  원천 자료 (페이지에는 노출하지 않음)
+  - business_logic/units/08_plan_market/F08-04_block-reorder/{backend,frontend,scenarios,diagrams}.md
+-->
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

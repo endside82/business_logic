@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F06-01 지갑 메인 — community PRD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">문서 허브</a><span>›</span>
+          <a href="../domains/06-payment.html">06 결제·지갑</a><span>›</span>
+          F06-01 지갑 메인 조회
+        </div>
+        <h1>F06-01. 지갑 메인 조회</h1>
+        <p class="lede">지갑·최근 세 거래의 별도 조회, 만료 무료 잔액 보정, 입구와 갱신·숨김 경계를 구분한다. 2026-11-22 소스 대조이며 새 제품 실행과 구분합니다.</p>
+      </header>
+
+      <div class="launch-strip" id="launch-strip"></div>
+
+      <section id="current-1"><h2>결론</h2><p>지갑은 현재 사용할 포인트와 최근 거래를 확인하고 충전·거래·정산·출금으로 이동하는 허브다. 잔액과 최근 거래는 별도 조회이며, 지갑 잔액 전체가 은행으로 출금할 수 있는 금액이라는 뜻은 아니다. 지갑을 읽을 수 있어도 충전·구독 등 목적지의 공개 범위와 돈 명령 조건은 따로 적용한다.</p></section>
+<section id="current-2"><h2>입구·표시·다음 행동</h2><p>마이의 지갑에서 잔액을 읽은 뒤 다음 구역을 순서대로 보여준다. 자식 화면은 현재 화면 위에 열며, 지갑으로 돌아왔을 때 잔액과 최근 거래를 다시 읽는 경로를 둔다.</p>
+<div class="table-wrap"><table><thead><tr><th>구역</th><th>표시와 행동</th></tr></thead><tbody><tr><td>잔액 카드</td><td>전체·유료·무료 포인트, 숨김 토글, 충전하기</td></tr><tr><td>네 바로가기</td><td>거래내역 → 결제수단 → 수익 → 정산 순서</td></tr><tr><td>내 정산</td><td>보낼 돈·받을 돈·지난 모임 비용 정산으로 이동. 호스트 정산 바로가기와 목적이 다름</td></tr><tr><td>출금 내역</td><td>출금 목록과 새 신청으로 연결</td></tr><tr><td>멤버십</td><td>개인 구독 관리로 연결</td></tr><tr><td>최근 거래</td><td>최신 세 건과 전체보기. 행 선택은 해당 거래 상세</td></tr></tbody></table></div>
+<p>최근 거래는 첫 페이지 세 건을 생성 시각·번호 내림차순으로 읽는다. 지갑 응답에 거래 목록이 포함된다는 옛 설명은 적용하지 않는다. 거래가 없어도 잔액 카드는 0으로 남고 최근 거래 구역만 빈 안내를 보여준다.</p>
+<p>지갑의 멤버십 입구는 개인 구독 공개 범위가 열렸거나 현재 구독이 ACTIVE·CANCELLED이고 만료 시각이 없거나 서울 현재 시각보다 뒤인 경우에만 표시한다. 공개 범위가 닫힌 상태에서 구독 조회 오류·구독 없음·그 밖의 상태·만료는 이 입구를 숨긴다. CANCELLED의 남은 이용 기간을 즉시 이용 종료로 취급하지 않는다. 입구 표시 조건과 구독 화면 자체의 기존 구독 조회·해제 허용은 서로 다른 경계다.</p>
+</section>
+<section id="free-point-expiry"><h2>무료 포인트와 표시 잔액</h2><p>처음 읽는 회원에게 지갑이 없으면 회원 존재를 확인해 0 잔액 지갑을 만든다. 회원별 고유 제약 경합은 별도 생성 트랜잭션을 재호출해 처리한다. 일반 조회가 잔액을 증가시키지는 않는다.</p>
+<p>아직 저장 잔액에서 정리되지 않은 만료 무료 지급분도 조회 시 만료 잔량을 계산해 전체·무료 표시 잔액에서 제외한다. 제외액은 현재 무료 잔액을 넘지 않는다. 이 읽기 보정과 실제 만료 거래 생성은 구분한다. 지급·사용·환불의 만료 규칙은 <a href="../policies/payment.html">결제·정산 공통 정책</a>에서 함께 관리한다.</p>
+<p>누적 충전·사용·환불·무료 지급 값은 완료 거래에서 각각의 분류 조건으로 다시 집계한다. 지갑 행의 과거 누계 값을 그대로 내보내는 것으로 설명하지 않는다. 현재 메인 화면은 이 네 누계 값을 별도 통계 카드로 표시하지 않는다.</p></section>
+<section id="current-4"><h2>갱신·숨김·실패·복귀</h2><div class="table-wrap"><table><thead><tr><th>상황</th><th>현재 결과</th></tr></thead><tbody><tr><td>최초 잔액 로딩·실패</td><td>골격 또는 지갑 오류와 다시 시도</td></tr><tr><td>최근 거래만 실패</td><td>잔액·다른 입구는 유지하고 최근 거래 구역에 오류 문구</td></tr><tr><td>화면을 아래로 당김</td><td>지갑 공급자를 갱신. 최근 거래 공급자를 함께 명시적으로 갱신하지 않음</td></tr><tr><td>자식 화면에서 지갑으로 복귀·앱 재개</td><td>지갑과 최근 거래를 무효화하는 공통 복귀 처리</td></tr><tr><td>지갑 자료 변경 알림</td><td>계정 범위를 구독하는 잔액·최근 거래 공급자가 다시 읽음</td></tr><tr><td>잔액 숨김</td><td>총액을 점으로 가리고 유료·무료 분해 표시도 숨김. 최근 거래 금액은 별도 표시</td></tr></tbody></table></div>
+<p>숨김 설정은 기기의 공통 저장 키를 사용하며 계정별 설정이 아니다. 공급자는 처음에 표시 상태로 시작한 뒤 저장된 설정을 비동기로 읽는다. 계정 전환 시 금액 재조회와 기기 표시 취향을 구분한다.</p></section>
+<section id="event-refund-repayment"><h2>모임 환불 회수금과 출금의 경계</h2><p>모임 환불 회수금·판매 대금 미수금 해결과 출금은 잔액 조회와 별도 돈 흐름이다. 관련 규칙은 <a href="../policies/payment.html">결제·정산 공통 정책</a>과 <a href="F06-10.html">정산 내역·이의 제기</a>를 함께 본다. 지갑 허브의 출금 입구가 있다는 사실을 실지급 확인이나 전액 출금 가능 판정으로 쓰지 않는다.</p></section>
+<section id="current-limits"><h2>현재 제한과 확인 범위</h2><div class="table-wrap"><table><thead><tr><th>분류</th><th>확인한 차이·한계</th><th>영향·후속</th></tr></thead><tbody><tr><td>Gap</td><td>당겨 새로고침은 잔액만 명시적으로 갱신하며 최근 거래 오류 구역에 전용 재시도가 없다</td><td>외부에서 생긴 거래와 잔액을 함께 다시 확인하려는 사용자의 복구 흐름 보완 대상</td></tr><tr><td>Risk</td><td>잔액 숨김은 기기 공통 키이고 최초 표시값은 보임이다</td><td>숨김 복원 전에 금액이 잠시 보일 가능성과 계정별 기대를 구분</td></tr><tr><td>미검증</td><td>실제 결제·환불·출금 뒤 기기에서의 최신 잔액과 최근 거래</td><td>이번 작업은 조회 소스 대조이며 실거래·실기기 성공으로 확대하지 않음</td></tr></tbody></table></div></section>
+<section><h2>수용 기준과 검증 근거</h2><ul><li><strong>AC-01 첫 지갑:</strong> 회원의 지갑이 없으면 0 잔액 지갑을 만들며 회원별 고유 제약을 유지한다.</li><li><strong>AC-02 잔액 분리:</strong> 총액·유료·무료를 표시하고 만료 대상 무료 잔량은 조회 표시에서 제외한다.</li><li><strong>AC-03 조회 분리:</strong> 최근 거래는 지갑 객체와 별도 요청의 최신 세 건이다.</li><li><strong>AC-04 빈 거래:</strong> 거래가 없어도 지갑 카드를 유지하고 최근 거래에 빈 안내를 보인다.</li><li><strong>AC-05 입구:</strong> 네 바로가기와 내 정산·출금·멤버십의 목적지를 구분한다. 멤버십 입구의 공개 범위·현재 ACTIVE/CANCELLED·만료·조회 오류 조건을 나누고 닫힌 판매 권유를 숨기는지 확인한다.</li><li><strong>AC-06 부분 실패:</strong> 최근 거래 조회가 실패해도 잔액과 다른 행동 입구를 전체 오류로 바꾸지 않는다.</li><li><strong>AC-07 복귀:</strong> 자식 화면에서 지갑이 다시 드러나면 잔액과 최근 거래를 재조회하며 단순 팝업 닫기와 구분한다.</li><li><strong>AC-08 숨김:</strong> 총액과 유료·무료 표시를 숨기되 기기 공통 저장과 최초 복원의 한계를 밝힌다.</li></ul>
+<p>이번 근거는 조회·집계·생성 경합 처리·화면과 복귀 공급자의 소스다. 관련 거래 부호 시험의 단언은 별도 거래 기능에서 추적하며 지갑 전체의 새 실행 통과로 세지 않는다.</p></section>
+<section id="release-completion">
+        <h2>이 기능의 출시 완료 기준</h2><p><a href="#current-limits">현재 제한과 확인 범위</a>를 함께 판정한다.</p>
+        <p>2026년 10월 13일 정리한 <strong>판정 조건</strong>입니다. 아래 목록 자체는 검사 통과 기록이 아닙니다.
+          현재 공개 범위와 실행 확인은 <a href="../qa/launch-status.html">출시 상태와 근거</a>를 따릅니다. 위의 날짜별 기존 분류는 현재 운영 설정이나 검사 통과를 대신하지 않습니다. 후속 기능은 첫 출시에서 신규 이용 제한을 확인하고, 기능을 열 때 아래 결과를 검증합니다.</p>
+        <ul>
+          <li>본인 지갑의 이용 가능한 잔액·예약액·제한 안내가 서버의 상태와 일치한다.</li>
+          <li>지급/환불 대기 금액을 사용 가능으로 세지 않고 후속 결제의 신규 이용 제한을 유지한다.</li>
+        </ul>
+        <p>기능 본문에 남은 미구현·결함은 해결 증거 또는 명시적인 공개 범위 결정 없이 완료 처리하지 않습니다.
+          <a href="../qa/completion-criteria.html#common">함께 적용하는 권한·실패·복구 확인</a>과
+          <a href="../qa/completion-criteria.html#evidence">버전·환경·결과·승인 기록</a>을 갖춘 뒤 판정합니다.
+          <a href="../qa/completion-criteria.html#domain-06">결제 &amp; 지갑의 관련 완료 기준</a>도 함께 확인합니다.</p>
+      </section>
+      <section>
+        <h2>이어지는 단위</h2>
+        <div class="hub-grid">
+          <a class="card" href="../domains/06-payment.html"><div class="eyebrow">상위 도메인</div><h3>06 결제·지갑</h3></a>
+          <a class="card" href="F06-02.html"><div class="eyebrow">충전</div><h3>F06-02 포인트 충전</h3><p>잔액을 채우는 진입로.</p></a>
+          <a class="card" href="F06-03.html"><div class="eyebrow">상세 추적</div><h3>F06-03 거래 내역</h3><p>최근 거래 3건의 전체 보기.</p></a>
+          <a class="card" href="F06-04.html"><div class="eyebrow">결제 준비</div><h3>F06-04 결제 수단</h3><p>충전에 쓰는 카드 관리.</p></a>
+          <a class="card" href="F06-08.html"><div class="eyebrow">구독</div><h3>F06-08 개인 구독</h3><p>멤버십 카드의 도착지.</p></a>
+        </div>
+      </section>
+
+<!--
+  원천 자료 (개발 참고용 — 비즈니스 독자에게는 노출되지 않음)
+  - business_logic/units/06_payment/F06-01_wallet-main/{scenarios,backend,frontend,diagrams}.md
+-->
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

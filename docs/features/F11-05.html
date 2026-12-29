@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F11-05 신뢰점수 계산과 본인 변동 이력</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">문서 허브</a><span>›</span>
+          <a href="../domains/11-review.html">11 리뷰·신고</a><span>›</span>
+          F11-05 신뢰점수·변동 이력
+        </div>
+        <h1>F11-05 신뢰점수 계산과 본인 변동 이력</h1>
+        <p class="lede">현재 조회와 저장 이력·정확한 점수식·신고 감점 범위·본인 접근·동의 경계를 현재화한다. <a href="#current-limits">12월 26일에 다시 확인한 범위</a>와 실기기 확인이 남은 항목을 함께 보세요.</p>
+      </header>
+
+      <div class="launch-strip" id="launch-strip"></div>
+
+      <section id="current-1"><h2>조회 입구와 권한</h2><p>본인 라우터는 로그인 사용자의 식별자로 <code>TrustScoreScreen(isMyScore: true)</code>를 연다. 앱은 본인 점수 단축 주소를 쓰고 이력 구간을 표시한다. 타인 모드 분기는 있지만 현재 앱 소스에서 이 화면을 타인 모드로 생성하는 호출자는 없다. 분기 존재를 실제 타인 화면 입구로 세지 않는다.</p>
+<div class="table-wrap"><table><thead><tr><th>호출</th><th>반환과 접근</th></tr></thead><tbody><tr><td><code>GET /api/v1/users/me/trust-score</code></td><td>본인 <code>TrustScoreVo</code></td></tr><tr><td><code>GET /api/v1/users/{userId}/trust-score</code></td><td>대상이 다른 사람이면 양방향 차단과 이용 가능 계정을 확인하고, 프로필 상세 접근 권한도 검사한다. 거절 시 <code>USER_NOT_FOUND</code></td></tr><tr><td><code>GET /api/v1/users/{userId}/trust-score/history?days=N</code></td><td>본인만 허용, 타인 요청은 <code>FORBIDDEN</code>. <code>ScoreHistoryVo</code> 반환</td></tr></tbody></table></div>
+<p>「차단만 없으면 다른 사람의 점수를 항상 볼 수 있다」는 과거 설명은 현재 상세 접근 검사를 빠뜨린다. 화면 모드와 서버의 소유자 검증은 별도로 적용된다.</p></section>
+<section id="current-2"><h2>현재 조회값과 저장 이력</h2><p>점수 GET은 활동·인증·감점을 현재 자료로 계산하고 저장된 <code>manualAdjustment</code>를 더해 응답한다. 조회 자체가 <code>TrustScore</code>나 스냅샷을 갱신하는 메서드는 아니다. <code>recalculate</code>가 호출될 때 행을 확보·잠금 후 구성 점수·총점·등급·개수를 저장하고 이력 저장을 요청한다. 따라서 현재 조회값과 마지막 저장·이력이 항상 같다고 보장하지 않는다.</p>
+<p>후기 작성·수정·삭제는 재계산을 부른다. 하지만 아래 총점 공식에 받은 후기 평균 별점이 직접 들어가는 것은 아니다. 후기 평균과 받은 후기 개수는 응답의 별도 정보다. 임시 숨김은 후기를 삭제하거나 별점을 총점에서 별도로 차감하는 처리도 아니다.</p></section>
+<section id="current-3"><h2>실제 점수 계산식</h2><p>총점은 <code>0.5 × activityScore + 0.25 × verificationScore − 0.25 × penaltyScore + manualAdjustment</code>를 소수 한 자리로 반올림한 뒤 0~100으로 제한한다. 원래 구성 점수와 총점에 반영된 기여도를 구분한다.</p>
+<div class="table-wrap"><table><thead><tr><th>구성</th><th>현재 계산</th></tr></thead><tbody><tr><td>활동</td><td><code>ATTENDING</code> 참석 수를 50회에서 상한 100, 주최 수를 20회에서 상한 100으로 환산한다. 참석 환산값 ×0.4 + 주최 환산값 ×0.3 + 고정값 50×0.15 + 50×0.15</td></tr><tr><td>인증</td><td>이메일 인증 30, 비어 있지 않은 휴대전화 30, 프로필 사진 10, 자기소개 5, 이름 5, 소셜 로그인 1개면 10·2개 이상이면 20</td></tr><tr><td>감점</td><td>사용자 대상 신고 중 <code>RESOLVED</code> 또는 <code>ESCALATED</code>이며 범위가 <code>PLATFORM_POLICY</code> 또는 <code>PRIVATE_INTEREST</code>인 건수 ×20, 최대 100</td></tr><tr><td>수동 조정</td><td>저장된 누적 조정값을 가중치 없이 더하며 일반 재계산에서도 유지</td></tr></tbody></table></div>
+<p>휴대전화 항목은 현재 계산기의 문자열 존재 조건이지 별도 전화 인증 성공 검사를 뜻하지 않는다. 참석 수도 이 계산기에서는 <code>ATTENDING</code> 집계이며 실제 체크인 횟수라고 바꾸어 쓰지 않는다. 모든 신고나 지역 모임 내부 신고가 감점 원천인 것은 아니다. 해당 신고 한 건의 원시 감점 20은 가중치 반영 후 총점 5 감소에 해당한다.</p>
+<p>현재 상수대로 계산하면 활동은 이력이 없어도 15, 최대 85다. 인증 최대 100·감점 0·수동 조정 0인 경우 총점 상한은 67.5다. 이는 현재 코드에서 계산한 범위이며 등급 정책을 새로 결정한 것이 아니다.</p></section>
+<section id="current-4"><h2>등급과 구성 응답</h2><p>등급은 40 미만 BRONZE, 40 이상 SILVER, 60 이상 GOLD, 75 이상 PLATINUM, 90 이상 DIAMOND다. 서버는 다음 등급 기준을 <code>nextGradeScore</code>로 주고 최고 등급이면 null이다. 앱은 이 값을 사용해 다음 등급까지 필요한 점수를 표시한다.</p>
+<p>응답에는 사용자 식별자, 후기 평균·개수, 참석·주최 개수, 총점·등급·다음 기준·배지·breakdown이 있다. breakdown은 <code>activityScore</code>, <code>verificationScore</code>, <code>penaltyScore</code>, <code>manualAdjustment</code>, 세 <code>*Weight</code>, <code>activityContribution</code>, <code>verificationContribution</code>, <code>penaltyDeduction</code>을 제공한다. 현재 앱은 활동·인증·감점과 비중·기여도 이름을 한국어로 매핑하고 비중은 퍼센트로 표현한다. 과거의 구성 키 전체 불일치를 현재 미해결로 남기지 않는다.</p>
+<p>배지는 후기 수 10/50, 참석 수 5/20/50, 주최 수 1/5/20, 총점 60/75/90의 구간에서 각 계열의 가장 높은 항목을 고른다. 받은 후기 개수는 삭제되지 않은 행을 기준으로 센다.</p></section>
+<section id="current-5"><h2>스냅샷과 기간 선택</h2><p>첫 재계산에는 스냅샷을 남기고 이후에는 마지막 저장 스냅샷의 총점과 절댓값 차이가 1.0 이상일 때만 추가한다. 직전 API 조회나 매번의 재계산값과 비교하는 것이 아니다. 이력은 날짜·총점·등급·구성 점수·변경 사유를 저장하며 매일 한 건의 연속 기록이라고 보장하지 않는다.</p>
+<p>이력 API의 days 기본값은 90이고 최대 365만 적용한다. 현재 컨트롤러에는 양수 최소값 검증이 없다. 조회는 오늘에서 days를 뺀 날짜보다 뒤의 행을 날짜 오름차순으로 받는다. 추세는 그 조회 결과 중 최근 30일에 속하는 행이 2개 이상일 때 처음과 마지막 총점 차이로 판단한다. +5 이상은 UP, -5 이하는 DOWN, 나머지와 표본 부족은 STABLE이다. 7일 조회의 추세가 조회하지 않은 30일 전체를 다시 읽어 계산하는 것은 아니다.</p>
+<p>앱 초기 선택은 7일이며 7·30·90일로 바꾸면 해당 provider 키로 다시 조회한다. 본인 식별자가 없는 경우 이력을 표시하지 않는다. 빈 이력은 안내 카드, 조회 오류는 재시도를 제공한다. 본인 점수는 사람 탐색 변경, 타인 점수·이력은 대상 접근 변경 신호를 구독한다.</p></section>
+<section id="current-6"><h2>데이팅 내부 활용의 동의 경계</h2><p><code>MatchScoringService.calculateMatchScore</code>는 양쪽 <code>communityDataOptIn</code>이 모두 true일 때만 관심사 태그와 신뢰점수 유사도 성분을 사용한다. 신뢰점수의 기본 가중치는 0.15다. 한쪽이라도 동의하지 않으면 해당 두 성분을 빼고 남은 가중치 합으로 나눈다. 미동의를 0점 벌점으로 처리한다고 설명하지 않는다. 이 내부 계산 조건과 커뮤니티 점수 조회의 상세 접근 권한은 서로 다른 검사다.</p></section>
+<section id="current-limits"><h2>현재 제한과 확인 범위</h2><p><strong>2026-12-26 코드 대조</strong> <code>trust_score_screen.dart</code>에서 조정 이름과 표시 부호를 대조했습니다. 표시에 쓰는 반올림과 서버의 총점 계산은 구분합니다. 실기기 실행 결과는 별도로 확인해야 합니다.</p><div class="table-wrap"><table><thead><tr><th>분류</th><th>현재 경계</th><th>문서 처리</th></tr></thead><tbody><tr><td>Risk</td><td>조회 재계산과 영속 재계산이 분리돼 현재 점수와 마지막 스냅샷이 다를 수 있다.</td><td>모든 조회를 새 이력 적재로 쓰지 않는다.</td></tr><tr><td>Gap</td><td>타인 화면 생성 호출자가 없고 수동 조정 없이 현재 기본 공식의 최대값은 67.5다.</td><td>모든 등급·화면 경로가 일반 활동만으로 도달 가능하다고 설명하지 않는다.</td></tr><tr><td>표시 규칙</td><td>앱은 manualAdjustment를 「운영팀 조정」으로 표시하고 음수에는 빼기 기호를 붙인다.</td><td>양수로 받은 감점 성분과 음수로 받은 운영팀 조정이 각각 차감으로 보이는지 확인한다.</td></tr><tr><td>미검증</td><td>실제 계정 조회·재계산·운영 조정·데이팅 계산을 이번에 실행하지 않았다.</td><td>소스 계약 대조만 완료한 것으로 기록한다.</td></tr></tbody></table></div></section>
+<section><h2>수용 기준과 검증 근거</h2><ul><li><strong>AC-01 조회 권한:</strong> 본인·대상 이용 가능 상태·양방향 차단·프로필 상세 접근을 검사하고 타인의 이력은 거절한다.</li><li><strong>AC-02 조회와 저장 구분:</strong> 현재 GET은 계산해 반환하고 스냅샷을 적재하지 않는다. 영속 재계산만 구성값 저장과 스냅샷 판정을 수행한다.</li><li><strong>AC-03 계산식:</strong> 활동·인증·감점의 현재 원천과 0.5/0.25/0.25 비중, 누적 수동 조정·반올림·0~100 제한을 적용한다.</li><li><strong>AC-04 감점 범위:</strong> 해당 상태·범위의 사용자 신고만 원시 감점에 포함하고 건당 원시20과 총점 반영5를 구분한다.</li><li><strong>AC-05 등급과 구성:</strong> 서버의 등급·nextGradeScore와 구성 키를 사용하며 앱의 현재 매핑 및 수동 조정 표시 경계를 기록한다.</li><li><strong>AC-06 스냅샷:</strong> 최초 또는 마지막 스냅샷 대비 1점 이상 변동일 때 기록하고 매 조회·매일 기록을 보장하지 않는다.</li><li><strong>AC-07 기간과 추세:</strong> 본인 7·30·90일 화면 선택을 해당 조회로 연결하고 반환된 이력 안의 최근30일 표본으로 추세를 계산한다.</li><li><strong>AC-08 데이팅 동의:</strong> 양쪽 동의가 있을 때만 신뢰점수·태그 성분을 사용하고 미동의 때 남은 가중치로 정규화한다.</li></ul>
+<p>근거는 현재 서버 계산·권한·이력과 앱 호출·기간 선택·값 표시다. 이번에 제품 시험을 새로 실행하지 않았다.</p></section>
+<section id="release-completion">
+        <h2>이 기능의 출시 완료 기준</h2><p><a href="#current-limits">현재 제한과 확인 범위</a>를 함께 판정한다.</p>
+        <p>2026년 10월 13일 정리한 <strong>판정 조건</strong>입니다. 아래 목록 자체는 검사 통과 기록이 아닙니다.
+          현재 공개 범위와 실행 확인은 <a href="../qa/launch-status.html">출시 상태와 근거</a>를 따릅니다. 위의 날짜별 기존 분류는 현재 운영 설정이나 검사 통과를 대신하지 않습니다. 후속 기능은 첫 출시에서 신규 이용 제한을 확인하고, 기능을 열 때 아래 결과를 검증합니다.</p>
+        <ul>
+          <li>신뢰점수와 변동 이력이 원 활동·정정·정책 범위에 맞게 표시된다.</li>
+          <li>중복 이벤트·활동 취소·점수 상하한·타인 비공개 이력 접근을 확인한다.</li>
+        </ul>
+        <p>기능 본문에 남은 미구현·결함은 해결 증거 또는 명시적인 공개 범위 결정 없이 완료 처리하지 않습니다.
+          <a href="../qa/completion-criteria.html#common">함께 적용하는 권한·실패·복구 확인</a>과
+          <a href="../qa/completion-criteria.html#evidence">버전·환경·결과·승인 기록</a>을 갖춘 뒤 판정합니다.
+          <a href="../qa/completion-criteria.html#domain-11">리뷰 &amp; 신고의 관련 완료 기준</a>도 함께 확인합니다.</p>
+      </section>
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

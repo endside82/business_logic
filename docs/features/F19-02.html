@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F19-02 관심인 캘린더 뷰·알림 — community PRD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">문서 허브</a><span>›</span>
+          <a href="../domains/19-favorite.html">19 관심인</a><span>›</span>
+          F19-02 캘린더 뷰·알림
+        </div>
+        <h1>F19-02. 관심인 캘린더 뷰·새 이벤트 알림</h1>
+        <p class="lede">상단 하트의 집계 표시·공개 분류·개별 화면 부재·오류 안내와 알림 처리 경계를 구분한다. 2026-11-22 소스 대조를 반영합니다.</p>
+      </header>
+
+      <div class="launch-strip" id="launch-strip"></div>
+
+      <section id="current-1"><h2>결론</h2><p>현재 앱은 내 월간 캘린더 위에 유효 관심인들의 주최·참석 이벤트를 함께 표시하는 집계 보기를 제공한다. 상단 하트로 켜고 끄며 초기값은 꺼짐이다. 특정 관심인 한 사람의 월간 조회는 서버·앱 API와 저장소에 있지만 이를 여는 앱 화면·공급자·버튼은 아직 없다.</p>
+<p>표시·알림에는 등록 한도, 차단, 상대 캘린더 숨김과 이벤트 공개 분류를 적용한다. 등록한 사람의 모든 일정이나 이미 받은 푸시를 회수하는 기능으로 설명하지 않는다.</p></section>
+<section id="current-2"><h2>실제 입구와 화면 흐름</h2><ol><li>마이의 <strong>내 일정</strong> 바로가기 또는 전체 메뉴의 내 일정에서 월간 캘린더를 연다.</li><li><strong>상단 하트</strong>를 누르면 선택한 연·월의 관심인 집계 목록을 조회해 내 일정과 함께 표시한다. 오른쪽 아래 전환 버튼이라는 과거 설명은 현재 배치와 다르다.</li><li>날짜에는 관심인 일정 표시를 더하며, 날짜를 고르면 내 일정과 관심인별 닉네임 묶음을 구분한다. 닉네임을 받지 못하면 대체 이름을 표시한다.</li><li>주최·참석 이벤트 카드는 해당 이벤트 상세로 이동한다. 당시의 상세 열람 권한을 다시 확인하며, 캘린더에 있었다는 이유로 열람을 보장하지 않는다.</li><li>하트를 끄면 집계 일정을 화면에서 빼며 등록 해제나 상대 설정 변경은 하지 않는다. 월을 바꾸면 해당 월의 목록을 조회한다.</li></ol>
+<p>관심인 집계 조회는 내 일정 조회와 별도다. 현재 화면은 관심인 결과의 값만 합치며 집계 전용 로딩·오류·재시도 영역을 제공하지 않는다. 내 일정은 보이지만 관심인 조회 실패가 빈 결과처럼 보일 수 있다.</p></section>
+<section id="current-3"><h2>어떤 일정이 포함되는가</h2><div class="table-wrap"><table><thead><tr><th>조건</th><th>현재 판정</th></tr></thead><tbody><tr><td>등록</td><td>조회자의 등록 시각·번호 순 현재 한도 안에 있는 관심인</td></tr><tr><td>공개 범위</td><td>상대 캘린더 숨김이 꺼지고 양방향 차단이 없는 대상</td></tr><tr><td>이벤트 분류</td><td>클럽에 속하지 않은 독립 이벤트 또는 정기모임이며 공개 또는 승인제 공개</td></tr><tr><td>제외</td><td>클럽 소속·링크 전용·비공개 분류, 숨김 처리된 이벤트, 초안·취소 등 대상 밖 상태</td></tr><tr><td>상태·기간</td><td>공개 또는 종료 상태이며 시작 시각이 조회 월의 시작 이상·다음 달 시작 미만</td></tr><tr><td>역할</td><td>주최와 실제 참석 상태를 각각 조회해 합침. 신청 승인 목록과 같은 기준이라고 가정하지 않음</td></tr><tr><td>정렬·지난 일정</td><td>시작 시각 오름차순. 지난 일정 표시는 시작 시각이 이미 지났는지로 계산하며 모임 종료 확정과 다름</td></tr></tbody></table></div>
+<p>여러 관심인이 같은 이벤트에 참가하거나 주최·참석 조회에 함께 걸리면 결과를 합친다. 전체를 이벤트 하나로 중복 제거하는 계약은 아니다. 월 경계를 걸친 일정도 시작 시각을 기준으로 해당 월에 포함한다. 캘린더 응답에는 대상 식별자·닉네임을 담아 사람별로 묶는다.</p></section>
+<section id="current-4"><h2>개별 조회가 준비된 범위</h2><p>서버의 한 사람 조회는 차단이면 거절하고, 현재 유효 등록이 아니면 찾을 수 없음, 상대가 캘린더를 숨겼으면 비공개로 거절한다. 통과하면 집계와 같은 이벤트 조건으로 조회한다.</p>
+<p>현재 앱에서 관심인 목록 타일은 상세 프로필로 이동하며 그 화면에 개별 캘린더 입구는 없다. API·저장소 함수 존재만으로 ‘프로필에서 캘린더 보기까지 완료’라고 판정하지 않는다.</p></section>
+<section id="current-5"><h2>새 이벤트 알림</h2><p>클럽에 속하지 않은 독립 이벤트·정기모임이 공개 또는 승인제 공개 분류로 발행되면 관심인 알림 대상을 만든다. 발행 때 호스트가 캘린더를 숨겼으면 만들지 않는다. 현재 처리는 한 번에 모든 사용자에게 즉시 전송하는 예전 설명과 다르며, 발행 결정 시각을 기준으로 등록 후보를 나누어 읽는 공통 알림 처리에 맡긴다.</p>
+<p>각 후보 처리에서도 현재 유효 등록·양방향 차단·호스트의 캘린더 숨김을 다시 검사한다. 무료 사용자도 현재 한도 안의 유효 등록이면 대상이 될 수 있다. 알림 생성·개인 알림 설정·전송 예약·외부 푸시 수신은 서로 다른 단계다. 생성 또는 함수 연결만으로 실제 수신까지 성공했다고 기록하지 않는다.</p>
+<p>앱 알림 경로는 해당 이벤트 식별자로 상세 화면에 연결한다. 이미 취소·숨김·삭제되었거나 열람 권한이 바뀐 경우의 결과는 현재 상세 조회를 따른다. 식별자가 없는 알림을 임의의 이벤트로 연결하지 않는다.</p></section>
+<section id="current-6"><h2>변경과 재조회</h2><p>같은 계정에서 등록·해제·공개 설정·구독 조건이 바뀌면 관심인 자료 갱신 신호를 받아 다시 읽는다. 다만 월간 화면의 복귀·앱 재개용 명시적 재조회 대상으로 등록된 것은 내 일정 공급자이며, 관심인 집계는 그 목록에 포함되어 있지 않다. 다른 기기에서 바뀐 상대 공개 설정이 복귀만으로 즉시 반영된다고 보장하지 않는다.</p>
+<p>상대의 공개 범위는 <a href="F19-03.html">공개 범위 설정</a>, 유효 등록과 한도는 <a href="F19-01.html">관심 있는 사람 등록과 해제</a>를 따른다.</p></section>
+<section id="current-limits"><h2>현재 제한과 확인 범위</h2><div class="table-wrap"><table><thead><tr><th>판정</th><th>항목</th><th>영향·다음 확인</th></tr></thead><tbody><tr><td>Gap</td><td>개별 캘린더 입구</td><td>서버·앱 API와 저장소만 있고 앱 공급자·화면 흐름이 없음</td></tr><tr><td>Gap</td><td>집계 오류·재시도</td><td>관심인 전용 로딩·오류 안내가 없어 일정 없음과 조회 실패를 구분하기 어려움</td></tr><tr><td>Gap</td><td>복귀·앱 재개 후 집계 재조회</td><td>명시적 복귀 재조회 목록에는 내 일정만 있어 다른 기기의 변경 반영을 별도로 확인해야 함</td></tr><tr><td>Risk</td><td>유효 등록과 계정·일정 의미</td><td>한도 안이라는 표시는 상대 계정 상태·상세 열람·결제 완료·모임 종료의 증명이 아님</td></tr><tr><td>Risk</td><td>큰 알림 대상의 조회 비용</td><td>후보를 나누어 처리하지만 각 후보의 유효 등록·차단을 다시 조회함. 과거 전체 대상 일괄 처리 설명은 바꾸되 규모별 성능이 검증됐다고 주장하지 않음</td></tr><tr><td>미검증</td><td>실제 캘린더·외부 알림</td><td>소스·기존 시험 위치를 대조했으며 실제 두 계정·기기·알림 수신을 새로 실행한 것이 아님</td></tr></tbody></table></div></section>
+<section><h2>수용 기준과 검증 범위</h2><ul><li><strong>AC-01 입구:</strong> 내 일정의 상단 하트로 집계를 켜고 끄며 등록 자체는 유지한다.</li><li><strong>AC-02 포함 범위:</strong> 독립·정기모임, 공개·승인제, 클럽·링크·비공개와 숨김 상태를 구분한다.</li><li><strong>AC-03 기간과 역할:</strong> 조회 월 시작 경계·주최·참석·지난 일정 표시와 여러 사람의 같은 이벤트를 확인한다.</li><li><strong>AC-04 상대 공개:</strong> 유효 한도·캘린더 숨김·차단을 적용하고 원래 등록 전체와 구분한다.</li><li><strong>AC-05 상세 이동:</strong> 사람별 목록에서 해당 이벤트를 열고 현재 권한·취소·숨김·찾을 수 없음을 구분한다.</li><li><strong>AC-06 집계 실패:</strong> 내 일정 성공과 관심인 조회 실패를 따로 판정하고 현재 안내 누락을 완료로 처리하지 않는다.</li><li><strong>AC-07 개별 조회:</strong> 서버의 차단·유효 등록·비공개 거절과 앱 입구 부재를 구분한다.</li><li><strong>AC-08 알림 대상:</strong> 발행 분류·시각 기준 후보·유효 등록·차단·공개 설정 재확인을 확인한다.</li><li><strong>AC-09 알림 결과:</strong> 생성·개인 설정·전송·수신·탭 후 실제 상세 결과를 각각 기록한다.</li><li><strong>AC-10 갱신과 계정:</strong> 같은 계정 변경·다른 기기 변경·월 이동·화면 복귀·계정 교체의 집계 최신성을 확인한다.</li></ul><p>위 항목은 확인할 결과이며 새 시험 통과 수가 아닙니다. 기존 시험 파일의 존재와 현재 실행, 실제 기기·외부 알림의 결과를 구분합니다.</p></section>
+<section id="release-completion">
+        <h2>이 기능의 출시 완료 기준</h2><p><a href="#current-limits">현재 제한과 확인 범위</a>를 함께 판정한다.</p>
+        <p>2026년 11월 22일 소스와 대조한 <strong>판정 조건</strong>입니다. 아래 목록 자체는 검사 통과 기록이 아닙니다.
+          현재 공개 범위와 실행 확인은 <a href="../qa/launch-status.html">출시 상태와 근거</a>를 따릅니다. 위의 날짜별 기존 분류는 현재 운영 설정이나 검사 통과를 대신하지 않습니다. 후속 기능은 첫 출시에서 신규 이용 제한을 확인하고, 기능을 열 때 아래 결과를 검증합니다.</p>
+        <ul>
+          <li>공개 설정이 허용한 관심인의 모임 일정과 새 모임 알림만 보인다.</li>
+          <li>비공개 전환·차단·관심 해제·취소 일정·늦은 발송에도 본인 가용시간이나 숨긴 활동을 드러내지 않는다.</li>
+        </ul>
+        <p>기능 본문에 남은 미구현·결함은 해결 증거 또는 명시적인 공개 범위 결정 없이 완료 처리하지 않습니다.
+          <a href="../qa/completion-criteria.html#common">함께 적용하는 권한·실패·복구 확인</a>과
+          <a href="../qa/completion-criteria.html#evidence">버전·환경·결과·승인 기록</a>을 갖춘 뒤 판정합니다.
+          <a href="../qa/completion-criteria.html#domain-19">관심인의 관련 완료 기준</a>도 함께 확인합니다.</p>
+      </section>
+      <section>
+        <h2>이어지는 단위</h2>
+        <div class="hub-grid">
+          <a class="card" href="../domains/19-favorite.html"><div class="eyebrow">상위 도메인</div><h3>19 관심인</h3></a>
+          <a class="card" href="F19-01.html"><div class="eyebrow">이전</div><h3>F19-01 등록·해제·한도</h3><p>등록해야 캘린더가 보인다.</p></a>
+          <a class="card" href="F19-03.html"><div class="eyebrow">연결</div><h3>F19-03 프라이버시 설정</h3><p>상대방이 비공개로 설정하면 안 보인다.</p></a>
+          <a class="card" href="../domains/10-calendar.html"><div class="eyebrow">연관 도메인</div><h3>10 캘린더</h3><p>오버레이가 얹히는 화면.</p></a>
+        </div>
+      </section>
+
+<!--
+  원천 자료 (개발 참고용 — 비즈니스 독자에게는 노출되지 않음)
+  - business_logic/prd/02_feature_prds/19_favorite/F19-02_favorite-calendar_prd.md
+-->
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>

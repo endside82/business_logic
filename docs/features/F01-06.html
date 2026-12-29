@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>F01-06 온보딩 — community PRD</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body data-document-kind="reference" data-base="../">
+  <div class="layout">
+    <aside class="sidebar" id="sidebar"></aside>
+    <main>
+      <header class="page-head">
+        <div class="breadcrumb">
+          <a href="../index.html">문서 허브</a><span>›</span>
+          <a href="../domains/01-auth.html">01 인증·온보딩</a><span>›</span>
+          F01-06 온보딩
+        </div>
+        <h1>F01-06. 온보딩 (서비스 소개 → 프로필 → 관심사 → 위치)</h1>
+        <p class="lede">가입 후 웰컴 → 프로필 → 관심사 → 위치를 거쳐 일반 이용으로 이동한다. 단계별 진행은 기기에 저장하고 마지막에는 서버에도 온보딩 완료를 요청한다. 각 단계는 건너뛸 수 있지만 건너뛰기가 이미 저장한 프로필·태그·주소를 취소하는 것은 아니다. 서버 완료 요청 실패가 앱의 완료 상태로 가려질 수 있어 완료 표시와 데이터 저장을 나누어 확인해야 한다.</p>
+      </header>
+
+      <div class="launch-strip" id="launch-strip"></div>
+
+      <section><h2>진입과 재개</h2><p>새 로그인에서는 서버의 신규 여부가 온보딩 진입을 결정한다. 신규이면 로컬 진행을 지우고 시작하며 기존 사용자이면 로컬 완료를 표시한다. 같은 로그인 세션으로 앱을 다시 시작할 때는 서버의 완료 표시와 로컬 완료 여부를 함께 보고, 미완료이면 웰컴·프로필·태그·위치 중 다음 미완료 단계를 고른다. 따라서 ‘언제 다시 로그인해도 중간부터 재개’라고 보장하지 않는다.</p>
+<p>완료 후 이동은 라우터가 처리한다. 일반적으로 홈으로 이어지지만 계정 제한·약관·보관된 초대/이동 대상의 조건을 함께 따른다. 계정이 실제로 없는 비로그인 사용자에게 네 단계로 가입을 대신시키는 흐름은 아니다.</p></section>
+<section><h2>네 단계의 실제 동작</h2><div class="table-wrap"><table><thead><tr><th>단계</th><th>현재 동작</th><th>성공·건너뛰기·실패</th></tr></thead><tbody><tr><td>웰컴</td><td>서비스 소개 페이지를 넘김</td><td>마지막 다음 또는 건너뛰기로 로컬 표시 후 프로필로 이동. 서버 저장 없음</td></tr><tr><td>프로필</td><td>가입 때 정한 닉네임·기존 소개를 표시하고 사진·닉네임·소개를 저장</td><td>저장 성공 뒤 로컬 표시 후 관심사로 이동. 건너뛰기는 이 단계의 편집값을 저장하지 않음</td></tr><tr><td>관심사</td><td>서버 카탈로그에서 선택, 3개 이상이면 다음</td><td>태그를 순서대로 저장한 뒤 위치로 이동. 건너뛰기는 새 태그를 보내지 않음. 중간 실패는 일부 저장될 수 있음</td></tr><tr><td>위치</td><td>현재 위치 감지 또는 주소 검색과 좌표 확인</td><td>집 유형의 기본 주소를 저장한 뒤 완료. 건너뛰기는 새 주소 없이 완료 절차를 진행</td></tr></tbody></table></div></section>
+<section><h2>프로필과 사진</h2><p>닉네임은 앱에서 2~16자, 소개는 200자까지 입력한다. 중복 닉네임이나 저장 오류는 안내하고 머문다. 화면 상단에는 뒤로 버튼이 없지만 이를 모든 시스템 뒤로 가기를 차단한다는 설명으로 확대하지 않는다.</p>
+<p>사진은 갤러리에서 최대 512×512로 축소 요청해 선택하며, 프로필 용도로 업로드 URL 발급 → 객체 업로드 → 업로드 완료 요청을 거친다. 완료된 파일 키를 프로필 저장에 사용하고 서버는 소유자와 프로필 이미지 용도를 확인한다. 사진 업로드 성공과 프로필에 연결된 상태는 다르다. 업로드 중에는 일반 다음을 막고 실패하면 오류를 안내한다. 사진 없이 닉네임 조건을 맞춰 진행할 수 있다.</p></section>
+<section><h2>관심사와 위치</h2><p>관심사 최소 3개는 일반 다음의 앱 조건이며 건너뛰기가 가능하다. 서버 상한 20개와 순차 저장·중복 재시도의 차이는 <a href="F01-07.html">관심사 태그 관리</a>를 따른다.</p>
+<p>위치 권한을 거부하거나 위치 서비스가 꺼져 있어도 주소 검색 또는 건너뛰기를 사용할 수 있다. 주소 검색은 실제 좌표 확인까지 성공해야 저장할 수 있다. GPS 좌표를 얻은 뒤 주소 변환만 실패하면 좌표 설명 문자열을 주소로 유지할 수 있다. 이를 정상 도로명 주소 확인으로 표시하지 않는다. 주소는 집 유형·기본 주소로 요청하며 기존 집 주소가 있으면 중복 유형 오류를 받을 수 있다. 실패 시 재시도나 건너뛰기를 선택한다.</p></section>
+<section><h2>완료 처리의 경계</h2><p>현재 앱은 먼저 로컬 완료를 표시한 뒤 서버 완료 요청을 보내고, 그 결과 객체의 성공/실패를 검사하지 않은 채 앱의 사용자 정보를 완료로 바꾼다. 서버는 본인 계정에 완료 표시를 저장하며 이미 완료한 요청은 그대로 성공한다. 앱에서 홈이 열리거나 로컬 완료가 참이라는 사실만으로 서버 완료 기록까지 확인됐다고 보지 않는다.</p>
+<p>프로필·태그·주소와 완료 표시는 각각 다른 요청이다. 어느 단계에서 화면을 나가거나 건너뛰어도 이미 서버에 저장된 내용을 되돌리지 않는다. 업로드한 사진도 프로필에 연결하기 전에 건너뛰면 연결 완료로 간주하지 않는다.</p></section>
+<section id="current-limits"><h2>현재 제한과 확인 범위</h2><div class="table-wrap"><table><thead><tr><th>판정</th><th>항목</th><th>영향·다음 확인</th></tr></thead><tbody><tr><td>Gap</td><td>서버 완료 실패 결과 미확인</td><td>로컬 완료를 먼저 쓰고 서버 결과를 검사하지 않아 앱과 서버의 완료 표시가 다를 수 있음</td></tr><tr><td>Risk</td><td>재시작과 새 로그인의 차이</td><td>로컬 단계 재개와 신규 여부에 따른 로그인 초기화는 다르다. 서버 완료 표시와 신규 응답이 충돌하는 경우를 포함해 확인해야 함</td></tr><tr><td>Risk</td><td>단계별 부분 저장</td><td>태그 순차 요청의 일부 성공, 주소 응답 유실 뒤 집 유형 중복 등은 전체 롤백으로 복구되지 않음</td></tr><tr><td>Risk</td><td>저장 중 건너뛰기</td><td>사진 업로드·프로필/태그/주소 저장과 건너뛰기가 하나의 취소 작업으로 묶이지 않는다. 이동 전후 실제 저장 결과 확인 필요</td></tr><tr><td>미검증</td><td>실제 기기·지도·사진</td><td>현재 코드와 관련 시험 목적을 확인했으며 실제 권한 거부·외부 지도·업로드·재시작 여정을 새로 실행하지 않음</td></tr></tbody></table></div></section>
+<section><h2>수용 기준과 검증 범위</h2><ul><li><strong>AC-01 진입:</strong> 신규 로그인과 같은 세션의 앱 재시작에서 온보딩 진입·다음 미완료 단계가 어떻게 결정되는지 구분한다.</li><li><strong>AC-02 웰컴:</strong> 페이지 넘김·마지막 다음·건너뛰기는 로컬 표시 뒤 프로필로 이어지며 서버 계정을 새로 만들지 않는다.</li><li><strong>AC-03 프로필:</strong> 닉네임·소개를 저장하고 중복·오류에서는 성공 단계로 이동하지 않는다. 건너뛰기는 편집 저장과 구분한다.</li><li><strong>AC-04 사진:</strong> 선택 취소·업로드 실패·업로드 완료·프로필 연결을 구분하고 업로드 중 일반 다음을 막는다.</li><li><strong>AC-05 관심사:</strong> 3개 조건과 건너뛰기, 20개 상한·순차 저장·중간 실패·중복 재시도를 구분한다.</li><li><strong>AC-06 위치:</strong> 권한 거부 후 주소 검색을 사용할 수 있고 좌표 확인 실패는 저장하지 않는다. 좌표만 있는 경우와 도로명 주소 확인을 구분한다.</li><li><strong>AC-07 주소 결과:</strong> 집 기본 주소 저장·중복 유형·응답 유실·건너뛰기를 확인하고 이미 저장한 주소를 자동 삭제로 취급하지 않는다.</li><li><strong>AC-08 완료 동기화:</strong> 앱 완료·로컬 기록·서버 완료를 각각 확인한다. 서버 실패를 무시하는 현재 차이는 통과로 처리하지 않는다.</li><li><strong>AC-09 중간 이동:</strong> 저장 중 건너뛰기·뒤로 가기·앱 재시작 후 부분 데이터와 단계가 일치하는지 확인한다.</li><li><strong>AC-10 최종 이동:</strong> 네 단계 완료와 모두 건너뛰기를 별도로 확인하고 홈·보관된 이동 대상·약관·계정 제한 조건에 맞게 이동한다.</li></ul><p>2026-11-22 코드와 시험 목적을 대조했다. 실제 외부 수신·계정·기기·운영 설정의 새 통과 기록은 아니다.</p></section>
+<section id="release-completion">
+        <h2>이 기능의 출시 완료 기준</h2><p>위 <a href="#current-limits">현재 제한과 확인 범위</a>를 함께 읽고 남은 차이·미검증의 해소 근거로 판정한다.</p>
+        <p>2026년 11월 22일 소스와 대조한 <strong>판정 조건</strong>입니다. 아래 목록 자체는 검사 통과 기록이 아닙니다.
+          현재 공개 범위와 실행 확인은 <a href="../qa/launch-status.html">출시 상태와 근거</a>를 따릅니다. 위의 날짜별 기존 분류는 현재 운영 설정이나 검사 통과를 대신하지 않습니다. 후속 기능은 첫 출시에서 신규 이용 제한을 확인하고, 기능을 열 때 아래 결과를 검증합니다.</p>
+        <ul>
+          <li>필수 가입 정보와 동의를 저장한 사용자가 홈에 도착하고 다시 실행해도 완료 상태를 유지한다.</li>
+          <li>중간 종료·저장 실패·위치 권한 거절 후 재진입에서 누락 정보를 안내하고 잘못 완료 처리하지 않는다.</li>
+        </ul>
+        <p>기능 본문에 남은 미구현·결함은 해결 증거 또는 명시적인 공개 범위 결정 없이 완료 처리하지 않습니다.
+          <a href="../qa/completion-criteria.html#common">함께 적용하는 권한·실패·복구 확인</a>과
+          <a href="../qa/completion-criteria.html#evidence">버전·환경·결과·승인 기록</a>을 갖춘 뒤 판정합니다.
+          <a href="../qa/completion-criteria.html#domain-01">인증 &amp; 온보딩의 관련 완료 기준</a>도 함께 확인합니다.</p>
+      </section>
+      <section>
+        <h2>이어지는 단위</h2>
+        <div class="hub-grid">
+          <a class="card" href="../domains/01-auth.html"><div class="eyebrow">상위 도메인</div><h3>01 인증·온보딩</h3></a>
+          <a class="card" href="F01-01.html"><div class="eyebrow">앞 단위</div><h3>F01-01 이메일 가입·로그인</h3><p>가입 직후 본 단위로 진입.</p></a>
+          <a class="card" href="F01-02.html"><div class="eyebrow">앞 단위</div><h3>F01-02 소셜 로그인</h3><p>소셜 신규 가입자도 본 단위로 진입.</p></a>
+          <a class="card" href="F01-07.html"><div class="eyebrow">관련</div><h3>F01-07 관심사 태그</h3><p>본 단위가 등록한 태그의 라이프사이클.</p></a>
+          <a class="card" href="../domains/02-home.html"><div class="eyebrow">도착</div><h3>02 홈 피드</h3><p>온보딩 결과가 즉시 반영되는 첫 화면.</p></a>
+        </div>
+      </section>
+
+<!--
+  원천 자료 (개발 참고용 — 비즈니스 독자에게는 노출되지 않음)
+  - business_logic/units/01_auth_onboarding/F01-06_onboarding/{scenarios,backend,frontend,diagrams}.md
+-->
+    </main>
+  </div>
+  <script src="../assets/sidebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script src="../assets/launch-status.js"></script>
+  <script src="../assets/app.js"></script>
+</body>
+</html>
