@@ -1642,11 +1642,11 @@
   "versions": [
     {
       "name": "공개 API",
-      "commit": "8c3e83d6e"
+      "commit": "493ca22c6"
     },
     {
       "name": "관리자 API",
-      "commit": "8c3e83d6e"
+      "commit": "493ca22c6"
     },
     {
       "name": "앱",
@@ -1661,7 +1661,7 @@
       "commit": "9651a41"
     }
   ],
-  "sourceDigest": "eee283fe447f79052957a0a03cdb1c16c3631c01513ee55c28b4eed41f4d7a42",
+  "sourceDigest": "270b6d43169303b521c7465bcbc9ab70d2d72e22d6659f9a1a73ff7fa1cacc74",
   "sourceDeclaredDate": "2026-12-29",
   "summary": {
     "lead": "출시 관련 업무는 19개입니다. 첫 출시 필수 15개와 출시 전 개선 4개입니다. 다음 조치는 개발 0개, 배포·설정 5개, 검증 8개, 결정·외부 답변 5개, 패키지 지원 대기 1개입니다. 별도 관리 23개(서버 정비 1개 · 닫아 둔 기능을 열 때 함께 할 일 22개)",
@@ -1779,19 +1779,19 @@
     "decisions": "모임 신청과 출석, 주최자에게 직접 송금, 모임 정산, 카풀·버스, 클럽 투표·마일리지·스탬프를 첫 출시에서 다룹니다. 플랫폼 실결제와 지급은 닫혀 있습니다. 시험용 결제 결과로 실제 이체나 환불을 확인할 수 없습니다."
   },
   "publication": {
-    "updatedAt": "2026-12-30T03:09:22+09:00",
+    "updatedAt": "2026-12-30T21:55:54+09:00",
     "sourceBranch": "main",
-    "sourceCommit": "0bc3eec3e99bf61adfe6709804174ef9d1dfd253",
+    "sourceCommit": "ae82d091a7f4c983105f9bc24d0e31a6b9159201",
     "sourcePath": "docs/plan/NEXT_WORK.md",
     "sourceSha256": "df704933de316d50d0b7f90d525522540481cdc325ae99b9728ed0eead1cacd9",
-    "worklistSha256": "981e6d643244f090c33c3598facbb09c4044f0a429b55bc17b684af64a48300d",
+    "worklistSha256": "c611351065a7ad73902740b8350c944d3ba0917b684e3bad9e139045dd58aa42",
     "evidenceSha256": {
-      "docs/plan/WORKLIST.md": "981e6d643244f090c33c3598facbb09c4044f0a429b55bc17b684af64a48300d",
+      "docs/plan/WORKLIST.md": "c611351065a7ad73902740b8350c944d3ba0917b684e3bad9e139045dd58aa42",
       "docs/plan/NEXT_WORK.md": "df704933de316d50d0b7f90d525522540481cdc325ae99b9728ed0eead1cacd9",
       "docs/ui-ux/04-shared-flows.md": "6af9614b8144d3ef59dab4a57795b4c06cee06d93f8935de6d3d10d8752303ab",
       "docs/release-gate/infrastructure/SECRET_ROTATION_PROCEDURE.md": "322fff3f60bd0d523ae2f988f3eb3b7816e6d92ac25bdf842436ed369eac026f",
       "docs/release-gate/evidence/VER-01/README.md": "d4c9d5705d2bed8b21393bd257d31c1474e3dc13180df1fdf24979c60560694e",
-      "docs/plan/NEXT_DEPLOY.md": "b3f04f1e55ac0c6177facd97b93a33c29c5cf0a97a59b6b7da8ba7ca87e6181a",
+      "docs/plan/NEXT_DEPLOY.md": "3217e8ab03766c07c2bfab5125a7250ffe8e40d61db6aac5a3fd843ecf5176a9",
       "docs/plan/NAVIGATION_E2E_2026-11-27/MAIN_2026-12-16.md": "f4fa6f9ccaf9c42133eb7d7858398cfd64035f8ba0d9951b0a38fafb1ee7b772",
       "docs/plan/SETTLEMENT_EXCEPTION_REVIEW_2026-12-13/DECISIONS.md": "7a927e4709de9c862771ef9e6161010433ae956b10dee7c56637144607cd9026",
       "docs/release-gate/infrastructure/PRODUCTION_SERVER_CONFIG.md": "dd16d28594944906ff9d69b64578eda9bc7399652ca2765c63576ff4a5dd2ee9",
